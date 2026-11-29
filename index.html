@@ -2776,13 +2776,13 @@ function v9Home(){
     if(F){
       const nowTs = Date.now();
       const lgs = (F.leagues || []).map(lg => Object.assign({}, lg, {
-        fx: (lg.fx || []).filter(f => { const t = new Date(f[0]).getTime(); const lv = typeof f[3] === 'number' && typeof f[4] === 'number'; return !isNaN(t) && (t > nowTs - 90 * 60e3 || (lv && t > nowTs - 4 * 3600e3)); })
+        fx: (lg.fx || []).filter(f => { const t = fxTs(f[0]).getTime(); const lv = typeof f[3] === 'number' && typeof f[4] === 'number'; return !isNaN(t) && (t > nowTs - 90 * 60e3 || (lv && t > nowTs - 4 * 3600e3)); })
       })).filter(lg => lg.fx.length);
       if(lgs.length){
         fxBox.innerHTML = '<div class="bkHead"><h2>' + IC.ball + 'جدول المباريات القادمة</h2><a class="more" href="#/news/football">كل الكورة ←</a></div>'
           + '<div class="fxUni">' + lgs.map(lg => {
               const rows = lg.fx.slice(0, 6).map(f => {
-                const ts = new Date(f[0]);
+                const ts = fxTs(f[0]);
                 const dd = new Intl.DateTimeFormat('ar-u-nu-latn', {day:'numeric', month:'short', timeZone:'Asia/Riyadh'}).format(ts);
                 const __fxRel = (() => { const a = new Date(ts); a.setHours(0,0,0,0); const b = new Date(); b.setHours(0,0,0,0); const n = Math.round((a - b) / 864e5); return n === 0 ? 'اليوم' : n === 1 ? 'غدًا' : n === 2 ? 'بعد غد' : ''; })();
                 const hh = new Intl.DateTimeFormat('ar-u-nu-latn', {hour:'2-digit', minute:'2-digit', hour12:false, timeZone:'Asia/Riyadh'}).format(ts);
@@ -5228,7 +5228,7 @@ function localAnswerExtra(q){
   if(/مباراة|دوري|كورة|كأس|برشلونة|ريال/.test(n) && typeof FIXTURES18 !== 'undefined'){
     const L = FIXTURES18.leagues || [];
     const parts = L.map(lg => {
-      const fx = (lg.fx || []).slice(0, 3).map(f => '<li><b>' + escHtml(f[1]) + ' × ' + escHtml(f[2]) + '</b> — ' + arDT(f[0]) + '</li>').join('');
+      const fx = (lg.fx || []).slice(0, 3).map(f => '<li><b>' + escHtml(f[1]) + ' × ' + escHtml(f[2]) + '</b> — ' + arDT(fxTs(f[0])) + '</li>').join('');
       const res = (lg.res || []).slice(0, 2).map(r => '<li>' + escHtml(r[1]) + ' ' + r[2] + '-' + r[3] + ' ' + escHtml(r[4]) + '</li>').join('');
       return '<b>' + escHtml(lg.n) + '</b><ul>' + (fx || '<li>' + escHtml(lg.note || 'ما فيه مباريات مجدولة') + '</li>') + res + '</ul>';
     }).join('');
@@ -6107,6 +6107,11 @@ function arDT(iso, opt){
     return new Intl.DateTimeFormat('ar-u-nu-latn', Object.assign({timeZone:'Asia/Riyadh'}, opt||{day:'numeric',month:'short',hour:'2-digit',minute:'2-digit',hour12:false})).format(new Date(iso));
   }catch(e){ return String(iso||''); }
 }
+/* مواعيد جدول المباريات مكتوبة بتوقيت الرياض — تُقرأ كتوقيت الرياض مهما كان جهاز الزائر */
+function fxTs(v){
+  const t = String(v || '');
+  return new Date(/^\d{4}-\d{2}-\d{2}T\d{2}:\d{2}$/.test(t) ? t + ':00+03:00' : t);
+}
 
 
 /* v18 — عناصر مبنية من بيانات حقيقية: أفلام الآن/قريبًا · مباريات ونتائج · ألعاب */
@@ -6140,7 +6145,7 @@ function briefSynthetic(){
     if(saudi && saudi.fx && saudi.fx.length){
       const f = saudi.fx[0];
       out.push({key:'fixtures', _catLabel:'مباراة قادمة', t:'الدوري السعودي: ' + f[1] + ' × ' + f[2], s:'TheSportsDB',
-        d:'الجولة ' + String(saudi.round || '').replace('الجولة ', '') + ' · ' + arDT(f[0]) + ' بتوقيت الرياض · والجولة نفسها فيها ' + saudi.fx.slice(1, 4).map(x => x[1] + ' × ' + x[2]).join(' · ') + '.',
+        d:'الجولة ' + String(saudi.round || '').replace('الجولة ', '') + ' · ' + arDT(fxTs(f[0])) + ' بتوقيت الرياض · والجولة نفسها فيها ' + saudi.fx.slice(1, 4).map(x => x[1] + ' × ' + x[2]).join(' · ') + '.',
         p:Date.now(), l:'#/news/football', img:'', _brief:'football'});
     }
     const results = L.reduce((acc, l) => acc.concat((l.res || []).map(r => ({lg:l.n, r}))), []);
