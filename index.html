@@ -6491,20 +6491,20 @@ function briefSynthetic(){
     liveFx.sort((a, b) => fxTs(a[0]).getTime() - fxTs(b[0]).getTime());
     if(liveFx.length){
       const lv = liveFx.slice(0, 3).map(f => f[1] + ' ' + f[3] + '-' + f[4] + ' ' + f[2] + (f[5] ? ' (' + f[5] + ')' : ''));
-      out.push({key:'liveScores', _catLabel:'مباشر الآن', t: lv[0], s:'TheSportsDB',
+      out.push({key:'liveScores', _catLabel:'مباشر الآن', t: lv[0], s:'ESPN',
         d:'مباريات جارية الآن: ' + lv.join(' · ') + ' · بتوقيت الرياض.', p:Date.now(), l:'#/news/football', img:'', _brief:'football'});
     }
     const saudi = L.find(l => l.id === 'saudi') || L[0];
     if(saudi && saudi.fx && saudi.fx.length){
       const f = saudi.fx[0];
-      out.push({key:'fixtures', _catLabel:'مباراة قادمة', t:'الدوري السعودي: ' + f[1] + ' × ' + f[2], s:'TheSportsDB',
+      out.push({key:'fixtures', _catLabel:'مباراة قادمة', t:'الدوري السعودي: ' + f[1] + ' × ' + f[2], s:'ESPN',
         d:'الجولة ' + String(saudi.round || '').replace('الجولة ', '') + ' · ' + arDT(fxTs(f[0])) + ' بتوقيت الرياض · والجولة نفسها فيها ' + saudi.fx.slice(1, 4).map(x => x[1] + ' × ' + x[2]).join(' · ') + '.',
         p:Date.now(), l:'#/news/football', img:'', _brief:'football'});
     }
     const results = L.reduce((acc, l) => acc.concat((l.res || []).map(r => ({lg:l.n, r}))), []);
     if(results.length){
       const pick = results.slice(0, 3).map(x => x.r[1] + ' ' + x.r[2] + '-' + x.r[3] + ' ' + x.r[4]);
-      out.push({key:'results', _catLabel:'نتائج المباريات', t:'نتائج الجولة: ' + pick[0], s:'TheSportsDB',
+      out.push({key:'results', _catLabel:'نتائج المباريات', t:'نتائج الجولة: ' + pick[0], s:'ESPN',
         d:'أبرز النتائج: ' + pick.join(' · ') + '.', p:Date.now(), l:'#/news/football', img:'', _brief:'football'});
     }
   }
