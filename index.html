@@ -6136,9 +6136,10 @@ function briefSynthetic(){
     const L = FIXTURES18.leagues || [];
     const liveFx = [];
     L.forEach(l => (l.fx || []).forEach(f => { if(typeof f[3] === 'number' && typeof f[4] === 'number') liveFx.push(f); }));
+    liveFx.sort((a, b) => fxTs(a[0]).getTime() - fxTs(b[0]).getTime());
     if(liveFx.length){
       const lv = liveFx.slice(0, 3).map(f => f[1] + ' ' + f[3] + '-' + f[4] + ' ' + f[2] + (f[5] ? ' (' + f[5] + ')' : ''));
-      out.push({key:'liveScores', _catLabel:'مباشر الآن', t:'مباشر: ' + lv[0], s:'TheSportsDB',
+      out.push({key:'liveScores', _catLabel:'مباشر الآن', t: lv[0], s:'TheSportsDB',
         d:'مباريات جارية الآن: ' + lv.join(' · ') + ' · بتوقيت الرياض.', p:Date.now(), l:'#/news/football', img:'', _brief:'football'});
     }
     const saudi = L.find(l => l.id === 'saudi') || L[0];
