@@ -78,8 +78,8 @@ SHORTS = {}
 
 HERO_QID = "Q1535153"      # superhero film
 BAYES_C = 6.9              # متوسط تقييم IMDb التقريبي لكل الأفلام
-TOP_N = 30
-CANDIDATES = 46            # نأخذ أكثر من 30 مرشحًا لتعويض من لا بوستر له
+TOP_N = 100
+CANDIDATES = 150           # نأخذ أكثر من 100 مرشحًا لتعويض من لا بوستر له
 IMDB_CACHE_HOURS = 20
 RT_CACHE_DAYS = 7
 META_CACHE_DAYS = 14
@@ -426,10 +426,16 @@ def rt_scores(films, cache):
 
 # ---------------------------------------------------------------- بناء الأنواع
 def main():
+    global GENRES
     start = 0
     end = len(GENRES)
     args = [a for a in sys.argv[1:] if not a.startswith("--")]
     no_dl = "--no-download" in sys.argv
+    for a in sys.argv[1:]:
+        if a.startswith("--only="):
+            picks = [int(x) for x in a.split("=", 1)[1].split(",") if x.strip().isdigit()]
+            GENRES = [GENRES[i] for i in picks]
+    end = len(GENRES)
     if len(args) >= 2:
         start, end = int(args[0]), int(args[1])
 
@@ -483,7 +489,30 @@ def main():
     meta = wiki_posters(arts, meta)
 
     films = {tt: (SHORTS.get(tt) or movies[tt]) for tt in ids}
-    rtc = rt_scores(films, load_json(RT_CACHE, {}))
+
+    def poster_of(tt):
+        rec = meta.get(tt) or {}
+        for key in ("enw", "arw"):
+            art = rec.get(key)
+            if art:
+                u = (meta.get("w:" + art) or {}).get("u", "")
+                if u:
+                    return u
+        if rec.get("img"):
+            name = rec["img"][0]
+            return ("https://commons.wikimedia.org/wiki/Special:FilePath/"
+                    + urllib.parse.quote(name.replace(" ", "_")) + "?width=400")
+        return ""
+
+    # Rotten Tomatoes لأعلى 30 في كل نوع (يكفي للعرض ويُبقي التحديث في وقته)
+    rt_ids = []
+    for ar, _en, _gs, _minv, _m, _kind in GENRES:
+        wp0 = [tt for tt in chosen[ar] if poster_of(tt)]
+        np0 = [tt for tt in chosen[ar] if not poster_of(tt)]
+        rt_ids += (wp0 + np0)[:30]
+    rt_ids = list(dict.fromkeys(rt_ids))
+    log("  · Rotten Tomatoes: أعلى 30 لكل نوع =", len(rt_ids), "فيلمًا")
+    rtc = rt_scores({tt: films[tt] for tt in rt_ids}, load_json(RT_CACHE, {}))
 
     updated = datetime.now().strftime("%Y-%m-%d")
     ok_count = 0
@@ -492,17 +521,7 @@ def main():
         for tt in chosen[ar]:
             x = SHORTS.get(tt) or movies[tt]
             rec = meta.get(tt) or {}
-            poster = ""
-            for key in ("enw", "arw"):
-                art = rec.get(key)
-                if art:
-                    poster = (meta.get("w:" + art) or {}).get("u", "")
-                    if poster:
-                        break
-            if not poster and rec.get("img"):
-                name = rec["img"][0]
-                poster = ("https://commons.wikimedia.org/wiki/Special:FilePath/"
-                          + urllib.parse.quote(name.replace(" ", "_")) + "?width=400")
+            poster = poster_of(tt)
             rt = (rtc.get(tt) or {})
             items.append({
                 "t": x["t"], "a": AR_TITLE.get(x["t"]) or rec.get("a") or "", "y": x["y"],

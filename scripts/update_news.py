@@ -699,7 +699,7 @@ def merge_catalog(html: str) -> tuple[str, int]:
 
 
 def refresh_anime_genres() -> int:
-    """يحدّث data/anime-top30.json (أفضل 30 لكل نوع) من AniList وJikan.
+    """يحدّث data/anime-top30.json (أفضل 100 لكل نوع) من AniList وJikan.
 
     يعمل داخل الأكشن اليومي: كل نوع يُجلب من جديد، والملف يُكتب تراكميًا.
     فشل النوع الواحد لا يوقف البقية.
@@ -793,7 +793,7 @@ def sync_inline_data() -> int:
 
 
 def refresh_movies_top30() -> int:
-    """يحدّث data/movies-top30.json (أفضل 30 لكل نوع) من IMDb وRotten Tomatoes.
+    """يحدّث data/movies-top30.json (أفضل 100 لكل نوع) من IMDb وRotten Tomatoes.
 
     يعمل داخل الأكشن اليومي بجانب الأنمي: كل أنواع الأفلام تُحسب من جديد،
     وكاش IMDb لا يُنزّل مرتين في اليوم. فشل نوع واحد لا يمسّ البقية.
@@ -819,6 +819,46 @@ def refresh_movies_top30() -> int:
     except Exception:
         return 0
     return len([g for g in (data.get("genres") or {}).values() if g.get("items")])
+
+
+def refresh_barca_fixtures(html: str) -> tuple[str, int]:
+    """v22: مواعيد ونتائج برشلونة الحقيقية (لا ليغا · دوري الأبطال · كأس الملك) من ESPN.
+
+    البطاقة في الرئيسية تختار المباراة الجارية الآن أو الأقرب تلقائيًا بوقت انطلاقها
+    بتوقيت الرياض — لا بالنص العربي — فلا تُقفز مباراة اليوم لمباراة بعد أيام.
+    """
+    try:
+        import barca_fixtures as B
+        data = B.collect()
+    except Exception as exc:  # noqa: BLE001
+        print(f"   !! ESPN لمواعيد برشلونة غير متاح: {type(exc).__name__}", file=sys.stderr)
+        return html, 0
+    if not data.get("fixtures"):
+        return html, 0
+    m = re.search(r"^const BARCA_DATA=(\{.*\});[ \t]*$", html, re.M)
+    if not m:
+        return html, 0
+    try:
+        bd = json.loads(m.group(1))
+    except Exception:
+        return html, 0
+
+    def clean(rows, n=None):
+        out = []
+        for r in (rows if n is None else rows[-n:]):
+            out.append({"iso": r["iso"], "d": r["d"], "c": r["c"], "m": r["m"], "t": r["t"],
+                        "state": r["state"], "minute": r.get("minute", ""),
+                        "hs": r.get("hs"), "as": r.get("as")})
+        return out
+
+    bd["live"] = clean(data.get("live") or [])
+    bd["fixtures"] = clean(data["fixtures"])
+    bd["results"] = clean(data.get("results") or [], 5)
+    bd["fixturesSrc"] = "ESPN — مواعيد برشلونة (لا ليغا · دوري أبطال أوروبا · كأس الملك) بتوقيت الرياض"
+    bd["fixturesAt"] = data["updated"]
+    payload = json.dumps(bd, ensure_ascii=False, separators=(",", ":"))
+    html = html[:m.start()] + "const BARCA_DATA=" + payload + ";" + html[m.end():]
+    return html, len(bd["fixtures"])
 
 
 FRAG_READER = "https://r.jina.ai/https://www.fragrantica.com"
@@ -1061,10 +1101,18 @@ def main() -> int:
     html, crests = refresh_clubs(html)
     print(f'   · صور: {posters} بوستر فيلم · {crests} شعار نادٍ')
 
+    # v22: مواعيد برشلونة الحقيقية — تُحدَّث في كل تشغيل مهما كانت الأخبار
+    html, n_fx = refresh_barca_fixtures(html)
+    if n_fx:
+        print(f"   · برشلونة: {n_fx} مباراة قادمة من ESPN")
+        html_touched = True
+    else:
+        html_touched = False
+
     now = datetime.now(RIYADH).replace(microsecond=0)
     stamp_line = f'const CURATED_AT="{now.isoformat()}";'
 
-    if changed or "const CURATED_AT=" not in html:
+    if changed or html_touched or "const CURATED_AT=" not in html:
         if "const CURATED_AT=" in html:
             html = re.sub(r"^const CURATED_AT=.*$", stamp_line, html, count=1, flags=re.M)
         else:
@@ -1083,14 +1131,14 @@ def main() -> int:
         if top_n:
             print(f"fragrantica top · {top_n}", file=sys.stderr)
         INDEX.write_text(html, encoding="utf-8")
-        # أنمي: أفضل 30 لكل نوع (AniList + Jikan) إلى data/anime-top30.json
+        # أنمي: أفضل 100 لكل نوع (AniList + Jikan) إلى data/anime-top30.json
         try:
             genres_n = refresh_anime_genres()
             if genres_n:
                 print(f"anime genres refreshed · {genres_n}", file=sys.stderr)
         except Exception as exc:  # noqa: BLE001
             print(f"   !! الأنمي تعذّر: {type(exc).__name__}", file=sys.stderr)
-        # أفلام: أفضل 30 لكل تصنيف (IMDb + Rotten Tomatoes) إلى data/movies-top30.json
+        # أفلام: أفضل 100 لكل تصنيف (IMDb + Rotten Tomatoes) إلى data/movies-top30.json
         try:
             mv_n = refresh_movies_top30()
             if mv_n:

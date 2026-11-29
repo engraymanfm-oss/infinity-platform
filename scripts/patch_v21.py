@@ -14,7 +14,8 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parents[1]
 INDEX = ROOT / "index.html"
 
-VOX = "https://assets.voxcinemas.com/posters/"
+VOX = "https://ksa.voxcinemas.com/movies/"        # صفحة الفيلم (كان دومين البوسترات ويعطي 404)
+VOX_POSTER = "https://assets.voxcinemas.com/posters/"
 MUVI = "https://www.muvicinemas.com/en/movies/"
 EMPIRE = "https://ksa.empirecinemas.com/en/movie-details/"
 SCENE_NOW = "https://www.scenecinemas.sa/movies?val=nowplaying"
@@ -115,7 +116,7 @@ IMG = {
 }
 for _k, _v in list(IMG.items()):
     if not _v.startswith("http"):
-        IMG[_k] = VOX + _v
+        IMG[_k] = VOX_POSTER + _v
 
 NOW = [
     item("thg-reaping", "مباريات الجوع: شروق الشمس في الحصاد", "The Hunger Games: Sunrise on the Reaping",

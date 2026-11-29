@@ -102,7 +102,7 @@ GENRES = [
     ("الحب الراهن", "t", "Marriage", 0),
 ]
 
-FIELDS = ("title{romaji english native} averageScore meanScore popularity episodes "
+FIELDS = ("id title{romaji english native} averageScore meanScore popularity episodes "
           "siteUrl coverImage{large extraLarge} startDate{year} format isAdult")
 
 CURL = ["curl", "-s", "--max-time", "40", "-X", "POST", "https://graphql.anilist.co",
@@ -125,19 +125,32 @@ def anilist(query, tries=4):
     return None
 
 
-def anilist_top(kind, value):
+def anilist_top(kind, value, want=100):
+    """أفضل `want` عملًا (سقف AniList 50 لكل صفحة، فنجمع صفحتين)."""
     if kind == "s":  # حائز على جائزة: الأعلى تقييمًا (85+)
         f = "averageScore_greater:84"
     elif kind == "g":
         f = 'genre:"%s"' % value
     else:
         f = 'tag:"%s"' % value
-    q = ("{Page(page:1,perPage:30){media(type:ANIME,isAdult:false,sort:SCORE_DESC,%s){%s}}}"
-         % (f, FIELDS))
-    d = anilist(q)
-    if not d:
-        return []
-    return d["Page"]["media"]
+    out, seen = [], set()
+    for page in (1, 2):
+        q = ("{Page(page:%d,perPage:50){media(type:ANIME,isAdult:false,sort:SCORE_DESC,%s){%s}}}"
+             % (page, f, FIELDS))
+        d = anilist(q)
+        if not d:
+            break
+        media = (d.get("Page") or {}).get("media") or []
+        for m in media:
+            key = m.get("id")
+            if key in seen:
+                continue
+            seen.add(key)
+            out.append(m)
+        if len(media) < 50 or len(out) >= want:
+            break
+        time.sleep(1)
+    return out[:want]
 
 
 JIKAN_UP = None
@@ -176,14 +189,15 @@ def jikan_top(mal_id, key):
 def build_one(g):
     ar, kind, value, mal_id = g
     key = ar
-    medias = anilist_top(kind, value)
+    medias = anilist_top(kind, value, 100)
     items = []
     for m in medias:
+        if m.get("isAdult"):
+            continue
         t = m.get("title") or {}
         items.append({
             "t": t.get("romaji") or t.get("english") or "",
             "e": t.get("english") or "",
-            "n": t.get("native") or "",
             "sc": m.get("averageScore") or 0,
             "ep": m.get("episodes") or 0,
             "y": ((m.get("startDate") or {}).get("year") or 0),
