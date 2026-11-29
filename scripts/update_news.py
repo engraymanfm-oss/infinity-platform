@@ -40,12 +40,14 @@ RIYADH = timezone(timedelta(hours=3))
 
 MAX_CUR = 14       # items kept per key in CURATED (page shows 4-6 + ticker)
 MAX_SNAP = 30      # items kept per key in SNAPSHOT (offline depth)
-KEEP_DAYS = 14     # older general-news items are dropped from the refreshed data
+KEEP_DAYS = 1      # v19: الأخبار العامة تُحذف بعد 24 ساعة وتُستبدل بالأحدث (الأفلام والأنمي تمرّ من CUM_KEEP_DAYS)
 DESC_MAX = 220     # characters of plain description kept per item
 
 # التحديث التراكمي: هذه المصادر تغذّي الأنمي والأفلام (وشباك التذاكر)، فلا يُحذف
 # منها قديم أبدًا — تُضاف الجديدة أولًا وتُكرَّر بحسب الرابط/العنوان فقط.
 CUMULATIVE_KEYS = {"ANN", "MALN", "VARIETY"}
+# v19: مفاتيح مصادر جديدة معلنة في index.html — تُنشأ عند أول تحديث
+NEW_DECLARED_KEYS = {"ARNEW19", "ARTECH19"}
 CUM_KEEP_DAYS = 3650      # عمليًا: بلا حد زمني
 CUM_MAX_SNAP = 70         # ذاكرة أعمق للأرشيف التراكمي
 MAX_OG = 60               # أقصى عدد صفحات تُفتح لاستخراج og:image في التشغيل الواحد
@@ -263,6 +265,9 @@ def merge(old: list[dict], new: list[dict], limit: int, keep_days: int = KEEP_DA
         if key in seen:
             continue
         seen.add(key)
+        # v19: لا يُضاف خبر تجاوز المدة — الخبر القديم يُحذف ويُستبدل بالجديد
+        if (it.get("p") or 0) < cutoff:
+            continue
         merged.append(it)
     for it in old:
         key = (it.get("l") or "").split("?")[0]
@@ -729,6 +734,64 @@ def refresh_anime_genres() -> int:
     return done
 
 
+def fetch_anime_catalog() -> int:
+    """v19: كتالوج الأنمي (آخر شهرين + القادم) من AniList إلى data/anime-catalog.json."""
+    import json as _json
+    import urllib.request as _rq
+    F = "title{romaji english native} coverImage{large} genres startDate{year month day} siteUrl averageScore episodes isAdult"
+    now = datetime.now(RIYADH)
+    start = (now - timedelta(days=60)).strftime("%Y%m%d")
+    end = now.strftime("%Y%m%d")
+    q = ("{recent: Page(perPage:30){media(type:ANIME,startDate_greater:" + start + ",startDate_lesser:" + end +
+         ",sort:POPULARITY_DESC,isAdult:false){" + F + "}}"
+         "upcoming: Page(perPage:30){media(type:ANIME,startDate_greater:" + end + ",sort:POPULARITY_DESC,isAdult:false){" + F + "}}}")
+    req = _rq.Request("https://graphql.anilist.co", data=_json.dumps({"query": q}).encode(),
+                      headers={"Content-Type": "application/json", "Accept": "application/json", "User-Agent": UA})
+    with _rq.urlopen(req, timeout=40) as r:
+        page = (_json.loads(r.read().decode("utf-8")).get("data") or {})
+
+    def clean(ms):
+        out = []
+        for m in ms or []:
+            if m.get("isAdult"):
+                continue
+            out.append({"t": m.get("title") or {}, "c": ((m.get("coverImage") or {}).get("large") or ""),
+                        "g": m.get("genres") or [], "d": m.get("startDate") or {}, "u": m.get("siteUrl") or "",
+                        "s": m.get("averageScore"), "e": m.get("episodes")})
+        return out
+    cat = {"updated": now.strftime("%-d %B %Y"), "src": "AniList",
+           "recent": clean((page.get("recent") or {}).get("media")),
+           "upcoming": clean((page.get("upcoming") or {}).get("media"))}
+    if not cat["recent"] and not cat["upcoming"]:
+        return 0
+    (ROOT / "data" / "anime-catalog.json").write_text(
+        _json.dumps(cat, ensure_ascii=False, separators=(",", ":")), encoding="utf-8")
+    return len(cat["recent"]) + len(cat["upcoming"])
+
+
+def sync_inline_data() -> int:
+    """v19: يزامن نسخ البيانات المدمجة داخل index.html مع data/*.json (تعمل من content:// وfile://)."""
+    html = INDEX.read_text(encoding="utf-8")
+    total = 0
+    for tag, name in (("mvTop30Data", "movies-top30.json"),
+                      ("anTop30Data", "anime-top30.json"),
+                      ("anCatalogData", "anime-catalog.json")):
+        path = ROOT / "data" / name
+        if not path.exists():
+            continue
+        payload = path.read_text(encoding="utf-8").strip()
+        if "</script" in payload.lower():
+            continue
+        pattern = r'(<script type="application/json" id="' + tag + r'">).*?(</script>)'
+        new_html, n = re.subn(pattern, lambda m: m.group(1) + payload + m.group(2), html, count=1, flags=re.S)
+        if n:
+            html = new_html
+            total += 1
+    if total:
+        INDEX.write_text(html, encoding="utf-8")
+    return total
+
+
 def refresh_movies_top30() -> int:
     """يحدّث data/movies-top30.json (أفضل 30 لكل نوع) من IMDb وRotten Tomatoes.
 
@@ -832,6 +895,13 @@ SOURCE_FEEDS = {
     "ARCARS": ("https://news.google.com/rss/search?hl=ar&gl=SA&ceid=SA:ar&q="
                "site:arabgt.com+OR+site:arabsauto.com+OR+site:syarah.com+when:7d",
                "سيارات — مصادر التقرير"),
+    # v19 — المصادر المطلوبة: رويترز وCNN وMBC · التقنية بلا حدود وتيك بيلز وعمر دايزر
+    "ARNEW19": ("https://news.google.com/rss/search?hl=ar&gl=SA&ceid=SA:ar&q="
+                "site:reuters.com+OR+site:arabic.cnn.com+OR+site:cnn.com+OR+site:mbc.net+when:2d",
+                "رويترز وCNN وMBC"),
+    "ARTECH19": ("https://news.google.com/rss/search?hl=ar&gl=SA&ceid=SA:ar&q="
+                 "site:unlimited-tech.com+OR+site:techpills.net+OR+site:omardizer.com+when:3d",
+                 "التقنية بلا حدود وتيك بيلز وعمر دايزر"),
 }
 
 # مراجع التحقق والتصنيف (لا تُجلب كأخبار: تُعرض روابط في المنصة)
@@ -842,8 +912,12 @@ SOURCE_LINKS = {
     "perfumes": ["https://www.parfumo.com", "https://www.sephora.me", "https://avantistor.com", "https://larochelle.sa"],
     "news": ["https://www.spa.gov.sa", "https://www.alarabiya.net", "https://www.alekhbariya.net",
              "https://www.aljazeera.net", "https://www.bbc.com/arabic", "https://www.asharq.com",
-             "https://www.reuters.com", "https://www.okaz.com.sa", "https://www.aleqt.com",
-             "https://datasaudi.sa/ar", "https://www.crunchyroll.com/ar"],
+             "https://www.reuters.com", "https://arabic.cnn.com", "https://www.mbc.net",
+             "https://www.okaz.com.sa", "https://www.aleqt.com",
+             "https://datasaudi.sa/ar", "https://www.crunchyroll.com/ar",
+             "https://myanimelist.net/news", "https://www.imdb.com/news/",
+             "https://editorial.rottentomatoes.com/", "https://www.unlimited-tech.com",
+             "https://techpills.net", "https://omardizer.com"],
     "cars": ["https://www.arabgt.com", "https://www.arabsauto.com", "https://www.syarah.com"],
 }
 
@@ -945,10 +1019,10 @@ def main() -> int:
     for key, items in results.items():
         # never invent a section: refresh keys that already exist in the page data
         cum = key in CUMULATIVE_KEYS
-        if key in curated:
+        if key in curated or key in NEW_DECLARED_KEYS:
             curated[key] = shape(merge(curated.get(key, []), items, MAX_CUR,
                                        CUM_KEEP_DAYS if cum else KEEP_DAYS), True)
-        if key in snapshot:
+        if key in snapshot or key in NEW_DECLARED_KEYS:
             snapshot[key] = shape(merge(snapshot.get(key, []), items,
                                         CUM_MAX_SNAP if cum else MAX_SNAP,
                                         CUM_KEEP_DAYS if cum else KEEP_DAYS), True)
@@ -963,6 +1037,20 @@ def main() -> int:
 
     with_img = fill_og(curated, snapshot)
     print(f"   · صور og:image مكملة {with_img}")
+
+    # v19: حذف كل خبر تجاوز 24 ساعة من كل أقسام الأخبار (عدا الأفلام والأنمي)
+    def _purge(d: dict, hours: float) -> int:
+        cut = int((datetime.now(timezone.utc) - timedelta(hours=hours)).timestamp() * 1000)
+        gone = 0
+        for k in list(d.keys()):
+            if k in CUMULATIVE_KEYS:
+                continue
+            keep = [it for it in (d.get(k) or []) if (it.get("p") or 0) >= cut]
+            gone += len(d.get(k) or []) - len(keep)
+            d[k] = keep
+        return gone
+    purged = _purge(curated, 24) + _purge(snapshot, 24)
+    print(f"   · حذف أخبار أقدم من 24 ساعة: {purged}")
 
     after = (json.dumps(curated, ensure_ascii=False, sort_keys=True),
              json.dumps(snapshot, ensure_ascii=False, sort_keys=True))
@@ -1009,6 +1097,20 @@ def main() -> int:
                 print(f"movie genres refreshed · {mv_n}", file=sys.stderr)
         except Exception as exc:  # noqa: BLE001
             print(f"   !! الأفلام تعذّرت: {type(exc).__name__}", file=sys.stderr)
+
+    # v19: كتالوج الأنمي + مزامنة النسخ المدمجة داخل الصفحة
+    try:
+        n_cat = fetch_anime_catalog()
+        if n_cat:
+            print(f"anime catalog · {n_cat}", file=sys.stderr)
+    except Exception as exc:  # noqa: BLE001
+        print(f"   !! كتالوج الأنمي تعذّر: {type(exc).__name__}", file=sys.stderr)
+    try:
+        n_sync = sync_inline_data()
+        if n_sync:
+            print(f"inline data synced · {n_sync}", file=sys.stderr)
+    except Exception as exc:  # noqa: BLE001
+        print(f"   !! مزامنة البيانات المدمجة تعذّرت: {type(exc).__name__}", file=sys.stderr)
 
     total = sum(len(v) for v in results.values())
     print(f"{'updated' if changed else 'no content change'} · {len(results)}/{len(keys)} feeds · "
