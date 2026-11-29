@@ -3965,7 +3965,7 @@ function anCatCardHTML(x){
   const cov=x.c||fbImg(tt.romaji||'','ア');
   const fb=fbImg(tt.romaji||'','ア');
   const sd=x.d||{};
-  const date=sd.year?((sd.day?sd.day+' ':(sd.month?(AR_MONTH_NAMES[(sd.month||1)-1]||'')+' ':''))+(sd.year)):'يُعلن قريبًا';
+  const date=sd.year?(((sd.day?sd.day+' ':'')+(sd.month?(AR_MONTH_NAMES[(sd.month||1)-1]||'')+' ':''))+(sd.year)):'يُعلن قريبًا';
   const gen=(x.g||[]).slice(0,2).join(' · ');
   const k=vReg({t:nm, d:'أنمي · '+(gen||'')+(sd.year?' · '+sd.year:''), s:'AniList · كتالوج الأنمي', l:x.u||'', img:cov, p:Date.now(), sec:'anime'},
     {anime:{t:tt.romaji||'', e:tt.english||'', y:sd.year||null, ep:x.e||0, sc:x.s||0, f:gen, rank:0, u:x.u||'', i:cov}});
