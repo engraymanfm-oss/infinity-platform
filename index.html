@@ -3505,7 +3505,7 @@ function boBars(){
   const films=`<div class="boBars">${BOX_OFFICE.worldTop.map(r=>`<div class="boBar"><span class="nm">${escHtml(r[0])}</span><span class="tr"><span style="width:${Math.max(4,Math.round(r[1]/mx*100))}%"></span></span><span class="vl">${boM(r[1])}</span></div>`).join('')}</div>`;
   const anime=BOX_ANIME.map(a=>`<div class="anRow"><div class="anHead"><b><span class="anBadge">أنمي</span>${escHtml(a.t)}</b></div><div class="anMeter"><span class="anVal">${boM(a.gross)}</span><div class="anBar"><i style="width:${Math.max(6,Math.round(a.gross/nmax*100))}%"></i></div></div><small>${escHtml(a.note)}${a.week?' · <em class="anWeek">يُعرض هذا الأسبوع</em>':''}</small></div>`).join('');
   return `<div class="boPanel"><h3>شباك العالم · ${escHtml(BOX_OFFICE.weekend)} <small style="color:var(--mut);font-weight:400;font-family:'IBM Plex Sans Arabic',sans-serif;font-size:.72rem">الأفلام: أرقام الافتتاح/العطلة المعلنة</small></h3>${films}</div>`
-    + `<div class="boPanel"><h3>أبرز شباك العالم · الأنمي مع الأفلام <span class="anBadge">أنمي</span> <small style="color:var(--mut);font-weight:400;font-family:'IBM Plex Sans Arabic',sans-serif;font-size:.72rem">الإجمالي العالمي بالمليون دولار · ${escHtml(BOX_OFFICE.updated)}</small></h3><div class="anList">${anime}</div></div>`;
+    + `<div class="boPanel"><h3>أبرز شباك العالم · الأنمي مع الأفلام <span class="anBadge">أنمي</span> <small style="color:var(--mut);font-weight:400;font-family:'IBM Plex Sans Arabic',sans-serif;font-size:.72rem">الإجمالي العالمي بالمليون دولار · محدَّث 29 نوفمبر 2026</small></h3><div class="anList">${anime}</div></div>`;
 }
 function boShow(which){
   const body=document.getElementById('boBody'); if(!body) return;
