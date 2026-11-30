@@ -9642,7 +9642,18 @@ window.__v26 = (function(){
     place(false);
   }
 
+  /* لو الصفحة مش موجودة في الشريط السفلي (شباك التذاكر مثلًا) نُعلّم أقرب تبويب */
+  function mnavFallback(){
+    const bar = document.getElementById('mnav');
+    if(!bar || bar.querySelector('a.on')) return;
+    const head = String((location.hash || '').replace('#/', '') || '').split('/')[0];
+    const map = { boxoffice: 'news', news: 'news' };
+    const r = map[head] || '';
+    bar.querySelectorAll('a').forEach(a => a.classList.toggle('on', a.dataset.r === r));
+    if(bar._leafPlace) bar._leafPlace(true);
+  }
   function leafScan(){
+    try{ mnavFallback(); }catch(e){}
     $$(RAILS).forEach(leafMount);
     $$('.leafRail').forEach(b => { if(b._leafPlace) b._leafPlace(false); });
   }
