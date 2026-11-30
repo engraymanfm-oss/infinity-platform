@@ -100,6 +100,15 @@ def main():
     json.dump(data, open(OUT, "w", encoding="utf-8"), ensure_ascii=False,
               separators=(",", ":"))
     print("أُضيف", added, "عملًا ·", OUT)
+    # v26: ملخص القصة لكل عمل جديد (AniList) وتعريبه — أول نقطة في البطاقة
+    try:
+        import enrich_synopses as ES
+        _syn = ES.load(ES.OUT, {}) or {}
+        _syn.setdefault("an", {}); _syn.setdefault("mv", {})
+        ES.do_anime(_syn)
+        ES.arabize_block(_syn, "an")
+    except Exception as _e:                              # noqa: BLE001
+        print("تحذير: تعذّر جلب ملخصات الأنمي:", _e)
 
 
 if __name__ == "__main__":

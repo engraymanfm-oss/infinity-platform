@@ -799,6 +799,18 @@ CATALOG = {
 }
 
 DATA.mkdir(exist_ok=True)
+
+# v26: «الزبدة في 3 نقاط» تبدأ دائمًا بملخص الفكرة/القصة ثم التفاصيل
+try:
+    from normalize_bullets import order_bullets as _order
+    for _pl in CATALOG.get("platforms") or []:
+        for _sub in _pl.get("subs") or []:
+            for _it in _sub.get("items") or []:
+                if isinstance(_it.get("b3"), list):
+                    _it["b3"], _ = _order(_it["b3"])
+except Exception as _e:                                   # noqa: BLE001
+    print("تحذير: لم يُطبَّق ترتيب الزبدة:", _e)
+
 (DATA / "apps-platforms.json").write_text(json.dumps(CATALOG, ensure_ascii=False, indent=1), encoding="utf-8")
 
 # تحديث ملفات البيانات المفردة

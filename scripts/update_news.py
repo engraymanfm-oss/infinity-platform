@@ -328,6 +328,15 @@ def bullets3(title: str, desc: str, source: str = "", when: str = "") -> list[st
         nums = [n for n in nums if len(re.sub(r"\D", "", n)) >= 2][:4]
         if len(nums) >= 2:
             add("أرقام الخبر: " + " · ".join(nums))
+    # v26: الملخص أولًا — لا تُقدَّم نقطة أرقام أو سعر أو مصدر على جملة تحكي الخبر
+    META_HEAD = re.compile(r"^[\d$€£]|دولار|ريال|ر\.س|بسعر|السعر|تقييم|نسبة|صدرت|نزلت|نُشر|المصدر:")
+    VERB_HEAD = re.compile(r"(أعلن|أكد|كشف|قال|أوضح|أشار|وقّع|دشّن|أطلقت|أطلق|تعتزم|يعتزم|يستعد|أفاد|شهد|سجل|رفع|خفض|قرر|يواجه|يحاول|يدور|بحث|بحثت|ناقش)")
+    if len(out) >= 2 and META_HEAD.search(out[0]) and not VERB_HEAD.search(out[0]):
+        for _i, _s in enumerate(out[1:], 1):
+            if VERB_HEAD.search(_s) and not META_HEAD.search(_s):
+                out.insert(0, out.pop(_i))
+                break
+
     # إكمال صريح بلا حلقة مفتوحة: كل إضافة هنا مضمونة ولا تعتمد على شرط add()
     while len(out) < 3:
         if not out:

@@ -164,6 +164,15 @@ def main():
     data["updated"] = time.strftime("%Y-%m-%d")
     B.save_json(B.OUT, data)
     print("أُضيف", added, "فيلمًا ·", B.OUT)
+    # v26: ملخص القصة لكل فيلم جديد (قسم Plot في ويكيبيديا) وتعريبه
+    try:
+        import enrich_synopses as ES
+        _syn = ES.load(ES.OUT, {}) or {}
+        _syn.setdefault("an", {}); _syn.setdefault("mv", {})
+        ES.do_movies(_syn)
+        ES.arabize_block(_syn, "mv")
+    except Exception as _e:                              # noqa: BLE001
+        print("تحذير: تعذّر جلب ملخصات الأفلام:", _e)
 
 
 if __name__ == "__main__":
