@@ -23,14 +23,18 @@ import android.webkit.JavascriptInterface;
 import android.webkit.WebView;
 import android.webkit.WebViewClient;
 import android.widget.Button;
+import android.widget.ImageView;
 import android.widget.LinearLayout;
 import android.widget.ProgressBar;
+import android.view.animation.AlphaAnimation;
+import android.view.animation.DecelerateInterpolator;
 
 /**
  * Infinity — a thin, full-screen shell around the live, auto-updating platform.
- * The page itself is served by GitHub Pages and refreshed by GitHub Actions;
- * this app only renders it, opens outside links in the phone browser, and shows
- * a retry panel when there is no connection.
+ * The page itself is served by Netlify from the same repository and refreshed by
+ * GitHub Actions; this app only renders it, opens outside links in the phone browser,
+ * shows a retry panel when there is no connection, and keeps a native dark splash
+ * over the WebView until the first paint so the launch never looks like a browser.
  */
 public class MainActivity extends Activity {
 
@@ -78,6 +82,8 @@ public class MainActivity extends Activity {
 
     private static final String HOME = "https://engraymanfm-oss.github.io/infinity-platform/";
     private static final String SITE_HOST = "engraymanfm-oss.github.io";
+    /** لون الإقلاع الداكن: خلفية شاشة البداية وشريط الحالة. */
+    private static final String SPLASH_COLOR = "#000F26";
 
     /** Links in the page use target="_blank"; dropping it lets shouldOverrideUrlLoading see the click. */
     private static final String EXTERNAL_JS =
@@ -92,6 +98,8 @@ public class MainActivity extends Activity {
     private WebView web;
     private ProgressBar progress;
     private LinearLayout errorPanel;
+    private View splash;
+    private boolean firstPageShown = false;
 
     @SuppressLint("SetJavaScriptEnabled")
     @Override
@@ -100,12 +108,13 @@ public class MainActivity extends Activity {
         setContentView(R.layout.activity_main);
 
         Window window = getWindow();
-        window.setStatusBarColor(Color.parseColor("#00224B"));
-        window.setNavigationBarColor(Color.parseColor("#050506"));
+        window.setStatusBarColor(Color.parseColor(SPLASH_COLOR));
+        window.setNavigationBarColor(Color.parseColor(SPLASH_COLOR));
 
         web = findViewById(R.id.web);
         progress = findViewById(R.id.progress);
         errorPanel = findViewById(R.id.errorPanel);
+        splash = findViewById(R.id.splash);
         Button retry = findViewById(R.id.retry);
 
         WebSettings s = web.getSettings();
@@ -120,7 +129,7 @@ public class MainActivity extends Activity {
         s.setMediaPlaybackRequiresUserGesture(false);
         s.setMixedContentMode(WebSettings.MIXED_CONTENT_NEVER_ALLOW);
         s.setCacheMode(WebSettings.LOAD_DEFAULT);
-        s.setUserAgentString(s.getUserAgentString() + " InfinityApp/2.2");
+        s.setUserAgentString(s.getUserAgentString() + " InfinityApp/2.4");
 
         CookieManager.getInstance().setAcceptCookie(true);
         web.addJavascriptInterface(new AndroidTTSBridge(null), "AndroidTTS");
@@ -143,12 +152,14 @@ public class MainActivity extends Activity {
             public void onPageFinished(WebView view, String url) {
                 progress.setVisibility(View.GONE);
                 errorPanel.setVisibility(View.GONE);
+                hideSplash();
                 view.evaluateJavascript(EXTERNAL_JS, null);
             }
 
             @Override
             public void onReceivedError(WebView view, WebResourceRequest request, WebResourceError error) {
                 if (request.isForMainFrame()) {
+                    hideSplash();
                     showError();
                 }
             }
@@ -213,6 +224,20 @@ public class MainActivity extends Activity {
         errorPanel.setVisibility(View.GONE);
         progress.setVisibility(View.VISIBLE);
         web.loadUrl(HOME);
+    }
+
+    /** شاشة البداية الأصلية تختفي مرة واحدة فقط، بعد أول رسم للصفحة، بتلاشٍ ناعم. */
+    private void hideSplash() {
+        if (splash == null || splash.getVisibility() != View.VISIBLE || firstPageShown) {
+            return;
+        }
+        firstPageShown = true;
+        AlphaAnimation fade = new AlphaAnimation(1f, 0f);
+        fade.setDuration(320);
+        fade.setInterpolator(new DecelerateInterpolator());
+        fade.setFillAfter(true);
+        splash.startAnimation(fade);
+        splash.setVisibility(View.GONE);
     }
 
     private void showError() {
