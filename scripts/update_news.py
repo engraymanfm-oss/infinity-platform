@@ -775,7 +775,8 @@ def sync_inline_data() -> int:
     total = 0
     for tag, name in (("mvTop30Data", "movies-top30.json"),
                       ("anTop30Data", "anime-top30.json"),
-                      ("anCatalogData", "anime-catalog.json")):
+                      ("anCatalogData", "anime-catalog.json"),
+                      ("appsPlatformsData", "apps-platforms.json")):
         path = ROOT / "data" / name
         if not path.exists():
             continue
