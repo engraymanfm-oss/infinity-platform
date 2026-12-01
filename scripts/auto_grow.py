@@ -1,15 +1,15 @@
 #!/usr/bin/env python3
-"""Infinity — auto catalog grower.
+"""Infinity — auto catalog grower (v2).
 
 كل دورة تحديث (كل 4 ساعات مع وركفلو الأخبار) يضيف 15 عنصرًا جديدًا لكل كتالوج
 من مصادره الحقيقية بلا مفاتيح API، دون تكرار العناصر الموجودة:
 
-  - الأفلام  : Cinemeta (IMDb top)  -> data/movies-top30.json  (تصنيف «أحدث الأفلام»)
-  - الأنمي   : AniList GraphQL      -> data/anime-top30.json   (تصنيف «أحدث الأنمي»)
-  - التطبيقات: Apple RSS السعودية   -> data/apps-platforms.json (قسم iOS/تطبيقات)
+  - الأفلام  : IMDb عبر Cinemeta        -> data/movies-top30.json  (تصنيف «أحدث الأفلام»)
+  - الأنمي   : AniList + MyAnimeList    -> data/anime-top30.json   (تصنيف «أحدث الأنمي»)
+  - التطبيقات: Apple RSS السعودية       -> data/apps-platforms.json (قسم iOS/تطبيقات)
 
-الكتالوجات تُعرض ديناميكيًا من الصفحة (Object.keys على genres) فتظهر الإضافات
-بلا تعديل على index.html. الخروج: 0 حتى لو فشل مصدر واحد (يتجاوز بتحذير).
+TMDB (شباك التذاكر + فين أشاهد فيلمًا) يُنفذ من tmdb_cinema.py إذا توفر المفتاح.
+الخروج: 0 حتى لو فشل مصدر واحد (يتجاوز بتحذير).
 """
 from __future__ import annotations
 import json, sys, urllib.request
@@ -34,7 +34,6 @@ def load(p): return json.loads(Path(p).read_text(encoding='utf-8'))
 def save(p, d): Path(p).write_text(json.dumps(d, ensure_ascii=False, separators=(',', ':')), encoding='utf-8')
 
 def grow_genre(path, genre_key, new_items, label):
-    """يضيف عناصر جديدة تحت تصنيف ديناميكي، ويتخطى الموجود حسب رابط المصدر."""
     if not new_items: return 0
     d = load(path)
     g = d['genres']
@@ -50,8 +49,6 @@ def grow_genre(path, genre_key, new_items, label):
     return added
 
 def grow_movies():
-    """Cinemeta (بيانات IMDb مفتوحة): الأعلى تقييمًا ثم القادم — نصف طلب من كل كتالوج."""
-    import translate_ar as T
     out = []
     for cat in ('top', 'upcoming'):
         try:
@@ -66,11 +63,9 @@ def grow_movies():
     return out[:N]
 
 def grow_anime():
-    q = ('query{Page(perPage:%d){media(sort:POPULARITY_DESC,type:ANIME){'
-         'id title{romaji english} averageScore episodes seasonYear format coverImage{large} siteUrl}}}' % (N * 2))
+    q = json.dumps({'query': 'query{Page(perPage:%d){media(sort:POPULARITY_DESC,type:ANIME){id title{romaji english} averageScore episodes seasonYear format coverImage{large} siteUrl}}}' % (N * 2)}).encode()
     try:
-        d = json.loads(fetch('https://graphql.anilist.co', data=json.dumps({'query': q}).encode(),
-                             hdrs={'Content-Type': 'application/json'}))
+        d = json.loads(fetch('https://graphql.anilist.co', data=q, hdrs={'Content-Type': 'application/json'}))
         media = d['data']['Page']['media']
     except Exception as e:
         print(f"   !! anilist: {e}", file=sys.stderr); return []
@@ -78,6 +73,18 @@ def grow_anime():
              'sc': m.get('averageScore'), 'ep': m.get('episodes'), 'y': m.get('seasonYear'),
              'f': m.get('format',''), 'u': m.get('siteUrl') or f"https://anilist.co/anime/{m['id']}",
              'i': m['coverImage']['large'], 'src': 'AniList'} for m in media][:N]
+
+def grow_anime_mal():
+    try:
+        d = json.loads(fetch('https://api.jikan.moe/v4/seasons/upcoming?limit=25'))
+        media = d.get('data') or []
+    except Exception as e:
+        print(f"   !! jikan: {e}", file=sys.stderr); return []
+    return [{'t': m.get('title',''), 'e': m.get('title_english') or m.get('title',''),
+             'sc': m.get('score'), 'ep': m.get('episodes'), 'y': (m.get('year') or ''),
+             'f': (m.get('type') or ''), 'u': m.get('url') or '',
+             'i': (m.get('images') or {}).get('jpg', {}).get('image_url',''),
+             'src': 'MyAnimeList/Jikan'} for m in media][:N]
 
 def grow_apps():
     out = []
@@ -88,8 +95,7 @@ def grow_apps():
             print(f"   !! apple/{rss}: {e}", file=sys.stderr); continue
         for e in entries:
             out.append({'n': e['im:name']['label'], 'cat': 'Apple Store السعودية',
-                        'pl': 'iOS', 'pr': 'مجاني' if rss == 'topfreeapplications' else 'مجاني بالتحميل',
-                        'l': e['id']['label'], 'src': 'Apple RSS SA'})
+                        'pl': 'iOS', 'pr': 'مجاني', 'l': e['id']['label'], 'src': 'Apple RSS SA'})
     return out[:N]
 
 def grow_apps_into(path, new_items):
@@ -109,11 +115,12 @@ def grow_apps_into(path, new_items):
     save(path, d)
     return added
 
-if __name__ == '__main__':
+def main():
     total = {}
     for name, path, key, label, grow in (
         ('أفلام', 'data/movies-top30.json', 'أحدث الأفلام', 'إضافات تلقائية — IMDb عبر Cinemeta', grow_movies),
-        ('أنمي',  'data/anime-top30.json',  'أحدث الأنمي',  'إضافات تلقائية — AniList', grow_anime),
+        ('أنمي-AniList', 'data/anime-top30.json', 'أحدث الأنمي', 'إضافات تلقائية — AniList', grow_anime),
+        ('أنمي-MAL', 'data/anime-top30.json', 'أحدث الأنمي', 'إضافات تلقائية — MyAnimeList', grow_anime_mal),
     ):
         try:
             total[name] = grow_genre(ROOT / path, key, grow(), label)
@@ -125,3 +132,6 @@ if __name__ == '__main__':
         print(f"!! تطبيقات: {type(e).__name__}: {e}", file=sys.stderr); total['تطبيقات'] = 0
     print('· نمو الكتالوجات:', ' · '.join(f'{k}: +{v}' for k, v in total.items()),
           f'— {datetime.now(RIYADH).strftime("%Y-%m-%d %H:%M")}')
+
+if __name__ == '__main__':
+    main()
