@@ -1,7 +1,7 @@
 /* The ∞ Engineer — Infinity · Service Worker (network-first)
    كل طلب يمر على الشبكة أولًا فتصل التحديثات فورًا، ولا تُخدَّم نسخة قديمة
    أثناء الاتصال. الكاش احتياط للعمل دون اتصال فقط. */
-const CACHE = 'infinity-shell-v1';
+const CACHE = 'infinity-shell-v2';
 const SHELL = ['./', './manifest.webmanifest', './icons/icon-192.png', './icons/icon-512.png'];
 
 self.addEventListener('install', (e) => {
