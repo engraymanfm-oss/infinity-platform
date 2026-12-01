@@ -1,6 +1,6 @@
 {
  "fixtures": {
-  "updated": "01/12 18:56 بتوقيت الرياض",
+  "updated": "01/12 21:01 بتوقيت الرياض",
   "src": "ESPN + يلا كورة (https://www.yallakora.com/matches-center)",
   "leagues": [
    {
@@ -458,7 +458,7 @@
   "note": "المصادر: ESPN للقادمة والمباشرة والنتائج، ويلا كورة لمركز المباريات بالعربي. المواعيد بتوقيت الرياض."
  },
  "yalla": {
-  "updated": "01/12 18:56 بتوقيت الرياض",
+  "updated": "01/12 21:01 بتوقيت الرياض",
   "src": "https://www.yallakora.com/matches-center",
   "leagues": [
    {
@@ -508,7 +508,7 @@
       "hi": "https://mediayk.gemini.media/img/yallakora/iosteams/120/2025/10/29/korea_south_square_icon_640%20(1)2025_10_29_15_59.webp",
       "ai": "https://mediayk.gemini.media/img/yallakora/iosteams/120/2025/10/25/japan_square_icon_6402025_10_25_1_54.webp",
       "t": "15:00",
-      "s": "0-0",
+      "s": "0-3",
       "st": "finished",
       "ch": "الكأس 3 دور الـ32 انتهت",
       "u": "https://www.yallakora.com/fifa-u-17-world-cup/3071/match/115024/%d9%83%d9%88%d8%b1%d9%8a%d8%a7-%d8%a7%d9%84%d8%ac%d9%86%d9%88%d8%a8%d9%8a%d8%a9-%d8%a7%d9%84%d9%8a%d8%a7%d8%a8%d8%a7%d9%86-%d9%83%d8%a3%d8%b3-%d8%a7%d9%84%d8%b9%d8%a7%d9%84%d9%85-%d8%aa%d8%ad%d8%aa-17-%d8%b9%d8%a7%d9%85%d8%a7#MC_MatcheDetails"
@@ -520,8 +520,8 @@
       "ai": "https://mediayk.gemini.media/img/yallakora/iosteams/120/2026/11/12/china_square_icon_640%20(1)2026_11_12_18_21.webp",
       "t": "15:30",
       "s": "4-2",
-      "st": "live",
-      "ch": "الكأس 8 دور الـ32 مباشر",
+      "st": "finished",
+      "ch": "الكأس 8 دور الـ32 انتهت",
       "u": "https://www.yallakora.com/fifa-u-17-world-cup/3071/match/115025/%d8%b5%d8%b1%d8%a8%d9%8a%d8%a7-%d8%a7%d9%84%d8%b5%d9%8a%d9%86-%d9%83%d8%a3%d8%b3-%d8%a7%d9%84%d8%b9%d8%a7%d9%84%d9%85-%d8%aa%d8%ad%d8%aa-17-%d8%b9%d8%a7%d9%85%d8%a7#MC_MatcheDetails"
      },
      {
@@ -530,9 +530,9 @@
       "hi": "https://mediayk.gemini.media/img/yallakora/iosteams/120/2026/11/14/greece_square_icon_640%20(1)2026_11_14_16_6.webp",
       "ai": "https://mediayk.gemini.media/img/yallakora/iosteams/120/2026/11/14/ecuador_square_icon_640%20(1)2026_11_14_16_15.webp",
       "t": "16:30",
-      "s": "0-0",
-      "st": "live",
-      "ch": "الكأس 9 دور الـ32 مباشر",
+      "s": "1-1",
+      "st": "finished",
+      "ch": "الكأس 9 دور الـ32 انتهت",
       "u": "https://www.yallakora.com/fifa-u-17-world-cup/3071/match/115026/%d8%a7%d9%84%d9%8a%d9%88%d9%86%d8%a7%d9%86-%d8%a7%d9%84%d8%a5%d9%83%d9%88%d8%a7%d8%af%d9%88%d8%b1-%d9%83%d8%a3%d8%b3-%d8%a7%d9%84%d8%b9%d8%a7%d9%84%d9%85-%d8%aa%d8%ad%d8%aa-17-%d8%b9%d8%a7%d9%85%d8%a7#MC_MatcheDetails"
      },
      {
@@ -541,9 +541,9 @@
       "hi": "https://mediayk.gemini.media/img/yallakora/iosteams/120/2026/5/28/1%20(2)2026_5_28_0_2.webp",
       "ai": "https://mediayk.gemini.media/img/yallakora/iosteams/120/2025/10/29/colombia_square_icon_640%20(1)2025_10_29_16_17.webp",
       "t": "17:00",
-      "s": "0-1",
-      "st": "live",
-      "ch": "الكأس 1 دور الـ32 مباشر",
+      "s": "1-2",
+      "st": "finished",
+      "ch": "الكأس 1 دور الـ32 انتهت",
       "u": "https://www.yallakora.com/fifa-u-17-world-cup/3071/match/115027/%d9%85%d8%b5%d8%b1-%d9%83%d9%88%d9%84%d9%88%d9%85%d8%a8%d9%8a%d8%a7-%d9%83%d8%a3%d8%b3-%d8%a7%d9%84%d8%b9%d8%a7%d9%84%d9%85-%d8%aa%d8%ad%d8%aa-17-%d8%b9%d8%a7%d9%85%d8%a7#MC_MatcheDetails"
      },
      {
@@ -552,9 +552,9 @@
       "hi": "https://mediayk.gemini.media/img/yallakora/iosteams/120/2025/10/29/france_square_icon_640%20(2)2025_10_29_20_9.webp",
       "ai": "https://mediayk.gemini.media/img/yallakora/iosteams/120/2025/3/13/uganda_square_icon_6402025_3_13_21_13.webp",
       "t": "17:30",
-      "s": "",
-      "st": "soon",
-      "ch": "الكأس 7 دور الـ32 لم تبدأ",
+      "s": "1-0",
+      "st": "finished",
+      "ch": "الكأس 7 دور الـ32 انتهت",
       "u": "https://www.yallakora.com/fifa-u-17-world-cup/3071/match/115028/%d9%81%d8%b1%d9%86%d8%b3%d8%a7-%d8%a3%d9%88%d8%ba%d9%86%d8%af%d8%a7-%d9%83%d8%a3%d8%b3-%d8%a7%d9%84%d8%b9%d8%a7%d9%84%d9%85-%d8%aa%d8%ad%d8%aa-17-%d8%b9%d8%a7%d9%85%d8%a7#MC_MatcheDetails"
      },
      {
@@ -563,9 +563,9 @@
       "hi": "https://mediayk.gemini.media/img/yallakora/iosteams/120/2025/10/27/venezuela_square_icon_6402025_10_27_0_51.webp",
       "ai": "https://mediayk.gemini.media/img/yallakora/iosteams/120/2022/8/23/32022_8_23_16_18.jpg",
       "t": "17:30",
-      "s": "",
-      "st": "soon",
-      "ch": "الكأس 3 دور الـ32 لم تبدأ",
+      "s": "2-0",
+      "st": "finished",
+      "ch": "الكأس 3 دور الـ32 انتهت",
       "u": "https://www.yallakora.com/fifa-u-17-world-cup/3071/match/115029/%d9%81%d9%86%d8%b2%d9%88%d9%8a%d9%84%d8%a7-%d8%a7%d9%84%d8%ac%d8%b2%d8%a7%d8%a6%d8%b1-%d9%83%d8%a3%d8%b3-%d8%a7%d9%84%d8%b9%d8%a7%d9%84%d9%85-%d8%aa%d8%ad%d8%aa-17-%d8%b9%d8%a7%d9%85%d8%a7#MC_MatcheDetails"
      }
     ]
@@ -579,9 +579,9 @@
       "hi": "https://mediayk.gemini.media/img/yallakora/iosteams/120/2018/7/31/AhlyBank2018_7_31_17_33.jpg",
       "ai": "https://mediayk.gemini.media/img/yallakora/iosteams/120/2018/7/24/Smouha2018_7_24_13_32.jpg",
       "t": "17:00",
-      "s": "1-0",
-      "st": "live",
-      "ch": "ON Sport MAX الجولة الثالثة الشوط الأول",
+      "s": "1-1",
+      "st": "finished",
+      "ch": "ON Sport MAX الجولة الثالثة انتهت",
       "u": "https://www.yallakora.com/egyptian-league-cup/3055/match/113210/%d8%a7%d9%84%d8%a8%d9%86%d9%83-%d8%a7%d9%84%d8%a3%d9%87%d9%84%d9%8a-%d8%b3%d9%85%d9%88%d8%ad%d8%a9-%d9%83%d8%a3%d8%b3-%d8%b1%d8%a7%d8%a8%d8%b7%d8%a9-%d8%a7%d9%84%d8%a3%d9%86%d8%af%d9%8a%d8%a9-#MC_MatcheDetails"
      },
      {
@@ -590,9 +590,9 @@
       "hi": "https://mediayk.gemini.media/img/yallakora/iosteams/120/2020/12/17/PyramidsFC2020_12_17_17_30.jpg",
       "ai": "https://mediayk.gemini.media/img/yallakora/iosteams/120/2024/7/3/modern-12024_7_3_22_17.jpg",
       "t": "20:00",
-      "s": "",
-      "st": "soon",
-      "ch": "ON Sport الجولة الثالثة لم تبدأ",
+      "s": "0-0",
+      "st": "live",
+      "ch": "ON Sport الجولة الثالثة الشوط الأول",
       "u": "https://www.yallakora.com/egyptian-league-cup/3055/match/113211/%d8%a8%d9%8a%d8%b1%d8%a7%d9%85%d9%8a%d8%af%d8%b2-%d9%85%d9%88%d8%af%d8%b1%d9%86-%d8%b3%d8%a8%d9%88%d8%b1%d8%aa-%d9%83%d8%a3%d8%b3-%d8%b1%d8%a7%d8%a8%d8%b7%d8%a9-%d8%a7%d9%84%d8%a3%d9%86%d8%af%d9%8a%d8%a9-#MC_MatcheDetails"
      }
     ]
@@ -709,9 +709,9 @@
       "hi": "https://mediayk.gemini.media/img/yallakora/iosteams/120/2018/9/12/HolsteinKiel2018_9_12_13_41.jpg",
       "ai": "https://mediayk.gemini.media/img/yallakora/iosteams/120/2018/9/12/Koln2018_9_12_13_9.jpg",
       "t": "19:00",
-      "s": "",
+      "s": "2-1",
       "st": "soon",
-      "ch": "دور الـ 16 لم تبدأ",
+      "ch": "أبوظبي الرياضية - HD 2 دور الـ 16 استراحة",
       "u": "https://www.yallakora.com/dfb/3068/match/114867/%d9%87%d9%88%d9%84%d8%b4%d8%aa%d8%a7%d9%8a%d9%86-%d9%83%d9%8a%d9%84-%d9%83%d9%88%d9%84%d9%86-%d9%83%d8%a3%d8%b3-%d8%a3%d9%84%d9%85%d8%a7%d9%86%d9%8a%d8%a7#MC_MatcheDetails"
      },
      {
@@ -720,9 +720,9 @@
       "hi": "https://mediayk.gemini.media/img/yallakora/iosteams/120/2018/7/29/Stuttgart2018_7_29_16_4.jpg",
       "ai": "https://mediayk.gemini.media/img/yallakora/teamlogo/45px7-1-2015-18-0-15.png",
       "t": "19:00",
-      "s": "",
+      "s": "1-1",
       "st": "soon",
-      "ch": "دور الـ 16 لم تبدأ",
+      "ch": "أبوظبي الرياضية - HD1 دور الـ 16 استراحة",
       "u": "https://www.yallakora.com/dfb/3068/match/114868/%d8%b4%d8%aa%d9%88%d8%aa%d8%ac%d8%a7%d8%b1%d8%aa-%d8%af%d9%8a%d9%86%d8%a7%d9%85%d9%88-%d8%af%d8%b1%d9%8a%d8%b3%d8%af%d9%8a%d9%86-%d9%83%d8%a3%d8%b3-%d8%a3%d9%84%d9%85%d8%a7%d9%86%d9%8a%d8%a7#MC_MatcheDetails"
      },
      {
@@ -733,7 +733,7 @@
       "t": "21:45",
       "s": "",
       "st": "soon",
-      "ch": "دور الـ 16 لم تبدأ",
+      "ch": "أبوظبي الرياضية - HD1 دور الـ 16 لم تبدأ",
       "u": "https://www.yallakora.com/dfb/3068/match/114869/%d8%a8%d8%a7%d9%8a%d8%b1%d9%86-%d9%85%d9%8a%d9%88%d9%86%d9%8a%d8%ae-%d9%87%d9%8a%d8%b1%d8%aa%d8%a7-%d8%a8%d8%b1%d9%84%d9%8a%d9%86-%d9%83%d8%a3%d8%b3-%d8%a3%d9%84%d9%85%d8%a7%d9%86%d9%8a%d8%a7#MC_MatcheDetails"
      },
      {
@@ -744,7 +744,7 @@
       "t": "21:45",
       "s": "",
       "st": "soon",
-      "ch": "دور الـ 16 لم تبدأ",
+      "ch": "أبوظبي الرياضية - HD 2 دور الـ 16 لم تبدأ",
       "u": "https://www.yallakora.com/dfb/3068/match/114870/%d9%85%d9%88%d9%86%d8%b4%d9%86%d8%ac%d9%84%d8%a7%d8%af%d8%a8%d8%a7%d8%ae-%d8%af%d8%a7%d8%b1%d9%85%d8%b4%d8%aa%d8%a7%d8%aa-%d9%83%d8%a3%d8%b3-%d8%a3%d9%84%d9%85%d8%a7%d9%86%d9%8a%d8%a7#MC_MatcheDetails"
      }
     ]
