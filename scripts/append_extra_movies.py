@@ -175,5 +175,20 @@ def main():
         print("تحذير: تعذّر جلب ملخصات الأفلام:", _e)
 
 
+    # v27: بيانات الزبدة (المخرج/الإنتاج/المدة) للأفلام الجديدة — تُدمج في خرائط الصفحة عند المزامنة
+    try:
+        import b3_meta
+        cache = {"movies": {}, "anime": {}}
+        if b3_meta.CACHE.exists():
+            cache = json.loads(b3_meta.CACHE.read_text(encoding="utf-8"))
+        new_ids = sorted({tt for tts in chosen.values() for tt in tts} - set(cache.get("movies", {})))
+        if new_ids:
+            cache.setdefault("movies", {}).update(b3_meta.wikidata(new_ids))
+            b3_meta.CACHE.write_text(json.dumps(cache, ensure_ascii=False), encoding="utf-8")
+            print("بيانات الزبدة للأفلام الجديدة:", len(new_ids), file=sys.stderr)
+    except Exception as _e:                                    # noqa: BLE001
+        print("تحذير: بيانات الزبدة للأفلام تعذّرت:", _e, file=sys.stderr)
+
+
 if __name__ == "__main__":
     main()

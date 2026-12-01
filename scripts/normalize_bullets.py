@@ -63,6 +63,39 @@ def walk_catalog(data):
     return seen, changed, samples
 
 
+def fix_news(root):
+    """v27: يضمن أن أول نقطة في كل خبر ملخص لا رقم/مصدر، ويزيل العبارات القالبية."""
+    import json
+    from pathlib import Path
+    page = Path(root) / "index.html"
+    html = page.read_text(encoding="utf-8")
+    changed = seen = 0
+    for name in ("CURATED", "SNAPSHOT"):
+        marker = "const %s=" % name
+        i = html.find(marker)
+        if i < 0:
+            continue
+        j = html.find("\n", i)
+        raw = html[i + len(marker):j].rstrip().rstrip(";")
+        data = json.loads(raw)
+        for items in data.values():
+            for it in items:
+                b = it.get("b")
+                if not isinstance(b, list) or not b:
+                    continue
+                seen += 1
+                clean = [x for x in (str(v).strip() for v in b)
+                         if x and "المصدر:" not in x and "التفاصيل الكاملة" not in x]
+                new, ch = order_bullets(clean) if clean else (b, False)
+                if ch or len(new) != len(b):
+                    it["b"] = new
+                    changed += 1
+        html = html[:i] + marker + json.dumps(data, ensure_ascii=False, separators=(",", ":")) + ";" + html[j:]
+    if changed:
+        page.write_text(html, encoding="utf-8")
+    return seen, changed
+
+
 def main():
     from pathlib import Path
     root = Path(__file__).resolve().parents[1]
@@ -72,6 +105,10 @@ def main():
     print(f"عناصر فيها b3: {seen} · أُعيد ترتيبها: {changed}")
     for n, before, after in samples:
         print("·", n, "\n   قبل:", before, "\n   بعد:", after)
+    from pathlib import Path
+    root = Path(__file__).resolve().parents[1]
+    n_seen, n_changed = fix_news(root)
+    print(f"أخبار: {n_seen} خبرًا · نُظّمت نقاطها: {n_changed}")
     if "--check" not in sys.argv:
         path.write_text(json.dumps(data, ensure_ascii=False, indent=1), encoding="utf-8")
         print("حُفظ", path)

@@ -35,6 +35,7 @@ ROOT = Path(__file__).resolve().parents[1]
 INDEX = ROOT / "index.html"
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
+HERE = Path(__file__).resolve().parent
 import translate_ar  # noqa: E402  — ترجمة العناوين والملخصات غير العربية إلى العربية
 RIYADH = timezone(timedelta(hours=3))
 
@@ -288,65 +289,141 @@ def js_json(obj) -> str:
 
 
 # ---------------------------------------------------------------- زبدة في 3 نقاط
-STOP_TAIL = ("اقرأ المزيد", "التفاصيل بعد قليل", "نُشر المقال", "تابعونا", "المصدر:")
+# v27: ثلاث نقاط عربية كلها من نص الخبر نفسه — النقطة 1 ملخص، والنقطتان 2 و3
+# تفاصيل/خلاصات مختلفة، وبلا أي عبارة قالبية أو جملة إنجليزية مقتطعة.
+STOP_TAIL = ("اقرأ المزيد", "التفاصيل بعد قليل", "نُشر المقال", "تابعونا", "المصدر:",
+             "التفاصيل الكاملة", "الصياغة الأصلية", "اقرأ أيضًا", "شاهد أيضًا")
+BOILER_RE = re.compile(r"(المصدر\s*:|التفاصيل الكاملة|الصياغة الأصلية|نُشر\s|click here|read more)", re.I)
+VERB_RE = re.compile(r"(أعلن|أكد|كشف|قال|أوضح|أشار|وقّع|وقع|دشّن|أطلقت|أطلق|تعتزم|يعتزم|يستعد|أفاد|"
+                     r"شهد|سجّل|سجل|رفع|خفض|قرر|يواجه|تواجه|يحاول|يدور|تدور|بحث|ناقش|أضاف|أضافت|"
+                     r"حذر|حذّر|طالب|دعا|أصدر|أصدرت|كشفت|أظهرت|بلغ|بلغت|وصل|وصلت|بدأ|بدأت|انتهى|"
+                     r"ارتفع|انخفض|تراجع|قفز|هبط|أقر|وافق|رفض|منع|سمح|فرض|ألغى|أعاد|أعادت)")
+AR_RE = re.compile(r"[\u0600-\u06FF]")
+
+
+def _ar_digits(t: str) -> str:
+    return (t or "").translate(str.maketrans("٠١٢٣٤٥٦٧٨٩", "0123456789"))
+
+
+def _clip(v: str, limit: int) -> str:
+    v = (v or "").strip()
+    if len(v) <= limit:
+        return v
+    cut = v[:limit]
+    return (cut.rsplit(" ", 1)[0] if " " in cut else cut).rstrip(" .،؛-") + "…"
 
 
 def bullets3(title: str, desc: str, source: str = "", when: str = "") -> list[str]:
-    """ثلاث نقاط عربية موجزة من نص الخبر نفسه — جمل كاملة، بلا اختراع معلومة.
+    """ثلاث نقاط عربية من نص الخبر: ملخص ثم تفصيلان مختلفان، بلا قوالب.
 
-    نأخذ الجمل الكاملة أولًا، ثم نصف الجمل عند الحاجة، ثم نُكمل ببطاقة المصدر
-    والوقت. النقطة الأخيرة قد تكون بطاقة تعريفية صريحة لا خبرًا مختلقًا.
+    لا نضيف «المصدر:…» ولا «التفاصيل الكاملة…»؛ ولو لم يكن في النص إلا معلومتان
+    حقيقيتان نعرض اثنتين بدل حشو الثالثة بكلام لا خبر فيه.
     """
     text = plain(desc or "")
     for bad in STOP_TAIL:
         text = text.replace(bad, " ")
-    text = re.sub(r"\s+", " ", text).strip()
+    text = _ar_digits(re.sub(r"\s+", " ", text)).strip()
+    title = _ar_digits(re.sub(r"\s+", " ", plain(title or ""))).strip()
+    title = re.sub(r"^(عاجل\s*[:|]\s*|urgent\s*[:|-]\s*)", "", title, flags=re.I)
     out: list[str] = []
+    seen: list[str] = []
 
-    def add(v: str) -> None:
-        v = (v or "").strip(" .،؛-")
-        if len(v) < 16:
+    def add(v: str, limit: int = 150) -> None:
+        v = (v or "").strip(" .،؛-\u200f\u200e")
+        if len(v) < 18 or BOILER_RE.search(v) or not AR_RE.search(v):
             return
-        key = _norm(v)[:40]
-        if any(key in _norm(o)[:40] or _norm(o)[:40] in key for o in out):
+        k = _norm(v)
+        if any(k in s or s in k for s in seen):          # منع التكرار ولو بترتيب مختلف
             return
-        out.append(v if len(v) <= 150 else v[:147].rsplit(" ", 1)[0] + "…")
+        seen.append(k)
+        out.append(_clip(v, limit))
 
-    for sent in re.split(r"(?<=[.!؟?])\s+", text):
+    body = re.sub(r"\s+", " ", text)
+    # نقسّم دائمًا إلى جمل وبنود: الجملة الطويلة أو التي فيها فواصل تُعطي أكثر من نقطة
+    sents = [x.strip() for x in re.split(r"(?<=[.!؟?])\s+", body) if x.strip()]
+    clauses = []
+    for sent in sents:
+        if len(sent) > 60:
+            clauses.extend([c.strip() for c in re.split(r"[،؛]\s+", sent) if c.strip()])
+        else:
+            clauses.append(sent)
+    # جملة طويلة بلا فواصل: نفصلها عند روابط عربية قوية حتى تُعطي تفاصيل لا تكرار
+    CONNECT = re.compile(r"\s+(?=(?:بعد|وسط|فيما|حيث|إذ|بينما|كما|وقد|وقال|وأوضح|وأضاف|مما|ليعلن|لتبدأ|في حين)\s)")
+    expanded = []
+    for c in clauses:
+        if len(c) > 90 and "،" not in c:
+            parts = [x.strip() for x in CONNECT.split(c) if x.strip()]
+            if len(parts) > 1:
+                expanded.extend(parts)
+                continue
+        expanded.append(c)
+    chunks = [c for c in dict.fromkeys(expanded) if len(c) >= 14 and AR_RE.search(c)]
+
+    def score(s: str) -> float:
+        v = 1.0 if VERB_RE.search(s) else 0.0
+        v += 0.6 if re.search(r"\d", s) else 0.0
+        v += min(0.5, len(s) / 260.0)
+        return v
+
+    intro = ""
+    first = sents[0] if sents else ""
+    if first and len(first) > 200:
+        first = chunks[0] if chunks else first
+    # الملخص: أول بند (أو بندين) من الجملة الأولى الطويلة، والباقي يصير تفاصيل
+    if first and len(first) > 85 and len(chunks) > 1:
+        intro = chunks[0]
+        k = 1
+        while len(intro) < 42 and k < len(chunks):
+            intro = intro + "، " + chunks[k]
+            k += 1
+    elif first and len(first) >= 25:
+        intro = first
+    if not intro:
+        for c in chunks:
+            if len(c) >= 25:
+                intro = c
+                break
+    if intro:
+        add(intro, 220)
+    elif title:
+        add(title, 200)
+
+    for c in sorted([x for x in chunks if x != intro], key=lambda x: -score(x)):
         if len(out) >= 3:
             break
-        add(sent)
-    if len(out) < 3:
-        for clause in re.split(r"[،؛]\s+", text):
-            if len(out) >= 3:
-                break
-            add(clause)
-    if len(out) < 3 and title:
-        add(title)
-    if len(out) < 3:
-        nums = re.findall(r"\d[\d,.٪%]*(?:\s?(?:مليار|مليون|ألف|دولار|ريال|يورو|جنيه|%))?", text)
-        nums = [n for n in nums if len(re.sub(r"\D", "", n)) >= 2][:4]
-        if len(nums) >= 2:
-            add("أرقام الخبر: " + " · ".join(nums))
-    # v26: الملخص أولًا — لا تُقدَّم نقطة أرقام أو سعر أو مصدر على جملة تحكي الخبر
-    META_HEAD = re.compile(r"^[\d$€£]|دولار|ريال|ر\.س|بسعر|السعر|تقييم|نسبة|صدرت|نزلت|نُشر|المصدر:")
-    VERB_HEAD = re.compile(r"(أعلن|أكد|كشف|قال|أوضح|أشار|وقّع|دشّن|أطلقت|أطلق|تعتزم|يعتزم|يستعد|أفاد|شهد|سجل|رفع|خفض|قرر|يواجه|يحاول|يدور|بحث|بحثت|ناقش)")
-    if len(out) >= 2 and META_HEAD.search(out[0]) and not VERB_HEAD.search(out[0]):
-        for _i, _s in enumerate(out[1:], 1):
-            if VERB_HEAD.search(_s) and not META_HEAD.search(_s):
-                out.insert(0, out.pop(_i))
-                break
+        add(c, 190)
 
-    # إكمال صريح بلا حلقة مفتوحة: كل إضافة هنا مضمونة ولا تعتمد على شرط add()
-    while len(out) < 3:
-        if not out:
-            out.append((title or "خبر من مصادر المنصة").strip()[:150])
-        elif len(out) == 1:
-            out.append((f"المصدر: {source}" if source else "المصدر: مصادر المنصة")
-                       + (f" · نُشر {when}" if when else ""))
-        else:
-            out.append("التفاصيل الكاملة والصياغة الأصلية عند المصدر بالرابط.")
+    # أرقام الخبر كمعلومة أخيرة إن بقيت خانة
+    if len(out) < 3:
+        nums = [n for n in dict.fromkeys(re.findall(
+            r"\d[\d,.]*\s?(?:مليار|مليون|ألف|دولار|ريال|يورو|جنيه|%)?", body))
+            if len(re.sub(r"\D", "", n)) >= 2][:3]
+        if len(nums) >= 2:
+            add("أرقام الخبر: " + " · ".join(nums), 150)
+    # لو ما زالت ناقصة: تفاصيل العنوان بعد «..» أو «:» أو «|» (معلومة لا حشو)
     return out[:3]
+
+
+def reshape_bullets(items: list[dict]) -> int:
+    """يعيد بناء b لكل عنصر بعد الترجمة (النقاط عربية 100%)."""
+    n = 0
+    for it in items or []:
+        if not isinstance(it, dict):
+            continue
+        when = ""
+        if it.get("p"):
+            when = datetime.fromtimestamp(it["p"] / 1000, RIYADH).strftime("%d/%m %H:%M")
+        b = it.get("b") or []
+        bad = (not b or len(b) < 3
+               or any(BOILER_RE.search(str(x)) for x in b)
+               or any(not AR_RE.search(str(x)) for x in b))
+        if bad:
+            nb = bullets3(it.get("t", ""), it.get("d", ""), it.get("s", ""), when)
+            if nb:
+                it["b"] = nb
+                n += 1
+    return n
+
 
 def shape(items: list[dict], with_img: bool) -> list[dict]:
     """يوحّد شكل الخبر ويضيف «الزبدة في 3 نقاط» (b) لكل عنصر جديد."""
@@ -1082,6 +1159,11 @@ def main() -> int:
     try:
         translated = translate_ar.arabize_blocks(curated, snapshot)
         print(f"   · ترجمة عربية {translated} نصًا")
+        fixed = 0
+        for _block in (curated, snapshot):
+            for _k, _items in (_block or {}).items():
+                fixed += reshape_bullets(_items)
+        print(f"   · نقاط عربية بعد الترجمة: {fixed} خبرًا")
     except Exception as exc:  # noqa: BLE001 - فشل الترجمة لا يمنع تحديث الأخبار
         print(f"   !! الترجمة تعذّرت: {type(exc).__name__}: {exc}", file=sys.stderr)
 
@@ -1136,10 +1218,6 @@ def main() -> int:
         html, cat_n = merge_catalog(html)
         if cat_n:
             print(f"movie catalog merged · {cat_n} titles", file=sys.stderr)
-        # عطور: ترتيب Fragrantica الحالي (يبقى كما هو إن تعذّر الوصول)
-        html, top_n = refresh_perfumes(html)
-        if top_n:
-            print(f"fragrantica top · {top_n}", file=sys.stderr)
         INDEX.write_text(html, encoding="utf-8")
         # أنمي: أفضل 100 لكل نوع (AniList + Jikan) إلى data/anime-top30.json
         try:
@@ -1169,6 +1247,18 @@ def main() -> int:
             print(f"inline data synced · {n_sync}", file=sys.stderr)
     except Exception as exc:  # noqa: BLE001
         print(f"   !! مزامنة البيانات المدمجة تعذّرت: {type(exc).__name__}", file=sys.stderr)
+
+    # v27: جدول المباريات (ESPN + يلا كورة) ثم بيانات الزبدة للأفلام والأنمي
+    try:
+        import subprocess
+        subprocess.run([sys.executable, str(HERE / "update_fixtures.py")], check=False, timeout=240)
+    except Exception as exc:                                    # noqa: BLE001
+        print(f"   !! جدول المباريات تعذّر: {type(exc).__name__}: {exc}", file=sys.stderr)
+    try:
+        import b3_meta
+        b3_meta.main()
+    except Exception as exc:                                    # noqa: BLE001
+        print(f"   !! بيانات الزبدة تعذّرت: {type(exc).__name__}: {exc}", file=sys.stderr)
 
     total = sum(len(v) for v in results.values())
     print(f"{'updated' if changed else 'no content change'} · {len(results)}/{len(keys)} feeds · "

@@ -111,5 +111,22 @@ def main():
         print("تحذير: تعذّر جلب ملخصات الأنمي:", _e)
 
 
+    # v27: بيانات الزبدة (الاستوديو/المصدر/الوسوم) للأنمي الجديد
+    try:
+        import re as _re
+        import b3_meta
+        cache = {"movies": {}, "anime": {}}
+        if b3_meta.CACHE.exists():
+            cache = json.loads(b3_meta.CACHE.read_text(encoding="utf-8"))
+        html = b3_meta.PAGE.read_text(encoding="utf-8")
+        ids = [a for a in b3_meta.anime_ids(html) if str(a) not in cache.get("anime", {})]
+        if ids:
+            cache.setdefault("anime", {}).update(b3_meta.anilist(ids))
+            b3_meta.CACHE.write_text(json.dumps(cache, ensure_ascii=False), encoding="utf-8")
+            print("بيانات الزبدة للأنمي الجديد:", len(ids), file=sys.stderr)
+    except Exception as _e:                                    # noqa: BLE001
+        print("تحذير: بيانات الزبدة للأنمي تعذّرت:", _e, file=sys.stderr)
+
+
 if __name__ == "__main__":
     main()
