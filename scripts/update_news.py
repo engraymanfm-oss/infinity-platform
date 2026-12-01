@@ -333,6 +333,11 @@ def bullets3(title: str, desc: str, source: str = "", when: str = "") -> list[st
         if len(v) < 18 or BOILER_RE.search(v) or not AR_RE.search(v):
             return
         k = _norm(v)
+        kt = _norm(title)
+        if kt:
+            at, bt = k.split(), kt.split()
+            if at and bt and at[:min(4, len(at))] == bt[:min(4, len(bt))]:
+                return                                      # صدى للعنوان داخل الوصف
         if any(k in s or s in k for s in seen):          # منع التكرار ولو بترتيب مختلف
             return
         seen.append(k)
@@ -373,7 +378,7 @@ def bullets3(title: str, desc: str, source: str = "", when: str = "") -> list[st
     if first and len(first) > 85 and len(chunks) > 1:
         intro = chunks[0]
         k = 1
-        while len(intro) < 42 and k < len(chunks):
+        while len(intro) < 42 and k < len(chunks) - 1:
             intro = intro + "، " + chunks[k]
             k += 1
     elif first and len(first) >= 25:
