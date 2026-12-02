@@ -7925,7 +7925,42 @@ addEventListener('load',()=>{ try{ favSweep(); favBoard(); }catch(e){} });
 <script>if('serviceWorker' in navigator){window.addEventListener('load',function(){navigator.serviceWorker.register('./sw.js').catch(function(){});});}</script>
 
 <!-- v28.2: قسم تحديثات الدرجات — الأحدث أولًا + فلتر تاريخ -->
-<section class="fxBoard fxRes" id="srcsSec"><h3>'+IC.target+'نتائج المباريات السابقة <small>آخر 7 أيام · ESPN</small></h3>'
+<section class="bk" id="scoreUpdSec" style="display:none">
+  <h3>تحديثات الدرجات <span id="scoreUpdCount"></span></h3>
+  <div style="display:flex;gap:8px;align-items:center;margin:8px 0">
+    <label for="scoreUpdDate">فلتر بالتاريخ:</label>
+    <input type="date" id="scoreUpdDate" />
+    <button id="scoreUpdClear" type="button">الكل</button>
+  </div>
+  <ul id="scoreUpdList" style="list-style:none;padding:0;margin:0"></ul>
+</section>
+<script>
+(function(){
+  function render(){
+    var log = (typeof AI_SCORES_CHANGE_LOG !== 'undefined') ? AI_SCORES_CHANGE_LOG : [];
+    var list = document.getElementById('scoreUpdList'); if(!list) return;
+    var dFilter = document.getElementById('scoreUpdDate').value;
+    var rows = log.filter(function(e){ return !dFilter || (e.at||'').slice(0,10) === dFilter; });
+    list.innerHTML = rows.map(function(e){
+      return '<li style="padding:6px 0;border-bottom:1px solid #ded6c2">'
+        + '<strong>' + (e.device||'') + '</strong> — '
+        + '<span style="color:#7a7a7a">' + (e.old||'') + '</span> ← '
+        + '<span style="font-weight:700">' + (e.new||'') + '</span> · ' + (e.at||'') + '</li>';
+    }).join('') || '<li>لا تغييرات مسجلة لهذا التاريخ</li>';
+    document.getElementById('scoreUpdCount').textContent = '(' + rows.length + ')';
+  }
+  document.addEventListener('DOMContentLoaded', function(){
+    var sec = document.getElementById('scoreUpdSec');
+    if (typeof AI_SCORES_CHANGE_LOG !== 'undefined' && AI_SCORES_CHANGE_LOG.length) sec.style.display = '';
+    document.getElementById('scoreUpdDate').addEventListener('change', render);
+    document.getElementById('scoreUpdClear').addEventListener('click', function(){ document.getElementById('scoreUpdDate').value=''; render(); });
+    render();
+  });
+})();
+</script>
+
+</body>
+</html<section class="fxBoard fxRes" id="srcsSec"><h3>'+IC.target+'نتائج المباريات السابقة <small>آخر 7 أيام · ESPN</small></h3>'
       + res.map(l=>'<div class="fxLg"><b>'+escHtml(l.n)+'</b><small>'+escHtml(l.round||'')+' · '+l.fx.length+' نتيجة</small></div>'
           + l.fx.slice(0,8).map(f=>fxRowV27(f,true)).join('')).join('') + '</section>';
   }
@@ -9180,39 +9215,4 @@ function homeHero(){
     <div class="bentoHead"><h1>${IC.spark}نظرة سريعة اليوم</h1><span class="dt">${todayAr()} · بتوقيت الرياض</span></div>
     <div class="k4" id="v9kpi"></div>
     <div class="mid2">
-      <section class="bk" id="scoreUpdSec" style="display:none">
-  <h3>تحديثات الدرجات <span id="scoreUpdCount"></span></h3>
-  <div style="display:flex;gap:8px;align-items:center;margin:8px 0">
-    <label for="scoreUpdDate">فلتر بالتاريخ:</label>
-    <input type="date" id="scoreUpdDate" />
-    <button id="scoreUpdClear" type="button">الكل</button>
-  </div>
-  <ul id="scoreUpdList" style="list-style:none;padding:0;margin:0"></ul>
-</section>
-<script>
-(function(){
-  function render(){
-    var log = (typeof AI_SCORES_CHANGE_LOG !== 'undefined') ? AI_SCORES_CHANGE_LOG : [];
-    var list = document.getElementById('scoreUpdList'); if(!list) return;
-    var dFilter = document.getElementById('scoreUpdDate').value;
-    var rows = log.filter(function(e){ return !dFilter || (e.at||'').slice(0,10) === dFilter; });
-    list.innerHTML = rows.map(function(e){
-      return '<li style="padding:6px 0;border-bottom:1px solid #ded6c2">'
-        + '<strong>' + (e.device||'') + '</strong> — '
-        + '<span style="color:#7a7a7a">' + (e.old||'') + '</span> ← '
-        + '<span style="font-weight:700">' + (e.new||'') + '</span> · ' + (e.at||'') + '</li>';
-    }).join('') || '<li>لا تغييرات مسجلة لهذا التاريخ</li>';
-    document.getElementById('scoreUpdCount').textContent = '(' + rows.length + ')';
-  }
-  document.addEventListener('DOMContentLoaded', function(){
-    var sec = document.getElementById('scoreUpdSec');
-    if (typeof AI_SCORES_CHANGE_LOG !== 'undefined' && AI_SCORES_CHANGE_LOG.length) sec.style.display = '';
-    document.getElementById('scoreUpdDate').addEventListener('change', render);
-    document.getElementById('scoreUpdClear').addEventListener('click', function(){ document.getElementById('scoreUpdDate').value=''; render(); });
-    render();
-  });
-})();
-</script>
-
-</body>
-</html>
+      >
