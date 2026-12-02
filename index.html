@@ -2275,6 +2275,121 @@ body.cmpct .n-item .mood,body.cmpct .n-item .crown{display:none}
   background:rgba(5,5,6,.78);z-index:3}
 @media(max-width:560px){.icsBtn{font-size:.6rem;padding:2px 7px}}
 
+/* ===== v31 · المتعة البصرية: شفق حيّ + عمق معماري + شريط حركي + بطاقات 3D ===== */
+#infAurora{position:fixed;inset:0;width:100%;height:100%;z-index:0;pointer-events:none;opacity:.62;
+  background:radial-gradient(60% 50% at 70% 12%,rgba(11,60,122,.55),transparent 70%),#04060C;transition:opacity .6s}
+.infHero{position:relative;isolation:isolate;display:flex;flex-direction:column;align-items:center;justify-content:center;
+  min-height:clamp(430px,58vh,560px);margin:0 0 16px;padding:22px 12px 22px;overflow:hidden;border-radius:20px;
+  border:1px solid rgba(240,225,196,.10);
+  background:
+    radial-gradient(72% 84% at 50% 0%,rgba(11,60,122,.55),transparent 66%),
+    radial-gradient(50% 60% at 84% 92%,rgba(56,117,176,.16),transparent 70%),
+    linear-gradient(180deg,rgba(4,6,12,.18),rgba(4,6,12,.74));
+  box-shadow:inset 0 -70px 90px -70px rgba(5,5,6,.95)}
+.infMarkWrap{position:relative;display:grid;place-items:center;width:100%;height:clamp(186px,29vh,250px);flex:0 0 auto}
+.infMarkWrap::before{content:"";position:absolute;width:min(62vw,420px);aspect-ratio:1;border-radius:50%;z-index:0;pointer-events:none;
+  background:radial-gradient(circle,rgba(127,178,229,.30),rgba(11,60,122,.14) 46%,transparent 68%);filter:blur(16px)}
+.infDepth{position:absolute;inset:-18% -40%;display:grid;place-items:center;pointer-events:none;z-index:0;
+  transform:translate3d(calc(var(--px,0) * -4px),calc(var(--sy,0) * 10px),0)}
+.infDepth .infRing{position:absolute;border-radius:50%;border:1px solid rgba(240,225,196,.32);
+  width:min(70vw,480px);aspect-ratio:1;
+  box-shadow:inset 0 0 44px rgba(240,225,196,.05),0 0 34px rgba(56,117,176,.10);
+  transform:translate3d(calc(var(--px,0) * -9px),calc(var(--py,0) * -7px),0)}
+.infDepth .infRing.r2{width:min(55vw,372px);border-color:rgba(240,225,196,.46);border-top-color:rgba(240,225,196,.72);border-bottom-color:rgba(240,225,196,.58)}
+.infDepth .infRing.r3{width:min(41vw,272px);border-color:rgba(240,225,196,.30);box-shadow:inset 0 0 30px rgba(240,225,196,.10)}
+.infDepth .infRing::after{content:"";position:absolute;inset:10px;border-radius:50%;border:1px solid rgba(240,225,196,.14)}
+.infDepth .infRing.r2::after{border-color:rgba(240,225,196,.20)}
+.infDepth .infRing.r4{width:min(88vw,610px);border-color:rgba(240,225,196,.10);box-shadow:none}
+.infDepth .infGrid{position:absolute;inset:0;opacity:.5;
+  background-image:linear-gradient(rgba(127,178,229,.10) 1px,transparent 1px),linear-gradient(90deg,rgba(127,178,229,.10) 1px,transparent 1px);
+  background-size:44px 44px;
+  -webkit-mask-image:radial-gradient(circle at 50% 50%,#000 6%,transparent 58%);mask-image:radial-gradient(circle at 50% 50%,#000 6%,transparent 58%);
+  transform:translate3d(calc(var(--px,0) * -5px),calc(var(--py,0) * -4px),0)}
+.infBase{position:absolute;top:calc(50% + 74px);left:50%;width:min(72vw,420px);height:16px;transform:translateX(-50%);
+  border-radius:50%;background:radial-gradient(ellipse at center,rgba(240,225,196,.30),rgba(56,117,176,.12) 45%,transparent 70%);
+  filter:blur(5px);opacity:.8}
+.infMark{position:relative;z-index:2;width:clamp(128px,29vw,196px);animation:infFloat 7.5s ease-in-out infinite alternate;
+  filter:drop-shadow(0 0 26px rgba(240,225,196,.30)) drop-shadow(0 14px 30px rgba(0,0,0,.55))}
+@keyframes infFloat{from{transform:translateY(0)}to{transform:translateY(-7px)}}
+.infMark svg{display:block;width:100%;height:auto;overflow:visible}
+.infMark path{fill:none;stroke-linecap:round;stroke-linejoin:round}
+.infMark .halo{stroke:rgba(127,178,229,.28);stroke-width:13}
+.infMark .line{stroke:url(#infHeroGrad);stroke-width:5.2;stroke-dasharray:1;stroke-dashoffset:1;animation:infDraw 1.5s cubic-bezier(.65,0,.35,1) .12s forwards,
+  infPulse 2.6s ease-in-out .5s infinite}
+@keyframes infDraw{to{stroke-dashoffset:0}}
+@keyframes infPulse{0%,100%{filter:drop-shadow(0 0 7px rgba(240,225,196,.45))}50%{filter:drop-shadow(0 0 13px rgba(240,225,196,.8))}}
+.infTitle{position:relative;z-index:2;text-align:center}
+.infHero h1{margin:0;font-family:'STC Forward','Amiri',serif;font-weight:800;line-height:1.12;letter-spacing:.01em;
+  font-size:clamp(1.6rem,4.6vw,2.55rem);
+  background:linear-gradient(180deg,#FFF9EC 4%,#F0E1C4 50%,#C6A56E 100%);-webkit-background-clip:text;background-clip:text;color:transparent;
+  filter:drop-shadow(0 6px 20px rgba(240,225,196,.16))}
+.infTag{margin:7px 0 0;color:rgba(222,214,194,.76);font-size:clamp(.74rem,1.55vw,.9rem);letter-spacing:.05em}
+.infStrip{position:relative;z-index:3;overflow:hidden;margin-top:18px;width:min(100%,660px);border-radius:999px;padding:5px;
+  background:linear-gradient(180deg,rgba(4,6,12,.84),rgba(0,34,75,.58));
+  border:1px solid rgba(240,225,196,.26);
+  box-shadow:0 14px 36px rgba(0,0,0,.46),inset 0 1px 0 rgba(255,255,255,.05),0 0 22px rgba(240,225,196,.07)}
+.infStrip::after{content:"";position:absolute;inset:0;border-radius:inherit;pointer-events:none;z-index:0;
+  background:linear-gradient(105deg,transparent 34%,rgba(240,225,196,.16) 48%,rgba(127,178,229,.10) 54%,transparent 66%);
+  background-size:240% 100%;animation:infSheen 7s linear infinite;opacity:.9}
+.infStrip.hold::after{animation-play-state:paused}
+@keyframes infSheen{0%{background-position:120% 0}100%{background-position:-120% 0}}
+.infRail{position:relative;z-index:1;overflow:hidden;border-radius:999px}}
+.infTrack{display:flex;gap:2px;width:max-content;min-width:100%;justify-content:center;will-change:transform}
+.infTrack.drift{justify-content:flex-start}
+.infTrack.drift{animation:infDrift 24s ease-in-out infinite}
+.infTrack.hold{animation-play-state:paused}
+@keyframes infDrift{0%,14%{transform:translateX(0)}46%,62%{transform:translateX(var(--shift,0px))}94%,100%{transform:translateX(0)}}
+.infStrip a{position:relative;flex:0 0 auto;display:inline-flex;align-items:center;gap:6px;padding:9px 13px;border-radius:999px;
+  color:var(--stone);text-decoration:none;font-size:.79rem;white-space:nowrap;border:1px solid transparent;
+  transition:color .18s,background .18s,border-color .18s}
+.infStrip a svg{width:15px;height:15px;flex:0 0 auto;color:var(--sky);opacity:.9;transition:color .18s}
+.infStrip a:hover,.infStrip a:focus-visible{color:var(--gold);background:rgba(11,60,122,.75);border-color:rgba(240,225,196,.38);outline:none}
+.infStrip a:hover svg,.infStrip a:focus-visible svg{color:var(--gold);opacity:1}
+.infCta{position:relative;z-index:3;margin-top:15px;display:inline-flex;align-items:center;gap:10px;padding:11px 26px;border-radius:999px;
+  background:linear-gradient(180deg,#FFF8E9,#F0E1C4 48%,#D8BF8E);color:#08111f;text-decoration:none;font-weight:800;font-size:.85rem;
+  box-shadow:0 12px 34px -10px rgba(240,225,196,.60),0 0 0 1px rgba(255,255,255,.40) inset;
+  transition:transform .25s cubic-bezier(.22,1,.36,1),box-shadow .3s}
+.infCta:hover{box-shadow:0 16px 46px -10px rgba(240,225,196,.82),0 0 0 1px rgba(255,255,255,.55) inset}
+.infCta .if{font-family:'STC Forward','Amiri',serif;font-size:1.12rem;line-height:1;color:#0B3C7A}
+
+/* ---------- بطاقات ثلاثية الأبعاد ---------- */
+[data-tilt]{transform-style:preserve-3d;will-change:transform;
+  transition:transform .45s cubic-bezier(.22,1,.36,1),border-color .3s,box-shadow .3s}
+[data-tilt]::after{content:"";position:absolute;inset:0;border-radius:inherit;pointer-events:none;z-index:3;
+  background:radial-gradient(260px circle at var(--mx,50%) var(--my,0%),rgba(240,225,196,.22),transparent 64%);
+  opacity:0;transition:opacity .35s}
+[data-tilt]:hover::after,[data-tilt].infTouch::after{opacity:1}
+[data-tilt]:hover{border-color:rgba(240,225,196,.72)!important;
+  box-shadow:0 22px 48px -26px rgba(240,225,196,.55),0 0 22px rgba(240,225,196,.18),0 0 0 1px rgba(240,225,196,.20) inset!important}
+[data-mag]{will-change:transform;transition:transform .3s cubic-bezier(.22,1,.36,1),box-shadow .35s}
+#briefPill{position:relative;overflow:hidden}
+#briefPill::after{content:"";position:absolute;inset:-40%;pointer-events:none;
+  background:radial-gradient(circle,rgba(240,225,196,.22),transparent 62%);opacity:.5;animation:infBreathe 4.8s ease-in-out infinite}
+@keyframes infBreathe{0%,100%{opacity:.25;transform:scale(.9)}50%{opacity:.7;transform:scale(1.06)}}
+
+@media (max-width:700px){
+  .infHero{min-height:clamp(392px,56vh,470px);padding:18px 8px;border-radius:16px;margin-bottom:12px}
+  .infMarkWrap{height:clamp(170px,27vh,215px)}
+  .infMark{width:clamp(118px,34vw,150px)}
+  .infDepth{inset:-22% -60%}
+  .infHero h1{font-size:clamp(1.5rem,7.2vw,1.95rem)}
+  .infStrip{width:100%;margin-top:14px;padding:4px}
+  .infStrip a{font-size:.66rem;padding:8px 5px;gap:0}
+  .infStrip a svg{display:none}
+  .infTrack{gap:0}
+  .infMark{width:clamp(138px,38vw,168px)}
+  .infCta{font-size:.78rem;padding:10px 20px;margin-top:12px}
+}
+@media (max-width:340px){
+  .infStrip a{font-size:.6rem;padding:8px 4px}
+}
+@media (prefers-reduced-motion:reduce){
+  .infMark,.infMark .line,.infTrack.drift,#briefPill::after,.infStrip::after{animation:none!important}
+  .infMark .line{stroke-dashoffset:0}
+  [data-tilt]{transform:none!important;transition:none}
+  [data-mag]{transform:none!important}
+}
+
 </style>
 <script defer src="https://cdn.jsdelivr.net/npm/echarts@5.5.0/dist/echarts.min.js" onerror="window.__echartsFail=1" onload="window.__echartsOnLoad&&window.__echartsOnLoad()"></script>
 <script>
@@ -2397,6 +2512,7 @@ const DATA_CINEMA={"now":[{"t":"The Hunger Games: Sunrise on the Reaping","y":"2
   window.__infSplash = { skip: kill, isDone: function(){ return closed; } };
 })();
 </script>
+<canvas id="infAurora" aria-hidden="true"></canvas>
 <div class="navVeil" id="navVeil"></div>
 <div class="v9shell">
   <aside class="side" id="side">
@@ -3104,6 +3220,36 @@ function homeHero(){
   markNav('');
   bpBoot(); wireCards(); briefBoot();
   $('#view').innerHTML=`
+  <section class="infHero" id="infHero" aria-label="Infinity Platform">
+    <div class="infMarkWrap">
+      <div class="infDepth" aria-hidden="true">
+        <span class="infGrid"></span>
+        <span class="infRing r4"></span><span class="infRing r1"></span><span class="infRing r2"></span><span class="infRing r3"></span>
+        <span class="infBase"></span>
+      </div>
+      <div class="infMark" aria-hidden="true">
+        <svg viewBox="0 0 200 120">
+          <defs><linearGradient id="infHeroGrad" x1="0" y1="0" x2="1" y2="1">
+            <stop offset="0" stop-color="#7FB2E5"/><stop offset=".5" stop-color="#F0E1C4"/><stop offset="1" stop-color="#3875B0"/>
+          </linearGradient></defs>
+          <path class="halo" pathLength="1" d="M100 60 C100 18 160 18 160 60 C160 102 100 102 100 60 C100 18 40 18 40 60 C40 102 100 102 100 60 Z"/>
+          <path class="line" pathLength="1" d="M100 60 C100 18 160 18 160 60 C160 102 100 102 100 60 C100 18 40 18 40 60 C40 102 100 102 100 60 Z"/>
+        </svg>
+      </div>
+    </div>
+    <div class="infTitle"><h1>Infinity <span class="infPl">Platform</span></h1><p class="infTag">التقنية والرياضة بلا حدود</p></div>
+    <div class="infStrip" role="navigation" aria-label="تنقل سريع في الرئيسية">
+      <div class="infRail"><div class="infTrack" id="infTrack">
+        <a href="#/news">${IC.news}<span>الأخبار</span></a>
+        <a href="#/devices">${IC.phone}<span>المقارنات</span></a>
+        <a href="#/movies">${IC.film}<span>الأفلام</span></a>
+        <a href="#/anime">${IC.anime}<span>الأنمي</span></a>
+        <a href="#/news/barca">${IC.barca}<span>برشلونة</span></a>
+        <a href="#/ai">${IC.swords}<span>مواجهة الذكاء</span></a>
+      </div></div>
+    </div>
+    <a class="infCta" href="#/news" data-mag><span class="if">∞</span> اكتشف عالم بلا حدود</a>
+  </section>
   <div class="bento">
     <div class="bentoHead"><h1>${IC.spark}نظرة سريعة اليوم</h1><span class="dt">${todayAr()} · بتوقيت الرياض</span></div>
     <div class="k4" id="v9kpi"></div>
@@ -3117,6 +3263,7 @@ function homeHero(){
   </div>`;
   try{ v9Home(); }catch(e){ console.warn('v9Home', e); }
   try{ wireCardLinks(); }catch(e){}
+  try{ if(window.__infHome) window.__infHome(); }catch(e){}
   window.scrollTo({top:0});
 }
 
@@ -3443,7 +3590,7 @@ function v9Home(){
   const kbox = document.getElementById('v9kpi');
   if(kbox){
     kbox.innerHTML =
-      `<article class="kcard urgent" data-href="#/news" role="link" tabindex="0" aria-label="عاجل — عرض كل الأخبار">
+      `<article class="kcard urgent" data-tilt data-href="#/news" role="link" tabindex="0" aria-label="عاجل — عرض كل الأخبار">
          <div class="kh">${IC.feed}عاجل</div>
          <div class="knum" data-count="${brk}">${brk}</div>
          <div class="klbl">${(today.length ? today.slice(0,2) : pool.slice(0,2)).map(x => '<span class="brkLine">• ' + escHtml(String(x.t || '').slice(0,52)) + '…</span>').join('') || 'خبر عاجل اليوم من مصادر المنصة'}</div>
@@ -3456,7 +3603,7 @@ function v9Home(){
          <div class="barsVX"><span title="${escHtml((bo[0]||[''])[0])}">${escHtml(boShort((bo[0]||[''])[0]))}</span><span title="${escHtml((bo[4]||[''])[0])}">${escHtml(boShort((bo[4]||[''])[0]))}</span></div>
          <a class="kgo" href="#/boxoffice">التفاصيل الكاملة ←</a>
        </article>`
-    + `<article class="kcard" id="cdBox" data-ts="${nm && !nm.live && !nm.done ? nm.ts : 0}" data-href="#/news/barca" role="link" tabindex="0" aria-label="مباراة برشلونة — مباشرة أو قادمة">
+    + `<article class="kcard" data-tilt id="cdBox" data-ts="${nm && !nm.live && !nm.done ? nm.ts : 0}" data-href="#/news/barca" role="link" tabindex="0" aria-label="مباراة برشلونة — مباشرة أو قادمة">
          <div class="kh">${IC.ball}مباراة مباشرة / قادمة</div>
          ${nm ? (() => {
             const sides=String(nm.f.m||'').split(/\s*[×xX]\s*/).map(x=>x.trim()).filter(Boolean);
@@ -3497,7 +3644,7 @@ function v9Home(){
           const mood = moodOf(x, sec);
           const pill = mood === 'urgent' ? 'urg ppill' : 'ppill';
           const u = safeUrl(x.l || '');
-          return `<article class="h4card" data-k="${k}" data-cat="${escHtml(sec)}">
+          return `<article class="h4card" data-tilt data-k="${k}" data-cat="${escHtml(sec)}">
             <div class="h4imgWrap">${imgTag(x, '∞', 'h4img')}
               <button class="pstar ${favHas(String(x.t || '').slice(0,90)) ? 'on' : ''}" data-save="${escHtml(String(x.t || '').slice(0,90))}" data-sub="${escHtml(plainText(x.d || '').slice(0,80))}" data-url="${escHtml(u)}" title="احفظ في المفضلة">${favHas(String(x.t || '').slice(0,90)) ? '★' : '☆'}</button>
             </div>
@@ -9937,5 +10084,204 @@ addEventListener('load',()=>{ try{ favSweep(); favBoard(); }catch(e){} });
 
 
 <script>if('serviceWorker' in navigator){window.addEventListener('load',function(){navigator.serviceWorker.register('./sw.js').catch(function(){});});}</script>
+<script>
+/* v31 · محرك المتعة البصرية — شفق، عمق معماري، شريط حركي، ميلان 3D، زر مغناطيسي
+   كل شيء خفيف وبلا مكتبات: يتوقف عند إخفاء التبويب ويحترم prefers-reduced-motion. */
+(function(){
+  'use strict';
+  var RM = !!(window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches);
+
+  /* ---------- 1 · الشفق ---------- */
+  var cv = document.getElementById('infAurora');
+  var ctx = cv && cv.getContext ? cv.getContext('2d') : null;
+  var sw = 0, sh = 0, px = .5, py = .5, raf = 0, lastDraw = 0, t0 = 0;
+  var blobs = [
+    {x:.28, y:.34, r:.55, c:'#0B3C7A', vx:.00012, vy:.00018, ph:0},
+    {x:.72, y:.26, r:.44, c:'#3875B0', vx:-.00016, vy:.00011, ph:1.7},
+    {x:.52, y:.80, r:.52, c:'#083B71', vx:.00009, vy:-.00014, ph:3.1},
+    {x:.86, y:.68, r:.30, c:'#7FB2E5', vx:-.00010, vy:-.00020, ph:4.4}
+  ];
+  function hexA(h, a){
+    var n = parseInt(h.slice(1), 16);
+    return 'rgba(' + ((n >> 16) & 255) + ',' + ((n >> 8) & 255) + ',' + (n & 255) + ',' + a + ')';
+  }
+  function sizeCanvas(){
+    if(!ctx) return;
+    var W = cv.clientWidth || window.innerWidth, H = cv.clientHeight || window.innerHeight;
+    sw = Math.max(160, Math.round(W * .24));
+    sh = Math.max(120, Math.round(H * .24));
+    cv.width = sw; cv.height = sh;
+  }
+  function drawAurora(t){
+    if(!ctx || !sw || !sh) return;
+    ctx.clearRect(0, 0, sw, sh);
+    ctx.fillStyle = '#04060C'; ctx.fillRect(0, 0, sw, sh);
+    ctx.globalCompositeOperation = 'lighter';
+    for(var i = 0; i < blobs.length; i++){
+      var b = blobs[i];
+      var bx = (b.x + Math.sin(t * b.vx * 1000 + b.ph) * .06 + (px - .5) * .05 * (i + 1) / 4) * sw;
+      var by = (b.y + Math.cos(t * b.vy * 1000 + b.ph) * .05 + (py - .5) * .04 * (i + 1) / 4) * sh;
+      var r = b.r * Math.max(sw, sh) * .58;
+      var g = ctx.createRadialGradient(bx, by, 0, bx, by, r);
+      g.addColorStop(0, hexA(b.c, .52));
+      g.addColorStop(.45, hexA(b.c, .20));
+      g.addColorStop(1, hexA(b.c, 0));
+      ctx.fillStyle = g;
+      ctx.beginPath(); ctx.arc(bx, by, r, 0, 6.284); ctx.fill();
+    }
+  }
+  function frame(t){
+    if(document.hidden){ raf = 0; return; }
+    if(!t0) t0 = t;
+    if(t - lastDraw > 48){ drawAurora(t - t0); lastDraw = t; }
+    raf = requestAnimationFrame(frame);
+  }
+  function startAurora(){
+    if(RM || !ctx) return;
+    if(!raf) raf = requestAnimationFrame(frame);
+  }
+  if(ctx){
+    sizeCanvas();
+    drawAurora(0);
+    startAurora();
+    addEventListener('resize', function(){ sizeCanvas(); if(RM) drawAurora(0); }, {passive:true});
+    addEventListener('pointermove', function(e){
+      px = e.clientX / Math.max(1, window.innerWidth);
+      py = e.clientY / Math.max(1, window.innerHeight);
+    }, {passive:true});
+    document.addEventListener('visibilitychange', function(){
+      if(document.hidden){ if(raf){ cancelAnimationFrame(raf); raf = 0; } }
+      else startAurora();
+    });
+  }
+
+  /* ---------- 2 · غلاف الرئيسية: البارالاكس ---------- */
+  function initHero(){
+    var hero = document.getElementById('infHero');
+    if(!hero || hero.dataset.infHero === '1') return;
+    hero.dataset.infHero = '1';
+    var pRaf = 0, hx = 0, hy = 0;
+    hero.addEventListener('pointermove', function(e){
+      if(RM || e.pointerType === 'touch') return;
+      var r = hero.getBoundingClientRect();
+      if(!r.width || !r.height) return;
+      hx = ((e.clientX - r.left) / r.width - .5) * 2;
+      hy = ((e.clientY - r.top) / r.height - .5) * 2;
+      if(!pRaf) pRaf = requestAnimationFrame(function(){
+        pRaf = 0;
+        hero.style.setProperty('--px', hx.toFixed(3));
+        hero.style.setProperty('--py', hy.toFixed(3));
+      });
+    }, {passive:true});
+    hero.addEventListener('pointerleave', function(){
+      hero.style.setProperty('--px', 0); hero.style.setProperty('--py', 0);
+    });
+    var sRaf = 0;
+    addEventListener('scroll', function(){
+      if(sRaf) return;
+      sRaf = requestAnimationFrame(function(){
+        sRaf = 0;
+        if(!hero.isConnected) return;
+        var h = hero.offsetHeight || 1;
+        var y = Math.min(1.4, Math.max(0, (window.scrollY || 0) / h));
+        hero.style.setProperty('--sy', y.toFixed(3));
+      });
+    }, {passive:true});
+  }
+
+  /* ---------- 3 · الشريط الحركي ---------- */
+  function initStrip(){
+    var strip = document.querySelector('.infStrip');
+    var track = document.getElementById('infTrack');
+    if(!strip || !track) return;
+    function measure(){
+      track.classList.remove('drift');
+      var rail = track.parentElement;
+      var over = track.scrollWidth - rail.clientWidth;
+      if(over > 34 && !RM){
+        track.style.setProperty('--shift', Math.min(over + 8, 230) + 'px');
+        track.classList.add('drift');
+      }
+    }
+    if(strip.dataset.infStrip !== '1'){
+      strip.dataset.infStrip = '1';
+      var hold = function(){ track.classList.add('hold'); strip.classList.add('hold'); };
+      var release = function(){ track.classList.remove('hold'); strip.classList.remove('hold'); };
+      strip.addEventListener('pointerenter', hold);
+      strip.addEventListener('pointerdown', hold);
+      strip.addEventListener('touchstart', hold, {passive:true});
+      strip.addEventListener('pointerleave', release);
+      strip.addEventListener('focusin', hold);
+      strip.addEventListener('focusout', release);
+      strip.addEventListener('touchend', function(){ setTimeout(release, 2600); }, {passive:true});
+    }
+    measure();
+    setTimeout(measure, 350);
+  }
+
+  /* ---------- 4 · ميلان 3D + الزر المغناطيسي ---------- */
+  function wireTilt(root){
+    var els = [].slice.call((root || document).querySelectorAll('[data-tilt]'));
+    els.forEach(function(el){
+      if(el.dataset.infTilt === '1') return;
+      el.dataset.infTilt = '1';
+      var tRaf = 0, tx = 0, ty = 0;
+      el.addEventListener('pointermove', function(e){
+        var r = el.getBoundingClientRect();
+        if(!r.width || !r.height) return;
+        var mx = (e.clientX - r.left) / r.width, my = (e.clientY - r.top) / r.height;
+        el.style.setProperty('--mx', (mx * 100).toFixed(1) + '%');
+        el.style.setProperty('--my', (my * 100).toFixed(1) + '%');
+        if(e.pointerType === 'touch'){ el.classList.add('infTouch'); return; }
+        el.classList.remove('infTouch');
+        if(RM) return;
+        tx = (my - .5) * -7; ty = (mx - .5) * 8;
+        if(!tRaf) tRaf = requestAnimationFrame(function(){
+          tRaf = 0;
+          el.style.transform = 'perspective(900px) rotateX(' + tx.toFixed(2) + 'deg) rotateY(' + ty.toFixed(2) + 'deg)';
+        });
+      }, {passive:true});
+      function rest(){
+        if(tRaf){ cancelAnimationFrame(tRaf); tRaf = 0; }
+        el.style.transform = '';
+        el.classList.remove('infTouch');
+      }
+      el.addEventListener('pointerleave', rest);
+      el.addEventListener('pointercancel', rest);
+    });
+  }
+  function wireMag(root){
+    var els = [].slice.call((root || document).querySelectorAll('[data-mag], #briefPill'));
+    els.forEach(function(el){
+      if(el.dataset.infMag === '1') return;
+      el.dataset.infMag = '1';
+      var mRaf = 0, mx = 0, my = 0;
+      el.addEventListener('pointermove', function(e){
+        if(RM || e.pointerType === 'touch') return;
+        var r = el.getBoundingClientRect();
+        if(!r.width || !r.height) return;
+        mx = ((e.clientX - (r.left + r.width / 2)) / r.width) * 13;
+        my = ((e.clientY - (r.top + r.height / 2)) / r.height) * 9;
+        if(!mRaf) mRaf = requestAnimationFrame(function(){
+          mRaf = 0;
+          el.style.transform = 'translate(' + mx.toFixed(1) + 'px,' + my.toFixed(1) + 'px)';
+        });
+      }, {passive:true});
+      el.addEventListener('pointerleave', function(){ el.style.transform = ''; });
+      el.addEventListener('pointercancel', function(){ el.style.transform = ''; });
+    });
+  }
+
+  function initHome(){
+    initHero();
+    initStrip();
+    wireTilt(document);
+    wireMag(document);
+  }
+  window.__infHome = initHome;
+  if(document.getElementById('infHero')) initHome();
+})();
+
+</script>
 </body>
 </html>
