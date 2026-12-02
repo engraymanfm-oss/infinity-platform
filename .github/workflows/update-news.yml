@@ -2,7 +2,7 @@ name: Update News
 
 on:
   schedule:
-    - cron: '0 13,17,21,1 * * *'   # كل 4 ساعات بتوقيت الرياض (UTC)
+    - cron: '0 0,4,8,12,16,20 * * *'   # كل 4 ساعات بالضبط — 03:07/07:07 غير، بالرياض: 03 · 07 · 11 · 15 · 19 · 23
   workflow_dispatch: {}
 
 permissions:
