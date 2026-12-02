@@ -7240,6 +7240,7 @@ function infFill(grid, items, cardFn, step){
       }
     }catch(e){}
     try{ paintBooks(); }catch(e){}
+    try{ if(window.__infTilt) window.__infTilt(grid); }catch(e){}
     if(i >= items.length){ stop(); return; }
     arm();
   };
@@ -10482,6 +10483,8 @@ addEventListener('load',()=>{ try{ favSweep(); favBoard(); }catch(e){} });
     wireMag(document);
   }
   window.__infHome = initHome;
+  /* v32: الرسم التدرّجي يضيف بطاقات بعد الإقلاع — نعيد ربط الميلان 3D عليها */
+  window.__infTilt = wireTilt;
   if(document.getElementById('infHero')) initHome();
 })();
 
