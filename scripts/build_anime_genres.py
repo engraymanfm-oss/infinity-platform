@@ -125,7 +125,7 @@ def anilist(query, tries=4):
     return None
 
 
-def anilist_top(kind, value, want=100):
+def anilist_top(kind, value, want=160):
     """أفضل `want` عملًا (سقف AniList 50 لكل صفحة، فنجمع صفحتين)."""
     if kind == "s":  # حائز على جائزة: الأعلى تقييمًا (85+)
         f = "averageScore_greater:84"

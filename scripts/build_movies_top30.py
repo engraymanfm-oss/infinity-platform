@@ -78,7 +78,7 @@ SHORTS = {}
 
 HERO_QID = "Q1535153"      # superhero film
 BAYES_C = 6.9              # متوسط تقييم IMDb التقريبي لكل الأفلام
-TOP_N = 100
+TOP_N = 160   # مستوى التعبئة الأصلي — رجّعنا للخلف بعد تراجع العد
 CANDIDATES = 150           # نأخذ أكثر من 100 مرشحًا لتعويض من لا بوستر له
 IMDB_CACHE_HOURS = 20
 RT_CACHE_DAYS = 7
