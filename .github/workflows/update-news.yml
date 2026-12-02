@@ -66,3 +66,13 @@ jobs:
             git pull --rebase --autostash -q origin main
             git push || (sleep 20 && git pull --rebase --autostash -q origin main && git push) || (sleep 45 && git pull --rebase --autostash -q origin main && git push)
           fi
+      - name: مؤشر النجاح
+        if: success()
+        run: |
+          python3 scripts/cycle_status.py ok "اكتملت بنجاح"
+          git add -A && (git commit -m "status: نجحت الدورة [skip ci]" || true) && git pull --rebase --autostash -q origin main && git push
+      - name: مؤشر الفشل
+        if: failure()
+        run: |
+          python3 scripts/cycle_status.py failed "فشلت إحدى خطوات الدورة — راجع السجل"
+          git add -A && (git commit -m "status: فشلت الدورة [skip ci]" || true) && (git pull --rebase --autostash -q origin main && git push || true)
