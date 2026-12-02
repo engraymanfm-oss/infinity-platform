@@ -7671,14 +7671,8 @@ function openSheet(k){
 /* v19: بديل تلقائي لأي صورة يفشل تحميلها وفيها data-fb */
 /* v33: صورة فاشلة أو صغيرة (أيقونة عامة) = البطاقة تُسحب بالكامل، لا بديل صناعي */
 document.addEventListener('error', e => { const im = e.target; if(im && im.tagName === 'IMG') infImgFail(im); }, true);
-document.addEventListener('load', e => {
-  const im = e.target;
-  if(!im || im.tagName !== 'IMG') return;
-  /* نراقب صور البطاقات فقط: أيقونة جوجل العامة تُكتشف من صغرها (صور الأجهزة/الشعارات صغيرة طبيعيًا) */
-  if(!(im.classList.contains('thumb') || im.classList.contains('h4img') || im.classList.contains('catImg') || im.classList.contains('poster'))) return;
-  const w = im.naturalWidth || 0;
-  if(w && w < 140) infImgFail(im);
-}, true);
+/* v33: لا نحذف بالحجم — الصور الصغيرة قد تكون حقيقية؛ نرفض فقط أيقونة جوجل العامة بالرابط */
+
 let __v8wired = false;
 function wireCards(){
   if(__v8wired) return;
