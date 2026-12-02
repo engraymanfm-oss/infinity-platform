@@ -1,8 +1,9 @@
 # -*- coding: utf-8 -*-
-"""يزامن ملخصات القصة (data/synopses.json) داخل index.html — كتلة synData.
+"""يزامن ملخصات القصة (data/synopses.json) إلى data/syn-data.js الذي تحمّله الصفحة.
 
 الملخص يُقصّ إلى 175 حرفًا ويُقرأ في الواجهة من SYNMAP() لتكون النقطة الأولى في
-«الزبدة في 3 نقاط» ملخص القصة/الفكرة، ثم التفاصيل.
+«الزبدة في 3 نقاط» ملخص القصة/الفكرة، ثم التفاصيل. (كان يُدمج ككتلة 755KB
+داخل index.html قبل v30 — صار ملفًا مستقلًا فلا يؤخر الانترو.)
 
 التشغيل: python3 scripts/sync_synopses.py
 """
@@ -11,9 +12,7 @@ import os
 import re
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
-IDX = os.path.join(ROOT, "index.html")
 SYN = os.path.join(ROOT, "data", "synopses.json")
-ANCHOR = "<!-- v25: كتالوج التطبيقات والألعاب الموحّد"
 
 
 def trim(t, limit=175):
@@ -36,15 +35,16 @@ def main():
         "an": {k: trim(v) for k, v in (syn.get("an") or {}).items() if v},
     }
     blob = json.dumps(payload, ensure_ascii=False, separators=(",", ":"))
-    tag = '<script type="application/json" id="synData">' + blob + "</script>"
-    src = open(IDX, encoding="utf-8").read()
-    if '<script type="application/json" id="synData">' in src:
-        src = re.sub(r'<script type="application/json" id="synData">.*?</script>', tag, src, flags=re.S)
-    else:
-        assert ANCHOR in src, "موضع الإدراج غير موجود"
-        src = src.replace(ANCHOR, tag + "\n" + ANCHOR, 1)
-    open(IDX, "w", encoding="utf-8").write(src)
-    print("synData:", round(len(blob) / 1e6, 2), "MB ·",
+    blob = blob.replace("\u2028", "\\u2028").replace("\u2029", "\\u2029")
+    # v30: ملف مستقل تحمّله الصفحة (بدل كتلة 755KB مدمجة داخل index.html)
+    out = ("/* data/syn-data.js — نسخة قابلة للتحميل منفصلة عن index.html "
+           "(يولّدها scripts/sync_synopses.py) */\n"
+           "window.__INF_D=window.__INF_D||{};window.__INF_D[\"synData\"]=" + blob + ";\n")
+    js_path = os.path.join(ROOT, "data", "syn-data.js")
+    old = open(js_path, encoding="utf-8").read() if os.path.exists(js_path) else ""
+    if old != out:
+        open(js_path, "w", encoding="utf-8").write(out)
+    print("syn-data.js:", round(len(blob) / 1e6, 2), "MB ·",
           len(payload["mv"]), "فيلم ·", len(payload["an"]), "أنمي")
 
 

@@ -873,8 +873,13 @@ def fetch_anime_catalog() -> int:
 
 
 def sync_inline_data() -> int:
-    """v19: يزامن نسخ البيانات المدمجة داخل index.html مع data/*.json (تعمل من content:// وfile://)."""
-    html = INDEX.read_text(encoding="utf-8")
+    """v30: يزامن كتالوجات data/*.json إلى ملفات data/*.js التي تحمّلها الصفحة.
+
+    كانت النسخ تُدمج داخل index.html فتضيف ~4.5MB قبل السكربت الرئيسي وتؤخر
+    الانترو والمنصة. الآن كل كتالوج ملف مستقل يُحمَّل بالتوازي، ويُقرأ في الواجهة
+    من window.__INF_D (عبر blockData) أو data/*.json كاحتياط. لا تُعاد الدمج
+    داخل index.html أبدًا.
+    """
     total = 0
     for tag, name in (("mvTop30Data", "movies-top30.json"),
                       ("anTop30Data", "anime-top30.json"),
@@ -884,15 +889,20 @@ def sync_inline_data() -> int:
         if not path.exists():
             continue
         payload = path.read_text(encoding="utf-8").strip()
-        if "</script" in payload.lower():
+        if not payload:
             continue
-        pattern = r'(<script type="application/json" id="' + tag + r'">).*?(</script>)'
-        new_html, n = re.subn(pattern, lambda m: m.group(1) + payload + m.group(2), html, count=1, flags=re.S)
-        if n:
-            html = new_html
+        try:
+            json.loads(payload)           # لا نكتب ملفًا لا يُقرأ
+        except Exception:
+            continue
+        payload = payload.replace("\u2028", "\\u2028").replace("\u2029", "\\u2029")
+        out = ("/* %s — نسخة قابلة للتحميل منفصلة عن index.html (يولّدها scripts/update_news.py) */\n"
+               "window.__INF_D=window.__INF_D||{};window.__INF_D[%s]=%s;\n"
+               % (name, json.dumps(tag), payload))
+        js = ROOT / "data" / (name[:-5] + ".js")
+        if not js.exists() or js.read_text(encoding="utf-8") != out:
+            js.write_text(out, encoding="utf-8")
             total += 1
-    if total:
-        INDEX.write_text(html, encoding="utf-8")
     return total
 
 
