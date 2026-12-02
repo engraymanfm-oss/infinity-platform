@@ -37,5 +37,6 @@ jobs:
             echo "لا تغييرات — لا كوميت"
           else
             git commit -m "news: تحديث تلقائي للأخبار [skip ci]"
-            git push
+            git pull --rebase -q origin main || true
+            git push || (sleep 15 && git pull --rebase -q origin main && git push)
           fi
