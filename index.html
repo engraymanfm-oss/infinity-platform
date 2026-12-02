@@ -5015,7 +5015,7 @@ async function viewAnime(sec, force){
       + ANIME_GENRES.map((g,i)=>'<button data-g="' + i + '" class="' + (i===0?'on':'') + '">' + escHtml(g[0]) + '</button>').join('')
       + '</div></div>'
     + '<div id="alist"><div class="panel">يجهز…</div></div>'
-    + '<div class="panel"><small>أفضل 100 لكل نوع بترتيب التقييم من AniList GraphQL، ومع كل عمل غلافه وعدد حلقاته ورابط صفحته · نسخة محفوظة تُستخدم تلقائيًا إن تعذّر الاتصال · كل الأنواع دون تصنيفات البالغين.</small></div>';
+    + '<div class="panel"><small>أفضل 100 لكل نوع بترتيب التقييم من AniList GraphQL، ومع كل عمل غلافه وعدد حلقاته ورابط صفحته · نسخة محفوظة تُستخدم تلقائيًا إن تعذّر الاتصال · كل الأنواع بدون استثناء، بما فيها تصنيفات البالغين (إيتشي · هنتاي · +18).</small></div>';
 
   const show = async i => {
     try{ await anShow(i); }
@@ -9784,8 +9784,15 @@ const AN_META={"1":["Sunrise","عمل أصلي","فضاء، جريمة",478948,3
     return String(s == null ? '' : s).replace(/\\/g, '\\\\').replace(/\r?\n/g, '\\n').replace(/,/g, '\\,').replace(/;/g, '\\;');
   }
   function fold(line){
-    var out = '', s = String(line);
-    while(s.length > 73){ out += s.slice(0, 73) + '\r\n '; s = s.slice(73); }
+    var s = String(line), out = '', enc = null;
+    try{ if(typeof TextEncoder !== 'undefined') enc = new TextEncoder(); }catch(e){}
+    function bytes(str){ try{ return enc ? enc.encode(str).length : str.length; }catch(e2){ return str.length; } }
+    while(bytes(s) > 73){
+      var i = 1;
+      while(i < s.length && bytes(s.slice(0, i + 1)) <= 73) i++;
+      out += s.slice(0, i) + '\r\n ';
+      s = s.slice(i);
+    }
     return out + s;
   }
   function icsBuild(ev){
@@ -9811,7 +9818,7 @@ const AN_META={"1":["Sunrise","عمل أصلي","فضاء، جريمة",478948,3
       var url = URL.createObjectURL(blob);
       var a = D.createElement('a');
       a.href = url;
-      a.download = String(name || 'infinity').replace(/[\\/:*?"<>|]/g, '-').replace(/\s+/g, '-').slice(0, 72) + '.ics';
+      a.download = String(name || 'infinity').replace(/[\\/:*?"<>|]/g, '-').replace(/\s+/g, '-').replace(/-{2,}/g, '-').replace(/^-+|-+$/g, '').slice(0, 72) + '.ics';
       D.body.appendChild(a);
       a.click();
       setTimeout(function(){ try{ URL.revokeObjectURL(url); }catch(e){} if(a.parentNode) a.parentNode.removeChild(a); }, 1800);
