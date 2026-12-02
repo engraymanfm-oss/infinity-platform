@@ -207,6 +207,18 @@ def _parse_middle(mid):
     return rest, "", tm
 
 
+def _riyadh_time(tm: str) -> str:
+    """يلا كورة يعرض التوقيت بتوقيت مصر (UTC+2 شتاءً)؛ الرياض UTC+3.
+
+    تحقّق 2026-12-02: كل مباريات اليوم متطابقة مع ESPN بفارق 60 دقيقة بالضبط.
+    """
+    m = re.match(r"^(\d{1,2}):(\d{2})$", (tm or "").strip())
+    if not m:
+        return tm
+    h = (int(m.group(1)) + 1) % 24
+    return "%02d:%s" % (h, m.group(2))
+
+
 def build_yalla() -> dict:
     try:
         md = fetch("https://r.jina.ai/" + YALLA_SRC, timeout=70).decode("utf-8", "replace")
@@ -245,7 +257,7 @@ def build_yalla() -> dict:
                   "live" if ("مباشر" in pre_txt or "الشوط" in pre_txt or "دقيقة" in pre_txt) else
                   "soon")
         cur["matches"].append({
-            "h": home, "a": away, "hi": url1, "ai": url2, "t": tm,
+            "h": home, "a": away, "hi": url1, "ai": url2, "t": _riyadh_time(tm),
             "s": "" if score in ("", "---") else score,
             "st": status, "ch": pre_txt[:60], "u": match_url,
         })
