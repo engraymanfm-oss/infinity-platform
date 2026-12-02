@@ -34,25 +34,25 @@ jobs:
         with:
           python-version: '3.11'
       - run: pip install -r scripts/requirements.txt 2>/dev/null || true
-      - name: برشلونة حية (كل دقيقة)
-        if: github.event.schedule == '* * * * *'
+      - name: برشلونة حية (كل دقيقتين)
+        if: github.event.schedule == '*/2 * * * *'
         run: |
           python3 scripts/barca_fixtures.py
           python3 scripts/refresh_barca_inline.py || true
       - name: الدورة الكاملة (كل 4 ساعات)
-        if: github.event.schedule != '* * * * *'
+        if: github.event.schedule != '*/2 * * * *'
         run: python3 scripts/update_news.py
-      - if: github.event.schedule != '* * * * *'
+      - if: github.event.schedule != '*/2 * * * *'
         run: python3 scripts/auto_grow.py
-      - if: github.event.schedule != '* * * * *'
+      - if: github.event.schedule != '*/2 * * * *'
         run: python3 scripts/tmdb_cinema.py
         env:
           TMDB_API_KEY: ${{ secrets.TMDB_API_KEY }}
       - name: درجات الذكاء والأجهزة الحية (بند 5)
-        if: github.event.schedule != '* * * * *'
+        if: github.event.schedule != '*/2 * * * *'
         run: python3 scripts/ai_scores_live.py
       - name: مراقب تغيّر الدرجات (مقارنة قديم/جديد + تعليم)
-        if: github.event.schedule != '* * * * *'
+        if: github.event.schedule != '*/2 * * * *'
         run: python3 scripts/ai_scores_diff.py
       - name: Commit and push if changed
         run: |
@@ -67,12 +67,12 @@ jobs:
             git push || (sleep 20 && git pull --rebase --autostash -q origin main && git push) || (sleep 45 && git pull --rebase --autostash -q origin main && git push)
           fi
       - name: مؤشر النجاح
-        if: success()
+        if: success() && github.event.schedule != '*/2 * * * *'
         run: |
           python3 scripts/cycle_status.py ok "اكتملت بنجاح"
           git add -A && (git commit -m "status: نجحت الدورة [skip ci]" || true) && git pull --rebase --autostash -q origin main && git push
       - name: مؤشر الفشل
-        if: failure()
+        if: failure() && github.event.schedule != '*/2 * * * *'
         run: |
           python3 scripts/cycle_status.py failed "فشلت إحدى خطوات الدورة — راجع السجل"
           git add -A && (git commit -m "status: فشلت الدورة [skip ci]" || true) && (git pull --rebase --autostash -q origin main && git push || true)
