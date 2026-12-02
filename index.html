@@ -7674,10 +7674,10 @@ document.addEventListener('error', e => { const im = e.target; if(im && im.tagNa
 document.addEventListener('load', e => {
   const im = e.target;
   if(!im || im.tagName !== 'IMG') return;
-  if(im.classList.contains('appIc') || im.classList.contains('aiLogo') || im.classList.contains('crest') ||
-     im.classList.contains('devPhotoMini') || im.classList.contains('brBrand')) return;
+  /* نراقب صور البطاقات فقط: أيقونة جوجل العامة تُكتشف من صغرها (صور الأجهزة/الشعارات صغيرة طبيعيًا) */
+  if(!(im.classList.contains('thumb') || im.classList.contains('h4img') || im.classList.contains('catImg') || im.classList.contains('poster'))) return;
   const w = im.naturalWidth || 0;
-  if(w && w < 170) infImgFail(im);
+  if(w && w < 140) infImgFail(im);
 }, true);
 let __v8wired = false;
 function wireCards(){
