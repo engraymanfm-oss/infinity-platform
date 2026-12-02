@@ -9230,9 +9230,10 @@ addEventListener('load',()=>{ try{ favSweep(); favBoard(); }catch(e){} });
     var bar = document.createElement('div');
     bar.style.cssText = 'position:fixed;bottom:0;left:0;right:0;z-index:9999;padding:6px 14px;font-size:12px;text-align:center;'
       + (ok ? 'background:#0a3d2a;color:#a8e6c8' : 'background:#4a0d0d;color:#ffb3b3');
-    bar.textContent = (ok ? '● الدورة الأخيرة: اكتملت بنجاح — ' : '● الدورة الأخيرة: فشلت — ')
-      + CYCLE_STATUS.reason + ' · ' + CYCLE_STATUS.at + ' (بالرياض)';
+    bar.textContent = '● الدورة الأخيرة: ' + (ok ? (CYCLE_STATUS.reason || 'اكتملت بنجاح') : ('فشلت — ' + (CYCLE_STATUS.reason || '')))
+      + ' · ' + CYCLE_STATUS.at + ' (بالرياض)';
     document.body.appendChild(bar);
+    document.body.style.paddingBottom = '30px';
   });
 })();
 </script>
