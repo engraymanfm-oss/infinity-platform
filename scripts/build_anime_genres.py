@@ -190,7 +190,7 @@ def jikan_top(mal_id, key):
 def build_one(g):
     ar, kind, value, mal_id = g
     key = ar
-    medias = anilist_top(kind, value, 160)
+    medias = anilist_top(kind, value, 100)
     items = []
     for m in medias:
         if m.get("isAdult"):
@@ -227,6 +227,20 @@ def main():
     data["updated"] = time.strftime("%Y-%m-%d")
     for g in GENRES[start:end]:
         key, rec = build_one(g)
+        # تراكمي بلا حذف: الجديد أولًا ثم ما كان محفوظًا من الدورات السابقة
+        prev = ((data["genres"].get(key) or {}).get("items")) or []
+        if prev and rec.get("items") is not None:
+            seen = {it.get("u") or it.get("t") for it in rec["items"]}
+            merged = list(rec["items"])
+            for it in prev:
+                k = it.get("u") or it.get("t")
+                if not k or k in seen:
+                    continue
+                merged.append(it); seen.add(k)
+            rec["items"] = merged
+        if not rec.get("items") and prev:
+            rec["items"] = prev
+            rec["ok"] = True
         data["genres"][key] = rec
         print(key, len(rec["items"]), "مال:", len(rec.get("mal") or []), flush=True)
         os.makedirs(os.path.dirname(OUT), exist_ok=True)
