@@ -9563,9 +9563,7 @@ const AN_META={"1":["Sunrise","عمل أصلي","فضاء، جريمة",478948,3
     var b = D.getElementById('tbCmpt');
     if(b){
       b.setAttribute('aria-pressed', on ? 'true' : 'false');
-      b.setAttribute('title', on ? 'رجوع للعرض الكامل (صور وملخصات)' : 'وضع العرض السريع — عناوين فقط بلا صور وملخصات');
-      var tx = b.querySelector('.tx');
-      if(tx) tx.textContent = on ? 'عرض كامل' : 'عرض سريع';
+      b.setAttribute('title', on ? 'وضع العرض السريع مفعّل — اضغط للرجوع للعرض الكامل' : 'وضع العرض السريع — عناوين فقط بلا صور وملخصات');
     }
   }
   function cmpBoot(){
