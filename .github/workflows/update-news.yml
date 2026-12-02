@@ -48,6 +48,9 @@ jobs:
         run: python3 scripts/tmdb_cinema.py
         env:
           TMDB_API_KEY: ${{ secrets.TMDB_API_KEY }}
+      - name: درجات الذكاء والأجهزة الحية (بند 5)
+        if: github.event.schedule != '* * * * *'
+        run: python3 scripts/ai_scores_live.py
       - name: Commit and push if changed
         run: |
           git config user.name "infinity-bot"
