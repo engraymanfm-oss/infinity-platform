@@ -130,7 +130,7 @@ public class MainActivity extends Activity {
         s.setMediaPlaybackRequiresUserGesture(false);
         s.setMixedContentMode(WebSettings.MIXED_CONTENT_NEVER_ALLOW);
         s.setCacheMode(WebSettings.LOAD_DEFAULT);
-        s.setUserAgentString(s.getUserAgentString() + " InfinityApp/2.4");
+        s.setUserAgentString(s.getUserAgentString() + " InfinityApp/2.7");
 
         CookieManager.getInstance().setAcceptCookie(true);
         web.addJavascriptInterface(new AndroidTTSBridge(null), "AndroidTTS");
