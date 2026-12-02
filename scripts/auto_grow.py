@@ -63,12 +63,14 @@ def grow_movies():
     return out[:N]
 
 def grow_anime():
-    q = json.dumps({'query': 'query{Page(perPage:%d){media(sort:POPULARITY_DESC,type:ANIME){id title{romaji english} averageScore episodes seasonYear format coverImage{large} siteUrl}}}' % (N * 2)}).encode()
+    q = json.dumps({'query': 'query{Page(perPage:%d){media(sort:POPULARITY_DESC,type:ANIME,isAdult:false){id title{romaji english} genres isAdult averageScore episodes seasonYear format coverImage{large} siteUrl}}}' % (N * 3)}).encode()
     try:
         d = json.loads(fetch('https://graphql.anilist.co', data=q, hdrs={'Content-Type': 'application/json'}))
         media = d['data']['Page']['media']
     except Exception as e:
         print(f"   !! anilist: {e}", file=sys.stderr); return []
+    # لا عمل للبالغين ولا هنتاي — الأعمال الجادة (R 17+/R+) تمر عادي
+    media = [m for m in media if not m.get('isAdult') and 'Hentai' not in (m.get('genres') or [])]
     return [{'t': m['title'].get('romaji',''), 'e': m['title'].get('english') or m['title'].get('romaji',''),
              'sc': m.get('averageScore'), 'ep': m.get('episodes'), 'y': m.get('seasonYear'),
              'f': m.get('format',''), 'u': m.get('siteUrl') or f"https://anilist.co/anime/{m['id']}",
@@ -76,10 +78,14 @@ def grow_anime():
 
 def grow_anime_mal():
     try:
-        d = json.loads(fetch('https://api.jikan.moe/v4/seasons/upcoming?limit=25'))
+        d = json.loads(fetch('https://api.jikan.moe/v4/seasons/upcoming?limit=25&sfw'))
         media = d.get('data') or []
     except Exception as e:
         print(f"   !! jikan: {e}", file=sys.stderr); return []
+    # sfw + استبعاد تصنيف Rx/Hentai صراحةً
+    media = [m for m in media if m.get('rating') != 'Rx - Hentai'
+             and not any((g.get('name') == 'Hentai') for g in (m.get('genres') or []))
+             and not any((t.get('name') == 'Hentai') for t in (m.get('themes') or []))]
     return [{'t': m.get('title',''), 'e': m.get('title_english') or m.get('title',''),
              'sc': m.get('score'), 'ep': m.get('episodes'), 'y': (m.get('year') or ''),
              'f': (m.get('type') or ''), 'u': m.get('url') or '',
