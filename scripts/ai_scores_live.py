@@ -50,8 +50,8 @@ def main():
     if data:
         data['devices'] = phones_snapshot(html)
         payload = 'const AI_SCORES_LIVE=' + json.dumps({'arena': data, 'at': stamp}, ensure_ascii=False, separators=(',', ':')) + ';'
-        if re.search(r'^const AI_SCORES_LIVE=.*?;\s*$', html, re.M):
-            html = re.sub(r'^const AI_SCORES_LIVE=.*?;\s*$', payload, html, count=1, flags=re.M)
+        if re.search(r'const AI_SCORES_LIVE=.*?;', html):
+            html = re.sub(r'const AI_SCORES_LIVE=.*?;', payload, html, count=1)
         else:
             html = html.replace('</head>', '<script>' + payload + '</script></head>', 1)
         updated = True

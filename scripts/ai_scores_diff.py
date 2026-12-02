@@ -19,13 +19,13 @@ RIYADH = timezone(timedelta(hours=3))
 def main():
     idx = ROOT / 'index.html'
     html = idx.read_text(encoding='utf-8')
-    m = re.search(r'^const AI_SCORES_LIVE=(\{.*\});\s*$', html, re.M)
+    m = re.search(r'const AI_SCORES_LIVE=(\{.*?\});', html)
     if not m:
         print('· diff: لا بلوك AI_SCORES_LIVE — تخطي'); return
     current = json.loads(m.group(1))
     stamp = datetime.now(RIYADH).strftime('%Y-%m-%d %H:%M')
 
-    cm = re.search(r'^const AI_SCORES_CHANGE_LOG=(\[.*?\]);\s*$', html, re.M)
+    cm = re.search(r'const AI_SCORES_CHANGE_LOG=(\[.*?\]);', html)
     log = json.loads(cm.group(1)) if cm else []
 
     snapshot = current.get('devices') or {}
@@ -47,7 +47,7 @@ def main():
                 ch['applied'] = True
         payload = 'const AI_SCORES_CHANGE_LOG=' + json.dumps(log, ensure_ascii=False, separators=(',', ':')) + ';'
         if cm:
-            html = re.sub(r'^const AI_SCORES_CHANGE_LOG=.*?;\s*$', payload, html, count=1, flags=re.M)
+            html = re.sub(r'const AI_SCORES_CHANGE_LOG=.*?;', payload, html, count=1)
         else:
             html = html.replace('</head>', '<script>' + payload + '</script></head>', 1)
         # شارة «حدثت الدرجة» على البطاقات المحدثة
