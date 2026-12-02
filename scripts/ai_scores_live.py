@@ -31,6 +31,16 @@ def arena_top():
         print(f'!! gsmarena: {e}', file=sys.stderr)
         return None
 
+def phones_snapshot(html):
+    """يستخرج {اسم الجهاز: درجة GSMArena المعروضة} من بلوك PHONES المدمج."""
+    m = re.search(r'const PHONES\s*=\s*(\[|\{)', html)
+    if not m: return {}
+    out = {}
+    # every entry with a gsmarena score field: g: number
+    for dev, score in re.findall(r'"(?:n|t|name)"\s*:\s*"([^"]{2,60})"[^}]*?"g"\s*:\s*([0-9.]+)', html[:7000000]):
+        out[dev] = score
+    return out
+
 def main():
     idx = ROOT / 'index.html'
     html = idx.read_text(encoding='utf-8')
@@ -38,6 +48,7 @@ def main():
     updated = False
     data = arena_top()
     if data:
+        data['devices'] = phones_snapshot(html)
         payload = 'const AI_SCORES_LIVE=' + json.dumps({'arena': data, 'at': stamp}, ensure_ascii=False, separators=(',', ':')) + ';'
         if re.search(r'^const AI_SCORES_LIVE=.*?;\s*$', html, re.M):
             html = re.sub(r'^const AI_SCORES_LIVE=.*?;\s*$', payload, html, count=1, flags=re.M)
