@@ -126,7 +126,7 @@ def anilist(query, tries=4):
 
 
 def anilist_top(kind, value, want=None):
-    """أفضل `want` عملًا (سقف AniList 50 لكل صفحة، فنجمع صفحتين)."""
+    """أفضل `want` عملًا (سقف AniList 50 لكل صفحة، فنجمع الصفحات المطلوبة)."""
     if kind == "s":  # حائز على جائزة: الأعلى تقييمًا (85+)
         f = "averageScore_greater:84"
     elif kind == "g":
@@ -134,7 +134,8 @@ def anilist_top(kind, value, want=None):
     else:
         f = 'tag:"%s"' % value
     out, seen = [], set()
-    for page in (1, 2):
+    pages = max(1, (want + 49) // 50) if want else 2
+    for page in range(1, pages + 1):
         q = ("{Page(page:%d,perPage:50){media(type:ANIME,isAdult:false,sort:SCORE_DESC,%s){%s}}}"
              % (page, f, FIELDS))
         d = anilist(q)
@@ -189,7 +190,7 @@ def jikan_top(mal_id, key):
 def build_one(g):
     ar, kind, value, mal_id = g
     key = ar
-    medias = anilist_top(kind, value, 100)
+    medias = anilist_top(kind, value, 160)
     items = []
     for m in medias:
         if m.get("isAdult"):
