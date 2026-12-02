@@ -42,7 +42,7 @@ function anItemFromAniList(m, ix){
   };
 }
 async function anFetchTop(g){
-  const Q = '{Page(page:1,perPage:30){media(type:ANIME,isAdult:false,sort:SCORE_DESC,'
+  const Q = '{Page(page:1,perPage:30){media(type:ANIME,sort:SCORE_DESC,'
     + anFilter(g) + '){title{romaji english} averageScore episodes siteUrl coverImage{large} startDate{year}}}}';
   const r = await fetch('https://graphql.anilist.co', {
     method:'POST', headers:{'Content-Type':'application/json'}, body: JSON.stringify({query:Q})
@@ -133,13 +133,13 @@ s = s[:start] + block + s[end:]
 
 # كتالوج الأنمي: بلا قسم +18
 old_cat = """  const Q='{'
-    + 'recent: Page(perPage:24){media(type:ANIME,startDate_greater:20260825,startDate_lesser:20261128,sort:POPULARITY_DESC,isAdult:false){'+F+'}}'
-    + 'upcoming: Page(perPage:24){media(type:ANIME,startDate_greater:20261127,sort:POPULARITY_DESC,isAdult:false){'+F+'}}'
+    + 'recent: Page(perPage:24){media(type:ANIME,startDate_greater:20260825,startDate_lesser:20261128,sort:POPULARITY_DESC){'+F+'}}'
+    + 'upcoming: Page(perPage:24){media(type:ANIME,startDate_greater:20261127,sort:POPULARITY_DESC){'+F+'}}'
     + 'adult: Page(perPage:12){media(type:ANIME,startDate_greater:20260825,sort:POPULARITY_DESC,isAdult:true){'+F+'}}'
     + '}';"""
 new_cat = """  const Q='{'
-    + 'recent: Page(perPage:24){media(type:ANIME,startDate_greater:20260825,startDate_lesser:20261128,sort:POPULARITY_DESC,isAdult:false){'+F+'}}'
-    + 'upcoming: Page(perPage:24){media(type:ANIME,startDate_greater:20261127,sort:POPULARITY_DESC,isAdult:false){'+F+'}}'
+    + 'recent: Page(perPage:24){media(type:ANIME,startDate_greater:20260825,startDate_lesser:20261128,sort:POPULARITY_DESC){'+F+'}}'
+    + 'upcoming: Page(perPage:24){media(type:ANIME,startDate_greater:20261127,sort:POPULARITY_DESC){'+F+'}}'
     + '}';"""
 assert old_cat in s, "catalog query not found"
 s = s.replace(old_cat, new_cat, 1)

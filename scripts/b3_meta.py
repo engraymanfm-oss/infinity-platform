@@ -171,8 +171,6 @@ def anilist(ids: list[int]) -> dict:
             continue
         time.sleep(0.75)
         for m in ((d.get("data") or {}).get("Page") or {}).get("media") or []:
-            if m.get("isAdult"):
-                continue
             st = [n["name"] for n in ((m.get("studios") or {}).get("nodes") or []) if n.get("name")]
             tags = sorted([t for t in (m.get("tags") or []) if t.get("name")],
                           key=lambda t: -(t.get("rank") or 0))

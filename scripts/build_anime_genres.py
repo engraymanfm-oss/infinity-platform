@@ -100,6 +100,8 @@ GENRES = [
     ("حب الفتيات", "t", "Yuri", 34),
     ("فانتازيا حضرية", "t", "Urban Fantasy", 0),
     ("الحب الراهن", "t", "Marriage", 0),
+    ("هنتاي", "g", "Hentai", 12),
+    ("+18 للبالغين", "a", "adult", 0),
 ]
 
 FIELDS = ("id title{romaji english native} averageScore meanScore popularity episodes "
@@ -126,9 +128,14 @@ def anilist(query, tries=4):
 
 
 def anilist_top(kind, value, want=None):
-    """أفضل `want` عملًا (سقف AniList 50 لكل صفحة، فنجمع الصفحات المطلوبة)."""
+    """أفضل `want` عملًا (سقف AniList 50 لكل صفحة، فنجمع الصفحات المطلوبة).
+
+    لا يوجد أي استثناء للبالغين: نوع Hentai ووسم +18 يُجلبان مثل بقية الأنواع.
+    """
     if kind == "s":  # حائز على جائزة: الأعلى تقييمًا (85+)
         f = "averageScore_greater:84"
+    elif kind == "a":  # +18 للبالغين: كل الأعمال المصنفة للبالغين
+        f = "isAdult:true"
     elif kind == "g":
         f = 'genre:"%s"' % value
     else:
@@ -136,7 +143,7 @@ def anilist_top(kind, value, want=None):
     out, seen = [], set()
     pages = max(1, (want + 49) // 50) if want else 2
     for page in range(1, pages + 1):
-        q = ("{Page(page:%d,perPage:50){media(type:ANIME,isAdult:false,sort:SCORE_DESC,%s){%s}}}"
+        q = ("{Page(page:%d,perPage:50){media(type:ANIME,sort:SCORE_DESC,%s){%s}}}"
              % (page, f, FIELDS))
         d = anilist(q)
         if not d:
@@ -172,7 +179,7 @@ def jikan_top(mal_id, key):
     """MyAnimeList عبر Jikan — يُستخدم إن كان متاحًا وقت التحديث."""
     if not mal_id or not jikan_alive():
         return []
-    url = ("https://api.jikan.moe/v4/anime?genres=%d&order_by=score&sort=desc&limit=25&sfw"
+    url = ("https://api.jikan.moe/v4/anime?genres=%d&order_by=score&sort=desc&limit=25"
            % mal_id)
     p = subprocess.run(["curl", "-s", "--max-time", "25", url], capture_output=True, text=True)
     try:
@@ -193,8 +200,6 @@ def build_one(g):
     medias = anilist_top(kind, value, 100)
     items = []
     for m in medias:
-        if m.get("isAdult"):
-            continue
         t = m.get("title") or {}
         items.append({
             "t": t.get("romaji") or t.get("english") or "",

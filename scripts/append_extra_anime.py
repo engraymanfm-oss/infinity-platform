@@ -1,8 +1,9 @@
 # -*- coding: utf-8 -*-
 """إضافة 10 أنميات جديدة لكل تصنيف في كل تحديث (سياسة المستخدم #5562).
 
-لكل نوع: تُطلب صفحات AniList التالية بعد أفضل 100 الموجودة، وتُصفّى أعمال
-`isAdult` نهائيًا (لا +18 ولا هنتاي)، ويُضاف أول 10 أعمال ليست في القائمة.
+لكل نوع: تُطلب صفحات AniList التالية بعد أفضل 100 الموجودة، ويُضاف أول 10 أعمال
+ليست في القائمة. لا استثناء للبالغين: أعمال +18 وهنتاي تدخل مثل غيرها
+(سياسة المستخدم: تصنيفات البالغين كلها بدون استثناء).
 
 التشغيل:
     python3 scripts/append_extra_anime.py             # كل الأنواع
@@ -23,6 +24,8 @@ ADD = 10
 def filter_str(kind, value):
     if kind == "s":
         return "averageScore_greater:60"
+    if kind == "a":
+        return "isAdult:true"
     if kind == "g":
         return 'genre:"%s"' % value
     return 'tag:"%s"' % value
@@ -33,15 +36,13 @@ def extra_for(g, have_titles, have_ids, pages=(3, 4)):
     f = filter_str(kind, value)
     out = []
     for page in pages:
-        q = ("{Page(page:%d,perPage:50){media(type:ANIME,isAdult:false,sort:SCORE_DESC,%s){%s}}}"
+        q = ("{Page(page:%d,perPage:50){media(type:ANIME,sort:SCORE_DESC,%s){%s}}}"
              % (page, f, A.FIELDS))
         d = A.anilist(q)
         if not d:
             break
         media = (d.get("Page") or {}).get("media") or []
         for m in media:
-            if m.get("isAdult"):
-                continue
             t = m.get("title") or {}
             romaji = t.get("romaji") or t.get("english") or ""
             if not romaji:

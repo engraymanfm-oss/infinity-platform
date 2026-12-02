@@ -846,8 +846,8 @@ def fetch_anime_catalog() -> int:
     start = (now - timedelta(days=60)).strftime("%Y%m%d")
     end = now.strftime("%Y%m%d")
     q = ("{recent: Page(perPage:30){media(type:ANIME,startDate_greater:" + start + ",startDate_lesser:" + end +
-         ",sort:POPULARITY_DESC,isAdult:false){" + F + "}}"
-         "upcoming: Page(perPage:30){media(type:ANIME,startDate_greater:" + end + ",sort:POPULARITY_DESC,isAdult:false){" + F + "}}}")
+         ",sort:POPULARITY_DESC){" + F + "}}"
+         "upcoming: Page(perPage:30){media(type:ANIME,startDate_greater:" + end + ",sort:POPULARITY_DESC){" + F + "}}}")
     req = _rq.Request("https://graphql.anilist.co", data=_json.dumps({"query": q}).encode(),
                       headers={"Content-Type": "application/json", "Accept": "application/json", "User-Agent": UA})
     with _rq.urlopen(req, timeout=40) as r:
@@ -856,8 +856,6 @@ def fetch_anime_catalog() -> int:
     def clean(ms):
         out = []
         for m in ms or []:
-            if m.get("isAdult"):
-                continue
             out.append({"t": m.get("title") or {}, "c": ((m.get("coverImage") or {}).get("large") or ""),
                         "g": m.get("genres") or [], "d": m.get("startDate") or {}, "u": m.get("siteUrl") or "",
                         "s": m.get("averageScore"), "e": m.get("episodes")})
