@@ -9655,9 +9655,12 @@ const AN_META={"1":["Sunrise","عمل أصلي","فضاء، جريمة",478948,3
     var out = [], fam = {};
     for(var i = 0; i < sorted.length && out.length < 3; i++){
       var x = sorted[i];
-      var root = N(x.e || x.t).split(/[:(]/)[0].split(' ').slice(0, 3).join(' ');
-      if(fam[root]) continue;
-      fam[root] = 1; out.push(x);
+      var words = N(x.e || x.t).replace(/[^a-z0-9\u0621-\u064A ]/g, ' ').trim().split(/\s+/).filter(Boolean);
+      while(words.length > 1 && ['the','a','an','of','la','le'].indexOf(words[0]) >= 0) words.shift();
+      var root = words[0] || '';
+      if(root && fam[root]) continue;
+      if(root) fam[root] = 1;
+      out.push(x);
     }
     return out;
   }
