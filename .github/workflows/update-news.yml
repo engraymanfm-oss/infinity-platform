@@ -63,6 +63,6 @@ jobs:
             echo "لا تغييرات — لا كوميت"
           else
             git commit -m "news: تحديث تلقائي للأخبار [skip ci]"
-            git pull --rebase -q origin main || true
-            git push || (sleep 15 && git pull --rebase -q origin main && git push)
+            git pull --rebase --autostash -q origin main
+            git push || (sleep 20 && git pull --rebase --autostash -q origin main && git push) || (sleep 45 && git pull --rebase --autostash -q origin main && git push)
           fi
