@@ -3702,13 +3702,13 @@ function viewMoviesAnime(){
    الرئيسية تعرض القادمة والمباشرة، وقسم الكورة يزيد عليها النتائج السابقة
    ومركز مباريات يلا كورة بالعربي من نفس بيانات التحديث. */
 function fxDayLabel(iso){
-  const a=new Date(iso); if(isNaN(a)) return '';
+  const a=(typeof fxTs==='function')?fxTs(iso):new Date(iso); if(isNaN(a)) return '';
   const b=new Date(); b.setHours(0,0,0,0); a.setHours(0,0,0,0);
   const n=Math.round((a-b)/864e5);
   return n===0?'اليوم':(n===1?'غدًا':(n===2?'بعد غد':(n===-1?'أمس':'')));
 }
 function fxRowV27(f, mode){
-  const ts=new Date(f[0]);
+  const ts=(typeof fxTs==='function')?fxTs(f[0]):new Date(f[0]);
   const dd=new Intl.DateTimeFormat('ar-u-nu-latn',{day:'numeric',month:'short',timeZone:'Asia/Riyadh'}).format(ts);
   const hh=new Intl.DateTimeFormat('ar-u-nu-latn',{hour:'2-digit',minute:'2-digit',hour12:false,timeZone:'Asia/Riyadh'}).format(ts);
   const rel=fxDayLabel(f[0]);
