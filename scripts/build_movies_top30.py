@@ -78,7 +78,7 @@ SHORTS = {}
 
 HERO_QID = "Q1535153"      # superhero film
 BAYES_C = 6.9              # متوسط تقييم IMDb التقريبي لكل الأفلام
-TOP_N = 160   # مستوى التعبئة الأصلي — رجّعنا للخلف بعد تراجع العد
+TOP_N = None   # بلا سقف — كل ما يجده المصدر يُحفظ (طلب المستخدم)   # مستوى التعبئة الأصلي — رجّعنا للخلف بعد تراجع العد
 CANDIDATES = 150           # نأخذ أكثر من 100 مرشحًا لتعويض من لا بوستر له
 IMDB_CACHE_HOURS = 20
 RT_CACHE_DAYS = 7
@@ -533,8 +533,12 @@ def main():
         # البطاقات ذات البوستر الحقيقي أولًا، ثم الأفضل ترتيبًا
         withp = [x for x in items if x["i"]]
         nop = [x for x in items if not x["i"]]
-        ordered = withp[:TOP_N] + nop[:max(0, TOP_N - len(withp))]
-        ordered = ordered[:TOP_N]
+        if TOP_N is None:
+            ordered = withp + nop
+        else:
+            ordered = withp[:TOP_N] + nop[:max(0, TOP_N - len(withp))]
+        if TOP_N is not None:
+            ordered = ordered[:TOP_N]
         if not ordered:
             log("  !!", ar, "بلا نتائج — تبقى النسخة السابقة")
             continue

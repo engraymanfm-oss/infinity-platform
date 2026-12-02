@@ -1,6 +1,15 @@
 name: Update News
 
 on:
+  push:
+    branches: [ main ]
+    paths:
+      - 'data/movies-top30.json'
+      - 'data/anime-top30.json'
+      - 'data/apps-platforms.json'
+      - 'data/android-games.json'
+      - 'data/switch2-full.json'
+      - 'data/ps5-games.json'
   schedule:
     - cron: '0 0,4,8,12,16,20 * * *'
     - cron: '*/2 * * * *'   # برشلونة حية — كل دقيقتين (سقف مجاني معقول لـ GitHub Actions)   # كل 4 ساعات بالضبط — 03:07/07:07 غير، بالرياض: 03 · 07 · 11 · 15 · 19 · 23
