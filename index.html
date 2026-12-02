@@ -3218,10 +3218,11 @@ async function loadFeed(key, force){
 }
 /* v33 · قاعدة المستخدم: لا محتوى بلا صورة أو بوستر حقيقية.
    نرفض: الصور المولّدة (data:)، أيقونة جوجل العامة (G)، أيقونات المواقع الصغيرة، والصور الناقصة. */
-const INF_BAD_IMG=/(^data:)|(news\.google\.com)|(\/\/lh\d\.googleusercontent\.com)|(gstatic\.com)|(google\.[a-z.]{2,}\/favicon)|(google\.com\/s2\/favicons)|(placeholder)|(noimage)|(no-image)|(1x1)/i;
+const INF_BAD_IMG=/(^data:image\/svg)|(news\.google\.com)|(\/\/lh\d\.googleusercontent\.com)|(gstatic\.com)|(google\.[a-z.]{2,}\/favicon)|(google\.com\/s2\/favicons)|(placeholder)|(noimage)|(no-image)|(1x1)/i;
 function infImgOk(u){
   u=String(u==null?'':u).trim();
   if(!u) return false;
+  if(/^data:image\/(jpeg|jpg|png|webp|avif);base64,/i.test(u)) return true;   /* صور مضمّنة حقيقية (الأجهزة) */
   if(INF_BAD_IMG.test(u)) return false;
   if(/^https?:\/\//i.test(u)) return true;
   return /\.(jpe?g|png|webp|avif|gif)(\?|$)/i.test(u);
