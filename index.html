@@ -7975,7 +7975,7 @@ addEventListener('load',()=>{ try{ favSweep(); favBoard(); }catch(e){} });
 })();
 </script>
 
-</body>
+
 <section class="fxBoard fxRes" id="srcsSec"><h3>'+IC.target+'نتائج المباريات السابقة <small>آخر 7 أيام · ESPN</small></h3>'
       + res.map(l=>'<div class="fxLg"><b>'+escHtml(l.n)+'</b><small>'+escHtml(l.round||'')+' · '+l.fx.length+' نتيجة</small></div>'
           + l.fx.slice(0,8).map(f=>fxRowV27(f,true)).join('')).join('') + '</section>';
