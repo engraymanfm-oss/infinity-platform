@@ -17,6 +17,8 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
 RIYADH = timezone(timedelta(hours=3))
+MONTHS_AR = ('يناير', 'فبراير', 'مارس', 'أبريل', 'مايو', 'يونيو',
+             'يوليو', 'أغسطس', 'سبتمبر', 'أكتوبر', 'نوفمبر', 'ديسمبر')
 
 # سطر الحالة داخل التذييل: من <span class="cycleStatus …" id="cycleStatus"> إلى آخر </span></span>
 FOOTER_RE = re.compile(
@@ -35,13 +37,14 @@ def message(status: str, reason: str) -> str:
     return reason if reason.startswith('فشلت') else 'فشلت — ' + reason
 
 
-def footer_line(status: str, reason: str, stamp: str) -> str:
+def footer_line(status: str, reason: str, when: str) -> str:
+    """سطر التذييل كما يراه الزائر؛ when توقيت مقروء بالعربية لا ISO."""
     cls = 'ok' if status == 'ok' else 'failed'
     return (
         f'<span class="cycleStatus {cls}" id="cycleStatus">'
         '<i class="csDot" aria-hidden="true"></i>'
         f'<span class="csTxt">الدورة الأخيرة: <b>{htmllib.escape(message(status, reason), quote=False)}</b>'
-        f' · {stamp} <small>(بالرياض)</small></span></span>'
+        f' · {when} <small>(بالرياض)</small></span></span>'
     )
 
 
@@ -51,7 +54,9 @@ def main():
     if status not in ('ok', 'failed'):
         status = 'failed' if status else 'ok'
     reason = sys.argv[2] if len(sys.argv) > 2 else ''
-    stamp = datetime.now(RIYADH).strftime('%Y-%m-%d %H:%M')
+    now = datetime.now(RIYADH)
+    stamp = now.strftime('%Y-%m-%d %H:%M')                              # للثابت CYCLE_STATUS
+    readable = f'{now.day} {MONTHS_AR[now.month - 1]} {now.year}، {now:%H:%M}'   # لسطر التذييل
 
     idx = ROOT / 'index.html'
     html = idx.read_text(encoding='utf-8')
@@ -66,7 +71,7 @@ def main():
         html = html.replace('</head>', '<script>' + payload + '</script></head>', 1)
 
     # 2) سطر الحالة في آخر التذييل — ما يراه الزائر
-    line = footer_line(status, reason, stamp)
+    line = footer_line(status, reason, readable)
     html, hits = FOOTER_RE.subn(lambda _m: line, html, count=1)
     if hits == 0:
         print('! STATUS_LINE: لم أجد سطر حالة الدورة في التذييل — أضِف <span id="cycleStatus"> إلى index.html')
