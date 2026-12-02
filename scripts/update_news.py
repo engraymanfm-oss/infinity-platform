@@ -815,6 +815,18 @@ def refresh_anime_genres() -> int:
         except Exception:
             continue
         if rec.get("items"):
+            # تراكمي بلا حذف: الجديد أولًا ثم المحفوظ من الدورات السابقة
+            prev = ((data["genres"].get(key) or {}).get("items")) or []
+            if prev:
+                seen = {it.get("u") or it.get("t") for it in rec["items"]}
+                merged = list(rec["items"])
+                for it in prev:
+                    k = it.get("u") or it.get("t")
+                    if not k or k in seen:
+                        continue
+                    merged.append(it)
+                    seen.add(k)
+                rec["items"] = merged
             data["genres"][key] = rec
             done += 1
         time.sleep(2)
