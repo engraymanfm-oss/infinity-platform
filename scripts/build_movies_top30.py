@@ -542,6 +542,14 @@ def main():
         if not ordered:
             log("  !!", ar, "بلا نتائج — تبقى النسخة السابقة")
             continue
+        # تراكمي بلا حذف: عناوين الدورات السابقة تبقى بعد الجديدة (بلا تكرار)
+        prev_items = list((old_genres.get(ar) or {}).get("items") or [])
+        if prev_items:
+            have = {x["t"] for x in ordered}
+            for x in prev_items:
+                if x["t"] not in have:
+                    ordered.append(x)
+                    have.add(x["t"])
         # تراكمي: عدّ كل عنوان ظهر في النوع سابقًا أو الآن
         prev = old_genres.get(ar) or {}
         seen = set(arch.get(ar, [])) | {x["t"] for x in prev.get("items", [])} | {x["t"] for x in ordered}
