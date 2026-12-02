@@ -36,7 +36,8 @@ def slim(m):
 
 def main():
     if not KEY:
-        print('· TMDB: لا مفتاح — تخطي (ضع TMDB_API_KEY في secrets)'); return
+        print('· TMDB: لا مفتاح — الـ Secret TMDB_API_KEY غير موجود أو لم يقرأه الوركفلو'); return
+    print('· TMDB: المفتاح مقروء من Secret — جلب البيانات...')
     out = {'now': [], 'soon': [], 'tv': {}, 'at': datetime.now(RIYADH).strftime('%Y-%m-%d %H:%M')}
     for name, path, params in (('now', '/movie/now_playing', {'region': 'SA'}),
                                ('soon', '/movie/upcoming', {'region': 'SA'})):
