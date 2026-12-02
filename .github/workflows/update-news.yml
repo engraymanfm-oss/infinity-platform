@@ -64,7 +64,7 @@ jobs:
           else
             git commit -m "news: تحديث تلقائي للأخبار [skip ci]"
             git pull --rebase --autostash -q origin main
-            git push || (sleep 20 && git pull --rebase --autostash -q origin main && git push) || (sleep 45 && git pull --rebase --autostash -q origin main && git push)
+            git push || { sleep 20; git rebase --abort 2>/dev/null || true; git pull --rebase --autostash -q origin main && git push; } || { sleep 45; git rebase --abort 2>/dev/null || true; git reset --hard origin/main -q && git push; }
           fi
       - name: مؤشر النجاح
         if: success() && github.event.schedule != '*/2 * * * *'
