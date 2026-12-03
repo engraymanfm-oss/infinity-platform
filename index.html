@@ -11581,6 +11581,8 @@ addEventListener('load',()=>{ try{ favSweep(); favBoard(); }catch(e){} });
     [/^فيلمًا في (\d+) تصنيفًا ·?$/, 'movies in $1 genres ·'],
     [/^عملًا في (\d+) نوعًا\.?$/, 'titles in $1 types.'],
     [/^فيلمًا في (\d+) تصنيفًا$/, 'movies in $1 genres'],
+    [/^([\d,]+) فيلمًا · (\d+) تصنيفًا · IMDb وRotten Tomatoes$/, '$1 movies · $2 genres · IMDb & Rotten Tomatoes'],
+    [/^([\d,]+) عملًا · (\d+) نوعًا · AniList$/, '$1 titles · $2 genres · AniList'],
     [/^عملًا في (\d+) نوعًا$/, 'titles in $1 types'],
     [/^(.+?)\s*\((\d+)\)$/, function (m) {
       var g = lookup(norm(m[1])) || m[1];
@@ -11809,8 +11811,8 @@ addEventListener('load',()=>{ try{ favSweep(); favBoard(); }catch(e){} });
   }
 
   /* ---------- v37 · قاموس إنجليزي مسبق: نصوص الواجهة كلها بلا انتظار شبكة ---------- */
-  var EN = window.__INF_EN || null, ENSK = window.__INF_EN_SK || null;
-  var DICT_URL = 'i18n/en-dict.js';
+  var EN = window.__INF_EN || null, ENSK = window.__INF_EN_SK || null, ENOV = window.__INF_EN_OV || null;
+  var DICT_URL = 'i18n/en-dict.js?v=37a';
   var dictLoad = { busy: false, fails: 0, cbs: [] };
   function loadDict(cb) {
     if (EN) { if (cb) cb(); return; }
@@ -11823,6 +11825,7 @@ addEventListener('load',()=>{ try{ favSweep(); favBoard(); }catch(e){} });
     s.onload = function () {
       EN = window.__INF_EN || {};
       ENSK = window.__INF_EN_SK || {};
+      ENOV = window.__INF_EN_OV || {};
       dictLoad.busy = false;
       var list = dictLoad.cbs; dictLoad.cbs = [];
       for (var i = 0; i < list.length; i++) { try { list[i](); } catch (e) {} }
@@ -11877,9 +11880,8 @@ addEventListener('load',()=>{ try{ favSweep(); favBoard(); }catch(e){} });
   /* ---------- الترجمة الفورية ---------- */
   function lookup(s, noCache) {
     if (Object.prototype.hasOwnProperty.call(DICT, s)) return DICT[s];
-    if (EN && Object.prototype.hasOwnProperty.call(EN, s)) return flip(EN[s]);
+    if (ENOV && Object.prototype.hasOwnProperty.call(ENOV, s)) return flip(ENOV[s]);
     if (Object.prototype.hasOwnProperty.call(BRANDS, s)) return BRANDS[s];
-    if (!noCache && Object.prototype.hasOwnProperty.call(cache, s)) return flip(cache[s]);
     for (var i = 0; i < PAT.length; i++) {
       var p = PAT[i];
       if (p[0].test(s)) {
@@ -11887,6 +11889,8 @@ addEventListener('load',()=>{ try{ favSweep(); favBoard(); }catch(e){} });
         if (out !== s && !hasAr(out)) return norm(out);
       }
     }
+    if (EN && Object.prototype.hasOwnProperty.call(EN, s)) return flip(EN[s]);
+    if (!noCache && Object.prototype.hasOwnProperty.call(cache, s)) return flip(cache[s]);
     return null;
   }
 
