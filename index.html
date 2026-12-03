@@ -6649,7 +6649,7 @@ const AI_PROVIDERS=[
   {id:'cohere',n:'Cohere',kind:'cohere',base:'https://api.cohere.com/v2',model:'command-a-03-2025',key:'https://dashboard.cohere.com/api-keys',free:'مفتاح Trial · 1000 طلب شهريًا',note:'Native /v2/chat — مناسب للعربية.'},
   {id:'cerebras',n:'Cerebras',kind:'openai',base:'https://api.cerebras.ai/v1',model:'llama-3.3-70b',key:'https://cloud.cerebras.ai/',free:'طبقة مجانية بلا بطاقة',note:'أسرع استدلال للنماذج المفتوحة.'},
   {id:'mistral',n:'Mistral',kind:'openai',base:'https://api.mistral.ai/v1',model:'mistral-small-latest',key:'https://console.mistral.ai/api-keys/',free:'طبقة مجانية للتجربة',note:'موديلات أوروبية سريعة.'},
-  {id:'cloudflare',n:'Cloudflare Workers AI',kind:'openai',base:'https://api.cloudflare.com/client/v4/accounts/{account_id}/ai/v1',model:'@cf/meta/llama-3.3-70b-instruct-fp8-fast',key:'https://dash.cloudflare.com/profile/api-tokens',free:'10,000 Neurons يوميًا',note:'يحتاج Account ID — ضعه في الحقل الإضافي.'},
+  {id:'cloudflare',n:'Cloudflare Workers AI',kind:'openai',base:'https://api.cloudflare.com/client/v4/accounts/{account_id}/ai/v1',model:'@cf/meta/llama-3.3-70b-instruct-fp8-fast',key:'https://dash.cloudflare.com/profile/api-tokens',free:'10,000 Neurons يوميًا',noBrowser:true,note:'يحتاج Account ID — وCloudflare يمنع الاتصال المباشر من المتصفح (CORS)، فاستخدمه من خادم لا من الصفحة.'},
   {id:'github',n:'GitHub Models',kind:'openai',base:'https://models.github.ai/inference',model:'openai/gpt-4o-mini',key:'https://github.com/settings/tokens',free:'مجاني بحساب GitHub',noBrowser:true,note:'Personal Access Token — لكن GitHub يمنع الاتصال المباشر من المتصفح (CORS)، فالاختبار سيفشل هنا. اختر Gemini أو Groq للاستخدام من الصفحة.'},
   {id:'zai',n:'Z AI (Zhipu)',kind:'openai',base:'https://open.bigmodel.cn/api/paas/v4',model:'glm-4.7-flash',key:'https://open.bigmodel.cn/usercenter/apikeys',free:'موديلات مجانية دائمة',note:'GLM مجاني بلا بطاقة.'},
   {id:'axforge',n:'AxForge',kind:'openai',base:'https://api.axforge.ai/v1',model:'qwen3.8-27b',key:'https://console.axforge.ai/',free:'3 ملايين توكن / 30 يومًا',note:'نماذج مفتوحة مستضافة في أوروبا.'},
@@ -6904,6 +6904,41 @@ async function geminiNative(q, c, sys, hist){
   throw lastErr||new Error('تعذر الاتصال بـGemini');
 }
 
+/* قراءة الموديلات المتاحة من المزوّد واختيار اسم صالح تلقائيًا — أسماء الموديلات تتغير كثيرًا */
+const AI_MODELS_CACHE={};
+function aiModelFilter(id){
+  const s=String(id||'');
+  if(!s) return false;
+  if(/embed|whisper|tts|audio|rerank|moderation|image|vision-only/i.test(s)) return false;
+  return true;
+}
+async function aiModelsList(c){
+  const k=(c.pid||'')+'|'+String(c.base||'');
+  if(AI_MODELS_CACHE[k]) return AI_MODELS_CACHE[k];
+  const base=aiBase(c); if(!base) return [];
+  try{
+    const h={}; if(c.key) h['Authorization']='Bearer '+c.key;
+    const ctl=new AbortController(); const t=setTimeout(()=>{try{ctl.abort()}catch(e){}},9000);
+    const r=await fetch(base.replace(/\/+$/,'')+'/models',{headers:h,signal:ctl.signal});
+    clearTimeout(t);
+    const d=await r.json().catch(()=>({}));
+    const arr=(d.data||d.models||[]).map(m=>m.id||m.name||m.model).filter(aiModelFilter);
+    AI_MODELS_CACHE[k]=arr;
+    return arr;
+  }catch(e){ AI_MODELS_CACHE[k]=[]; return []; }
+}
+function aiPickModel(list, want){
+  const w=String(want||'');
+  if(list.indexOf(w)>=0) return w;
+  const score=id=>{
+    let sc=50;
+    if(/70b|72b|120b|large|sonnet|command-a|gpt-oss|llama-4|qwen3/i.test(id)) sc-=20;
+    if(/8b|7b|mini|small|flash|tiny/i.test(id)) sc-=5;
+    if(/:free$/i.test(id)) sc-=10;
+    return sc;
+  };
+  return list.slice().sort((a,b)=>score(a)-score(b))[0];
+}
 /* OpenAI-compatible: POST /chat/completions */
 async function openaiCall(q, c, sys, hist){
   const base=aiBase(c);
@@ -6915,8 +6950,22 @@ async function openaiCall(q, c, sys, hist){
     .concat([{role:'user',content:q}]);
   const body={model:c.model, messages:messages, temperature:.45, max_tokens:1100, stream:false};
   if(/openrouter\.ai/i.test(base)){ headers['HTTP-Referer']='https://engraymanfm-oss.github.io/infinity-platform/'; headers['X-Title']='The Infinity Engineer'; }
-  const r=await fetch(base.replace(/\/+$/,'')+'/chat/completions',{method:'POST',headers:headers,body:JSON.stringify(body)});
-  const d=await r.json().catch(()=>({}));
+  let r=await fetch(base.replace(/\/+$/,'')+'/chat/completions',{method:'POST',headers:headers,body:JSON.stringify(body)});
+  let d=await r.json().catch(()=>({}));
+  /* الموديل غير موجود عند المزوّد؟ اسأله عن المتاح وأعد المحاولة مرة واحدة */
+  if(!r.ok){
+    const msg0=String((d&&d.error&&(d.error.message||d.error))||'');
+    if(r.status===400||r.status===404||/model/i.test(msg0)){
+      const list=await aiModelsList(c);
+      const alt=aiPickModel(list.filter(m=>m!==c.model), c.model);
+      if(alt && alt!==c.model){
+        body.model=alt;
+        r=await fetch(base.replace(/\/+$/,'')+'/chat/completions',{method:'POST',headers:headers,body:JSON.stringify(body)});
+        d=await r.json().catch(()=>({}));
+        if(r.ok){ c=Object.assign({},c,{model:alt}); }
+      }
+    }
+  }
   if(!r.ok){
     const msg=(d&&d.error&&(d.error.message||d.error))||('HTTP '+r.status);
     throw new Error(String(msg)+' ['+r.status+']');
