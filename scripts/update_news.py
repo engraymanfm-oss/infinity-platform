@@ -134,18 +134,24 @@ def item_date(el: ET.Element) -> int:
     return int(dt.timestamp() * 1000)
 
 
+def force_https(u: str) -> str:
+    """المنصة صفحة https: أي رابط وسائط http:// يُحجب في المتصفح، فيُرفَع إلى https."""
+    u = (u or "").strip()
+    return "https://" + u[7:] if u.lower().startswith("http://") else u
+
+
 def item_image(el: ET.Element, desc: str) -> str:
     for ch in el:
         if local(ch.tag) in ("enclosure", "content", "thumbnail", "group"):
             u = ch.get("url") or ch.get("href") or ""
             if u.startswith("http"):
-                return u
+                return force_https(u)
             for sub in ch:
                 u = sub.get("url") or ""
                 if u.startswith("http"):
-                    return u
+                    return force_https(u)
     m = IMG_RE.search(desc or "")
-    return m.group(1) if m else ""
+    return force_https(m.group(1)) if m else ""
 
 
 def parse_feed(raw: bytes, source_name: str) -> list[dict]:
@@ -473,7 +479,7 @@ def og_image(url: str) -> str:
             u = unescape(m.group(1))
             if "googleusercontent" in u or "gstatic" in u:
                 u = re.sub(r"=s\d+.*$", "=s0", u)
-            return u
+            return force_https(u)
     return ""
 
 
