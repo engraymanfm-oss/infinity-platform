@@ -11578,6 +11578,22 @@ addEventListener('load',()=>{ try{ favSweep(); favBoard(); }catch(e){} });
     [/^(\d+)\s*عملًا في القسم$/, '$1 titles in this section'],
     [/^(\d+)\s*فيلمًا في القسم$/, '$1 movies in this section'],
     [/^تراكمي · (\d+) فيلمًا محفوظًا في هذا النوع$/, 'Cumulative · $1 movies saved in this genre'],
+    [/^فيلمًا في (\d+) تصنيفًا ·?$/, 'movies in $1 genres ·'],
+    [/^عملًا في (\d+) نوعًا\.?$/, 'titles in $1 types.'],
+    [/^فيلمًا في (\d+) تصنيفًا$/, 'movies in $1 genres'],
+    [/^عملًا في (\d+) نوعًا$/, 'titles in $1 types'],
+    [/^(.+?)\s*\((\d+)\)$/, function (m) {
+      var g = lookup(norm(m[1])) || m[1];
+      return g + ' (' + m[2] + ')';
+    }],
+    [/^(\d{1,2}) (محرم|صفر|ربيع الأول|ربيع الآخر|جمادى الأولى|جمادى الآخرة|رجب|شعبان|رمضان|شوال|ذو القعدة|ذو الحجة) (\d{4}) هـ$/, function (m) {
+      var H = { 'محرم': 'Muharram', 'صفر': 'Safar', 'ربيع الأول': 'Rabi I', 'ربيع الآخر': 'Rabi II', 'جمادى الأولى': 'Jumada I', 'جمادى الآخرة': 'Jumada II', 'رجب': 'Rajab', 'شعبان': 'Sha\'ban', 'رمضان': 'Ramadan', 'شوال': 'Shawwal', 'ذو القعدة': 'Dhu al-Qi\'dah', 'ذو الحجة': 'Dhu al-Hijjah' };
+      return m[1] + ' ' + (H[m[2]] || m[2]) + ' ' + m[3] + ' AH';
+    }],
+    [/^(\d{1,2}) (ديسمبر|نوفمبر|أكتوبر|سبتمبر|أغسطس|يوليو|يونيو|مايو|أبريل|مارس|فبراير|يناير) (\d{4})، (\d{1,2}:\d{2})$/, function (m) {
+      var M = { 'ديسمبر': 'Dec', 'نوفمبر': 'Nov', 'أكتوبر': 'Oct', 'سبتمبر': 'Sep', 'أغسطس': 'Aug', 'يوليو': 'Jul', 'يونيو': 'Jun', 'مايو': 'May', 'أبريل': 'Apr', 'مارس': 'Mar', 'فبراير': 'Feb', 'يناير': 'Jan' };
+      return (M[m[2]] || m[2]) + ' ' + m[1] + ', ' + m[3] + ', ' + m[4];
+    }],
     [/^شباك العالم · (.*)$/, function (m) { return 'World box office · ' + (lookup(norm(m[1])) || m[1]); }]
   ];
 
@@ -11831,39 +11847,39 @@ addEventListener('load',()=>{ try{ favSweep(); favBoard(); }catch(e){} });
     var out = tpl.replace(/\u0001/g, function () { return i < nums.length ? nums[i++] : ''; });
     return hasAr(out) ? null : out;
   }
-  function coreHit(core) {
-    var hit = lookup(core);
+  function coreHit(core, noCache) {
+    var hit = lookup(core, noCache);
     if (hit != null) return hit;
     hit = skelLookup(core);
     if (hit != null) return hit;
     var m = core.match(/^(.*?)([\s.,،!?؟…:;]+)$/);
     if (m && m[1] && hasAr(m[1])) {
-      hit = lookup(m[1]);
+      hit = lookup(m[1], noCache);
       if (hit == null) hit = skelLookup(m[1]);
       if (hit != null) return hit + m[2];
     }
     return null;
   }
   /* يترجم نصاً كاملاً مع رموزه وأرقامه الطرفية (▶ · % · رقم في البداية) */
-  function resolve(s) {
-    var hit = lookup(s);
+  function resolve(s, noCache) {
+    var hit = lookup(s, noCache);
     if (hit != null) return hit;
     var i = 0, j = s.length;
     while (i < j && !ARKEEP.test(s.charAt(i))) i++;
     while (j > i && !ARKEEP.test(s.charAt(j - 1))) j--;
     var pre = s.slice(0, i), core = s.slice(i, j), post = s.slice(j);
     if (!core) return null;
-    hit = coreHit(core);
+    hit = coreHit(core, noCache);
     if (hit == null) return null;
     return pre + hit + flip(post);
   }
 
   /* ---------- الترجمة الفورية ---------- */
-  function lookup(s) {
+  function lookup(s, noCache) {
     if (Object.prototype.hasOwnProperty.call(DICT, s)) return DICT[s];
     if (EN && Object.prototype.hasOwnProperty.call(EN, s)) return flip(EN[s]);
     if (Object.prototype.hasOwnProperty.call(BRANDS, s)) return BRANDS[s];
-    if (Object.prototype.hasOwnProperty.call(cache, s)) return flip(cache[s]);
+    if (!noCache && Object.prototype.hasOwnProperty.call(cache, s)) return flip(cache[s]);
     for (var i = 0; i < PAT.length; i++) {
       var p = PAT[i];
       if (p[0].test(s)) {
@@ -12144,7 +12160,13 @@ addEventListener('load',()=>{ try{ favSweep(); favBoard(); }catch(e){} });
       try { if (typeof clock === 'function') clock(); } catch (e) {}
       scan(document.body);
       applyTitle();
-      loadDict(function () { if (!st.en) return; scan(document.body); applyTitle(); });
+      loadDict(function () {
+        if (!st.en) return;
+        /* القاموس أدق من كاش الترجمة الآلية: نعيد من الأصل ثم نمسح بالقاموس */
+        revertAll();
+        scan(document.body);
+        applyTitle();
+      });
       /* التمرير البصري قد يؤجل الرسم — نمسح مرة أخرى بعد استقرار الصفحة */
       setTimeout(function () { if (st.en) { scan(document.body); applyTitle(); } }, 160);
       setTimeout(function () { if (st.en) applyTitle(); }, 640);
@@ -12213,6 +12235,7 @@ addEventListener('load',()=>{ try{ favSweep(); favBoard(); }catch(e){} });
       scan: function (el) { scan(el || document.body); },
       dict: function () { return !!(EN); },
       t: function (s) { return lookup(norm(s)) || s; },
+      probe: function (s) { return resolve(norm(s), true); },
       stat: function () { return { q: st.q.size, busy: st.inflight, fails: st.fails, tries: TRIES.size, err: st.lastErr || '', cache: Object.keys(cache).length, sample: Array.from(st.q.keys()).slice(0, 5) }; }
     };
   }
