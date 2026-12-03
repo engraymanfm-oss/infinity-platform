@@ -19,7 +19,7 @@ def main():
         ov = json.load(open('i18n/overrides.json', encoding='utf-8'))
     # الحجم: نحتفظ بالمفاتيح القصيرة (واجهة) وكل ما جاء في overrides، ونترك
     # الجمل الطويلة (أخبار/ملخصات) للمترجم الآلي وقت الحاجة.
-    keep_max = int(os.environ.get('KEEP_MAX', '45'))
+    keep_max = int(os.environ.get('KEEP_MAX', '200'))
     mp = {k: v for k, v in mp.items() if len(k) <= keep_max and k not in ov}
     exact, skel = {}, {}
     ov_clean = {}
