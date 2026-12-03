@@ -48,7 +48,8 @@ DESC_MAX = 220     # characters of plain description kept per item
 # منها قديم أبدًا — تُضاف الجديدة أولًا وتُكرَّر بحسب الرابط/العنوان فقط.
 CUMULATIVE_KEYS = {"ANN", "MALN", "VARIETY"}
 # v19: مفاتيح مصادر جديدة معلنة في index.html — تُنشأ عند أول تحديث
-NEW_DECLARED_KEYS = {"ARNEW19", "ARTECH19"}
+# ARGB: بطاقة «عاجل» في الرئيسية تقرأ CURATED فقط، وكانت فارغة بعد تعطل خلاصة أرقام
+NEW_DECLARED_KEYS = {"ARNEW19", "ARTECH19", "ARGB"}
 CUM_KEEP_DAYS = 3650      # عمليًا: بلا حد زمني
 CUM_MAX_SNAP = 70         # ذاكرة أعمق للأرشيف التراكمي
 MAX_OG = 60               # أقصى عدد صفحات تُفتح لاستخراج og:image في التشغيل الواحد
