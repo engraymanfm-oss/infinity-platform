@@ -2366,20 +2366,22 @@ body.cmpct .n-item .mood,body.cmpct .n-item .crown{display:none}
 .iaFoot{position:relative;margin-top:18px;padding-top:15px;font-family:'STC Forward','Amiri',serif;
   color:#F0E1C4;font-size:clamp(.94rem,3.9vw,1.06rem);letter-spacing:.2px;text-shadow:0 0 20px rgba(240,225,196,.34)}
 .iaFoot::before{content:"";position:absolute;top:0;left:50%;transform:translateX(-50%);width:84px;height:1px;background:linear-gradient(90deg,transparent,rgba(240,225,196,.5),transparent)}
-/* أعمالنا المميزة — بطاقة مختبر العطور */
+/* أعمالنا المميزة — شبكة بطاقات مرنة (مختبر العطور أولها، وأي مشروع جديد يُضاف كطفل آخر) */
 .iaWorks{display:flex;flex-direction:column;align-items:center;margin-top:18px;padding-top:16px;border-top:1px solid rgba(127,178,229,.18)}
-.iaWorksT{color:rgba(222,214,194,.74);font-size:.81rem;letter-spacing:.01em;margin-bottom:9px}
-.iaWork{display:flex;align-items:center;gap:11px;width:100%;max-width:340px;padding:9px 12px;
-  text-decoration:none;border-radius:14px;background:linear-gradient(135deg,rgba(11,60,122,.58),rgba(0,34,75,.55));
+.iaWorksT{color:rgba(222,214,194,.74);font-size:.81rem;letter-spacing:.01em;margin-bottom:10px}
+.iaWorksGrid{display:flex;flex-wrap:wrap;justify-content:center;gap:10px;width:100%;max-width:366px}
+.iaWork{position:relative;flex:1 1 132px;max-width:172px;display:flex;flex-direction:column;align-items:center;gap:7px;
+  padding:13px 10px 11px;text-decoration:none;border-radius:15px;
+  background:linear-gradient(135deg,rgba(11,60,122,.58),rgba(0,34,75,.55));
   border:1px solid rgba(240,225,196,.24);transition:border-color .22s,transform .22s,box-shadow .22s}
-.iaWork:hover{border-color:rgba(240,225,196,.62);transform:translateY(-1px);box-shadow:0 10px 26px -16px rgba(240,225,196,.55)}
-.iaWork:hover .iaWorkGo{opacity:1;transform:translate(2px,-2px)}
-.iaWorkIc{display:block;flex:0 0 auto;width:46px;height:46px;border-radius:11px;object-fit:cover;
+.iaWork:hover{border-color:rgba(240,225,196,.62);transform:translateY(-2px);box-shadow:0 12px 26px -16px rgba(240,225,196,.55)}
+.iaWork:hover .iaWorkGo{opacity:.95}
+.iaWorkIc{display:block;width:44px;height:44px;border-radius:11px;object-fit:cover;
   background:#04203F;border:1px solid rgba(127,178,229,.30)}
-.iaWorkTxt{display:flex;flex-direction:column;gap:1px;text-align:start;flex:1 1 auto;min-width:0}
-.iaWorkTxt b{color:#FFF9EC;font-size:.88rem;font-weight:700;line-height:1.45}
-.iaWorkTxt small{color:rgba(222,214,194,.72);font-size:.74rem;line-height:1.45}
-.iaWorkGo{flex:0 0 auto;color:var(--gold);font-size:1rem;opacity:.7;transition:opacity .2s,transform .2s}
+.iaWorkTxt{display:flex;flex-direction:column;gap:0;text-align:center;min-width:0;max-width:100%}
+.iaWorkTxt b{color:#FFF9EC;font-size:.79rem;font-weight:700;line-height:1.4}
+.iaWorkTxt small{color:rgba(222,214,194,.72);font-size:.69rem;line-height:1.45}
+.iaWorkGo{position:absolute;top:5px;inset-inline-end:8px;color:var(--gold);font-size:.72rem;line-height:1;opacity:.4;transition:opacity .2s}
 body.infLock{overflow:hidden}
 
 @media (max-width:700px){
@@ -10388,11 +10390,14 @@ addEventListener('load',()=>{ try{ favSweep(); favBoard(); }catch(e){} });
     <div class="iaFoot">إنفنيتي... متعةٌ لعالمٍ لا ينتهي</div>
     <div class="iaWorks">
       <div class="iaWorksT">شاهد أعمالنا المميزة:</div>
-      <a class="iaWork" href="https://engraymanfm-oss.github.io/infinity-perfume-lab/" target="_blank" rel="noopener noreferrer" aria-label="Infinity Perfume Lab — مختبر العطور (يفتح في تبويب جديد)">
-        <img class="iaWorkIc" src="https://engraymanfm-oss.github.io/infinity-perfume-lab/icons/mark-96.png" alt="" width="46" height="46" loading="lazy" decoding="async" onerror="infPerfumeFallback(this)">
-        <span class="iaWorkTxt"><b>Infinity Perfume Lab</b><small>مختبر العطور</small></span>
-        <span class="iaWorkGo" aria-hidden="true">↗</span>
-      </a>
+      <div class="iaWorksGrid">
+        <!-- مشروع 1 — مختبر العطور (أضف المشاريع القادمة كبطاقات .iaWork أخرى هنا) -->
+        <a class="iaWork" href="https://engraymanfm-oss.github.io/infinity-perfume-lab/" target="_blank" rel="noopener noreferrer" aria-label="Infinity Perfume Lab — مختبر العطور (يفتح في تبويب جديد)">
+          <img class="iaWorkIc" src="https://engraymanfm-oss.github.io/infinity-perfume-lab/icons/mark-96.png" alt="" width="44" height="44" loading="lazy" decoding="async" onerror="infPerfumeFallback(this)">
+          <span class="iaWorkTxt"><b>Infinity Perfume Lab</b><small>مختبر العطور</small></span>
+          <span class="iaWorkGo" aria-hidden="true">↗</span>
+        </a>
+      </div>
     </div>
   </div>
 </div>
