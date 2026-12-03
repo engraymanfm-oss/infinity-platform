@@ -11127,6 +11127,14 @@ addEventListener('load',()=>{ try{ favSweep(); favBoard(); }catch(e){} });
     [/^(\d+)\s*فوز$/, '$1 W'],
     [/^(\d+)\s*خسارة$/, '$1 L'],
     [/^(\d+)\s*تعادل$/, '$1 D'],
+    [/^\/\s*(.+)$/, function (m) { var h = lookup(norm(m[1])); return h ? '/ ' + h : '/ ' + m[1]; }],
+    [/^دوّر في (.+?)… اسم أو تصنيف أو مطوّر$/, 'Search $1… name, genre or developer'],
+    [/^(مجاني|مدفوع) · (مفتوح المصدر|مفتوح)(.*)$/, function (m) {
+      return (m[1] === 'مجاني' ? 'Free' : 'Paid') + ' · Open source' + m[3];
+    }],
+    [/^متجر مفتوح$/, 'Open-source store'],
+    [/^قائمة مرجعية$/, 'Reference list'],
+    [/^تبويب (.+)$/, 'Tab $1'],
     [/^(\d{1,2})\s+ديسمبر(?:\s+(\d{1,2}:\d{2}))?$/, 'Dec $1 $2'],
     [/^(\d{1,2})\s+يناير(?:\s+(\d{1,2}:\d{2}))?$/, 'Jan $1 $2'],
     [/^(\d{1,2})\s+فبراير(?:\s+(\d{1,2}:\d{2}))?$/, 'Feb $1 $2'],
@@ -11240,6 +11248,10 @@ addEventListener('load',()=>{ try{ favSweep(); favBoard(); }catch(e){} });
     'لوما': 'Luma AI',
     'بيكس فيرس': 'PixVerse',
     'فيدو': 'Vidu',
+    'وان': 'Wan',
+    'ريكيرافت': 'Recraft',
+    'ريكرفات': 'Recraft',
+    'ريكّرافت': 'Recraft',
     'هاي جين': 'HeyGen',
     'سينثيسيا': 'Synthesia',
     'كاب كت': 'CapCut',
@@ -11307,7 +11319,7 @@ addEventListener('load',()=>{ try{ favSweep(); favBoard(); }catch(e){} });
 
   /* ---------- الحالة ---------- */
   var cache = loadCache();
-  var st = { en: false, q: new Map(), fails: 0, busy: false, busyAt: 0, pumpTimer: 0, saveTimer: 0, scanRaf: 0, roots: new Set(), obs: null };
+  var st = { en: false, q: new Map(), fails: 0, inflight: 0, busyAt: 0, pumpTimer: 0, saveTimer: 0, scanRaf: 0, roots: new Set(), obs: null };
   var origTxt = new WeakMap();
   var wroteTxt = new WeakMap();
   var origAttr = new WeakMap();
@@ -11455,7 +11467,7 @@ addEventListener('load',()=>{ try{ favSweep(); favBoard(); }catch(e){} });
 
   function pump() {
     st.pumpTimer = 0;   /* مهم: معرّف المؤقت المنتهي يبقى صحيحًا فيمنع أي جدولة قادمة */
-    if (!st.en || st.busy || !st.q.size) return;
+    if (!st.en || st.inflight >= 3 || !st.q.size) return;
     var vis = [], off = [];
     st.q.forEach(function (e, s) {
       var live = false, seen = false;
@@ -11466,20 +11478,20 @@ addEventListener('load',()=>{ try{ favSweep(); favBoard(); }catch(e){} });
       (seen ? vis : off).push(s);
     });
     var pool2 = vis.concat(off), batch = [], chars = 0;
-    for (var bi = 0; bi < pool2.length && batch.length < 16; bi++) {
+    for (var bi = 0; bi < pool2.length && batch.length < 18; bi++) {
       var addLen = pool2[bi].length * 6 + 3;
-      if (batch.length && chars + addLen > 1700) break;
+      if (batch.length && chars + addLen > 1900) break;
       batch.push(pool2[bi]); chars += addLen;
     }
     if (!batch.length) return;
 
-    st.busy = true;
+    st.inflight++;
     st.busyAt = Date.now();
     var promise;
     try { promise = translateBatch(batch); }
     catch (e) { promise = Promise.resolve(batch.map(function () { return null; })); }
     promise.then(function (out) {
-      st.busy = false;
+      st.inflight = Math.max(0, st.inflight - 1);
       try {
       var outArr = out || [];
       var gone = false;
@@ -11512,15 +11524,15 @@ addEventListener('load',()=>{ try{ favSweep(); favBoard(); }catch(e){} });
         st.pumpTimer = setTimeout(pump, 900 * Math.min(st.fails, 4));
         return;
       }
-      if (st.q.size) st.pumpTimer = setTimeout(pump, 220);
+      if (st.q.size && !st.pumpTimer) st.pumpTimer = setTimeout(pump, 120);
       } catch (err) {
         st.lastErr = String(err && err.message || err);
-        if (st.q.size) st.pumpTimer = setTimeout(pump, 600);
+        if (st.q.size && !st.pumpTimer) st.pumpTimer = setTimeout(pump, 500);
       }
     }).catch(function () {
-      st.busy = false;
+      st.inflight = Math.max(0, st.inflight - 1);
       st.fails++;
-      if (st.fails <= 5) st.pumpTimer = setTimeout(pump, 1200 * Math.min(st.fails, 3));
+      if (st.fails <= 5 && !st.pumpTimer) st.pumpTimer = setTimeout(pump, 1200 * Math.min(st.fails, 3));
     });
   }
 
@@ -11682,7 +11694,7 @@ addEventListener('load',()=>{ try{ favSweep(); favBoard(); }catch(e){} });
     setInterval(function () { if (st.en) applyTitle(); }, 900);
     /* حارس: طلب معلّق لا يجمّد بقية الترجمات */
     setInterval(function () {
-      if (st.busy && Date.now() - st.busyAt > 12000) { st.busy = false; st.pumpTimer = 0; if (st.q.size) st.pumpTimer = setTimeout(pump, 400); }
+      if (st.inflight > 0 && Date.now() - st.busyAt > 15000) { st.inflight = 0; st.pumpTimer = 0; if (st.q.size) st.pumpTimer = setTimeout(pump, 400); }
     }, 5000);
 
     var scrollT = 0;
@@ -11697,7 +11709,7 @@ addEventListener('load',()=>{ try{ favSweep(); favBoard(); }catch(e){} });
       toggle: function () { setLang(st.en ? 'ar' : 'en'); },
       scan: function (el) { scan(el || document.body); },
       t: function (s) { return lookup(norm(s)) || s; },
-      stat: function () { return { q: st.q.size, busy: st.busy, fails: st.fails, tries: TRIES.size, err: st.lastErr || '', cache: Object.keys(cache).length, sample: Array.from(st.q.keys()).slice(0, 5) }; }
+      stat: function () { return { q: st.q.size, busy: st.inflight, fails: st.fails, tries: TRIES.size, err: st.lastErr || '', cache: Object.keys(cache).length, sample: Array.from(st.q.keys()).slice(0, 5) }; }
     };
   }
 
