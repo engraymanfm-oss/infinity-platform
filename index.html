@@ -4692,8 +4692,8 @@ async function resultsOf(id){
   }
   throw new Error('لا نتائج');
 }
-const tbl = t => `<table><thead><tr><th>#</th><th>الفريق</th><th>لعب</th><th>فوز</th><th>تعادل</th><th>خسارة</th><th>نقاط</th></tr></thead><tbody>${t.slice(0,12).map(r=>`<tr><td>${r.intRank}</td><th>${r.strTeam}</th><td>${r.intPlayed}</td><td class="win">${r.intWin}</td><td>${r.intDraw}</td><td class="loss">${r.intLoss}</td><td><b>${r.intPoints}</b></td></tr>`).join('')}</tbody></table>`;
-const row = e => `<div class="match"><span>${e.strHomeTeam}</span><span class="sc">${e.intHomeScore} - ${e.intAwayScore}</span><span>${e.strAwayTeam}</span></div>`;
+const tbl = t => `<table><thead><tr><th>#</th><th>الفريق</th><th>لعب</th><th>فوز</th><th>تعادل</th><th>خسارة</th><th>نقاط</th></tr></thead><tbody>${t.slice(0,12).map(r=>`<tr><td>${r.intRank}</td><th>${escHtml(r.strTeam)}</th><td>${r.intPlayed}</td><td class="win">${r.intWin}</td><td>${r.intDraw}</td><td class="loss">${r.intLoss}</td><td><b>${r.intPoints}</b></td></tr>`).join('')}</tbody></table>`;
+const row = e => `<div class="match"><span>${escHtml(e.strHomeTeam)}</span><span class="sc">${e.intHomeScore} - ${e.intAwayScore}</span><span>${escHtml(e.strAwayTeam)}</span></div>`;
 async function viewFootball(sec, force){
   setStatus('load','نعرض الجدول والنتائج…');
   const buttons=LEAGUES.map((l,i)=>`<button data-l="${l.id}" class="${i===0?'on':''}">${l.n}</button>`).join('');
@@ -4745,31 +4745,31 @@ async function viewBarca(sec, force){
   setStatus('load','نجهز بطاقة النادي…');
   const D=(typeof BARCA_DATA!=='undefined')?BARCA_DATA:{};
   let crest=''; try{ crest=await wikiPoster('FC Barcelona'); }catch(e){}
-  const trChips=(D.trophies||[]).map(t=>`<span class="trChip"><b>${t[1]}</b> ${t[0]}</span>`).join('');
+  const trChips=(D.trophies||[]).map(t=>`<span class="trChip"><b>${escHtml(String(t[1]))}</b> ${escHtml(t[0])}</span>`).join('');
   const barcaRow=(f, past)=>{
     const sides=String(f.m||'').split(/\s*[×xX]\s*/).map(x=>x.trim()).filter(Boolean);
     const crests=sides.length>1?`<span class="fixCrests">${crestImg(sides[0],20)}<span>×</span>${crestImg(sides[1],20)}</span>`:'';
     const live=!past && (f.state==='in' || barcaRunning(f));
-    const score=(past || live) && f.hs!=null && f.as!=null ? '<span class="fixTime fixScore">'+f.hs+' - '+f.as+'</span>' : (f.t?`<span class="fixTime">${f.t}</span>`:'');
+    const score=(past || live) && f.hs!=null && f.as!=null ? '<span class="fixTime fixScore">'+f.hs+' - '+f.as+'</span>' : (f.t?`<span class="fixTime">${escHtml(f.t)}</span>`:'');
     const ics = (!past && !live && f.iso) ? `<button type="button" class="icsBtn" data-ics="match" data-t="${escHtml(f.m)}" data-iso="${escHtml(f.iso)}" data-sub="${escHtml(f.c || '')}" data-url="https://www.espn.com/soccer/team/_/id/83/barcelona" title="أضف المباراة لتقويمك (.ics)">📅 أضف لتقويمك</button>` : '';
-    return `<div class="fixRow ${live?'liveRow':''}"><span class="fixDate">${f.d}${live?'<br><b class="lvNow">'+(f.minute||'مباشر')+'</b>':''}</span>${crests}<span class="fixMid"><span class="fixComp">${f.c}</span><span class="fixMatch">${f.m}</span></span>${score}${ics}</div>`;
+    return `<div class="fixRow ${live?'liveRow':''}"><span class="fixDate">${escHtml(f.d)}${live?'<br><b class="lvNow">'+escHtml(f.minute||'مباشر')+'</b>':''}</span>${crests}<span class="fixMid"><span class="fixComp">${escHtml(f.c)}</span><span class="fixMatch">${escHtml(f.m)}</span></span>${score}${ics}</div>`;
   };
   const fxList=(D.live||[]).concat(D.fixtures||[]);
   const fixRows=(fxList.length?fxList:[]).slice(0,8).map(f=>barcaRow(f,false)).join('');
   const barcaRes=(D.results||[]).slice(-4).reverse().map(f=>barcaRow(f,true)).join('');
-  const bar=(arr,unit)=>{ const mx=Math.max(...arr.map(s=>s[1])); return arr.map(s=>`<div class="gsRow"><span class="gsName">${s[0]}</span><span class="gsBar"><span style="width:${Math.round(s[1]/mx*100)}%"></span></span><span class="gsNum">${s[1]} ${unit}</span></div>`).join(''); };
-  const squadHtml=Object.entries(D.squad||{}).map(([g,ps])=>`<div class="sqGroup"><h4>${g}</h4>${ps.map(p=>`<span class="sqChip">${p}</span>`).join('')}</div>`).join('');
+  const bar=(arr,unit)=>{ const mx=Math.max(...arr.map(s=>s[1])); return arr.map(s=>`<div class="gsRow"><span class="gsName">${escHtml(s[0])}</span><span class="gsBar"><span style="width:${Math.round(s[1]/mx*100)}%"></span></span><span class="gsNum">${s[1]} ${unit}</span></div>`).join(''); };
+  const squadHtml=Object.entries(D.squad||{}).map(([g,ps])=>`<div class="sqGroup"><h4>${escHtml(g)}</h4>${ps.map(p=>`<span class="sqChip">${escHtml(p)}</span>`).join('')}</div>`).join('');
   $('#body').innerHTML=`
-  <div class="bcard"><div class="bhead">${crest?`<img src="${crest}" alt="شعار برشلونة" width="44" height="44" decoding="async">`:''}<h2 style="margin:0">FC Barcelona — البارسا 💙❤️</h2></div>
-  <div class="bmeta"><span>التأسيس: <b>${D.card?.founded||'—'}</b></span><span>الملعب: <b>${D.card?.stadium||'—'}</b></span><span>السعة: <b>${D.card?.cap||'—'}</b></span><span>الرئيس: <b>${D.card?.pres||'—'}</b></span><span>المدرب: <b>${D.card?.coach||'—'}</b></span></div>
-  <div class="trWrap">${trChips}</div><small class="srcNote">${D.trNote||''} — الأرقام من موقع النادي الرسمي وويكيبيديا</small></div>
+  <div class="bcard"><div class="bhead">${crest?`<img src="${escHtml(crest)}" alt="شعار برشلونة" width="44" height="44" decoding="async">`:''}<h2 style="margin:0">FC Barcelona — البارسا 💙❤️</h2></div>
+  <div class="bmeta"><span>التأسيس: <b>${escHtml(D.card?.founded||'—')}</b></span><span>الملعب: <b>${escHtml(D.card?.stadium||'—')}</b></span><span>السعة: <b>${escHtml(D.card?.cap||'—')}</b></span><span>الرئيس: <b>${escHtml(D.card?.pres||'—')}</b></span><span>المدرب: <b>${escHtml(D.card?.coach||'—')}</b></span></div>
+  <div class="trWrap">${trChips}</div><small class="srcNote">${escHtml(D.trNote||'')} — الأرقام من موقع النادي الرسمي وويكيبيديا</small></div>
   <div class="trio"><div><h2 style="color:var(--gold);margin:14px 0 6px">المباريات الجاية</h2>${fixRows||'<div class="note">ما فيه مباراة مسجّلة الآن.</div>'}
   <h2 style="color:var(--gold);margin:14px 0 6px">آخر النتائج</h2>${barcaRes||'<div class="note">ما فيه نتائج مسجّلة.</div>'}
   <small class="srcNote">المواعيد والنتائج من ESPN (لا ليغا · دوري الأبطال · كأس الملك) — بتوقيت الرياض UTC+3 · آخر تحديث ${escHtml(D.fixturesAt||'')}</small></div>
-  <div><h2 style="color:var(--gold);margin:14px 0 6px">الهدافون — موسم 2026/27</h2>${bar(D.scorers||[],'هدف')}<small class="srcNote">${D.assists||''}</small>
+  <div><h2 style="color:var(--gold);margin:14px 0 6px">الهدافون — موسم 2026/27</h2>${bar(D.scorers||[],'هدف')}<small class="srcNote">${escHtml(D.assists||'')}</small>
   <h2 style="color:var(--gold);margin:14px 0 6px">هدافو التاريخ — الأعلى فالأقل</h2>${bar(D.allScorers||[],'هدف')}<small class="srcNote">الأرقام بحسب جول — ميسي 672 بـ778 مباراة</small></div></div>
-  <div class="panel"><h2>التشكيلة الحالية</h2>${squadHtml}<div class="note">${D.squadNote||''}</div></div>
-  <div class="panel"><h2>مسيرة الموسم</h2><p>${D.season||''}</p></div>
+  <div class="panel"><h2>التشكيلة الحالية</h2>${squadHtml}<div class="note">${escHtml(D.squadNote||'')}</div></div>
+  <div class="panel"><h2>مسيرة الموسم</h2><p>${escHtml(D.season||'')}</p></div>
   <div id="bRes"></div>
   <div class="chartPanel"><h2>ترتيب الليغا — القمة</h2><div class="note">ذهبي للبارسا — حي من TheSportsDB ونسخة احتياطية 10 أكتوبر</div><div class="cbox small" id="cBt"></div></div>
   <h2 style="color:var(--gold);margin:14px 0 4px">أخبار البارسا</h2><div class="news" id="bNews"></div>`;
@@ -4810,7 +4810,7 @@ async function wikiPoster(title){
 function movieCard(m){
   const [ar,en,y,imdb,rt]=m;
   const poster=(typeof POSTERS!=='undefined' && POSTERS[en]) ? POSTERS[en] : fbImg(ar||en, ar||en);
-  return `<article class="n-item"><img class="poster" loading="lazy" decoding="async" alt="" data-wiki="${en}" src="${poster}" onerror="infImgFail(this)"><button class="bookBtn" data-save="${escHtml(ar)}" data-sub="فيلم · ${y} · IMDb ${imdb}" data-url="">☆</button><div class="t">${ar} <span style="color:var(--mut);font-size:.85em">· ${en}</span></div><div class="meta" style="margin:4px 0"><b>${y}</b><span><span class="rate">★ ${imdb} IMDb</span> · <span class="rate">🍅 ${rt}% RT</span></span></div><div><button class="btn trailer-btn" data-q="${en} ${y}">▶ الإعلان الترويجي</button></div><div class="tr"></div></article>`;
+  return `<article class="n-item"><img class="poster" loading="lazy" decoding="async" alt="" data-wiki="${escHtml(en)}" src="${escHtml(poster)}" onerror="infImgFail(this)"><button class="bookBtn" data-save="${escHtml(ar)}" data-sub="فيلم · ${escHtml(String(y))} · IMDb ${escHtml(String(imdb))}" data-url="">☆</button><div class="t">${escHtml(ar)} <span style="color:var(--mut);font-size:.85em">· ${escHtml(en)}</span></div><div class="meta" style="margin:4px 0"><b>${escHtml(String(y))}</b><span><span class="rate">★ ${escHtml(String(imdb))} IMDb</span> · <span class="rate">🍅 ${escHtml(String(rt))}% RT</span></span></div><div><button class="btn trailer-btn" data-q="${escHtml(en)} ${escHtml(String(y))}">▶ الإعلان الترويجي</button></div><div class="tr"></div></article>`;
 }
 async function trailerOf(q){
   const enc=encodeURIComponent(q+' official trailer');
@@ -5083,10 +5083,10 @@ function boShort(s){
   return (sp>7?cut.slice(0,sp):cut).trim();
 }
 function boCard(m,kind){
-  const badge=kind==='soon'?`<span class="boDate">${m.date}</span>`:(m.rank?`<span class="boRank">${m.rank}</span>`:`<span class="boDate">${m.date||'جديد'}</span>`);
-  const tags=(m.tags||[]).map(t=>`<span class="boTag${t[1]?' '+t[1]:''}">${t[0]}</span>`).join('');
-  const rows=(m.rows||[]).map(r=>{const c=((r[2]?'hi ':'')+(r[3]?'txt':'')).trim();return `<div><span>${r[0]}</span><b${c?' class="'+c+'"':''}>${r[1]}</b></div>`;}).join('');
-  return `<article class="boCard${m.gold?' gold':''}" data-bo-t="${escHtml(String(m.t||'').replace(/"/g,''))}" style="cursor:pointer"><div class="boTop">${badge}<div class="boT"><b>${m.t}</b><small>${m.sub}</small></div></div>${tags?`<div class="boTags">${tags}</div>`:''}<div class="boGrid">${rows}</div></article>`;
+  const badge=kind==='soon'?`<span class="boDate">${escHtml(m.date)}</span>`:(m.rank?`<span class="boRank">${m.rank}</span>`:`<span class="boDate">${escHtml(m.date||'جديد')}</span>`);
+  const tags=(m.tags||[]).map(t=>`<span class="boTag${t[1]?' '+escHtml(t[1]):''}">${escHtml(t[0])}</span>`).join('');
+  const rows=(m.rows||[]).map(r=>{const c=((r[2]?'hi ':'')+(r[3]?'txt':'')).trim();return `<div><span>${escHtml(r[0])}</span><b${c?' class="'+c+'"':''}>${escHtml(r[1])}</b></div>`;}).join('');
+  return `<article class="boCard${m.gold?' gold':''}" data-bo-t="${escHtml(String(m.t||'').replace(/"/g,''))}" style="cursor:pointer"><div class="boTop">${badge}<div class="boT"><b>${escHtml(m.t)}</b><small>${escHtml(m.sub)}</small></div></div>${tags?`<div class="boTags">${tags}</div>`:''}<div class="boGrid">${rows}</div></article>`;
 }
 function boBars(){
   const mx=BOX_OFFICE.worldTop[0][1];
@@ -6383,7 +6383,7 @@ function favSweep(){
 function favBoard(){
   const w=document.getElementById('favBoard'); if(!w) return;
   if(!FAV.length){ w.innerHTML=''; return; }
-  w.innerHTML=`<div class="favWrap"><h2>لوحتك <small>${FAV.length} عنصرًا محفوظًا على جهازك</small></h2><div class="favRow">${FAV.map((f,i)=>`<span class="favChip"><a ${f.url?`href="${f.url}" target="_blank" rel="noopener"`:'href="#"'}>${f.t}</a><button data-i="${i}" title="إزالة">×</button></span>`).join('')}</div><p class="favNote">محفوظة محليًا في متصفحك — تبقى معك وتفتح عليها متى شئت.</p></div>`;
+  w.innerHTML=`<div class="favWrap"><h2>لوحتك <small>${FAV.length} عنصرًا محفوظًا على جهازك</small></h2><div class="favRow">${FAV.map((f,i)=>`<span class="favChip"><a ${f.url?`href="${escHtml(f.url)}" target="_blank" rel="noopener noreferrer"`:'href="#"'}>${escHtml(f.t)}</a><button data-i="${i}" title="إزالة">×</button></span>`).join('')}</div><p class="favNote">محفوظة محليًا في متصفحك — تبقى معك وتفتح عليها متى شئت.</p></div>`;
   w.querySelectorAll('button[data-i]').forEach(b=>b.addEventListener('click',()=>{ FAV.splice(+b.dataset.i,1); favSave(); favBoard(); favPaint(); favCountUpd(); }));
   favCountUpd();
 }
@@ -6581,7 +6581,7 @@ function palRender(q){
     groups[g].forEach(i=>{
       const k=PAL_ROWS.length;
       PAL_ROWS.push({kind:'item',item:i});
-      html+=`<div class="palRow" data-k="${k}"><span class="palTag sm">${i.url?'↗':'◀'}</span><div class="palTx"><b>${i.t}</b><small>${i.sub||''}</small></div></div>`;
+      html+=`<div class="palRow" data-k="${k}"><span class="palTag sm">${i.url?'↗':'◀'}</span><div class="palTx"><b>${escHtml(i.t)}</b><small>${escHtml(i.sub||'')}</small></div></div>`;
     });
   }
   if(!list.length && q && !PAL_ROWS.length) html+=`<div class="palEmpty">ولا نتيجة حرفية بعد — جرّب كلمة أقصر.</div>`;
