@@ -2597,6 +2597,7 @@ html[dir=ltr] .step:not(:last-child)::after{content:'▶';left:auto;right:-14px}
 #palWrap .webHit p{margin:0;color:#E6E0D4;font-size:.76rem;line-height:1.85}
 #palWrap .webHit a{display:inline-block;margin-top:5px;font-size:.68rem;color:#9CC6EC}
 #palWrap .webHit a:hover{color:#F0E1C4}
+#palWrap .webNone{margin-top:7px;font-size:.72rem;color:rgba(222,214,194,.72);line-height:1.7}
 
 #palWrap .palAnsHead{padding:10px 13px}
 #palWrap .palBody{max-height:46vh}
@@ -6420,7 +6421,7 @@ function palAnswer(q){
   }
   if(!blocks.length){
     const hits=palItems().map(i=>({i,v:palScore(i,n)})).filter(o=>o.v>0).sort((a,b)=>b.v-a.v).slice(0,6);
-    if(hits.length) blocks.push({h:'أقرب ما في المنصة',rows:hits.map(o=>({t:o.i.t,sub:o.i.sub,why:o.i.why||'',url:o.i.url,src:o.i.src,act:o.i.act,go:true}))});
+    if(hits.length) blocks.push({h:'أقرب ما في المنصة',weak:true,rows:hits.map(o=>({t:o.i.t,sub:o.i.sub,why:o.i.why||'',url:o.i.url,src:o.i.src,act:o.i.act,go:true}))});
   }
   return blocks;
 }
@@ -7057,7 +7058,9 @@ function localAnswerHTML(q){
   }
   const blocks=palAnswer(q);
   if(blocks.length){
-    return blocks.map(b=>`<b>${escHtml(b.h)}</b><ul>`+b.rows.slice(0,5).map(r=>`<li>${escHtml(r.t)}${r.sub?' — '+escHtml(String(r.sub).slice(0,90)):''}</li>`).join('')+'</ul>').join('');
+    const weak=blocks.every(b=>b.weak);
+    const body=blocks.map(b=>`<b>${escHtml(b.h)}</b><ul>`+b.rows.slice(0,5).map(r=>`<li>${escHtml(r.t)}${r.sub?' — '+escHtml(String(r.sub).slice(0,90)):''}</li>`).join('')+'</ul>').join('');
+    return weak ? '<div data-weak="1">'+body+'</div>' : body;
   }
   const hits=searchAll(q).slice(0,5);
   if(hits.length){
@@ -7188,11 +7191,19 @@ function webNoneHTML(){
 async function palAnswerSmart(q){
   let html='';
   try{ html=localAnswerHTML(q)||''; }catch(e){ html=''; }
-  if(!platMiss(html)) return {html:html, web:false};
+  const miss=platMiss(html);
+  const weak=!miss && html.indexOf('data-weak="1"')>=0;
+  if(!miss && !weak) return {html:html, web:false};
   if(VM.on===true) vmPaint(palLangTag()==='en'?'Searching the internet…':'أبحث في الإنترنت…','on');
   let w=null;
   try{ w=await webLookup(q); }catch(e){ w=null; }
   if(w) return {html:webFoundHTML(w), web:true};
+  if(weak){
+    /* لا نتيجة في الإنترنت: نُبقي «أقرب ما في المنصة» كخدمة، مع توضيح أن البحث لم يجد */
+    const near=html.replace('data-weak="1"','');
+    const en=(palLangTag()==='en');
+    return {html: near + '<div class="webNone"><b>'+(en?'I also searched the internet and found no exact answer.':'وبحثت في الإنترنت أيضًا ولم أجد نتيجة دقيقة.')+'</b></div>', web:true};
+  }
   return {html:webNoneHTML(), web:true};
 }
 
