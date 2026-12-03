@@ -2,6 +2,9 @@
 <html lang="ar" dir="rtl">
 <head>
 <meta charset="UTF-8">
+<!-- v39 · سياسة أمان المحتوى: GitHub Pages لا يسمح بترويسات HTTP، فالقائمة المغلقة هنا تحمي مفاتيح المستخدم من الإرسال لنطاق غير معلن -->
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline' https://cdn.jsdelivr.net; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; img-src 'self' data: blob: https:; font-src 'self' data: https://fonts.gstatic.com; media-src 'self' blob: data:; connect-src 'self' https://api.rss2json.com https://api.codetabs.com https://api.allorigins.win https://api.cors.lol https://www.thesportsdb.com https://www.skynewsarabia.com https://arabic.cnn.com https://feeds.ign.com https://ajel.sa https://en.wikipedia.org https://ar.wikipedia.org https://api.duckduckgo.com https://api.piped.private.coffee https://pipedapi.adminforge.de https://clients5.google.com https://translate.googleapis.com https://graphql.anilist.co https://generativelanguage.googleapis.com https://api.groq.com https://api.elevenlabs.io https://openrouter.ai https://api.cohere.com https://api.cerebras.ai https://api.mistral.ai https://api.cloudflare.com https://models.github.ai https://open.bigmodel.cn https://api.axforge.ai https://proxy.gonkabroker.com https://integrate.api.nvidia.com https://api.kilo.ai https://oai.endpoints.kepler.ai.cloud.ovh.net https://api-inference.modelscope.cn https://api.runcrate.ai https://api.siliconflow.cn https://api.aionlabs.ai https://api.llm7.io; frame-src 'self' https://www.youtube-nocookie.com; worker-src 'self' blob:; object-src 'none'; base-uri 'self'; form-action 'self'">
+<meta name="referrer" content="strict-origin-when-cross-origin">
 <script>/* v36 · اللغة قبل أول رسم: يمنع وميض الاتجاه عند الوضع الإنجليزي */
 (function(){try{if(localStorage.getItem('inf_lang_v1')==='en'){var h=document.documentElement;h.lang='en';h.dir='ltr';h.className+=' langEn';}}catch(e){}})();
 </script>
@@ -6671,7 +6674,7 @@ const GEMINI_LS='inf_gemini_key';
 /* ============================================================
    v27 · مزوّدات الذكاء الحي — أي API وليس Gemini فقط
    القائمة مبنية على github.com/mnfst/awesome-free-llm-apis (مفتاح مجاني لكل مزوّد)
-   + خيار «Custom OpenAI-Compatible» لأي خدمة تدعم /chat/completions.
+   (لا يوجد مزوّد مخصص/Base URL حر: قائمة CSP مغلقة تحمي المفاتيح من الإرسال لنطاق غير معلن.)
    كل الإعدادات تبقى في localStorage على جهاز المستخدم فقط.
    ============================================================ */
 const AI_PROVIDERS=[
@@ -6693,8 +6696,7 @@ const AI_PROVIDERS=[
   {id:'runcrate',n:'Runcrate',kind:'openai',base:'https://api.runcrate.ai/v1',model:'openai/gpt-oss-120b',key:'https://www.runcrate.ai/dashboard/api-keys',free:'مجاني بدخول GitHub',note:'حصة أسبوعية لكل حساب GitHub.'},
   {id:'siliconflow',n:'SiliconFlow',kind:'openai',base:'https://api.siliconflow.cn/v1',model:'XingChenAGI/Xing4.0-29B',key:'https://cloud.siliconflow.cn/account/ak',free:'موديلات مجانية دائمة',note:'يتطلب تحقق هوية.'},
   {id:'aion',n:'Aion Labs',kind:'openai',base:'https://api.aionlabs.ai/v1',model:'aion-labs/aion-2.0',key:'https://www.aionlabs.ai/app/api-keys/',free:'15 طلب/دقيقة مجانًا',note:'متخصص في السرد ورواية القصص.'},
-  {id:'llm7',n:'LLM7.io',kind:'openai',base:'https://api.llm7.io/v1',model:'gpt-oss:20b',key:'https://token.llm7.io',free:'بلا مفتاح أصلًا',note:'مزاج متغيّر — قد يتوقف بلا إشعار.'},
-  {id:'custom',n:'Custom OpenAI-Compatible',kind:'openai',base:'',model:'',key:'',free:'أي خدمة تدعم /chat/completions',note:'أدخل Base URL كاملًا (مثل https://api.example.com/v1) واسم الموديل.'}
+  {id:'llm7',n:'LLM7.io',kind:'openai',base:'https://api.llm7.io/v1',model:'gpt-oss:20b',key:'https://token.llm7.io',free:'بلا مفتاح أصلًا',note:'مزاج متغيّر — قد يتوقف بلا إشعار.'}
 ];
 const AICFG_LS='inf_ai_cfg';
 function aiCfg(){
@@ -6715,6 +6717,25 @@ function aiBase(c){
   if(c.acct) b=b.replace('{account_id}', c.acct);
   return b;
 }
+const AI_LEGACY_LS='inf_ai_cfg_legacy_custom';
+const AI_LEGACY_NOTE='المزوّد المخصص (Base URL) أُغلق لحماية مفتاحك من الإرسال لنطاق غير موثوق — رجعنا للمزوّد الافتراضي. اختر مزوّدًا من القائمة (Gemini، Groq، OpenRouter، Cohere…).';
+function aiHostOf(u){ try{ const x=new URL(String(u||'').trim()); return x.protocol==='https:'?x.host.toLowerCase():''; }catch(e){ return ''; } }
+function aiHostAllowed(u){ const h=aiHostOf(u); if(!h) return false;
+  for(let i=0;i<AI_PROVIDERS.length;i++){ const b=aiHostOf(AI_PROVIDERS[i].base); if(b && b===h) return true; }
+  return false; }
+/* إعداد قديم محفوظ يشير لمزوّد مخصص/نطاق خارج القائمة؟ نحفظه جانبًا ونرجع للمزوّد الافتراضي بلا مفتاح. */
+function aiCfgMigrate(){
+  let o={}; try{ o=JSON.parse(localStorage.getItem(AICFG_LS)||'{}')||{}; }catch(e){ return false; }
+  if(!o || (!o.pid && !o.base)) return false;
+  const bad = (o.pid==='custom') || (o.base && !aiHostAllowed(o.base));
+  if(!bad) return false;
+  try{ localStorage.setItem(AI_LEGACY_LS, JSON.stringify(o)); }catch(e){}
+  const P=AI_PROVIDERS[0];
+  try{ localStorage.setItem(AICFG_LS, JSON.stringify({pid:P.id, base:P.base, model:P.model, key:'', acct:''})); }catch(e){}
+  window.__infAiLegacyNote=true;
+  return true;
+}
+try{ aiCfgMigrate(); }catch(e){}
 function aiReady(){
   const c=aiCfg();
   if(c.pid==='llm7' || c.pid==='ovh') return !!(c.base&&c.model);
@@ -7488,7 +7509,7 @@ function aiSetBuild(){
   const opts=AI_PROVIDERS.map(p=>'<option value="'+p.id+'"'+(p.id===c.pid?' selected':'')+'>'+escHtml(p.n)+'</option>').join('');
   box.innerHTML='<div class="infSec" id="infSec-api">'
     +'<h3>🤖 الذكاء الحي والـAPI <span class="vTag">Providers</span></h3>'
-    +'<p>مساعد Infinity يشتغل فورًا بلا مفتاح من بيانات المنصة. ولو تبي إجابات حيّة أعمق وترجمة إنجليزية احترافية لوضع E، اختر أي مزوّد من القائمة (كلهم بمفاتيح مجانية) أو أضف خدمتك الخاصة المتوافقة مع OpenAI. كل شيء يُحفظ في متصفحك فقط ولا يُرسل لأي مكان غير المزوّد نفسه.</p>'
+    +'<p>مساعد Infinity يشتغل فورًا بلا مفتاح من بيانات المنصة. ولو تبي إجابات حيّة أعمق وترجمة إنجليزية احترافية لوضع E، اختر أي مزوّد من القائمة (كلهم بمفاتيح مجانية). كل شيء يُحفظ في متصفحك فقط ولا يُرسل لأي مكان غير المزوّد نفسه.</p>'
     +'<label for="aiProv">المزوّد</label><select id="aiProv" class="aiSel">'+opts+'</select>'
     +'<div class="aiHint" id="aiProvNote"></div>'
     +'<label for="aiBase">Base URL</label><input id="aiBase" type="text" dir="ltr" spellcheck="false" autocomplete="off" placeholder="https://api.example.com/v1">'
@@ -7555,14 +7576,15 @@ function aiSetBuild(){
   const $id=id=>document.getElementById(id);
   const fill=()=>{
     const c2=aiCfg(), P=aiProvider(c2.pid);
-    $id('aiBase').value=c2.pid==='custom'?(c2.base||''):(P.base||'');
-    $id('aiModel').value=c2.pid==='custom'?(c2.model||''):(P.model||'');
+    $id('aiBase').value=c2.base||P.base||'';
+    $id('aiModel').value=c2.model||P.model||'';
     $id('aiKey').value='';
     $id('aiAcct').value=c2.acct||'';
     $id('aiProvNote').textContent=(P.free?P.free+' · ':'')+(P.note||'');
     $id('aiProvNote').className='aiHint'+(P.noBrowser?' bad':'');
     const kf=$id('aiKeyFail');
     if(kf){ kf.textContent=P.noBrowser?'⚠ هذا المزوّد لا يعمل من داخل الصفحة (CORS). للاستخدام الآن اختر Google Gemini أو Groq — مفاتيحهما مجانية.':''; kf.style.display=P.noBrowser?'':'none'; kf.className='aiHint bad'; }
+    if(window.__infAiLegacyNote){ $id('aiProvNote').textContent=AI_LEGACY_NOTE; $id('aiProvNote').className='aiHint bad'; }
     $id('aiKeyLink').href=P.key||'#';
     const needsAcct=/cloudflare/.test(P.id);
     $id('aiAcct').style.display=needsAcct?'':'none';
@@ -7583,6 +7605,7 @@ function aiSetBuild(){
   };
   const closeSet=closeSettings;
   $id('aiProv').addEventListener('change',()=>{
+    window.__infAiLegacyNote=false;
     const pid=$id('aiProv').value;
     const P=aiProvider(pid);
     aiCfgSave({pid:pid, base:P.base||'', model:P.model||'', key:aiCfg().key&&aiCfg().pid!==pid?'':(aiCfg().key||''), acct:''});
