@@ -4162,7 +4162,7 @@ function v9Home(){
         return `<div class="tlNode" data-k="${k}" role="button" tabindex="0" aria-label="${escHtml(x.t)}">
           <span class="tlDt">${escHtml(parts.slice(0, 2).join(' ') || 'قريبًا')}<small>${escHtml(parts.slice(2).join(' ') || '')}</small></span>
           <i class="dot"></i>
-          <img class="tlPoster" loading="lazy" alt="" src="${escHtml(x.img || fbImg(x.t, x.kind))}" onerror="infImgFail(this)">
+          <img class="tlPoster" loading="lazy" decoding="async" alt="" src="${escHtml(x.img || fbImg(x.t, x.kind))}" onerror="infImgFail(this)">
           <span class="tlK">${escHtml(x.kind)}</span>
           ${(x.ts && !/قريب/.test(String(x.date || ''))) ? `<button type="button" class="icsBtn" data-ics="release" data-t="${escHtml(x.t)}" data-ts="${x.ts}" data-sub="${escHtml(x.kind || '')}" data-url="${escHtml(x.url || '')}" title="أضف لتقويمك (.ics)">📅</button>` : ''}
           <b class="tlNm">${escHtml(x.t)}</b>
@@ -4845,7 +4845,7 @@ async function trailerOf(q){
 function ytEmbedHTML(id, q){
   const watch = 'https://www.youtube.com/watch?v=' + encodeURIComponent(id);
   const https = /^https:$/.test(location.protocol);
-  const thumb = '<img class="ytThumb" loading="lazy" alt="" src="https://i.ytimg.com/vi/' + encodeURIComponent(id) + '/hqdefault.jpg" onerror="this.style.display=&#39;none&#39;">';
+  const thumb = '<img class="ytThumb" loading="lazy" decoding="async" alt="" src="https://i.ytimg.com/vi/' + encodeURIComponent(id) + '/hqdefault.jpg" onerror="this.style.display=&#39;none&#39;">';
   const link = '<a class="ytWatch" href="' + watch + '" target="_blank" rel="noopener noreferrer">▶ مشاهدة التريلر على يوتيوب</a>';
   if(!https) return '<div class="ytWrap">' + thumb + link + '</div>';
   return '<div class="ytWrap">' + thumb + link
@@ -8742,7 +8742,7 @@ function briefBuild(){
     + '<button class="brTap" id="brTap" type="button" aria-label="إيقاف مؤقت أو تشغيل"></button>'
     + '<div id="brSlides"></div>'
     + '<div class="brProg" id="brProg"></div>'
-    + '<div class="brBar"><span class="brBrandWrap"><img class="brBrand" src="' + LOGO_URI + '" alt="" width="28" height="28">'
+    + '<div class="brBar"><span class="brBrandWrap"><img class="brBrand" src="' + LOGO_URI + '" alt="" width="28" height="28" decoding="async">'
     + '<span class="brCount" id="brCount">1 / 11</span></span>'
     + '<button class="brIco" id="brVoice" type="button" aria-label="قراءة صوتية" title="قراءة صوتية" aria-pressed="false">🔊</button>'
     + '<button class="brIco" id="brClose" type="button" aria-label="إغلاق الإيجاز" title="إغلاق">✕</button></div>'
@@ -8795,7 +8795,7 @@ function brRender(){
     const img = imgUrlOf(x, x.s || '∞');
     const fb = fbImg(x.t || '', x.s || '∞');
     return '<article class="brSlide' + (i === 0 ? ' on' : '') + (i % 2 ? ' alt' : '') + '" data-i="' + i + '">'
-      + '<div class="brMedia"><img src="' + escHtml(img) + '" alt="" loading="' + (i < 2 ? 'eager' : 'lazy') + '" onerror="infImgFail(this)"></div>'
+      + '<div class="brMedia"><img src="' + escHtml(img) + '" alt="" loading="' + (i < 2 ? 'eager' : 'lazy') + '" decoding="async" onerror="infImgFail(this)"></div>'
       + '<div class="brShade"></div>'
       + '<div class="brBody">'
       + '<span class="brCat">' + escHtml(x._catLabel || 'خبر') + '</span>'
