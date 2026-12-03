@@ -2663,6 +2663,263 @@ html[dir="rtl"] #palWrap .palSend:active{transform:scaleX(-1) scale(.94)}
   #palWrap .palVoice button .vWave s{animation:none !important;transform:scaleY(.8)}
 }
 </style>
+<style id="brandA">
+/* ==================================================================
+   Infinity · الهوية البصرية — الاتجاه أ «فضاء هادئ»
+   كحلي عميق + ذهب واحد فقط + سطح بطاقة واحد + خط عربي مشدود.
+   تُحمَّل هذه الطبقة أخيرًا في <head> فتُغلّف ما قبلها بلا حذف أي قاعدة.
+   (خارج بلوكات البوت: الأخبار · CYCLE_STATUS · الدرجات)
+   ================================================================== */
+
+/* ---------- 1 · الرموز ---------- */
+:root{
+  --ink:#070B18;        /* خلفية الصفحة */
+  --surface:#0B1226;    /* البطاقات */
+  --raised:#101A33;     /* السطح المرفوع */
+  --hair:#1E2A47;       /* خطوط الشعر */
+  --gold:#C9A227;       /* الذهب الواحد */
+  --gold-hi:#E8C86A;    /* أعلى تدرّج الذهب — للزر الأساسي فقط */
+  --ice:#6FA8FF;        /* الروابط والثانوي */
+  --txt:#E8ECF5;
+  --txt-2:#98A2B8;
+  --txt-3:#66718C;
+
+  /* إعادة توجيه لوحة v8/v9 القديمة إلى نفس الرموز — بلا لمس أي قاعدة */
+  --black:#070B18; --bg:#070B18; --white:#E8ECF5;
+  --navy:#0B1226; --royal:#101A33; --deep:#101A33; --mid:#1E2A47;
+  --sky:#6FA8FF; --stone:#98A2B8; --mut:#98A2B8; --dim:#66718C;
+  --panel:#0B1226; --panel2:#101A33; --panel3:#101A33;
+  --line:#1E2A47; --line2:#2A3A5C; --gold2:rgba(201,162,39,.55);
+  --card:#0B1226; --card2:#101A33; --bd:#1E2A47; --bd2:#2A3A5C;
+  --ok:#6FA8FF; --bad:#98A2B8; --load:#C9A227; --ink2:#98A2B8;
+  --glow:0 0 0 1px #1E2A47;
+}
+
+/* ---------- 2 · الصفحة والخط ---------- */
+html{background:var(--ink)}
+body{
+  background:
+    radial-gradient(1100px 460px at 74% -240px,rgba(16,26,51,.85),rgba(16,26,51,0) 62%),
+    radial-gradient(760px 420px at 6% -180px,rgba(11,18,38,.9),rgba(11,18,38,0) 60%),
+    var(--ink);
+  color:var(--txt);
+  font-size:15px;
+  line-height:1.75;
+}
+body::before{background-image:radial-gradient(rgba(111,168,255,.10) 1px,transparent 1px);
+  background-size:34px 34px;opacity:.55}
+h1,h2,h3,h4{font-weight:700;letter-spacing:0}
+p,li,.d,.klbl{line-height:1.75}
+a{color:var(--ice)}
+a:hover{color:var(--txt)}
+b,strong{font-weight:700}
+/* الأرقام لاتينية دائمًا داخل النص العربي */
+.knum,.tnum,.fxRowU,.tBox b,.vsRow b,.meta time,.kpiBox .knum,.cdCell,.pkRank{
+  font-variant-numeric:tabular-nums lining-nums;
+  font-feature-settings:"tnum" 1,"lnum" 1;
+}
+
+/* ---------- 3 · السطح: نمط بطاقة واحد ---------- */
+.bk,.kcard,.n-item,.panel,.chartPanel,.catCard,.kpiBox,.bcard,.tbl-wrap,
+.vsCard,#v9vs,.match,.fxUni,.srcCard,.aiCard,.aiCo{
+  background:var(--surface);
+  border:1px solid var(--hair);
+  border-radius:18px;
+  box-shadow:none;
+}
+.bk,.panel,.chartPanel{padding:16px 18px}
+.kcard{border-radius:18px;padding:15px 16px}
+.kcard::before{background:radial-gradient(120% 90% at 100% 0%,rgba(111,168,255,.06),transparent 62%)}
+.kcard.urgent{background:var(--raised);border-color:#2A3A5C}
+.kcard[data-href]:hover,#v9vs[data-href]:hover{border-color:#33456B;box-shadow:none}
+.photoCard{border-radius:18px;border:1px solid var(--hair);background:var(--raised)}
+.photoCard:hover{border-color:#33456B;transform:none}
+.photoCard .pscrim{background:linear-gradient(180deg,rgba(7,11,24,0) 24%,rgba(7,11,24,.66) 60%,rgba(7,11,24,.97))}
+
+/* ---------- 4 · العناوين والفهرسة ---------- */
+.bentoHead h1{color:var(--txt);font-size:1.32rem;font-weight:700}
+.bentoHead h1 svg{color:var(--gold)}
+.bentoHead .dt{color:var(--txt-3);font-size:.78rem}
+.bkHead h2{color:var(--txt);font-size:1rem;font-weight:700}
+.bkHead h2 svg{color:var(--gold)}
+.bkHead .more{color:var(--txt-2);font-size:.76rem}
+.bkHead .more:hover{color:var(--ice)}
+.kcard .kh{color:var(--txt-2);font-size:.8rem;font-weight:600;letter-spacing:.2px}
+.kcard .kh svg{color:var(--gold)}
+.kcard .knum{color:var(--txt);font-size:1.95rem;font-weight:700}
+.kcard .klbl{color:var(--txt-2);font-size:.8rem}
+.kcard .kgo{color:var(--ice);font-size:.76rem}
+.kcard .kgo:hover{color:var(--txt)}
+.panel h2,.chartPanel h2{color:var(--txt);font-size:1.02rem;font-weight:700}
+.view{color:var(--txt);font-size:1.55rem;font-weight:700}
+.sub{color:var(--txt-2)}
+.crumb{color:var(--txt-3)}
+.crumb a{color:var(--txt-2)}
+.note,.srcNote,.fxNote,.dt,.status{color:var(--txt-3)}
+
+/* ---------- 5 · الشريط العلوي: زر ذهبي واحد فقط ---------- */
+.topbar{background:rgba(7,11,24,.94);border-bottom:1px solid var(--hair);padding:11px 22px}
+.tbLogoWrap{box-shadow:0 0 0 1px #2A3A5C}
+.tbSearch{background:var(--surface);border:1px solid var(--hair);border-radius:999px;height:42px;padding:0 16px}
+.tbSearch:focus-within{border-color:#3A4E78;box-shadow:0 0 0 3px rgba(111,168,255,.10)}
+.tbSearch svg{color:var(--txt-3)}
+.tbSearch .kbd{color:var(--txt-3);border-color:var(--hair);background:var(--raised);border-radius:6px}
+.tbPill{background:transparent;border:1px solid var(--hair);color:var(--txt-2);border-radius:999px;padding:9px 15px;font-size:.78rem}
+.tbPill:hover{border-color:#33456B;color:var(--txt);transform:none}
+/* الزر الأساسي الوحيد في الشاشة */
+#briefPill{
+  background:linear-gradient(135deg,var(--gold),var(--gold-hi));
+  border-color:transparent;color:#070B18;font-weight:700;
+  box-shadow:none;
+}
+#briefPill:hover{filter:brightness(1.05);color:#070B18}
+#briefPill svg{color:#070B18}
+#langBtn{background:transparent;border:1px solid var(--hair)}
+#langBtn .lgOn{color:var(--txt)}
+#langBtn .lgSep{color:var(--txt-3)}
+#langBtn .lgOff{color:var(--txt-3)}
+#langBtn.en{background:var(--raised);border-color:#33456B}
+#langBtn.en .lgOn{color:var(--gold)}
+#langBtn.en .lgOff{color:var(--txt-2)}
+.tbFav{background:transparent;border:1px solid var(--hair);color:var(--txt-2);border-radius:999px}
+.tbFav:hover{border-color:#33456B;color:var(--gold)}
+.tbFav b{color:var(--txt)}
+
+/* ---------- 6 · الشريط الجانبي ---------- */
+.side{background:linear-gradient(180deg,rgba(11,18,38,.92),rgba(7,11,24,.96) 72%);
+  border-inline-end:1px solid var(--hair);padding:16px 12px 14px}
+.sideBrand{border-bottom:1px solid var(--hair);padding:2px 6px 14px}
+.sideBrand img{box-shadow:0 0 0 1px #2A3A5C}
+.sideBrand span{color:var(--txt);font-size:1rem}
+.sideBrand small{color:var(--txt-3);letter-spacing:1.6px}
+#nav button{border-radius:999px;padding:9px 12px;color:var(--txt-2);font-size:.86rem}
+#nav button svg{color:var(--txt-3);opacity:1}
+#nav button:hover{background:var(--raised);border-color:#22304D;color:var(--txt)}
+#nav button:hover svg{color:var(--ice)}
+#nav button.on{background:var(--raised);border-color:#2A3A5C;color:var(--gold);
+  box-shadow:inset -2px 0 0 var(--gold)}
+#nav button.on svg{color:var(--gold)}
+#nav button .nb{color:var(--txt-3);background:var(--surface);border-color:var(--hair)}
+.leafRail>.leafPill{background:var(--raised);border:1px solid #2A3A5C;box-shadow:none}
+.sideTools{border-top:1px solid var(--hair);margin:2px 0 10px;padding-top:12px;gap:6px}
+.sideTools .stHead{color:var(--txt-3);font-size:.64rem;letter-spacing:.8px;display:block;width:100%}
+.stHead{display:block;width:100%}
+.sideTools button{border-radius:999px;border:1px solid var(--hair);background:transparent;color:var(--txt-2);font-size:.78rem}
+.sideTools button:hover{background:var(--raised);border-color:#33456B;color:var(--txt)}
+.sideTools button svg{color:var(--txt-3)}
+.sideTools button:hover svg{color:var(--ice)}
+body.cmpct .sideTools #tbCmpt{border-color:#33456B;color:var(--gold);background:var(--raised)}
+.sideFoot{margin-top:auto;padding:12px 6px 78px;border-top:1px solid var(--hair);color:var(--txt-3);font-size:.66rem}
+.sideFoot b{color:var(--txt-2);font-weight:600}
+
+/* ---------- 7 · الرقائق والأزرار الثانوية ---------- */
+.chip,.mood,.ppill,.trChip,.sqChip,.pvisit,.sbtn,.visit,.kgo,.kbd,
+.leagues button,.vsToggle,.tlToggle,.vsFoot a,.appGo a{
+  border-radius:999px;
+}
+.chip{background:var(--raised);border:1px solid var(--hair);color:var(--txt-2);font-size:.78rem}
+.chip:hover{border-color:#33456B;color:var(--txt)}
+.mood{background:rgba(7,11,24,.72);border:1px solid #2A3A5C;color:var(--gold);font-weight:600}
+.mood.neutral{background:rgba(7,11,24,.72);border-color:var(--hair);color:var(--txt-2)}
+.v8acts .sbtn,.v8acts .visit{background:transparent;border:1px solid var(--hair);color:var(--txt-2);font-size:.74rem;padding:6px 12px}
+.v8acts .sbtn:hover,.v8acts .visit:hover{border-color:var(--ice);color:var(--ice);background:transparent}
+.bookBtn{background:rgba(7,11,24,.68);border-color:#2A3A5C;color:var(--gold)}
+.pvisit{background:transparent;border:1px solid #2A3A5C;color:var(--gold);font-size:.72rem}
+.appGo a{border:1px solid var(--hair);color:var(--gold);background:transparent}
+.appGo a:hover{border-color:var(--gold)}
+.leagues button{background:transparent;border:1px solid var(--hair);color:var(--txt-2);font-size:.84rem}
+.leagues button.on,.leagues button:hover{background:var(--raised);border-color:#33456B;color:var(--gold)}
+.vsToggle,.tlToggle{background:var(--surface);border:1px solid var(--hair)}
+.vsToggle button.on,.tlToggle button.on{background:var(--raised);color:var(--gold);box-shadow:inset 0 0 0 1px #33456B}
+
+/* ---------- 8 · الأخبار ---------- */
+.n-item{border-radius:18px;padding:0 0 13px;background:var(--surface);border:1px solid var(--hair);
+  display:flex;flex-direction:column;gap:8px;overflow:hidden}
+.n-item .thumbWrap{margin:0 0 4px}
+.n-item .thumb,.n-item .thumbPh{height:172px;border-radius:0;background:var(--raised)}
+.n-item .t{padding:0 15px;font-size:.95rem;line-height:1.6;font-weight:600}
+.n-item .t a{color:var(--txt)}
+.n-item .t a:hover{color:var(--ice)}
+.n-item .d{padding:0 15px;color:var(--txt-2);font-size:.82rem;line-height:1.75}
+.n-item .v8acts{padding:0 15px;gap:8px;flex-wrap:wrap}
+.n-item .meta{padding:0 15px;color:var(--txt-3);font-size:.72rem;border-top:1px solid var(--hair);padding-top:9px;margin-top:2px}
+.n-item .meta b{color:var(--txt-2);font-weight:600}
+.filterBar input{background:var(--surface);border:1px solid var(--hair);border-radius:999px;color:var(--txt);height:40px;padding:0 16px}
+.filterBar input:focus{outline:0;border-color:#3A4E78}
+.coBar{background:var(--surface);border:1px solid var(--hair);border-radius:999px;padding:8px 12px}
+.news{grid-template-columns:repeat(auto-fill,minmax(330px,1fr));gap:14px}
+
+/* ---------- 9 · الجداول والمباريات ---------- */
+table th,table td{border-bottom:1px solid var(--hair)}
+thead th{background:var(--raised);color:var(--txt-3);font-size:.84rem;font-weight:600}
+tbody th{color:var(--txt)}
+td.win{color:var(--ice)}
+td.loss{color:var(--txt-3)}
+.tbl-wrap{border:1px solid var(--hair);border-radius:16px}
+.fxRowU{border-bottom:1px solid var(--hair)}
+.fxLg{border-bottom:1px solid var(--hair)}
+.fxLg b{color:var(--txt)}
+.lvNow{color:var(--gold)}
+.tBox b{background:var(--raised);border:1px solid var(--hair);color:var(--txt);border-radius:10px}
+.tBox b small{color:var(--txt-3)}
+.match{background:var(--surface);border:1px solid var(--hair)}
+.match .sc{background:var(--raised);border-color:var(--hair);color:var(--txt)}
+
+/* ---------- 10 · الهيرو والشعار ---------- */
+.infHero{background:linear-gradient(180deg,rgba(11,18,38,.85),rgba(7,11,24,.95));
+  border:1px solid var(--hair);border-radius:24px}
+.infDepth .infRing{border-color:rgba(201,162,39,.18)}
+.infDepth .infRing.r2{border-color:rgba(201,162,39,.30);border-top-color:rgba(232,200,106,.55)}
+.infDepth .infRing.r3{border-color:rgba(201,162,39,.16)}
+.infDepth .infRing.r4{border-color:rgba(201,162,39,.08)}
+.infDepth .infRing::after{border-color:rgba(201,162,39,.10)}
+.infDepth .infGrid{opacity:.35}
+.infHero h1{background:linear-gradient(180deg,var(--gold-hi) 6%,var(--gold) 96%);
+  -webkit-background-clip:text;background-clip:text;color:transparent}
+.infTag{color:var(--txt-2);text-shadow:none}
+.starBadge,.vsBadge{border-color:var(--gold);color:var(--gold);box-shadow:none}
+
+/* ---------- 11 · التذييل وشارة النسخة ---------- */
+.v9main>footer{border-top:1px solid var(--hair);color:var(--txt-3);font-size:.76rem;margin-top:22px}
+.v9main>footer b{color:var(--txt-2)}
+.verBadge{position:static;display:inline-flex;align-items:center;gap:6px;margin:0;
+  background:transparent;border:1px solid var(--hair);color:var(--txt-3);
+  border-radius:999px;font-size:.66rem;padding:2px 10px;opacity:1;white-space:nowrap}
+.v9main>footer .verBadge{margin-inline-start:auto}
+
+/* ---------- 12 · إرساء زر المساعد ∞ ---------- */
+#orbBtn{width:54px;height:54px;border-radius:50%;border:1px solid #2A3A5C;background:var(--surface);
+  box-shadow:0 8px 22px rgba(3,6,14,.55);inset-inline-start:18px;bottom:18px;z-index:60}
+#orbBtn img{width:50px;height:50px}
+#orbBtn .orbRing{border-color:rgba(111,168,255,.22);animation:none}
+#orbBtn:hover{transform:translateY(-1px);border-color:var(--gold)}
+@media (max-width:1080px){
+  #orbBtn{bottom:calc(58px + 16px + env(safe-area-inset-bottom))}
+  .v9main>main{padding-bottom:104px}
+  .verBadge{font-size:.62rem}
+}
+
+/* ---------- 13 · توازن جدول المباريات: دوري واحد في كل عمود ---------- */
+.fxUni .fxLgBlock{min-width:0}
+@media (min-width:1100px){
+  .fxUni{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:0 18px;align-items:start;padding:16px 18px}
+  .fxUni .fxLgBlock{border-inline-start:1px solid transparent;padding-inline-start:0}
+  .fxUni .fxLgBlock + .fxLgBlock{border-inline-start:1px solid var(--hair);padding-inline-start:16px}
+  .fxUni .yallaStrip,.fxUni .fxNote,.fxUni .fxNoteWrap{grid-column:1/-1}
+  .fxUni .fxLg{margin-top:0}
+  .fxUni .fxRowU{padding:6px 2px;grid-template-columns:42px minmax(0,1fr) 18px minmax(0,1fr);gap:2px}
+  .fxUni .fxRowU .tm{gap:3px;font-size:.7rem;min-width:0}
+  .fxUni .fxRowU .tm span{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  .fxUni .fxRowU .crest{width:16px !important;height:16px !important;flex:0 0 auto}
+  .fxUni .fxRowU .d{font-size:.62rem}
+  .fxUni .fxLg b{font-size:.76rem}
+  .fxUni .fxLg small{font-size:.62rem;color:var(--txt-3)}
+}
+@media (max-width:1099px){
+  .fxUni .fxLgBlock + .fxLgBlock{margin-top:10px}
+}
+
+</style>
 </head>
 <body>
 <!-- v29 · شاشة الانترو: أول عنصر في <body> — تُرسم مع أول كيلوبايتات من الصفحة
@@ -3550,10 +3807,10 @@ function infPerfumeFallback(img){
 }
 window.infPerfumeFallback=infPerfumeFallback;
 function firstImg(n, fallback){
+  /* v38: لا صورة حقيقية = لا صندوق صورة. لا شعار موقع ولا حرف مولّد مكان صورة الخبر. */
   const real = infRealImg(n);
-  if(!real && infNeedImg()) return '';
-  const src = real || fbImg((n && (n.t || n.l)) || fallback, fallback || '∞');
-  return `<img class="thumb" loading="lazy" decoding="async" src="${src}" alt="" data-fb="${fbImg((n && (n.t || n.l)) || fallback, fallback || '∞')}" onerror="infImgFail(this)">`;
+  if(!real) return '';
+  return `<img class="thumb" loading="lazy" decoding="async" src="${escHtml(real)}" alt="" onerror="infImgFail(this)">`;
 }
 const newsCard = (n, fb, secId) => {
   if(infNeedImg() && !infPosterOk(n)) return '';
@@ -3612,7 +3869,7 @@ function homeHero(){
       <div class="infMark" aria-hidden="true">
         <svg viewBox="0 0 200 120">
           <defs><linearGradient id="infHeroGrad" x1="0" y1="0" x2="1" y2="1">
-            <stop offset="0" stop-color="#7FB2E5"/><stop offset=".5" stop-color="#F0E1C4"/><stop offset="1" stop-color="#3875B0"/>
+            <stop offset="0" stop-color="#6FA8FF"/><stop offset=".5" stop-color="#E8C86A"/><stop offset="1" stop-color="#C9A227"/>
           </linearGradient></defs>
           <path class="line" pathLength="1" d="M100 60 C100 18 160 18 160 60 C160 102 100 102 100 60 C100 18 40 18 40 60 C40 102 100 102 100 60 Z"/>
         </svg>
@@ -3758,10 +4015,10 @@ function imgUrlOf(n, fb){
   return direct || fbImg((n && (n.t || n.l)) || '', fb || '∞');
 }
 function imgTag(n, fb, cls){
+  /* v38: الصورة الحقيقية وحدها تظهر — النص يملأ البطاقة بلا صورة بديلة */
   const real = infRealImg(n);
-  if(!real && infNeedImg()) return '';
-  const src = real || imgUrlOf(n, fb);
-  return `<img class="${cls || 'pimg'}" loading="lazy" decoding="async" alt="" src="${escHtml(src)}" onerror="infImgFail(this)">`;
+  if(!real) return '';
+  return `<img class="${cls || 'pimg'}" loading="lazy" decoding="async" alt="" src="${escHtml(real)}" onerror="infImgFail(this)">`;
 }
 function domainOf(u){
   try{ return new URL(String(u || '')).hostname.replace(/^www\./, ''); }catch(e){ return ''; }
@@ -4027,7 +4284,7 @@ function v9Home(){
                   + '<span class="x' + (__fxLive ? ' live' : '') + '">' + (__fxLive ? f[3] + '-' + f[4] : '×') + '</span>'
                   + '<span class="tm right"><span>' + escHtml(fxName(f[2])) + '</span>' + crestImg(f[2], 22) + '</span></div>';
               }).join('');
-              return '<div class="fxLg"><b>' + escHtml(lg.n) + '</b><small>' + escHtml(lg.round || '') + ' · ' + lg.fx.length + ' مباراة</small></div>' + rows;
+              return '<div class="fxLgBlock"><div class="fxLg"><b>' + escHtml(lg.n) + '</b><small>' + escHtml(lg.round || '') + ' · ' + lg.fx.length + ' مباراة</small></div>' + rows + '</div>';
             }).join('') + '</div>'
           + yallaLiveStrip()
           + '<div class="fxNote">المصدر: ' + escHtml(F.src) + ' · ' + escHtml(String(F.updated || '').replace(/\s*·?\s*بتوقيت الرياض\s*$/, '')) + ' · بتوقيت الرياض · ما له مباراة قادمة لا يُعرض.</div>';
@@ -7687,7 +7944,6 @@ function buildNav(){
     box.id='sideTools'; box.className='sideTools';
     box.innerHTML='<div class="stHead">أقسام وأدوات</div>'
       + '<button type="button" data-go="#/news/selfdev">'+IC.book+'<span>تطوير الذات</span></button>'
-      + '<button type="button" data-brief="1">'+IC.bolt+'<span>إيجاز 30 ثانية</span></button>'
       + '<button type="button" data-sets="1">'+IC.swords+'<span>إعدادات مساعد إنفنيتي (API)</span></button>'
       + '<button type="button" id="tbCmpt" aria-pressed="false" title="وضع العرض السريع — عناوين فقط بلا صور وملخصات">'+IC.bolt+'<span>عرض سريع</span></button>';
     const foot=side.querySelector('.sideFoot');
@@ -10982,7 +11238,9 @@ window.__infReady = true;
   var iv=setInterval(function(){ if(sp.isDone()){ clearInterval(iv); go(); } }, 100);
   setTimeout(function(){ clearInterval(iv); go(); }, 6500);
 })();
-(function(){ const b=document.createElement('div'); b.className='verBadge'; b.textContent='v28 · 1 ديسمبر 2026'; document.body.appendChild(b); })();
+(function(){ const b=document.createElement('div'); b.className='verBadge'; b.textContent='v28 · 1 ديسمبر 2026';
+  const host=document.querySelector('.v9main>footer .container')||document.querySelector('.v9main>footer');
+  if(host) host.appendChild(b); else document.body.appendChild(b); })();
 addEventListener('load',()=>{ try{ favSweep(); favBoard(); }catch(e){} });
 
 </script>
