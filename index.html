@@ -11498,6 +11498,9 @@ addEventListener('load',()=>{ try{ favSweep(); favBoard(); }catch(e){} });
   };
 
   /* ---------- قواعد أنماط للأرقام والتواريخ والأزمنة ---------- */
+  var MONTH_EN = { 'يناير': 'Jan', 'فبراير': 'Feb', 'مارس': 'Mar', 'أبريل': 'Apr', 'مايو': 'May', 'يونيو': 'Jun', 'يوليو': 'Jul', 'أغسطس': 'Aug', 'سبتمبر': 'Sep', 'أكتوبر': 'Oct', 'نوفمبر': 'Nov', 'ديسمبر': 'Dec' };
+  var DAY_EN = { 'السبت': 'Saturday', 'الأحد': 'Sunday', 'الاثنين': 'Monday', 'الثلاثاء': 'Tuesday', 'الأربعاء': 'Wednesday', 'الخميس': 'Thursday', 'الجمعة': 'Friday' };
+  function ampm(s) { return s === 'ص' ? 'AM' : 'PM'; }
   var PAT = [
     [/^قبل\s+(\d+)\s+(ثانية|ثانيتين)$/, '$1s ago'],
     [/^قبل\s+(\d+)\s+(دقيقة|دقيقتين)$/, '$1m ago'],
@@ -11596,7 +11599,24 @@ addEventListener('load',()=>{ try{ favSweep(); favBoard(); }catch(e){} });
       var M = { 'ديسمبر': 'Dec', 'نوفمبر': 'Nov', 'أكتوبر': 'Oct', 'سبتمبر': 'Sep', 'أغسطس': 'Aug', 'يوليو': 'Jul', 'يونيو': 'Jun', 'مايو': 'May', 'أبريل': 'Apr', 'مارس': 'Mar', 'فبراير': 'Feb', 'يناير': 'Jan' };
       return (M[g2] || g2) + ' ' + g1 + ', ' + g3 + ', ' + g4;
     }],
-    [/^شباك العالم · (.*)$/, function (all, g1) { return 'World box office · ' + (lookup(norm(g1)) || g1); }]
+    [/^شباك العالم · (.*)$/, function (all, g1) { return 'World box office · ' + (lookup(norm(g1)) || g1); }],
+    [/^تفاصيل\s+(.+)$/, function (all, g1) { var n = lookup(norm(g1)) || flip(g1); return n + ' — details'; }],
+    [/^(\d{1,2}:\d{2})\s*(ص|م)$/, function (all, g1, g2) { return g1 + ' ' + ampm(g2); }],
+    [/^(السبت|الأحد|الاثنين|الثلاثاء|الأربعاء|الخميس|الجمعة)،?\s*(\d{1,2})\s+(يناير|فبراير|مارس|أبريل|مايو|يونيو|يوليو|أغسطس|سبتمبر|أكتوبر|نوفمبر|ديسمبر)\s+(\d{4})\s+في\s+(\d{1,2}:\d{2})\s*(ص|م)\s*·\s*بتوقيت الرياض$/, function (all, d, n, mo, y, t, ap) {
+      return (DAY_EN[d] || d) + ', ' + (MONTH_EN[mo] || mo) + ' ' + n + ', ' + y + ' at ' + t + ' ' + ampm(ap) + ' · Riyadh time';
+    }],
+    [/^·\s*(\d{1,2})\s+(يناير|فبراير|مارس|أبريل|مايو|يونيو|يوليو|أغسطس|سبتمبر|أكتوبر|نوفمبر|ديسمبر)\s+(\d{4})،\s*(\d{1,2}:\d{2})$/, function (all, n, mo, y, t) {
+      return '· ' + (MONTH_EN[mo] || mo) + ' ' + n + ', ' + y + ', ' + t;
+    }],
+    [/^(\d{1,2})\s+(يناير|فبراير|مارس|أبريل|مايو|يونيو|يوليو|أغسطس|سبتمبر|أكتوبر|نوفمبر|ديسمبر)\s+(\d{4})$/, function (all, n, mo, y) {
+      return (MONTH_EN[mo] || mo) + ' ' + n + ', ' + y;
+    }],
+    [/^(\d{1,2})\s+(يناير|فبراير|مارس|أبريل|مايو|يونيو|يوليو|أغسطس|سبتمبر|أكتوبر|نوفمبر|ديسمبر)$/, function (all, n, mo) {
+      return (MONTH_EN[mo] || mo) + ' ' + n;
+    }],
+    [/^(السبت|الأحد|الاثنين|الثلاثاء|الأربعاء|الخميس|الجمعة)،\s*(.+)$/, function (all, d, rest) {
+      return (DAY_EN[d] || d) + ', ' + (lookup(norm(rest)) || rest);
+    }]
   ];
 
   var TITLES = {
