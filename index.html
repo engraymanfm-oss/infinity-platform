@@ -11669,6 +11669,8 @@ addEventListener('load',()=>{ try{ favSweep(); favBoard(); }catch(e){} });
     if (en) {
       if (st.obs) st.obs.observe(document.body, OBS_OPTS);
       try { if (window.__infRerender) window.__infRerender(); } catch (e) {}
+      try { if (typeof stamp === 'function') stamp(); } catch (e) {}
+      try { if (typeof clock === 'function') clock(); } catch (e) {}
       scan(document.body);
       applyTitle();
       /* التمرير البصري قد يؤجل الرسم — نمسح مرة أخرى بعد استقرار الصفحة */
@@ -11680,6 +11682,8 @@ addEventListener('load',()=>{ try{ favSweep(); favBoard(); }catch(e){} });
       if (st.pumpTimer) { clearTimeout(st.pumpTimer); st.pumpTimer = 0; }
       revertAll();
       try { if (window.__infRerender) window.__infRerender(); } catch (e) {}
+      try { if (typeof stamp === 'function') stamp(); } catch (e) {}
+      try { if (typeof clock === 'function') clock(); } catch (e) {}
       var back = TITLE_AR[document.title];
       if (back) document.title = back;
     }
