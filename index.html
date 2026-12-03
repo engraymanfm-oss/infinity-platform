@@ -12707,6 +12707,12 @@ addEventListener('load',()=>{ try{ favSweep(); favBoard(); }catch(e){} });
       aiStats: function () {
         return { on: aiTrReady(), ai: Object.keys(aC).length, gt: Object.keys(cache).length, src: st.lastSrc || '' };
       },
+      /* عينة من ذاكرة الذكاء الاصطناعي (تشخيص) */
+      aiSample: function (n) {
+        var ks = Object.keys(aC).slice(-(n || 4)), o = [];
+        for (var i = 0; i < ks.length; i++) o.push([ks[i], aC[ks[i]]]);
+        return o;
+      },
       clearCache: function () {
         aC = {}; cache = {}; aiPurged = false;
         try { localStorage.removeItem(LS_AICACHE); localStorage.removeItem(LS_CACHE); } catch (e) {}
