@@ -12270,24 +12270,29 @@ addEventListener('load',()=>{ try{ favSweep(); favBoard(); }catch(e){} });
   ];
   /* يترجم نصاً كاملاً مع رموزه وأرقامه الطرفية (▶ · % · رقم في البداية) */
   function resolve(s, noCache) {
-    var hit = lookup(s, noCache);
+    /* v38: القاموس والصياغات المحررة تسبق كاش الترجمة الآلية — فلا يبقى نص قديم ركيك */
+    var hit = lookup(s, true);
     if (hit != null) return hit;
     var i = 0, j = s.length;
     while (i < j && !ARKEEP.test(s.charAt(i))) i++;
     while (j > i && !ARKEEP.test(s.charAt(j - 1))) j--;
     var pre = s.slice(0, i), core = s.slice(i, j), post = s.slice(j);
     if (!core) return null;
-    /* v38: مسافة بعد إيموجي أو قبل شرطة كانت تمنع مطابقة القاموس */
+    /* مسافة بعد إيموجي أو قبل شرطة كانت تمنع مطابقة القاموس */
     var padL = /^\s/.test(core) ? ' ' : '', padR = /\s$/.test(core) ? ' ' : '';
     core = core.replace(/^\s+|\s+$/g, '');
     if (!core) return null;
-    hit = coreHit(core, noCache);
-    if (hit == null) {
-      var alt = s;
-      for (var k = 0; k < PHR.length; k++) alt = alt.split(PHR[k][0]).join(PHR[k][1]);
-      return (alt !== s && !hasAr(alt)) ? norm(alt) : null;
+    hit = coreHit(core, true);
+    if (hit != null) return norm(pre + padL + hit + padR + flip(post));
+    /* ثم كاش الترجمة (آلي أو ذكاء) */
+    if (!noCache) {
+      hit = lookup(s);
+      if (hit == null) hit = coreHit(core);
+      if (hit != null) return norm(pre + padL + hit + padR + flip(post));
     }
-    return norm(pre + padL + hit + padR + flip(post));
+    var alt = s;
+    for (var k = 0; k < PHR.length; k++) alt = alt.split(PHR[k][0]).join(PHR[k][1]);
+    return (alt !== s && !hasAr(alt)) ? norm(alt) : null;
   }
 
   /* ---------- الترجمة الفورية ---------- */
