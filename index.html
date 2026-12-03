@@ -2310,13 +2310,13 @@ body.cmpct .n-item .mood,body.cmpct .n-item .crown{display:none}
 .infDepth .infRing.r3{--spinR:33s;--spinDir:reverse}
 .infDepth .infRing.r4{--spinR:58s;--arc:127,178,229}
 .infDepth .infRing::before{content:"";position:absolute;inset:0;border-radius:50%;pointer-events:none;
-  background:conic-gradient(from 0deg,rgba(var(--arc),0) 0deg,rgba(var(--arc),0) 236deg,rgba(var(--arc),.28) 300deg,rgba(var(--arc),.66) 344deg,rgba(var(--arc),0) 360deg);
-  -webkit-mask:radial-gradient(farthest-side,transparent calc(100% - 1.7px),#000 calc(100% - 1.5px));
-  mask:radial-gradient(farthest-side,transparent calc(100% - 1.7px),#000 calc(100% - 1.5px));
-  opacity:.55;will-change:transform,opacity;
+  background:conic-gradient(from 0deg,rgba(var(--arc),0) 0deg,rgba(var(--arc),0) 196deg,rgba(var(--arc),.16) 286deg,rgba(var(--arc),.52) 334deg,rgba(var(--arc),.86) 352deg,rgba(var(--arc),0) 360deg);
+  -webkit-mask:radial-gradient(farthest-side,transparent calc(100% - 2.6px),#000 calc(100% - 2.2px));
+  mask:radial-gradient(farthest-side,transparent calc(100% - 2.6px),#000 calc(100% - 2.2px));
+  opacity:.6;will-change:transform,opacity;
   animation:infRingSpin var(--spinR) linear infinite var(--spinDir),infRingGlow 11s ease-in-out infinite alternate}
 @keyframes infRingSpin{to{transform:rotate(360deg)}}
-@keyframes infRingGlow{from{opacity:.38}to{opacity:.78}}
+@keyframes infRingGlow{from{opacity:.42}to{opacity:.92}}
 /* توقف تلقائي عندما يكون التبويب مخفيًا أو الهيرو خارج الشاشة (يضيفها السكربت) */
 #infHero.infPaused .infDepth .infRing::before{animation-play-state:paused}
 /* منطقة الشعار والحلقات: قابلة للضغط بلا إزعاج */
