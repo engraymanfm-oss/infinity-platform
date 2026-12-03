@@ -12146,12 +12146,19 @@ addEventListener('load',()=>{ try{ favSweep(); favBoard(); }catch(e){} });
   /* يرجّع مصفوفة بنفس الطول (null لما لم يُترجم) أو null لو فشل كل شيء */
   function aiTranslate(list) {
     var src = list.map(preMap);
-    var chunks = aiTrChunks(src, 8, 1500);
+    var chunks = aiTrChunks(src, 6, 1200);
     var seq = Promise.resolve([]);
+    function ask(ch) {
+      return aiTrRequest(ch).then(function (arr) {
+        if (arr) return arr;
+        /* مزوّد مجاني قد يقصّر في الطلبات — محاولة ثانية واحدة بعد مهلة قصيرة */
+        return new Promise(function (res) { setTimeout(res, 900); }).then(function () { return aiTrRequest(ch); });
+      });
+    }
     for (var i = 0; i < chunks.length; i++) {
       (function (ch) {
         seq = seq.then(function (acc) {
-          return aiTrRequest(ch).then(function (arr) {
+          return ask(ch).then(function (arr) {
             var part = ch.map(function (x, k) {
               var t = arr ? arr[k] : null;
               if (!t) return null;
