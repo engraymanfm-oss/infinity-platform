@@ -823,7 +823,7 @@ nav button:hover svg{transform:translateY(-2px) scale(1.08)}
 .favChip a{color:var(--white)}
 .favChip button:hover{color:var(--gold)}
 
-/* ===== مساعد إنفنيتي الدائري ===== */
+/* ===== مساعد Infinity الدائري ===== */
 #orbBtn{position:fixed;inset-inline-start:16px;bottom:16px;z-index:100;width:60px;height:60px;border-radius:50%;padding:0;border:1px solid var(--gold2);background:var(--black);cursor:pointer;box-shadow:0 12px 34px rgba(5,5,6,.65),0 0 24px rgba(56,117,176,.4);transition:.22s;display:grid;place-items:center}
 #orbBtn img{width:56px;height:56px;border-radius:50%;display:block}
 #orbBtn .orbRing{position:absolute;inset:-5px;border-radius:50%;border:1px solid rgba(127,178,229,.45);animation:orbPulse 2.6s ease-out infinite}
@@ -2936,7 +2936,7 @@ td.loss{color:var(--txt-3)}
     </svg>
     <div class="spName">The <b>∞</b> Engineer</div>
     <div class="spBrand">INFINITY PLATFORM</div>
-    <div class="spTag spTagMain">إنفنيتي... متعةٌ لعالمٍ لا ينتهي</div>
+    <div class="spTag spTagMain">Infinity... متعةٌ لعالمٍ لا ينتهي</div>
   </div>
   <button class="spSound" type="button" aria-label="صوت الانترو" aria-pressed="true">🔇 كتم الصوت</button>
   <button class="spSkip" type="button" aria-label="تخطي المقدمة">تخطي ↤</button>
@@ -3875,7 +3875,7 @@ function homeHero(){
         </svg>
       </div>
     </div>
-    <div class="infTitle"><h1>Infinity <span class="infPl">Platform</span></h1><p class="infTag">إنفنيتي... متعةٌ لعالمٍ لا ينتهي</p></div>
+    <div class="infTitle"><h1>Infinity <span class="infPl">Platform</span></h1><p class="infTag">Infinity... متعةٌ لعالمٍ لا ينتهي</p></div>
   </section>
   <div class="bento">
     <div class="bentoHead"><h1>${IC.spark}نظرة سريعة اليوم</h1><span class="dt">${todayAr()} · بتوقيت الرياض</span></div>
@@ -6041,7 +6041,7 @@ function aiTop4Render(rows){
       <div class="aiBars">${bars}</div>
       <div class="aiCardActs">
         <a class="aiVisit" href="${aiSite(r.n)}" target="_blank" rel="noopener noreferrer">زيارة الأداة ↗</a>
-        <button class="aiAsk" data-ask="${escHtml(r.n)}" type="button">اسأل إنفنيتي</button>
+        <button class="aiAsk" data-ask="${escHtml(r.n)}" type="button">اسأل Infinity</button>
       </div>
     </article>`;
   }).join('');
@@ -6092,7 +6092,7 @@ function aiCompanySheet(name){
     <div class="aiSbActs">
       <a href="${aiSite(name)}" target="_blank" rel="noopener noreferrer">زيارة ${escHtml(co.parent||name)} ↗</a>
       <a class="ytBtn${ytOfficial(name) ? '' : ' alt'}" href="${ytChannel(name)}" target="_blank" rel="noopener noreferrer" data-yt="1">▶ ${ytOfficial(name) ? 'يوتيوب الرسمي' : 'ابحث عن القناة الرسمية'}</a>
-      <button type="button" data-ask-co="${escHtml(name)}">اسأل إنفنيتي عن ${escHtml(name)}</button>
+      <button type="button" data-ask-co="${escHtml(name)}">اسأل Infinity عن ${escHtml(name)}</button>
     </div>
     <div class="pickNote">${ytOfficial(name) ? 'قناة موثّقة: ' + escHtml((typeof AI_YT !== 'undefined' && AI_YT[name] && AI_YT[name].t) || '') : 'ما تحقّقنا من قناة رسمية لهذه الشركة — الزر يفتح بحث القنوات على يوتيوب بدل ادّعاء قناة رسمية.'}</div>
   </div>`;
@@ -6728,10 +6728,10 @@ function palEl(){ return document.getElementById('palWrap'); }
 function palBuild(){
   if(palEl()) return;
   const w=document.createElement('div'); w.id='palWrap';
-  w.innerHTML=`<div class="palBack" id="palBack"></div><div class="palBox" role="dialog" aria-modal="true" aria-label="مساعد إنفنيتي">
+  w.innerHTML=`<div class="palBack" id="palBack"></div><div class="palBox" role="dialog" aria-modal="true" aria-label="مساعد Infinity">
     <div class="palHead">
-      <div class="palTop"><span class="palIco"><img src="${LOGO_URI}" alt="مساعد إنفنيتي" width="30" height="30" decoding="async"></span>
-        <div class="palWho"><b>مساعد إنفنيتي</b><small id="palSub">محرك إنفنيتي · بلا مفتاح</small></div>
+      <div class="palTop"><span class="palIco"><img src="${LOGO_URI}" alt="مساعد Infinity" width="30" height="30" decoding="async"></span>
+        <div class="palWho"><b>مساعد Infinity</b><small id="palSub">محرك Infinity · بلا مفتاح</small></div>
         <div class="palTabs" id="palTabs"><button data-m="chat" class="on">محادثة</button><button data-m="search">بحث</button></div>
         <div class="palActs" id="palActs"><button class="palGear" id="palBrief" type="button" title="إيجاز 30 ثانية" aria-label="إيجاز 30 ثانية">⚡</button><button class="palGear" id="palGear" type="button" title="إعدادات الذكاء الحي" aria-label="إعدادات الذكاء الحي">⚙</button><button class="palGear palCloseBtn" id="palClose" type="button" title="إغلاق المساعد" aria-label="إغلاق">✕</button></div>
       </div>
@@ -6742,7 +6742,7 @@ function palBuild(){
     <div class="palBody" id="palOut" style="display:none"></div>
     <div class="palFoot" id="palFoot">
       <div class="palCompose"><input id="palIn" type="search" placeholder="اسألني: لخص لي أهم الأخبار · أفضل أداة للبرمجة · مباراة برشلونة…" autocomplete="off" spellcheck="false"><button class="palSend" id="palSend" type="button" title="أرسل" aria-label="أرسل">➤</button></div>
-      <div class="palFootBar"><span class="palKbd"><kbd>Enter</kbd> إرسال</span><span class="palHint" id="palHint">محرك إنفنيتي المحلي — بلا مفتاح وبلا انتظار</span></div>
+      <div class="palFootBar"><span class="palKbd"><kbd>Enter</kbd> إرسال</span><span class="palHint" id="palHint">محرك Infinity المحلي — بلا مفتاح وبلا انتظار</span></div>
     </div>
   </div>`;
   document.body.appendChild(w);
@@ -6885,7 +6885,7 @@ function palShowAnswer(q){
 }
 
 /* ==================================================================
-   مساعد إنفنيتي — محادثة تفاعلية فوق بيانات المنصة + وضع Gemini الحي (اختياري)
+   مساعد Infinity — محادثة تفاعلية فوق بيانات المنصة + وضع Gemini الحي (اختياري)
    المفتاح يُخزَّن في localStorage على جهاز المستخدم فقط ولا يُكتب في الكود.
    ================================================================== */
 let PAL_MODE='chat';
@@ -6949,7 +6949,7 @@ function aiLabel(){
   const c=aiCfg(), P=aiProvider(c.pid);
   return P.n + (c.model?' · '+c.model:'');
 }
-const CHAT_SYS='أنت «مساعد إنفنيتي» داخل منصة Infinity (The ∞ Engineer) الإخبارية العربية. تجيب بالعربية الفصحى المبسطة مع لمسة سعودية خفيفة، بإيجاز ووضوح. اعتمد على سياق المنصة المرفق أولًا، واذكر المصدر عند الاقتباس من خبر. لا تخترع أرقامًا أو أخبارًا غير موجودة في السياق، وإن لم تعرف قل ذلك بصراحة. نظّم الإجابة في نقاط قصيرة عند الحاجة.';
+const CHAT_SYS='أنت «مساعد Infinity» داخل منصة Infinity (The ∞ Engineer) الإخبارية العربية. تجيب بالعربية الفصحى المبسطة مع لمسة سعودية خفيفة، بإيجاز ووضوح. اعتمد على سياق المنصة المرفق أولًا، واذكر المصدر عند الاقتباس من خبر. لا تخترع أرقامًا أو أخبارًا غير موجودة في السياق، وإن لم تعرف قل ذلك بصراحة. نظّم الإجابة في نقاط قصيرة عند الحاجة.';
 
 function getGeminiKey(){ return aiCfg().key; }
 function setGeminiKey(k){
@@ -6966,9 +6966,9 @@ function setPalMode(m){
   if(chips) chips.style.display=PAL_MODE==='chat'?'flex':'none';
   if(out) out.style.display=PAL_MODE==='chat'?'none':'block';
   const hint=document.getElementById('palHint');
-  if(hint) hint.textContent=PAL_MODE==='chat' ? (geminiLive()?('الذكاء الحي مفعّل — '+aiLabel()):'محرك إنفنيتي المحلي — بلا مفتاح وبلا انتظار') : 'بحث حرفي فوري في كل المنصة';
+  if(hint) hint.textContent=PAL_MODE==='chat' ? (geminiLive()?('الذكاء الحي مفعّل — '+aiLabel()):'محرك Infinity المحلي — بلا مفتاح وبلا انتظار') : 'بحث حرفي فوري في كل المنصة';
   const sub=document.getElementById('palSub');
-  if(sub) sub.textContent=PAL_MODE==='chat' ? (geminiLive()?('ذكاء حي · '+aiLabel()):'محرك إنفنيتي · بلا مفتاح') : 'بحث في المنصة';
+  if(sub) sub.textContent=PAL_MODE==='chat' ? (geminiLive()?('ذكاء حي · '+aiLabel()):'محرك Infinity · بلا مفتاح') : 'بحث في المنصة';
   const ph=document.getElementById('palIn');
   if(ph) ph.placeholder=PAL_MODE==='chat'?'اسألني: لخص لي أهم الأخبار · أفضل أداة للبرمجة · مباراة برشلونة…':'اكتب: برنامج مفتوح · هاتف بكاميرا · برشلونة · قسم…';
   if(PAL_MODE==='search'){ const i=document.getElementById('palIn'); if(i) palRender(i.value); }
@@ -6976,7 +6976,7 @@ function setPalMode(m){
 
 function chatWelcome(){
   if(!CHAT.length){
-    CHAT.push({role:'bot', welcome:true, html:'<b>أهلًا، أنا مساعد إنفنيتي</b><ul><li>اسألني عن أي خبر أو فيلم أو أنمي أو تطبيق أو هاتف أو أداة ذكاء.</li><li>ولو ما لقيته في المنصة، أبحث لك في الإنترنت وأرجع لك بالخلاصة.</li><li>اضغط أي بطاقة ثم «اسأل إنفنيتي عن هذا» وأشرحها لك في نقاط.</li><li>فعّل المحادثة المباشرة وتكلّم بلا يدين — أو الذكاء الحي من ⚙ بمفتاح مجاني.</li></ul>'});
+    CHAT.push({role:'bot', welcome:true, html:'<b>أهلًا، أنا مساعد Infinity</b><ul><li>اسألني عن أي خبر أو فيلم أو أنمي أو تطبيق أو هاتف أو أداة ذكاء.</li><li>ولو ما لقيته في المنصة، أبحث لك في الإنترنت وأرجع لك بالخلاصة.</li><li>اضغط أي بطاقة ثم «اسأل Infinity عن هذا» وأشرحها لك في نقاط.</li><li>فعّل المحادثة المباشرة وتكلّم بلا يدين — أو الذكاء الحي من ⚙ بمفتاح مجاني.</li></ul>'});
   }
   chatRender();
   const chips=document.getElementById('chatChips');
@@ -7534,7 +7534,7 @@ function webFoundHTML(w){
   const en=palLangTag()==='en';
   const head = en
     ? "I couldn't find that in the Infinity platform, so I searched the internet and found:"
-    : 'ما حصلت المعلومة في منصة إنفنيتي ولكن بحثت لك في الإنترنت ووجدت:';
+    : 'ما حصلت المعلومة في منصة Infinity ولكن بحثت لك في الإنترنت ووجدت:';
   const u=safeUrl(w&&w.url);
   return '<b>'+escHtml(head)+'</b>'
     + '<div class="webHit"><b>'+escHtml((w&&w.title)||'')+'</b>'
@@ -7547,7 +7547,7 @@ function webNoneHTML(){
   const en=palLangTag()==='en';
   return en
     ? '<b>I searched both the Infinity platform and the internet and found no exact answer.</b><ul><li>Try a clearer name or fewer words — for example “Claude”, “Jujutsu Kaisen”, “OnePlus”.</li><li>Or turn on live AI from ⚙ with a free key for a deeper answer.</li></ul>'
-    : '<b>بحثت في منصة إنفنيتي وفي الإنترنت ولم أجد نتيجة دقيقة.</b><ul><li>جرّب اسمًا صريحًا أو كلمات أقل — مثل «كلود»، «جوجوتسو كايسن»، «OnePlus».</li><li>أو فعّل الذكاء الحي من ⚙ بمفتاح مجاني لإجابة أعمق.</li></ul>';
+    : '<b>بحثت في منصة Infinity وفي الإنترنت ولم أجد نتيجة دقيقة.</b><ul><li>جرّب اسمًا صريحًا أو كلمات أقل — مثل «كلود»، «جوجوتسو كايسن»، «OnePlus».</li><li>أو فعّل الذكاء الحي من ⚙ بمفتاح مجاني لإجابة أعمق.</li></ul>';
 }
 /* الإجابة: المنصة أولًا، ولو ما فيها شيء → الإنترنت، ولو ما فيه → اعتذار واضح */
 async function palAnswerSmart(q){
@@ -7589,13 +7589,13 @@ async function chatSend(q, opts){
       const why=aiErrAr(e, aiProvider());
       const r=await palAnswerSmart(q);
       html=r.html||'<b>ما وصل رد</b>';
-      html+='<div class="aiErr">⚠ الذكاء الحي ما اشتغل: '+escHtml(why)+'<br>اللي فوق جواب محرك إنفنيتي المحلي — مو رد حي من المزوّد.</div>';
+      html+='<div class="aiErr">⚠ الذكاء الحي ما اشتغل: '+escHtml(why)+'<br>اللي فوق جواب محرك Infinity المحلي — مو رد حي من المزوّد.</div>';
       src=r.web?'المنصة ثم بحث الإنترنت — تعذر الذكاء الحي':'الرد المحلي — تعذر الذكاء الحي';
     }
   }else{
     const r=await palAnswerSmart(q);
     html=r.html||'';
-    src=r.web?'المنصة ثم بحث الإنترنت · ويكيبيديا':'محرك إنفنيتي المحلي — فعّل الذكاء الحي من ⚙';
+    src=r.web?'المنصة ثم بحث الإنترنت · ويكيبيديا':'محرك Infinity المحلي — فعّل الذكاء الحي من ⚙';
   }
   pending.pending=false;
   pending.plain=(html||'').replace(/<[^>]*>/g,' ').replace(/\s+/g,' ').slice(0,1200);
@@ -7624,11 +7624,11 @@ function infSetEnsure(){
   el = document.createElement('div');
   el.id = 'infSet'; el.className = 'infSet';
   el.setAttribute('role', 'dialog'); el.setAttribute('aria-modal', 'true');
-  el.setAttribute('aria-label', 'إعدادات إنفنيتي');
+  el.setAttribute('aria-label', 'إعدادات Infinity');
   el.innerHTML = '<div class="infVeil" id="infSetVeil"></div>'
     + '<div class="infCard">'
     + '<header class="infHead"><span class="infBadge" aria-hidden="true">⚙</span>'
-    + '<div class="infWho"><b>إعدادات إنفنيتي</b><small id="infSetSub">المساعد · المحادثة المباشرة · الصوت · الترجمة</small></div>'
+    + '<div class="infWho"><b>إعدادات Infinity</b><small id="infSetSub">المساعد · المحادثة المباشرة · الصوت · الترجمة</small></div>'
     + '<button class="infX" id="infSetX" type="button" aria-label="إغلاق الإعدادات">✕</button></header>'
     + '<div class="infTabs" id="infTabs">'
     + '<button type="button" data-k="api" class="on">الذكاء والـAPI</button>'
@@ -7713,7 +7713,7 @@ function aiSetBuild(){
   const opts=AI_PROVIDERS.map(p=>'<option value="'+p.id+'"'+(p.id===c.pid?' selected':'')+'>'+escHtml(p.n)+'</option>').join('');
   box.innerHTML='<div class="infSec" id="infSec-api">'
     +'<h3>🤖 الذكاء الحي والـAPI <span class="vTag">Providers</span></h3>'
-    +'<p>مساعد إنفنيتي يشتغل فورًا بلا مفتاح من بيانات المنصة. ولو تبي إجابات حيّة أعمق وترجمة إنجليزية احترافية لوضع E، اختر أي مزوّد من القائمة (كلهم بمفاتيح مجانية) أو أضف خدمتك الخاصة المتوافقة مع OpenAI. كل شيء يُحفظ في متصفحك فقط ولا يُرسل لأي مكان غير المزوّد نفسه.</p>'
+    +'<p>مساعد Infinity يشتغل فورًا بلا مفتاح من بيانات المنصة. ولو تبي إجابات حيّة أعمق وترجمة إنجليزية احترافية لوضع E، اختر أي مزوّد من القائمة (كلهم بمفاتيح مجانية) أو أضف خدمتك الخاصة المتوافقة مع OpenAI. كل شيء يُحفظ في متصفحك فقط ولا يُرسل لأي مكان غير المزوّد نفسه.</p>'
     +'<label for="aiProv">المزوّد</label><select id="aiProv" class="aiSel">'+opts+'</select>'
     +'<div class="aiHint" id="aiProvNote"></div>'
     +'<label for="aiBase">Base URL</label><input id="aiBase" type="text" dir="ltr" spellcheck="false" autocomplete="off" placeholder="https://api.example.com/v1">'
@@ -7802,9 +7802,9 @@ function aiSetBuild(){
     el.className='st'+(ok?' ok':'');
     const g=document.getElementById('palGear'); if(g) g.classList.toggle('live',ok);
     const h=document.getElementById('palHint');
-    if(h && PAL_MODE==='chat') h.textContent=ok?('الذكاء الحي مفعّل — '+aiLabel()):'محرك إنفنيتي المحلي — بلا مفتاح وبلا انتظار';
+    if(h && PAL_MODE==='chat') h.textContent=ok?('الذكاء الحي مفعّل — '+aiLabel()):'محرك Infinity المحلي — بلا مفتاح وبلا انتظار';
     const sb=document.getElementById('palSub');
-    if(sb) sb.textContent=ok?('ذكاء حي · '+aiLabel()):'محرك إنفنيتي · بلا مفتاح';
+    if(sb) sb.textContent=ok?('ذكاء حي · '+aiLabel()):'محرك Infinity · بلا مفتاح';
   };
   const closeSet=closeSettings;
   $id('aiProv').addEventListener('change',()=>{
@@ -7876,8 +7876,8 @@ function aiSetToggle(){
 /* ===== الربط العام ===== */
 function palBoot(){
   const b=document.createElement('button');
-  b.id='orbBtn'; b.type='button'; b.title='مساعد إنفنيتي — محادثة، تلخيص وتنقّل (Ctrl+K)';
-  b.setAttribute('aria-label','مساعد إنفنيتي');
+  b.id='orbBtn'; b.type='button'; b.title='مساعد Infinity — محادثة، تلخيص وتنقّل (Ctrl+K)';
+  b.setAttribute('aria-label','مساعد Infinity');
   b.innerHTML='<img src="'+LOGO_URI+'" alt="∞" width="56" height="56" decoding="async"><span class="orbRing"></span>';
   document.body.appendChild(b);
   b.addEventListener('click',()=>{ palOpen(''); });
@@ -7944,7 +7944,7 @@ function buildNav(){
     box.id='sideTools'; box.className='sideTools';
     box.innerHTML='<div class="stHead">أقسام وأدوات</div>'
       + '<button type="button" data-go="#/news/selfdev">'+IC.book+'<span>تطوير الذات</span></button>'
-      + '<button type="button" data-sets="1">'+IC.swords+'<span>إعدادات مساعد إنفنيتي (API)</span></button>'
+      + '<button type="button" data-sets="1">'+IC.swords+'<span>إعدادات مساعد Infinity (API)</span></button>'
       + '<button type="button" id="tbCmpt" aria-pressed="false" title="وضع العرض السريع — عناوين فقط بلا صور وملخصات">'+IC.bolt+'<span>عرض سريع</span></button>';
     const foot=side.querySelector('.sideFoot');
     side.insertBefore(box, foot || null);
@@ -8538,7 +8538,7 @@ function openSheet(k){
     + '<div class="sheetActs">'
     +   '<a class="visit big" href="' + escHtml(u || '#') + '" target="_blank" rel="noopener noreferrer">زيارة الموقع ↗</a>'
     +   '<button class="sbtn" data-save="' + escHtml(savedT) + '" data-sub="' + escHtml(String(it.d || '').slice(0, 90)) + '" data-url="' + escHtml(u) + '">☆ حفظ</button>'
-    +   '<button class="sbtn" id="sheetAsk">اسأل إنفنيتي عن هذا</button>'
+    +   '<button class="sbtn" id="sheetAsk">اسأل Infinity عن هذا</button>'
     +   '<button class="sbtn copyBtn" type="button" data-copy="' + escHtml((it.t || it.n || '') + '\n' + pts.map((p, i) => (i + 1) + '. ' + p).join('\n') + (u ? '\n' + u : '')) + '">'
     +     '<span class="cpI"><svg class="cl" viewBox="0 0 20 20"><rect x="6.5" y="6.5" width="10" height="10" rx="2.5"/><path d="M13.5 6.5V5a1.5 1.5 0 0 0-1.5-1.5H5A1.5 1.5 0 0 0 3.5 5v7A1.5 1.5 0 0 0 5 13.5h1.5"/></svg><svg class="ck" viewBox="0 0 20 20"><path d="M4.5 10.5l3.5 3.5 7.5-8"/></svg></span>'
     +     '<span class="cpTx"><span>نسخ الملخص</span><span aria-hidden="true">تم النسخ</span></span>'
@@ -9081,7 +9081,7 @@ function brSpeak(x){
     brVoiceNote('ما فيه محرك صوت على هذا الجهاز — جرّب Chrome، أو فعّل ElevenLabs أو Groq من ⚙ إعدادات المساعد.');
     return;
   }
-  const lead = BR.i === 0 ? 'معك مساعد إنفنيتي، وإيجاز 30 ثانية: ' : '';
+  const lead = BR.i === 0 ? 'معك مساعد Infinity، وإيجاز 30 ثانية: ' : '';
   /* نص طبيعي من الذكاء المتصل إن وصل، وإلا بطاقة الإيجاز المحلية فورًا */
   const natural = (BR.lines && BR.lines[BR.i]) ? String(BR.lines[BR.i]) : (String(x.t || '') + '. ' + briefSum(x));
   const text = lead + natural;
@@ -9431,7 +9431,7 @@ const GQ_VOICES = [
   {id:'noura', n:'نورة — سعودي'}, {id:'lulwa', n:'لولوة — سعودي'}, {id:'aisha', n:'عائشة — سعودي'},
   {id:'abdullah', n:'عبدالله — سعودي'}, {id:'fahad', n:'فهد — سعودي'}, {id:'sultan', n:'سلطان — سعودي'}
 ];
-const VOICE_GREET = 'أهلًا بك، أنا مساعد إنفنيتي. هذا اختبار للصوت السعودي، وأتمنى أن تكون القراءة واضحة وطبيعية.';
+const VOICE_GREET = 'أهلًا بك، أنا مساعد Infinity. هذا اختبار للصوت السعودي، وأتمنى أن تكون القراءة واضحة وطبيعية.';
 
 /* ---------- v2.7 · صوت الانترو: المقطع المعتمد (صوت منصور + الموسيقى) ----------
    مقطع واحد 4.20 ثانية مضمّن base64، فيعمل أونلاين وأوفلاين بلا أي طلب ولا مفتاح API.
@@ -11300,7 +11300,7 @@ addEventListener('load',()=>{ try{ favSweep(); favBoard(); }catch(e){} });
     <p class="iaBio" id="iaBio1">أهلاً بك في <b class="iaGold">Infinity Platform</b> — منصةٌ صمّمها وبناها <span class="iaName"><b class="iaGold">The ∞ Engineer</b> — م. أيمن مجلد</span>.</p>
     <p class="iaBio">تجمع في مكانٍ واحد شغف التقنية والذكاء الاصطناعي، والأخبار العاجلة، وشباك التذاكر، والأفلام والأنمي، والرياضة ونتائج المباريات، وأبرز التطبيقات والألعاب، ومقارنات الأجهزة والموديلات، وغيرها الكثير.</p>
     <p class="iaBio">تأسست في <b class="iaGold">27 نوفمبر 2026</b>، لتكون المنصة الشاملة لكل من يملك الشغف نفسه.</p>
-    <div class="iaFoot">إنفنيتي... متعةٌ لعالمٍ لا ينتهي</div>
+    <div class="iaFoot">Infinity... متعةٌ لعالمٍ لا ينتهي</div>
     <div class="iaWorks">
       <div class="iaWorksT">شاهد أعمالنا المميزة:</div>
       <div class="iaWorksGrid">
@@ -11569,8 +11569,8 @@ addEventListener('load',()=>{ try{ favSweep(); favBoard(); }catch(e){} });
     'المفضلة': 'Favorites',
     'تطوير الذات': 'Self-Growth',
     'إيجاز 30 ثانية': '30s Brief',
-    'إعدادات مساعد إنفنيتي (API)': 'Infinity Assistant Settings',
-    'مساعد إنفنيتي': 'Infinity Assistant',
+    'إعدادات مساعد Infinity (API)': 'Infinity Assistant Settings',
+    'مساعد Infinity': 'Infinity Assistant',
     'محادثة مباشرة': 'Live voice',
     'جاهز — اضغط واتكلم': 'Ready — tap to talk',
     'أسمعك… اتكلم': 'Listening… speak',
@@ -11580,12 +11580,12 @@ addEventListener('load',()=>{ try{ favSweep(); favBoard(); }catch(e){} });
     'أبحث في الإنترنت…': 'Searching the internet…',
     'أعيد المحاولة…': 'Listening again…',
     'المحادثة المباشرة متوقفة': 'Live voice is off',
-    'محرك إنفنيتي · بلا مفتاح': 'Infinity engine · no key',
+    'محرك Infinity · بلا مفتاح': 'Infinity engine · no key',
     'بحث في المنصة': 'Search the platform',
-    'محرك إنفنيتي المحلي — بلا مفتاح وبلا انتظار': 'Infinity local engine — no key, no waiting',
+    'محرك Infinity المحلي — بلا مفتاح وبلا انتظار': 'Infinity local engine — no key, no waiting',
     'بحث حرفي فوري في كل المنصة': 'Instant search across the platform',
-    'اسأل إنفنيتي عن هذا': 'Ask Infinity about this',
-    'اسأل إنفنيتي': 'Ask Infinity',
+    'اسأل Infinity عن هذا': 'Ask Infinity about this',
+    'اسأل Infinity': 'Ask Infinity',
     'أقسام وأدوات': 'Sections & Tools',
     'عرض سريع': 'Quick view',
     'وضع العرض السريع — عناوين فقط بلا صور وملخصات': 'Quick view — headlines only, no images or summaries',
@@ -11593,7 +11593,7 @@ addEventListener('load',()=>{ try{ favSweep(); favBoard(); }catch(e){} });
     'ابحث في The ∞ Engineer...': 'Search The ∞ Engineer...',
     'ابحث في The ∞ Engineer': 'Search The ∞ Engineer',
     'القائمة': 'Menu',
-    'مساعد إنفنيتي': 'Infinity Assistant',
+    'مساعد Infinity': 'Infinity Assistant',
     'صوت الانترو': 'Intro sound',
     'تشغيل الصوت': 'Play sound',
     '🔊 تشغيل الصوت': '🔊 Play sound',
@@ -11603,7 +11603,7 @@ addEventListener('load',()=>{ try{ favSweep(); favBoard(); }catch(e){} });
     'إغلاق نافذة التعريف': 'Close the about window',
 
     /* الهوية وبطاقة المؤسس */
-    'إنفنيتي... متعةٌ لعالمٍ لا ينتهي': 'Infinity... Endless World of Joy',
+    'Infinity... متعةٌ لعالمٍ لا ينتهي': 'Infinity... Endless World of Joy',
     'أهلاً بك في': 'Welcome to',
     '— منصةٌ صمّمها وبناها': '— a platform designed and built by',
     '— م. أيمن مجلد': '— Eng. Ayman Mujallid',
@@ -11887,7 +11887,7 @@ addEventListener('load',()=>{ try{ favSweep(); favBoard(); }catch(e){} });
     'المعدل': 'Average',
     'نقاط المطابقة': 'Match score',
     'زيارة الأداة ↗': 'Visit tool ↗',
-    'اسأل إنفنيتي': 'Ask Infinity',
+    'اسأل Infinity': 'Ask Infinity',
     'تفاصيل': 'Details',
     'أقل': 'Lower',
     'أعلى': 'Higher',
@@ -12332,7 +12332,7 @@ addEventListener('load',()=>{ try{ favSweep(); favBoard(); }catch(e){} });
   }
 
   /* ==================================================================
-     v38 · الترجمة بالذكاء الاصطناعي — مفتاح مساعد إنفنيتي نفسه
+     v38 · الترجمة بالذكاء الاصطناعي — مفتاح مساعد Infinity نفسه
      ترجمة إنجليزية طبيعية للنصوص المتجددة (أخبار، ملخصات، ردود) بدل
      ترجمة قوقل الحرفية. قوقل يصير خيارًا أخيرًا فقط عند غياب المفتاح
      أو فشل الطلب، وبكاش منفصل يُنظَّف أول ما يتوفر المفتاح.
@@ -12532,7 +12532,7 @@ addEventListener('load',()=>{ try{ favSweep(); favBoard(); }catch(e){} });
 
   /* ---------- v37 · قاموس إنجليزي مسبق: نصوص الواجهة كلها بلا انتظار شبكة ---------- */
   var EN = window.__INF_EN || null, ENSK = window.__INF_EN_SK || null, ENOV = window.__INF_EN_OV || null;
-  var DICT_URL = 'i18n/en-dict.js?v=e19c5cfa48';
+  var DICT_URL = 'i18n/en-dict.js?v=bf97154bcc';
   /* v38: قاموس تولّده دورة البوت بالذكاء الاصطناعي (صغير، يتغيّر مع الأخبار) */
   var AI_DICT_URL = 'i18n/en-ai-dict.js?v=bdfefddf';
   var dictLoad = { busy: false, fails: 0, cbs: [] };
