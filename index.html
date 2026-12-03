@@ -4030,7 +4030,7 @@ function v9Home(){
               return '<div class="fxLg"><b>' + escHtml(lg.n) + '</b><small>' + escHtml(lg.round || '') + ' · ' + lg.fx.length + ' مباراة</small></div>' + rows;
             }).join('') + '</div>'
           + yallaLiveStrip()
-          + '<div class="fxNote">المصدر: ' + escHtml(F.src) + ' · ' + escHtml(F.updated) + ' · بتوقيت الرياض · ما له مباراة قادمة لا يُعرض.</div>';
+          + '<div class="fxNote">المصدر: ' + escHtml(String(F.src || '').replace(/\s*·\s*بتوقيت الرياض\s*$/, '')) + ' · ' + escHtml(F.updated) + ' · بتوقيت الرياض · ما له مباراة قادمة لا يُعرض.</div>';
       } else {
         fxBox.innerHTML = '<div class="bkHead"><h2>' + IC.ball + 'جدول المباريات القادمة</h2></div>'
           + '<div class="panel">ما فيه مباريات قادمة معلنة الآن في الدوريات المسجّلة.</div>';
@@ -7394,7 +7394,7 @@ function aiSetBuild(){
   const c=aiCfg();
   const opts=AI_PROVIDERS.map(p=>'<option value="'+p.id+'"'+(p.id===c.pid?' selected':'')+'>'+escHtml(p.n)+'</option>').join('');
   box.innerHTML='<div class="infSec" id="infSec-api">'
-    +'<h3>🤖 الذكاء الحي والـAPI <span class="vTag">API</span></h3>'
+    +'<h3>🤖 الذكاء الحي والـAPI <span class="vTag">Providers</span></h3>'
     +'<p>مساعد إنفنيتي يشتغل فورًا بلا مفتاح من بيانات المنصة. ولو تبي إجابات حيّة أعمق وترجمة إنجليزية احترافية لوضع E، اختر أي مزوّد من القائمة (كلهم بمفاتيح مجانية) أو أضف خدمتك الخاصة المتوافقة مع OpenAI. كل شيء يُحفظ في متصفحك فقط ولا يُرسل لأي مكان غير المزوّد نفسه.</p>'
     +'<label for="aiProv">المزوّد</label><select id="aiProv" class="aiSel">'+opts+'</select>'
     +'<div class="aiHint" id="aiProvNote"></div>'
@@ -7408,7 +7408,7 @@ function aiSetBuild(){
     +'</div>'
 
     +'<div class="infSec vSec" id="infSec-live">'
-    +'<h3>🎙 المحادثة المباشرة <span class="vTag">Live voice</span></h3>'
+    +'<h3>🎙 المحادثة المباشرة <span class="vTag">Hands-free</span></h3>'
     +'<p>حلقة صوتية مستمرة: تتكلم، يسمعك المساعد، يرد عليك بالصوت، ثم يرجّع لك المايك تلقائيًا — بلا لمس الشاشة. تستخدم صوت المساعد المختار من قسم «الصوت».</p>'
     +'<div class="aiHint" id="lvStat">—</div>'
     +'<label class="vChk" for="vAuto"><input type="checkbox" id="vAuto"> اقرأ ردود المساعد تلقائيًا بالصوت</label>'
@@ -7452,7 +7452,7 @@ function aiSetBuild(){
     + '</div>'
 
     + '<div class="vSec infSec" id="infSec-tr">'
-    + '<h3>🌐 الترجمة بالذكاء الاصطناعي <span class="vTag">AI translation</span></h3>'
+    + '<h3>🌐 الترجمة بالذكاء الاصطناعي <span class="vTag">E mode</span></h3>'
     + '<p>في وضع E تُترجم نصوص المنصة المتجددة — عناوين الأخبار والملخصات والنقاط وردود المساعد — بالذكاء الاصطناعي وبإنجليزية طبيعية، بدل ترجمة قوقل الحرفية. تستخدم نفس مفتاح الـAPI أعلاه، والنتيجة تُحفظ في متصفحك فلا يُترجم النص مرتين.</p>'
     + '<label class="vChk" for="trAI"><input type="checkbox" id="trAI"> ترجمة المحتوى المتجدد بالذكاء الاصطناعي</label>'
     + '<div class="aiHint" id="trStat">—</div>'
