@@ -11158,6 +11158,153 @@ addEventListener('load',()=>{ try{ favSweep(); favBoard(); }catch(e){} });
     'كرة القدم — Infinity': 'Football — Infinity'
   };
 
+  /* ---------- أسماء الأعلام: تُستبدل قبل الترجمة الآلية كي لا تُحرَّف ---------- */
+  var BRANDS = {
+    'كلود': 'Claude',
+    'شات جي بي تي': 'ChatGPT',
+    'جيميناي': 'Gemini',
+    'جروك': 'Grok',
+    'كوبايلوت': 'Copilot',
+    'ميتا': 'Meta AI',
+    'أمازون': 'Amazon Nova',
+    'ديب سيك': 'DeepSeek',
+    'كوين': 'Qwen',
+    'كيمي': 'Kimi',
+    'ميسترال': 'Mistral',
+    'بايت دانس': 'ByteDance Seed',
+    'جينسبارك': 'Genspark',
+    'بيربليكستي': 'Perplexity',
+    'مانوس': 'Manus',
+    'بيكل': 'Pickle',
+    'أوبن راوتر': 'OpenRouter',
+    'نيفيديا': 'NVIDIA',
+    'أولاما': 'Ollama',
+    'كيرسور': 'Cursor',
+    'ويندسرف': 'Windsurf',
+    'ريبليت': 'Replit',
+    'ديفن': 'Devin',
+    'ميدجورني': 'Midjourney',
+    'رونواي': 'Runway',
+    'كلينغ': 'Kling',
+    'إيليفن لابس': 'ElevenLabs',
+    'سونو': 'Suno',
+    'أيديوجرام': 'Ideogram',
+    'ميني ماكس': 'MiniMax',
+    'غاما': 'Gamma',
+    'ريكيرافت': 'Recraft',
+    'ريكرفات': 'Recraft',
+    'فيش أوديو': 'Fish Audio',
+    'موريكا': 'Mureka',
+    'سكاي ورك': 'Skywork',
+    'فلويث': 'Flowith',
+    'أباكس': 'Abacus.AI',
+    'يو دوت كوم': 'You.com',
+    'مونيكا': 'Monica',
+    'سايدر': 'Sider',
+    'ميرلن': 'Merlin',
+    'كوهير': 'Cohere',
+    'أبل': 'Apple',
+    'هيومين': 'HUMAIN',
+    'عربي AI': 'Araby AI',
+    'إنسبشن': 'Inception',
+    'شات هَب': 'ChatHub',
+    'تايبِنغ مايند': 'TypingMind',
+    'أوبن ويب يو آي': 'Open WebUI',
+    'ليبرشات': 'LibreChat',
+    'توغذر': 'Together AI',
+    'ريبليكيت': 'Replicate',
+    'إل إم ستوديو': 'LM Studio',
+    'أوبن هاندز': 'OpenHands',
+    'أوبن كلاو': 'OpenClaw',
+    'سكايفرن': 'Skyvern',
+    'كووركر': 'Coworker',
+    'لِندي': 'Lindy',
+    'ريليفَنس': 'Relevance AI',
+    'غاملوب': 'Gumloop',
+    'ميك': 'Make',
+    'زابير': 'Zapier',
+    'كرو إي آي': 'CrewAI',
+    'لانغ غراف': 'LangGraph',
+    'براوزر يوز': 'Browser Use',
+    'أوتو جي بي تي': 'AutoGPT',
+    'أدوبي فايرفلاي': 'Adobe Firefly',
+    'ستابيليتي': 'Stability AI',
+    'ليوناردو': 'Leonardo AI',
+    'كريا': 'Krea',
+    'كانفا': 'Canva',
+    'بيوتيفل': 'Beautiful.ai',
+    'بيتش': 'Pitch',
+    'توم': 'Tome',
+    'فوتو روم': 'Photoroom',
+    'بيكا': 'Pika',
+    'لوما': 'Luma AI',
+    'بيكس فيرس': 'PixVerse',
+    'فيدو': 'Vidu',
+    'هاي جين': 'HeyGen',
+    'سينثيسيا': 'Synthesia',
+    'كاب كت': 'CapCut',
+    'ديسكريبت': 'Descript',
+    'يوديو': 'Udio',
+    'كاسيت': 'CassetteAI',
+    'أسيمبلي': 'AssemblyAI',
+    'أوتر': 'Otter.ai',
+    'فايرفلايز': 'Fireflies.ai',
+    'تاب ناين': 'Tabnine',
+    'نوشن': 'Notion AI',
+    'جاسبر': 'Jasper',
+    'كوبي إي آي': 'Copy.ai',
+    'جرامرلي': 'Grammarly',
+    'ديب إل': 'DeepL',
+    'رايتر': 'Writer',
+    'غليان': 'Glean',
+    'موف ووركس': 'Moveworks',
+    'هارفي': 'Harvey',
+    'أبريدج': 'Abridge',
+    'إليز': 'EliseAI',
+    'سييرا': 'Sierra',
+    'ديكاغون': 'Decagon',
+    'إنتركوم فين': 'Intercom Fin',
+    'سيلزفورس': 'Salesforce',
+    'آي بي إم': 'IBM',
+    'ريكغرافت': 'Recraft',
+    'نماذج أساسية': 'Foundation models',
+    'نماذج مفتوحة': 'Open models',
+    'منصات شاملة': 'All-in-one platforms',
+    'أدوات برمجة': 'Coding tools',
+    'مكتب وعروض': 'Office & slides',
+    'وسائط وإبداع': 'Media & creative',
+    'بنية تحتية': 'Infrastructure',
+    'البحث العميق والمصادر': 'Deep research & sources',
+    'البرمجة وتطوير الكود': 'Code & programming',
+    'قوة الموديلات والاستدلال': 'Model power & reasoning',
+    'المحادثة اليومية': 'Everyday chat',
+    'الصور والتصميم': 'Images & design',
+    'إنشاء الفيديو': 'Video generation',
+    'المونتاج والتحرير': 'Video editing',
+    'الصوت والموسيقى والأفاتار': 'Audio, music & avatars',
+    'المكالمات الصوتية الحية': 'Live voice calls',
+    'الأوفيس والمستندات': 'Office & documents',
+    'الأتمتة وتنفيذ المهام': 'Automation & tasks',
+    'الوكلاء المستقلون والفرق': 'Autonomous agents & teams',
+    'الوكيل الشخصي والذاكرة': 'Personal agent & memory',
+    'الربط والاتصال الحقيقي': 'Real integrations',
+    'كمبيوتر شخصي/سحابي': 'PC / cloud computer',
+    'كتالوج الموديلات والتنوع': 'Model catalog & variety',
+    'القيمة مقابل السعر': 'Value for price',
+    'الخصوصية والتشغيل المحلي': 'Privacy & local runs',
+    'السرعة وزمن الاستجابة': 'Speed & latency',
+  };
+  var BRAND_KEYS = Object.keys(BRANDS).sort(function (a, b) { return b.length - a.length; });
+  var BRAND_RE = new RegExp('(' + BRAND_KEYS.join('|') + ')', 'g');   /* المفاتيح عربية/كلمات بلا رموز regex */
+  function preMap(s) {
+    if (!s) return s;
+    return s.replace(BRAND_RE, function (m, _g, off, whole) {
+      var before = whole.charAt(off - 1), after = whole.charAt(off + m.length);
+      if (/[\u0600-\u06FF]/.test(before) || /[\u0600-\u06FF]/.test(after)) return m;
+      return BRANDS[m] || m;
+    });
+  }
+
   /* ---------- الحالة ---------- */
   var cache = loadCache();
   var st = { en: false, q: new Map(), fails: 0, busy: false, busyAt: 0, pumpTimer: 0, saveTimer: 0, scanRaf: 0, roots: new Set(), obs: null };
@@ -11205,6 +11352,7 @@ addEventListener('load',()=>{ try{ favSweep(); favBoard(); }catch(e){} });
   /* ---------- الترجمة الفورية ---------- */
   function lookup(s) {
     if (Object.prototype.hasOwnProperty.call(DICT, s)) return DICT[s];
+    if (Object.prototype.hasOwnProperty.call(BRANDS, s)) return BRANDS[s];
     if (Object.prototype.hasOwnProperty.call(cache, s)) return cache[s];
     for (var i = 0; i < PAT.length; i++) {
       var p = PAT[i];
@@ -11378,7 +11526,7 @@ addEventListener('load',()=>{ try{ favSweep(); favBoard(); }catch(e){} });
 
   function translateBatch(list) {
     function one(arr) {
-      return fetch(GT + safeEnc(arr.join('\n')), { credentials: 'omit' })
+      return fetch(GT + safeEnc(arr.map(preMap).join('\n')), { credentials: 'omit' })
         .then(function (r) { if (!r.ok) throw { net: 1 }; return r.json(); })
         .then(function (d) {
           var segs = (d && d[0]) || [], out = '';
