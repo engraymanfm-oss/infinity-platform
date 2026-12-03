@@ -11127,6 +11127,7 @@ addEventListener('load',()=>{ try{ favSweep(); favBoard(); }catch(e){} });
     [/^(\d+)\s*فوز$/, '$1 W'],
     [/^(\d+)\s*خسارة$/, '$1 L'],
     [/^(\d+)\s*تعادل$/, '$1 D'],
+    [/^(.+?)\s*\((\d+)\)$/, function (m) { var h = lookup(norm(m[1])); return h ? h + ' (' + m[2] + ')' : m[0]; }],
     [/^\/\s*(.+)$/, function (m) { var h = lookup(norm(m[1])); return h ? '/ ' + h : '/ ' + m[1]; }],
     [/^دوّر في (.+?)… اسم أو تصنيف أو مطوّر$/, 'Search $1… name, genre or developer'],
     [/^(مجاني|مدفوع) · (مفتوح المصدر|مفتوح)(.*)$/, function (m) {
@@ -11329,7 +11330,10 @@ addEventListener('load',()=>{ try{ favSweep(); favBoard(); }catch(e){} });
   function norm(s) { return String(s == null ? '' : s).replace(/\s+/g, ' ').trim(); }
   function hasAr(s) { return AR.test(s); }
   /* الأسهم في RTL تشير لليسار — في الإنجليزية تنقلب لليمين */
-  function flip(s) { return String(s).replace(/←/g, '→').replace(/◀/g, '▶').replace(/↤/g, '↦'); }
+  function flip(s) {
+    return String(s).replace(/←/g, '→').replace(/◀/g, '▶').replace(/↤/g, '↦')
+      .replace(/(\d)\s*nano\b/g, '$1nm').replace(/\(\s*(\d)\s*nm\s*\)/g, '($1nm)');
+  }
   function safeEnc(s) {
     try { return encodeURIComponent(s); }
     catch (e) { return encodeURIComponent(String(s).replace(/[\uD800-\uDFFF]/g, '')); }
@@ -11365,7 +11369,7 @@ addEventListener('load',()=>{ try{ favSweep(); favBoard(); }catch(e){} });
   function lookup(s) {
     if (Object.prototype.hasOwnProperty.call(DICT, s)) return DICT[s];
     if (Object.prototype.hasOwnProperty.call(BRANDS, s)) return BRANDS[s];
-    if (Object.prototype.hasOwnProperty.call(cache, s)) return cache[s];
+    if (Object.prototype.hasOwnProperty.call(cache, s)) return flip(cache[s]);
     for (var i = 0; i < PAT.length; i++) {
       var p = PAT[i];
       if (p[0].test(s)) {
