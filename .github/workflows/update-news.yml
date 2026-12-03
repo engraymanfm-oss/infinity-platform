@@ -46,8 +46,6 @@ jobs:
         run: python3 scripts/ai_scores_live.py
       - name: مراقب تغيّر الدرجات (مقارنة قديم/جديد + تعليم)
         run: python3 scripts/ai_scores_diff.py
-      - name: مزامنة مرايا data/*.js مع مصدرها .json بعد كل نمو
-        run: python3 scripts/sync_mirrors.py
       - name: Commit and push if changed
         run: |
           git config user.name "infinity-bot"
