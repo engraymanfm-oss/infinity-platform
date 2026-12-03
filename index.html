@@ -6650,7 +6650,7 @@ const AI_PROVIDERS=[
   {id:'cerebras',n:'Cerebras',kind:'openai',base:'https://api.cerebras.ai/v1',model:'llama-3.3-70b',key:'https://cloud.cerebras.ai/',free:'طبقة مجانية بلا بطاقة',note:'أسرع استدلال للنماذج المفتوحة.'},
   {id:'mistral',n:'Mistral',kind:'openai',base:'https://api.mistral.ai/v1',model:'mistral-small-latest',key:'https://console.mistral.ai/api-keys/',free:'طبقة مجانية للتجربة',note:'موديلات أوروبية سريعة.'},
   {id:'cloudflare',n:'Cloudflare Workers AI',kind:'openai',base:'https://api.cloudflare.com/client/v4/accounts/{account_id}/ai/v1',model:'@cf/meta/llama-3.3-70b-instruct-fp8-fast',key:'https://dash.cloudflare.com/profile/api-tokens',free:'10,000 Neurons يوميًا',note:'يحتاج Account ID — ضعه في الحقل الإضافي.'},
-  {id:'github',n:'GitHub Models',kind:'openai',base:'https://models.github.ai/inference',model:'openai/gpt-4o-mini',key:'https://github.com/settings/tokens',free:'مجاني بحساب GitHub',note:'استخدم Personal Access Token.'},
+  {id:'github',n:'GitHub Models',kind:'openai',base:'https://models.github.ai/inference',model:'openai/gpt-4o-mini',key:'https://github.com/settings/tokens',free:'مجاني بحساب GitHub',noBrowser:true,note:'Personal Access Token — لكن GitHub يمنع الاتصال المباشر من المتصفح (CORS)، فالاختبار سيفشل هنا. اختر Gemini أو Groq للاستخدام من الصفحة.'},
   {id:'zai',n:'Z AI (Zhipu)',kind:'openai',base:'https://open.bigmodel.cn/api/paas/v4',model:'glm-4.7-flash',key:'https://open.bigmodel.cn/usercenter/apikeys',free:'موديلات مجانية دائمة',note:'GLM مجاني بلا بطاقة.'},
   {id:'axforge',n:'AxForge',kind:'openai',base:'https://api.axforge.ai/v1',model:'qwen3.8-27b',key:'https://console.axforge.ai/',free:'3 ملايين توكن / 30 يومًا',note:'نماذج مفتوحة مستضافة في أوروبا.'},
   {id:'gonka',n:'Gonka Broker',kind:'openai',base:'https://proxy.gonkabroker.com/v1',model:'MiniMaxAI/MiniMax-M2.7',key:'https://app.gonkabroker.com/signup',free:'~1 مليون توكن شهريًا',note:'قائمة الموديلات تتغيّر — حدّثها من /v1/models.'},
@@ -6826,20 +6826,32 @@ async function geminiModels(key){
   }catch(e){ GEMINI_LIVE_MODELS={key,list:[]}; }
   return [];
 }
-function geminiErrAr(e){
-  const m=String((e&&e.message)||e||'');
+/* حالة «مُختبر بنجاح» لهذا المزوّد والموديل — لا نقول مفعّل قبل نجاح اختبار */
+const AITEST_LS='inf_ai_tested_v1';
+function aiTestedMark(){ try{ localStorage.setItem(AITEST_LS, JSON.stringify({pid:aiCfg().pid,model:aiCfg().model})); }catch(e){} }
+function aiTestedClear(){ try{ localStorage.removeItem(AITEST_LS); }catch(e){} }
+function aiTestedOk(){
+  try{ const t=JSON.parse(localStorage.getItem(AITEST_LS)||'null'); if(!t) return false; const c=aiCfg(); return t.pid===c.pid && t.model===c.model; }catch(e){ return false; }
+}
+function aiErrAr(e, P){
+  P = P || aiProvider();
+  const nm = (P && P.n) || 'المزوّد';
+  const m = String((e && e.message) || e || '');
   if(typeof navigator!=='undefined' && navigator.onLine===false) return 'لا يوجد اتصال بالإنترنت';
-  if(/API key not valid|API_KEY_INVALID|invalid api key/i.test(m)) return 'مفتاح Gemini غير صالح — تحقّق منه في ⚙';
-  if(/429|quota|RESOURCE_EXHAUSTED|rate limit/i.test(m)) return 'تجاوز حد استخدام Gemini المجاني الآن — أعد المحاولة بعد دقيقة';
-  if(/403|PERMISSION_DENIED/i.test(m)) return 'المفتاح ما عنده صلاحية على هذا الموديل — جرّب مفتاحًا جديدًا من AI Studio';
-  if(/404|not found|not supported|not available/i.test(m)) return 'موديل Gemini غير متاح لحسابك الآن';
-  if(/Failed to fetch|NetworkError|Load failed|Network request failed/i.test(m)) return 'تعذر الوصول إلى Google من هذه الشبكة';
-  if(/رد فارغ/.test(m)) return 'Gemini رجّع ردًا فارغًا — أعد المحاولة';
-  if(/Invalid JSON payload|Unknown name|Cannot find field/i.test(m)) return 'صيغة الطلب غير مقبولة من Gemini — حدّث الصفحة وأعد المحاولة';
-  if(/CORS|blocked by|Mixed Content/i.test(m)) return 'المتصفح حجب الطلب (CORS) — افتح المنصة على https أو جرّب متصفحًا آخر';
-  if(/timeout|aborted|AbortError/i.test(m)) return 'انتهى وقت الطلب قبل رد Gemini — أعد المحاولة';
+  if(/API key not valid|API_KEY_INVALID|invalid api key|invalid_api_key|Incorrect API key|unauthor|401/i.test(m)) return 'مفتاح '+nm+' غير صالح أو منتهي — تأكّد منه أو خذ مفتاحًا جديدًا';
+  if(/429|quota|RESOURCE_EXHAUSTED|rate limit|too many request/i.test(m)) return 'تجاوز حدّ الاستخدام المجاني عند '+nm+' الآن — أعد المحاولة بعد دقيقة، أو جرّب مزوّدًا آخر';
+  if(/403|PERMISSION_DENIED|forbidden/i.test(m)) return 'المفتاح ما عنده صلاحية على هذا الموديل عند '+nm;
+  if(/404|not found|not supported|not available/i.test(m)) return 'الموديل «'+String((P&&P.model)||'')+'» غير متاح لحسابك عند '+nm;
+  if(/Failed to fetch|NetworkError|Load failed|Network request failed|fetch failed|NetworkError when attempting/i.test(m))
+    return 'تعذّر الوصول إلى '+nm+' من المتصفح'+(P&&P.noBrowser?' — هذا المزوّد لا يسمح بالاتصال المباشر من صفحة ويب (CORS). اختر Gemini أو Groq':'')+' — تحقّق من الشبكة أو جرّب مزوّدًا آخر';
+  if(/رد فارغ/.test(m)) return nm+' رجّع ردًا فارغًا — أعد المحاولة';
+  if(/Invalid JSON payload|Unknown name|Cannot find field/i.test(m)) return 'صيغة الطلب غير مقبولة من '+nm+' — حدّث الصفحة وأعد المحاولة';
+  if(/CORS|blocked by|Mixed Content/i.test(m)) return 'المتصفح حجب الطلب إلى '+nm+' (CORS) — جرّب مزوّدًا يسمح بالاتصال من الصفحة';
+  if(/timeout|aborted|AbortError/i.test(m)) return 'انتهى وقت الطلب قبل رد '+nm+' — أعد المحاولة';
   return m.replace(/\s+/g,' ').slice(0,120) || 'خطأ غير معروف';
 }
+/* توافق خلفي */
+function geminiErrAr(e){ return aiErrAr(e); }
 async function aiCall(q){
   const c=aiCfg(), P=aiProvider(c.pid);
   const hist=CHAT.filter(m=>m.role!=='bot'||!m.pending).slice(-6)
@@ -7268,7 +7280,7 @@ async function chatSend(q, opts){
       html=mdToHtml(r.text); src=aiLabel()+' · رد حي';
       spoken=String(r.text).replace(/[*#>`_]/g,' ').replace(/\s+/g,' ').trim();
     }catch(e){
-      const why=geminiErrAr(e);
+      const why=aiErrAr(e, aiProvider());
       const r=await palAnswerSmart(q);
       html=r.html||'<b>ما وصل رد</b>';
       html+='<div class="aiErr">⚠ الذكاء الحي ما اشتغل: '+escHtml(why)+'<br>اللي فوق جواب محرك إنفنيتي المحلي — مو رد حي من المزوّد.</div>';
@@ -7401,7 +7413,7 @@ function aiSetBuild(){
     +'<label for="aiBase">Base URL</label><input id="aiBase" type="text" dir="ltr" spellcheck="false" autocomplete="off" placeholder="https://api.example.com/v1">'
     +'<label for="aiModel">الموديل</label><input id="aiModel" type="text" dir="ltr" spellcheck="false" autocomplete="off" placeholder="model-name">'
     +'<label for="aiAcct" id="aiAcctLbl" style="display:none">Account ID (Cloudflare)</label><input id="aiAcct" type="text" dir="ltr" spellcheck="false" autocomplete="off" placeholder="account id" style="display:none">'
-    +'<label for="aiKey">API Key</label><input id="aiKey" type="password" dir="ltr" spellcheck="false" autocomplete="off" placeholder="sk-... · AIza...">'
+    +'<label for="aiKey">API Key</label><input id="aiKey" type="password" dir="ltr" spellcheck="false" autocomplete="off" placeholder="sk-... · AIza..."><div class="aiHint bad" id="aiKeyFail" style="display:none"></div>'
     +'<div class="row"><button class="save" id="aiKeySave" type="button">حفظ الإعداد</button><a class="ghost" id="aiKeyLink" href="https://aistudio.google.com/apikey" target="_blank" rel="noopener noreferrer">خذ مفتاح مجاني ↗</a></div>'
     +'<div class="row"><button class="ghost" id="aiKeyTest" type="button">اختبر الآن</button><button class="danger" id="aiKeyDel" type="button">حذف المفتاح من جهازي</button></div>'
     +'<span class="st" id="aiKeySt"></span>'
@@ -7467,6 +7479,9 @@ function aiSetBuild(){
     $id('aiKey').value='';
     $id('aiAcct').value=c2.acct||'';
     $id('aiProvNote').textContent=(P.free?P.free+' · ':'')+(P.note||'');
+    $id('aiProvNote').className='aiHint'+(P.noBrowser?' bad':'');
+    const kf=$id('aiKeyFail');
+    if(kf){ kf.textContent=P.noBrowser?'⚠ هذا المزوّد لا يعمل من داخل الصفحة (CORS). للاستخدام الآن اختر Google Gemini أو Groq — مفاتيحهما مجانية.':''; kf.style.display=P.noBrowser?'':'none'; kf.className='aiHint bad'; }
     $id('aiKeyLink').href=P.key||'#';
     const needsAcct=/cloudflare/.test(P.id);
     $id('aiAcct').style.display=needsAcct?'':'none';
@@ -7477,7 +7492,7 @@ function aiSetBuild(){
   const st=()=>{
     const el=$id('aiKeySt'); if(!el) return;
     const ok=aiReady();
-    el.textContent=ok?('الذكاء الحي مفعّل ✓ — '+aiLabel()):'الوضع المحلي — بلا مفتاح';
+    el.textContent=ok?((aiTestedOk()?('الذكاء الحي مفعّل ✓ — '):('محفوظ — لم يُختبر بعد · '))+aiLabel()+(aiTestedOk()?'':' · اضغط «اختبر الآن»')):'الوضع المحلي — بلا مفتاح';
     el.className='st'+(ok?' ok':'');
     const g=document.getElementById('palGear'); if(g) g.classList.toggle('live',ok);
     const h=document.getElementById('palHint');
@@ -7498,7 +7513,7 @@ function aiSetBuild(){
                key:($id('aiKey').value||'').trim() || aiCfg().key, acct:$id('aiAcct').value.trim()};
     if(!cfg.base || !cfg.model){ el.textContent='أكمل Base URL واسم الموديل أولًا'; el.className='st bad'; return; }
     if(!cfg.key && cfg.pid!=='llm7' && cfg.pid!=='ovh'){ el.textContent='الصق مفتاح الـAPI أولًا (أو اختر مزوّدًا بلا مفتاح)'; el.className='st bad'; return; }
-    aiCfgSave(cfg); $id('aiKey').value=''; st(); infSetReloadTr();
+    aiCfgSave(cfg); aiTestedClear(); $id('aiKey').value=''; st(); infSetReloadTr();
   });
   $id('aiKeyDel').addEventListener('click',()=>{
     const c2=aiCfg(); c2.key=''; aiCfgSave(c2);
@@ -7511,8 +7526,8 @@ function aiSetBuild(){
     el.textContent='جاري الاختبار مع '+aiLabel()+'…'; el.className='st';
     try{
       const r=await aiCall('اكتب كلمة واحدة: جاهز');
-      el.textContent='الاتصال يعمل ✓ — رد من '+r.model; el.className='st ok';
-    }catch(e){ el.textContent='ما اشتغل: '+geminiErrAr(e); el.className='st bad'; }
+      aiTestedMark(); el.textContent='الاتصال يعمل ✓ — رد من '+r.model; el.className='st ok';
+    }catch(e){ el.textContent='ما اشتغل: '+aiErrAr(e, aiProvider()); el.className='st bad'; }
   });
   fill(); st();
   try{ voiceSetWire(); }catch(e){}
