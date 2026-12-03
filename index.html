@@ -12287,7 +12287,8 @@ addEventListener('load',()=>{ try{ favSweep(); favBoard(); }catch(e){} });
     /* ثم كاش الترجمة (آلي أو ذكاء) */
     if (!noCache) {
       hit = lookup(s);
-      if (hit == null) hit = coreHit(core);
+      if (hit != null) return hit;            /* مطابقة كاملة للجملة — تُرجع كما هي، بلا إضافة رموزها */
+      hit = coreHit(core);
       if (hit != null) return norm(pre + padL + hit + padR + flip(post));
     }
     var alt = s;
