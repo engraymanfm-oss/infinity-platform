@@ -823,7 +823,7 @@ nav button:hover svg{transform:translateY(-2px) scale(1.08)}
 .favChip a{color:var(--white)}
 .favChip button:hover{color:var(--gold)}
 
-/* ===== مساعد ∞ الدائري ===== */
+/* ===== مساعد إنفنيتي الدائري ===== */
 #orbBtn{position:fixed;inset-inline-start:16px;bottom:16px;z-index:100;width:60px;height:60px;border-radius:50%;padding:0;border:1px solid var(--gold2);background:var(--black);cursor:pointer;box-shadow:0 12px 34px rgba(5,5,6,.65),0 0 24px rgba(56,117,176,.4);transition:.22s;display:grid;place-items:center}
 #orbBtn img{width:56px;height:56px;border-radius:50%;display:block}
 #orbBtn .orbRing{position:absolute;inset:-5px;border-radius:50%;border:1px solid rgba(127,178,229,.45);animation:orbPulse 2.6s ease-out infinite}
@@ -1310,7 +1310,7 @@ body{overflow-x:hidden}
 .palSend:hover{border-color:var(--gold)}
 .aiSet{display:none;padding:6px 16px 16px;overflow:auto;max-height:66vh}
 .aiSet.on{display:block}
-#palWrap.setOpen .chatLog,#palWrap.setOpen .chatChips,#palWrap.setOpen .palFoot,#palWrap.setOpen .palBody{display:none !important}
+#palWrap.setOpen .chatLog,#palWrap.setOpen .chatChips,#palWrap.setOpen .palFoot,#palWrap.setOpen .palBody,#palWrap.setOpen .palVoice{display:none !important}
 .aiSet .back{background:rgba(8,59,113,.7);border:1px solid rgba(127,178,229,.4);color:var(--gold);border-radius:99px;padding:5px 12px;font-family:inherit;font-size:.7rem;cursor:pointer;margin-bottom:10px}
 .aiSet h3{color:var(--gold);font-family:'STC Forward','Amiri',serif;font-size:1.05rem;display:flex;align-items:center;gap:8px;margin-bottom:4px}
 .aiSet p{color:var(--stone);font-size:.72rem;line-height:1.8;margin-bottom:10px}
@@ -2494,6 +2494,134 @@ html[dir=ltr] .step:not(:last-child)::after{content:'▶';left:auto;right:-14px}
 @media (max-width:1080px){
   html[dir=ltr] .side{transform:translateX(-112%);box-shadow:18px 0 50px rgba(5,5,6,.72)}
   html[dir=ltr] body.navOpen .side{transform:translateX(0)}
+}
+</style>
+<style id="palV37">
+/* ===== v37 · المساعد الشخصي: زجاج رويال بلو مدمج، بلا backdrop-filter وبحركات transform فقط ===== */
+#palWrap .palBox{width:min(500px,calc(100% - 28px));max-width:500px;margin:6vh auto 0;max-height:84vh;
+  display:flex;flex-direction:column;border-radius:20px;overflow:hidden;
+  background:
+    radial-gradient(130% 90% at 8% -10%,rgba(127,178,229,.16),rgba(127,178,229,0) 58%),
+    linear-gradient(168deg,rgba(10,53,102,.985) 0%,rgba(6,40,78,.985) 44%,rgba(3,17,36,.995) 100%);
+  border:1px solid rgba(127,178,229,.24);
+  box-shadow:0 22px 54px rgba(2,6,12,.55),0 1px 0 rgba(255,255,255,.045) inset}
+#palWrap .palHead{padding:11px 13px 10px;gap:0;border-bottom:1px solid rgba(127,178,229,.13);
+  background:linear-gradient(180deg,rgba(127,178,229,.09),rgba(127,178,229,0))}
+#palWrap .palTop{gap:9px}
+#palWrap .palIco{width:30px;height:30px;border:1px solid rgba(240,225,196,.32);box-shadow:0 2px 8px rgba(2,6,12,.35)}
+#palWrap .palWho{display:flex;flex-direction:column;min-width:0;line-height:1.3;flex:1 1 auto}
+#palWrap .palWho b{font-size:.84rem;font-weight:600;color:#fff;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+#palWrap .palWho small{font-size:.6rem;color:rgba(222,214,194,.62);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+#palWrap .palTabs{margin-inline-start:0;padding:2px;border-color:rgba(127,178,229,.22);background:rgba(3,17,36,.45)}
+#palWrap .palTabs button{font-size:.64rem;padding:3px 9px}
+#palWrap .palActs{gap:7px;margin-inline-start:0}
+#palWrap .palGear{width:28px;height:28px;font-size:.82rem;background:rgba(56,117,176,.16);border-color:rgba(127,178,229,.3)}
+#palWrap .palGear:hover{background:rgba(56,117,176,.26);border-color:rgba(240,225,196,.45)}
+#palWrap .palCloseBtn{background:rgba(3,17,36,.5)}
+#palWrap .micBtn{width:28px;height:28px;font-size:.78rem;background:rgba(56,117,176,.16);border:1px solid rgba(127,178,229,.3)}
+
+/* شريط الحالة والمحادثة المباشرة */
+#palWrap .palVoice{padding:8px 13px;gap:9px;flex-wrap:nowrap;border-bottom:1px solid rgba(127,178,229,.1);background:rgba(3,17,36,.32)}
+#palWrap .palVoice button{background:rgba(56,117,176,.16);border:1px solid rgba(127,178,229,.32);color:#D7E6F5;
+  border-radius:99px;padding:6px 12px;font-size:.68rem;gap:7px;flex:0 0 auto;transition:background .18s,border-color .18s,color .18s}
+#palWrap .palVoice button:hover{background:rgba(56,117,176,.26);border-color:rgba(240,225,196,.45);color:#fff}
+#palWrap .palVoice button.on{background:linear-gradient(135deg,#F0E1C4,#E3D3B4);border-color:#F0E1C4;color:#07233D}
+#palWrap .palVoice .vState{font-size:.66rem;color:rgba(222,214,194,.7);flex:1 1 auto;min-width:0;
+  white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+#palWrap .palVoice .vState.on{color:#F0E1C4}
+#palWrap .palVoice .vState.bad{color:#E8B4B4;white-space:normal;line-height:1.5;font-size:.62rem}
+.vWave{display:inline-flex;align-items:center;gap:2px;width:15px;height:12px;flex:0 0 auto}
+.vWave s{flex:1 1 auto;height:100%;border-radius:2px;background:currentColor;opacity:.6;transform:scaleY(.35);transform-origin:50% 50%;will-change:auto}
+#palWrap .palVoice button.on[data-state="listen"] .vWave s,
+#palWrap .palVoice button.on[data-state="speak"] .vWave s,
+#palWrap .palVoice button.on[data-state="think"] .vWave s{animation:vWave .95s ease-in-out infinite;will-change:transform}
+#palWrap .palVoice button.on[data-state="listen"] .vWave s:nth-child(2),
+#palWrap .palVoice button.on[data-state="speak"] .vWave s:nth-child(2),
+#palWrap .palVoice button.on[data-state="think"] .vWave s:nth-child(2){animation-delay:.14s}
+#palWrap .palVoice button.on[data-state="listen"] .vWave s:nth-child(3),
+#palWrap .palVoice button.on[data-state="speak"] .vWave s:nth-child(3),
+#palWrap .palVoice button.on[data-state="think"] .vWave s:nth-child(3){animation-delay:.28s}
+#palWrap .palVoice button.on[data-state="listen"] .vWave s:nth-child(4),
+#palWrap .palVoice button.on[data-state="speak"] .vWave s:nth-child(4),
+#palWrap .palVoice button.on[data-state="think"] .vWave s:nth-child(4){animation-delay:.42s}
+#palWrap .palVoice button[data-state="speak"] .vWave s{animation-duration:.55s;opacity:.9}
+#palWrap .palVoice button[data-state="think"] .vWave s{animation-duration:1.5s;opacity:.45}
+@keyframes vWave{0%,100%{transform:scaleY(.3)}50%{transform:scaleY(1)}}
+
+/* الرسائل */
+#palWrap .chatLog{flex:1 1 auto;min-height:148px;max-height:none;padding:12px 13px 6px;gap:8px;overscroll-behavior:contain}
+#palWrap .msg{max-width:86%;padding:8px 11px;border-radius:14px;font-size:.79rem;line-height:1.8;box-shadow:none}
+#palWrap .msg.user{align-self:flex-start;background:linear-gradient(158deg,#14508F,#0A3468);color:#fff;
+  border:1px solid rgba(240,225,196,.26);border-end-start-radius:5px}
+#palWrap .msg.bot{align-self:flex-end;background:rgba(8,59,113,.4);color:#EDE7DA;
+  border:1px solid rgba(127,178,229,.18);border-end-end-radius:5px}
+#palWrap .msg.bot b{color:#F0E1C4}
+#palWrap .msg .meta{font-size:.56rem;color:rgba(222,214,194,.5);margin-top:5px}
+#palWrap .msg .meta2{color:rgba(222,214,194,.56)}
+#palWrap .msg ul{padding-inline-start:15px}
+#palWrap .msg li{margin-bottom:2px}
+#palWrap .msgSay{margin-top:6px;background:transparent;border:1px solid rgba(127,178,229,.28);color:#CFE0F2;
+  border-radius:99px;padding:2px 9px;font-family:inherit;font-size:.6rem;cursor:pointer}
+#palWrap .msgSay:hover{border-color:rgba(240,225,196,.5);color:#F0E1C4}
+#palWrap .sysNote{font-size:.66rem;color:rgba(222,214,194,.55);line-height:1.7}
+
+/* شرائح الاقتراحات */
+#palWrap .chatChips{padding:2px 13px 8px;gap:6px}
+#palWrap .chatChips button{padding:5px 10px;font-size:.67rem;border-radius:99px;
+  background:rgba(56,117,176,.13);border:1px solid rgba(127,178,229,.24);color:#CFE0F2;transition:border-color .18s,color .18s,background .18s}
+#palWrap .chatChips button:hover{background:rgba(56,117,176,.22);border-color:rgba(240,225,196,.42);color:#fff}
+
+/* حقل الإدخال */
+#palWrap .palFoot{display:block;padding:9px 13px 10px;border-top:1px solid rgba(127,178,229,.13);background:rgba(3,17,36,.46)}
+.palCompose{display:flex;align-items:center;gap:8px;background:rgba(2,12,26,.55);
+  border:1px solid rgba(127,178,229,.24);border-radius:999px;padding:3px 3px 3px 14px;transition:border-color .18s}
+.palCompose:focus-within{border-color:rgba(240,225,196,.42)}
+.palCompose input{flex:1 1 auto;min-width:0;background:transparent;border:0;outline:0;color:#fff;
+  font-family:inherit;font-size:.82rem;padding:7px 0;-webkit-appearance:none;appearance:none}
+.palCompose input::placeholder{color:rgba(222,214,194,.45)}
+.palCompose input::-webkit-search-cancel-button{display:none}
+#palWrap .palSend{width:34px;height:34px;border-radius:50%;font-size:.86rem;
+  background:linear-gradient(135deg,#2C6DA8,#0B3C7A);border:1px solid rgba(240,225,196,.42);color:#fff;
+  transition:border-color .18s,transform .12s}
+#palWrap .palSend:hover{border-color:#F0E1C4}
+#palWrap .palSend:active{transform:scale(.94)}
+.palFootBar{display:flex;align-items:center;gap:8px;margin-top:6px;font-size:.58rem;color:rgba(222,214,194,.45)}
+.palFootBar .palKbd{flex:0 0 auto}
+.palFootBar kbd{background:rgba(2,12,26,.55);border:1px solid rgba(127,178,229,.2);border-radius:4px;padding:0 4px;margin-inline-end:3px}
+#palWrap .palHint{margin-inline-start:auto;color:rgba(240,225,196,.6);font-size:.58rem;
+  white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:72%}
+
+/* نتيجة بحث الإنترنت */
+#palWrap .webHit{margin-top:7px;padding:8px 10px;border-radius:11px;background:rgba(2,12,26,.42);border:1px solid rgba(127,178,229,.2)}
+#palWrap .webHit>b{display:block;color:#F0E1C4;font-size:.8rem;margin-bottom:3px}
+#palWrap .webHit p{margin:0;color:#E6E0D4;font-size:.76rem;line-height:1.85}
+#palWrap .webHit a{display:inline-block;margin-top:5px;font-size:.68rem;color:#9CC6EC}
+#palWrap .webHit a:hover{color:#F0E1C4}
+
+#palWrap .palAnsHead{padding:10px 13px}
+#palWrap .palBody{max-height:46vh}
+
+@media(max-width:640px){
+  #palWrap .palBox{width:calc(100% - 16px);max-width:none;margin:2vh auto 0;max-height:92vh;border-radius:18px}
+  #palWrap .palHead{padding:9px 11px 8px}
+  #palWrap .palVoice{padding:7px 11px}
+  #palWrap .chatLog{padding:10px 11px 4px;min-height:120px}
+  #palWrap .chatChips{padding:2px 11px 8px}
+  #palWrap .palFoot{padding:8px 11px 9px}
+  #palWrap .msg{font-size:.78rem;max-width:88%}
+}
+@media(max-width:430px){
+  #palWrap .palWho small{display:none}
+  #palWrap .palTabs button{padding:3px 8px;font-size:.61rem}
+  #palWrap .palVoice button b{font-size:.66rem}
+  #palWrap .palVoice .vState{font-size:.62rem}
+}
+@media(max-width:360px){
+  #palWrap .palTabs button{padding:3px 6px;font-size:.58rem}
+  #palWrap .palVoice button{padding:5px 9px}
+}
+@media (prefers-reduced-motion: reduce){
+  #palWrap .palVoice button .vWave s{animation:none !important;transform:scaleY(.8)}
 }
 </style>
 </head>
@@ -5617,7 +5745,7 @@ function aiTop4Render(rows){
       <div class="aiBars">${bars}</div>
       <div class="aiCardActs">
         <a class="aiVisit" href="${aiSite(r.n)}" target="_blank" rel="noopener noreferrer">زيارة الأداة ↗</a>
-        <button class="aiAsk" data-ask="${escHtml(r.n)}" type="button">اسأل ∞</button>
+        <button class="aiAsk" data-ask="${escHtml(r.n)}" type="button">اسأل إنفنيتي</button>
       </div>
     </article>`;
   }).join('');
@@ -5668,7 +5796,7 @@ function aiCompanySheet(name){
     <div class="aiSbActs">
       <a href="${aiSite(name)}" target="_blank" rel="noopener noreferrer">زيارة ${escHtml(co.parent||name)} ↗</a>
       <a class="ytBtn${ytOfficial(name) ? '' : ' alt'}" href="${ytChannel(name)}" target="_blank" rel="noopener noreferrer" data-yt="1">▶ ${ytOfficial(name) ? 'يوتيوب الرسمي' : 'ابحث عن القناة الرسمية'}</a>
-      <button type="button" data-ask-co="${escHtml(name)}">اسأل ∞ عن ${escHtml(name)}</button>
+      <button type="button" data-ask-co="${escHtml(name)}">اسأل إنفنيتي عن ${escHtml(name)}</button>
     </div>
     <div class="pickNote">${ytOfficial(name) ? 'قناة موثّقة: ' + escHtml((typeof AI_YT !== 'undefined' && AI_YT[name] && AI_YT[name].t) || '') : 'ما تحقّقنا من قناة رسمية لهذه الشركة — الزر يفتح بحث القنوات على يوتيوب بدل ادّعاء قناة رسمية.'}</div>
   </div>`;
@@ -6302,19 +6430,22 @@ function palEl(){ return document.getElementById('palWrap'); }
 function palBuild(){
   if(palEl()) return;
   const w=document.createElement('div'); w.id='palWrap';
-  w.innerHTML=`<div class="palBack" id="palBack"></div><div class="palBox" role="dialog" aria-label="مساعد ∞">
+  w.innerHTML=`<div class="palBack" id="palBack"></div><div class="palBox" role="dialog" aria-modal="true" aria-label="مساعد إنفنيتي">
     <div class="palHead">
-      <div class="palTop"><span class="palIco"><img src="${LOGO_URI}" alt="مساعد ∞" width="32" height="32" decoding="async"></span>
+      <div class="palTop"><span class="palIco"><img src="${LOGO_URI}" alt="مساعد إنفنيتي" width="30" height="30" decoding="async"></span>
+        <div class="palWho"><b>مساعد إنفنيتي</b><small id="palSub">محرك إنفنيتي · بلا مفتاح</small></div>
         <div class="palTabs" id="palTabs"><button data-m="chat" class="on">محادثة</button><button data-m="search">بحث</button></div>
-        <div class="palActs" id="palActs"><button class="palGear" id="palBrief" type="button" title="إيجاز 30 ثانية" aria-label="إيجاز 30 ثانية">⚡</button><button class="palGear" id="palGear" type="button" title="إعدادات الذكاء الحي" aria-label="إعدادات الذكاء الحي">⚙</button><button class="palGear palCloseBtn" id="palClose" type="button" title="إغلاق المساعد" aria-label="إغلاق">✕</button><kbd>ESC</kbd></div>
+        <div class="palActs" id="palActs"><button class="palGear" id="palBrief" type="button" title="إيجاز 30 ثانية" aria-label="إيجاز 30 ثانية">⚡</button><button class="palGear" id="palGear" type="button" title="إعدادات الذكاء الحي" aria-label="إعدادات الذكاء الحي">⚙</button><button class="palGear palCloseBtn" id="palClose" type="button" title="إغلاق المساعد" aria-label="إغلاق">✕</button></div>
       </div>
-      <input id="palIn" type="search" placeholder="اسألني: لخص لي أهم الأخبار · أفضل أداة للبرمجة · مباراة برشلونة…" autocomplete="off" spellcheck="false">
-      <div class="palVoice"><button id="palTalk" type="button" aria-pressed="false" title="محادثة صوتية مباشرة: اتكلم وأنا أرد عليك بالصوت"><i class="vMeter"></i><span>🎧</span><b>محادثة صوتية</b></button><span class="vState" id="palVState">اضغط واتكلم معي بلا يدين</span></div>
     </div>
+    <div class="palVoice"><button id="palTalk" type="button" aria-pressed="false" data-state="off" title="محادثة مباشرة: اتكلم وأنا أرد عليك بالصوت ثم أرجّع لك المايك"><i class="vWave" aria-hidden="true"><s></s><s></s><s></s><s></s></i><b>محادثة مباشرة</b></button><span class="vState" id="palVState">جاهز — اضغط واتكلم</span></div>
     <div class="chatLog" id="chatLog"></div>
     <div class="chatChips" id="chatChips"></div>
     <div class="palBody" id="palOut" style="display:none"></div>
-    <div class="palFoot" id="palFoot"><span id="palSendWrap"><button class="palSend" id="palSend" type="button" title="أرسل">➤</button></span><span><kbd>Enter</kbd> إرسال</span><span class="palHint" id="palHint">محرك ∞ المحلي — بلا مفتاح وبلا انتظار</span></div>
+    <div class="palFoot" id="palFoot">
+      <div class="palCompose"><input id="palIn" type="search" placeholder="اسألني: لخص لي أهم الأخبار · أفضل أداة للبرمجة · مباراة برشلونة…" autocomplete="off" spellcheck="false"><button class="palSend" id="palSend" type="button" title="أرسل" aria-label="أرسل">➤</button></div>
+      <div class="palFootBar"><span class="palKbd"><kbd>Enter</kbd> إرسال</span><span class="palHint" id="palHint">محرك إنفنيتي المحلي — بلا مفتاح وبلا انتظار</span></div>
+    </div>
     <div class="aiSet" id="aiSet"></div>
   </div>`;
   document.body.appendChild(w);
@@ -6452,7 +6583,7 @@ function palShowAnswer(q){
 }
 
 /* ==================================================================
-   مساعد ∞ — محادثة تفاعلية فوق بيانات المنصة + وضع Gemini الحي (اختياري)
+   مساعد إنفنيتي — محادثة تفاعلية فوق بيانات المنصة + وضع Gemini الحي (اختياري)
    المفتاح يُخزَّن في localStorage على جهاز المستخدم فقط ولا يُكتب في الكود.
    ================================================================== */
 let PAL_MODE='chat';
@@ -6516,7 +6647,7 @@ function aiLabel(){
   const c=aiCfg(), P=aiProvider(c.pid);
   return P.n + (c.model?' · '+c.model:'');
 }
-const CHAT_SYS='أنت «مساعد ∞» داخل منصة Infinity (The ∞ Engineer) الإخبارية العربية. تجيب بالعربية الفصحى المبسطة مع لمسة سعودية خفيفة، بإيجاز ووضوح. اعتمد على سياق المنصة المرفق أولًا، واذكر المصدر عند الاقتباس من خبر. لا تخترع أرقامًا أو أخبارًا غير موجودة في السياق، وإن لم تعرف قل ذلك بصراحة. نظّم الإجابة في نقاط قصيرة عند الحاجة.';
+const CHAT_SYS='أنت «مساعد إنفنيتي» داخل منصة Infinity (The ∞ Engineer) الإخبارية العربية. تجيب بالعربية الفصحى المبسطة مع لمسة سعودية خفيفة، بإيجاز ووضوح. اعتمد على سياق المنصة المرفق أولًا، واذكر المصدر عند الاقتباس من خبر. لا تخترع أرقامًا أو أخبارًا غير موجودة في السياق، وإن لم تعرف قل ذلك بصراحة. نظّم الإجابة في نقاط قصيرة عند الحاجة.';
 
 function getGeminiKey(){ return aiCfg().key; }
 function setGeminiKey(k){
@@ -6533,7 +6664,9 @@ function setPalMode(m){
   if(chips) chips.style.display=PAL_MODE==='chat'?'flex':'none';
   if(out) out.style.display=PAL_MODE==='chat'?'none':'block';
   const hint=document.getElementById('palHint');
-  if(hint) hint.textContent=PAL_MODE==='chat' ? (geminiLive()?('الذكاء الحي مفعّل — '+aiLabel()):'محرك ∞ المحلي — بلا مفتاح وبلا انتظار') : 'بحث حرفي فوري في كل المنصة';
+  if(hint) hint.textContent=PAL_MODE==='chat' ? (geminiLive()?('الذكاء الحي مفعّل — '+aiLabel()):'محرك إنفنيتي المحلي — بلا مفتاح وبلا انتظار') : 'بحث حرفي فوري في كل المنصة';
+  const sub=document.getElementById('palSub');
+  if(sub) sub.textContent=PAL_MODE==='chat' ? (geminiLive()?('ذكاء حي · '+aiLabel()):'محرك إنفنيتي · بلا مفتاح') : 'بحث في المنصة';
   const ph=document.getElementById('palIn');
   if(ph) ph.placeholder=PAL_MODE==='chat'?'اسألني: لخص لي أهم الأخبار · أفضل أداة للبرمجة · مباراة برشلونة…':'اكتب: برنامج مفتوح · هاتف بكاميرا · برشلونة · قسم…';
   if(PAL_MODE==='search'){ const i=document.getElementById('palIn'); if(i) palRender(i.value); }
@@ -6541,7 +6674,7 @@ function setPalMode(m){
 
 function chatWelcome(){
   if(!CHAT.length){
-    CHAT.push({role:'bot', html:'<b>أهلًا، أنا مساعد ∞</b><ul><li>اسألني عن أي خبر أو فيلم أو أنمي أو تطبيق أو هاتف أو أداة ذكاء.</li><li>اضغط أي بطاقة ثم «اسأل ∞ عن هذا» وأشرحها لك في نقاط.</li><li>تقدر تفعّل الذكاء الحي من ⚙ بمفتاح Gemini مجاني — ويظل يعمل بلا مفتاح.</li></ul>'});
+    CHAT.push({role:'bot', html:'<b>أهلًا، أنا مساعد إنفنيتي</b><ul><li>اسألني عن أي خبر أو فيلم أو أنمي أو تطبيق أو هاتف أو أداة ذكاء.</li><li>ولو ما لقيته في المنصة، أبحث لك في الإنترنت وأرجع لك بالخلاصة.</li><li>اضغط أي بطاقة ثم «اسأل إنفنيتي عن هذا» وأشرحها لك في نقاط.</li><li>فعّل المحادثة المباشرة وتكلّم بلا يدين — أو الذكاء الحي من ⚙ بمفتاح مجاني.</li></ul>'});
   }
   chatRender();
   const chips=document.getElementById('chatChips');
@@ -6930,7 +7063,7 @@ function localAnswerHTML(q){
   if(hits.length){
     return '<b>أقرب ما في المنصة لسؤالك</b><ul>'+hits.map(h=>`<li>${escHtml(h.t)}<span class="meta2" style="display:inline"> — ${escHtml(h.k)}</span></li>`).join('')+'</ul>';
   }
-  return '<b>ما لقيت جوابًا مباشرًا لهذا السؤال</b><ul><li>جرّب كلمات أقل أو اسمًا صريحًا مثل «كلود»، «جوجوتسو»، «OnePlus».</li><li>أو فعّل الذكاء الحي من زر ⚙ فوق بمفتاح Gemini مجاني.</li></ul>';
+  return '<div data-miss="1"><b>ما لقيت جوابًا مباشرًا لهذا السؤال</b><ul><li>جرّب كلمات أقل أو اسمًا صريحًا مثل «كلود»، «جوجوتسو»، «OnePlus».</li><li>أو فعّل الذكاء الحي من زر ⚙ فوق بمفتاح Gemini مجاني.</li></ul></div>';
 }
 
 function mdToHtml(t){
@@ -6951,6 +7084,118 @@ function chatSay(txt){
   CHAT.push({role:'bot', html:'<span class="sysNote">'+escHtml(txt)+'</span>', plain:''});
   chatRender();
 }
+
+/* ==================================================================
+   v37 · بحث الإنترنت الاحتياطي — بلا مفاتيح وبـCORS مضمون
+   المصادر: ويكيبيديا (ar/en) عبر action API بـorigin=* ثم DuckDuckGo Instant Answer.
+   لا يُرسل أي شيء عن المستخدم: استعلام نصي فقط.
+   ================================================================== */
+function palLangTag(){ return palLang()==='en' ? 'en' : 'ar'; }
+function platMiss(html){ return String(html||'').indexOf('data-miss="1"') >= 0; }
+function webCleanQuery(q){
+  let t=String(q||'').replace(/[؟?!.،,؛;:]+/g,' ').replace(/\s+/g,' ').trim();
+  t=t.replace(/^(?:يا\s+)?(?:من\s+هو|من\s+هي|من\s+هم|ما\s+هو|ما\s+هي|ماذا\s+عن|وش\s+هو|وش\s+هي|ايش\s+هو|ايش\s+هي|إيش\s+هو|إيش\s+هي|اخبرني\s+عن|أخبرني\s+عن|قولي\s+عن|قل\s+لي\s+عن|ابحث\s+عن|بحث\s+عن|معلومات\s+عن|تعريف)\s+/i,'');
+  t=t.replace(/^(?:who\s+is|who\s+was|who\s+are|what\s+is|what\s+are|what\s+was|tell\s+me\s+about|search\s+for|info\s+about)\s+/i,'');
+  return t.trim().slice(0,120);
+}
+function webTrim(t,max){
+  let x=String(t||'').replace(/\s+/g,' ').trim();
+  if(x.length<=max) return x;
+  let cut=x.slice(0,max);
+  const i=Math.max(cut.lastIndexOf('. '),cut.lastIndexOf('، '),cut.lastIndexOf('؛ '),cut.lastIndexOf('? '),cut.lastIndexOf('! '));
+  if(i>max*0.45) cut=cut.slice(0,i+1);
+  return cut.replace(/[\s.،؛]+$/,'')+'…';
+}
+function webFetchJSON(url, ms){
+  let ctrl=null;
+  try{ ctrl=new AbortController(); }catch(e){ ctrl=null; }
+  const t=setTimeout(()=>{ try{ if(ctrl) ctrl.abort(); }catch(e){} }, ms||7000);
+  const opt={headers:{'Accept':'application/json'}};
+  if(ctrl) opt.signal=ctrl.signal;
+  return fetch(url,opt).then(r=>{ if(!r.ok) throw new Error('HTTP '+r.status); return r.json(); })
+    .finally(()=>{ clearTimeout(t); });
+}
+function webPickPage(j, qq, host){
+  const pages=j&&j.query&&j.query.pages;
+  if(!pages) return null;
+  const arr=Object.keys(pages).map(k=>pages[k]).filter(Boolean).sort((a,b)=>(a.index||99)-(b.index||99));
+  const toks=String(qq||'').toLowerCase().split(/\s+/).filter(w=>w.length>2);
+  for(let i=0;i<arr.length;i++){
+    const p=arr[i];
+    const ex=String(p.extract||'').replace(/\s+/g,' ').trim();
+    if(ex.length<60) continue;
+    const hay=(String(p.title||'')+' '+ex).toLowerCase();
+    if(toks.length && !toks.some(t=>hay.indexOf(t)>=0) && arr.length>1) continue;
+    const title=String(p.title||qq);
+    return {
+      title: title,
+      extract: webTrim(ex,460),
+      url: 'https://'+host+'/wiki/'+encodeURIComponent(title.replace(/ /g,'_')),
+      source: host,
+      thumb: String((p.thumbnail&&p.thumbnail.source)||'')
+    };
+  }
+  return null;
+}
+async function webLookup(q){
+  const raw=String(q||'').trim();
+  const qq=webCleanQuery(raw) || raw;
+  if(!qq) return null;
+  const order = palLangTag()==='en' ? ['en','ar'] : ['ar','en'];
+  for(let i=0;i<order.length;i++){
+    const lang=order[i];
+    const host=(lang==='ar'?'ar':'en')+'.wikipedia.org';
+    const url='https://'+host+'/w/api.php?action=query&generator=search&gsrsearch='+encodeURIComponent(qq)
+      +'&gsrlimit=3&prop=extracts%7Cpageimages&exintro=1&explaintext=1&exsentences=3'
+      +'&piprop=thumbnail&pithumbsize=180&format=json&origin=*';
+    try{
+      const j=await webFetchJSON(url,6000);
+      const page=webPickPage(j,qq,host);
+      if(page) return page;
+    }catch(e){ /* المصدر التالي */ }
+  }
+  /* احتياطي أخير: DuckDuckGo Instant Answer (بلا مفتاح) */
+  try{
+    const j=await webFetchJSON('https://api.duckduckgo.com/?q='+encodeURIComponent(qq)+'&format=json&no_html=1&skip_disambig=1&t=infinity-platform',5000);
+    const abs=String((j&&j.AbstractText)||'').trim();
+    if(abs.length>40){
+      return {title:String((j&&j.Heading)||'').trim()||qq, extract:webTrim(abs,420),
+        url:String((j&&j.AbstractURL)||''), source:'duckduckgo.com', thumb:''};
+    }
+  }catch(e){}
+  return null;
+}
+function webFoundHTML(w){
+  const en=palLangTag()==='en';
+  const head = en
+    ? "I couldn't find that in the Infinity platform, so I searched the internet and found:"
+    : 'ما حصلت المعلومة في منصة إنفنيتي ولكن بحثت لك في الإنترنت ووجدت:';
+  const u=safeUrl(w&&w.url);
+  return '<b>'+escHtml(head)+'</b>'
+    + '<div class="webHit"><b>'+escHtml((w&&w.title)||'')+'</b>'
+    + '<p>'+escHtml((w&&w.extract)||'')+'</p>'
+    + (u?'<a href="'+escHtml(u)+'" target="_blank" rel="noopener noreferrer">'+(en?'Read on ':'اقرأ في ')+escHtml((w&&w.source)||'')+' ↗</a>'
+        : '<span class="meta2">'+escHtml((w&&w.source)||'')+'</span>')
+    + '</div>';
+}
+function webNoneHTML(){
+  const en=palLangTag()==='en';
+  return en
+    ? '<b>I searched both the Infinity platform and the internet and found no exact answer.</b><ul><li>Try a clearer name or fewer words — for example “Claude”, “Jujutsu Kaisen”, “OnePlus”.</li><li>Or turn on live AI from ⚙ with a free key for a deeper answer.</li></ul>'
+    : '<b>بحثت في منصة إنفنيتي وفي الإنترنت ولم أجد نتيجة دقيقة.</b><ul><li>جرّب اسمًا صريحًا أو كلمات أقل — مثل «كلود»، «جوجوتسو كايسن»، «OnePlus».</li><li>أو فعّل الذكاء الحي من ⚙ بمفتاح مجاني لإجابة أعمق.</li></ul>';
+}
+/* الإجابة: المنصة أولًا، ولو ما فيها شيء → الإنترنت، ولو ما فيه → اعتذار واضح */
+async function palAnswerSmart(q){
+  let html='';
+  try{ html=localAnswerHTML(q)||''; }catch(e){ html=''; }
+  if(!platMiss(html)) return {html:html, web:false};
+  if(VM.on===true) vmPaint(palLangTag()==='en'?'Searching the internet…':'أبحث في الإنترنت…','on');
+  let w=null;
+  try{ w=await webLookup(q); }catch(e){ w=null; }
+  if(w) return {html:webFoundHTML(w), web:true};
+  return {html:webNoneHTML(), web:true};
+}
+
 async function chatSend(q, opts){
   opts=opts||{};
   q=String(q||'').trim(); if(!q) return '';
@@ -6958,7 +7203,7 @@ async function chatSend(q, opts){
   CHAT.push({role:'user', html:escHtml(q), plain:q});
   const pending={role:'bot', html:'<span class="typing">●●●</span>', pending:true};
   CHAT.push(pending); chatRender();
-  if(VM.on===true) vmPaint('جاري التفكير…','on');
+  if(VM.on===true) vmPaint(palLangTag()==='en'?'Thinking…':'أفكّر…','on');
   const key=aiReady();
   let html='', src='', spoken='';
   if(key){
@@ -6968,12 +7213,15 @@ async function chatSend(q, opts){
       spoken=String(r.text).replace(/[*#>`_]/g,' ').replace(/\s+/g,' ').trim();
     }catch(e){
       const why=geminiErrAr(e);
-      html=localAnswerHTML(q)||'<b>ما وصل رد</b>';
-      html+='<div class="aiErr">⚠ الذكاء الحي ما اشتغل: '+escHtml(why)+'<br>اللي فوق جواب محرك المنصة المحلي — مو رد حي من المزوّد.</div>';
-      src='الرد المحلي — تعذر الذكاء الحي';
+      const r=await palAnswerSmart(q);
+      html=r.html||'<b>ما وصل رد</b>';
+      html+='<div class="aiErr">⚠ الذكاء الحي ما اشتغل: '+escHtml(why)+'<br>اللي فوق جواب محرك إنفنيتي المحلي — مو رد حي من المزوّد.</div>';
+      src=r.web?'المنصة ثم بحث الإنترنت — تعذر الذكاء الحي':'الرد المحلي — تعذر الذكاء الحي';
     }
   }else{
-    html=localAnswerHTML(q); src='محرك ∞ المحلي — فعّل الذكاء الحي من ⚙';
+    const r=await palAnswerSmart(q);
+    html=r.html||'';
+    src=r.web?'المنصة ثم بحث الإنترنت · ويكيبيديا':'محرك إنفنيتي المحلي — فعّل الذكاء الحي من ⚙';
   }
   pending.pending=false;
   pending.plain=(html||'').replace(/<[^>]*>/g,' ').replace(/\s+/g,' ').slice(0,1200);
@@ -7002,7 +7250,7 @@ function aiSetBuild(){
   const opts=AI_PROVIDERS.map(p=>'<option value="'+p.id+'"'+(p.id===c.pid?' selected':'')+'>'+escHtml(p.n)+'</option>').join('');
   box.innerHTML='<h3>⚙ إعدادات المساعد — أي API <button class="x" id="aiSetX" type="button">إغلاق ✕</button></h3>'
     +'<button class="back" id="aiSetBack" type="button">↩ رجوع للمحادثة</button>'
-    +'<p>مساعد ∞ يشتغل فورًا بلا مفتاح من بيانات المنصة. ولو تبي إجابات حيّة أعمق، اختر أي مزوّد من القائمة (كلهم بمفاتيح مجانية) أو أضف خدمتك الخاصة المتوافقة مع OpenAI. كل شيء يُحفظ في متصفحك فقط ولا يُرسل لأي مكان غير المزوّد نفسه.</p>'
+    +'<p>مساعد إنفنيتي يشتغل فورًا بلا مفتاح من بيانات المنصة. ولو تبي إجابات حيّة أعمق، اختر أي مزوّد من القائمة (كلهم بمفاتيح مجانية) أو أضف خدمتك الخاصة المتوافقة مع OpenAI. كل شيء يُحفظ في متصفحك فقط ولا يُرسل لأي مكان غير المزوّد نفسه.</p>'
     +'<label for="aiProv">المزوّد</label><select id="aiProv" class="aiSel">'+opts+'</select>'
     +'<div class="aiHint" id="aiProvNote"></div>'
     +'<label for="aiBase">Base URL</label><input id="aiBase" type="text" dir="ltr" spellcheck="false" autocomplete="off" placeholder="https://api.example.com/v1">'
@@ -7065,7 +7313,9 @@ function aiSetBuild(){
     el.className='st'+(ok?' ok':'');
     const g=document.getElementById('palGear'); if(g) g.classList.toggle('live',ok);
     const h=document.getElementById('palHint');
-    if(h && PAL_MODE==='chat') h.textContent=ok?('الذكاء الحي مفعّل — '+aiLabel()):'محرك ∞ المحلي — بلا مفتاح وبلا انتظار';
+    if(h && PAL_MODE==='chat') h.textContent=ok?('الذكاء الحي مفعّل — '+aiLabel()):'محرك إنفنيتي المحلي — بلا مفتاح وبلا انتظار';
+    const sb=document.getElementById('palSub');
+    if(sb) sb.textContent=ok?('ذكاء حي · '+aiLabel()):'محرك إنفنيتي · بلا مفتاح';
   };
   const closeSet=()=>{ box.classList.remove('on'); const w=document.getElementById('palWrap'); if(w) w.classList.remove('setOpen'); };
   $id('aiSetX').addEventListener('click',closeSet);
@@ -7115,8 +7365,8 @@ function aiSetToggle(){
 /* ===== الربط العام ===== */
 function palBoot(){
   const b=document.createElement('button');
-  b.id='orbBtn'; b.type='button'; b.title='مساعد ∞ — محادثة، تلخيص وتنقّل (Ctrl+K)';
-  b.setAttribute('aria-label','مساعد ∞');
+  b.id='orbBtn'; b.type='button'; b.title='مساعد إنفنيتي — محادثة، تلخيص وتنقّل (Ctrl+K)';
+  b.setAttribute('aria-label','مساعد إنفنيتي');
   b.innerHTML='<img src="'+LOGO_URI+'" alt="∞" width="56" height="56" decoding="async"><span class="orbRing"></span>';
   document.body.appendChild(b);
   b.addEventListener('click',()=>{ palOpen(''); });
@@ -7184,7 +7434,7 @@ function buildNav(){
     box.innerHTML='<div class="stHead">أقسام وأدوات</div>'
       + '<button type="button" data-go="#/news/selfdev">'+IC.book+'<span>تطوير الذات</span></button>'
       + '<button type="button" data-brief="1">'+IC.bolt+'<span>إيجاز 30 ثانية</span></button>'
-      + '<button type="button" data-sets="1">'+IC.swords+'<span>إعدادات مساعد ∞ (API)</span></button>'
+      + '<button type="button" data-sets="1">'+IC.swords+'<span>إعدادات مساعد إنفنيتي (API)</span></button>'
       + '<button type="button" id="tbCmpt" aria-pressed="false" title="وضع العرض السريع — عناوين فقط بلا صور وملخصات">'+IC.bolt+'<span>عرض سريع</span></button>';
     const foot=side.querySelector('.sideFoot');
     side.insertBefore(box, foot || null);
@@ -7778,7 +8028,7 @@ function openSheet(k){
     + '<div class="sheetActs">'
     +   '<a class="visit big" href="' + escHtml(u || '#') + '" target="_blank" rel="noopener noreferrer">زيارة الموقع ↗</a>'
     +   '<button class="sbtn" data-save="' + escHtml(savedT) + '" data-sub="' + escHtml(String(it.d || '').slice(0, 90)) + '" data-url="' + escHtml(u) + '">☆ حفظ</button>'
-    +   '<button class="sbtn" id="sheetAsk">اسأل ∞ عن هذا</button>'
+    +   '<button class="sbtn" id="sheetAsk">اسأل إنفنيتي عن هذا</button>'
     +   '<button class="sbtn copyBtn" type="button" data-copy="' + escHtml((it.t || it.n || '') + '\n' + pts.map((p, i) => (i + 1) + '. ' + p).join('\n') + (u ? '\n' + u : '')) + '">'
     +     '<span class="cpI"><svg class="cl" viewBox="0 0 20 20"><rect x="6.5" y="6.5" width="10" height="10" rx="2.5"/><path d="M13.5 6.5V5a1.5 1.5 0 0 0-1.5-1.5H5A1.5 1.5 0 0 0 3.5 5v7A1.5 1.5 0 0 0 5 13.5h1.5"/></svg><svg class="ck" viewBox="0 0 20 20"><path d="M4.5 10.5l3.5 3.5 7.5-8"/></svg></span>'
     +     '<span class="cpTx"><span>نسخ الملخص</span><span aria-hidden="true">تم النسخ</span></span>'
@@ -8321,7 +8571,7 @@ function brSpeak(x){
     brVoiceNote('ما فيه محرك صوت على هذا الجهاز — جرّب Chrome، أو فعّل ElevenLabs أو Groq من ⚙ إعدادات المساعد.');
     return;
   }
-  const lead = BR.i === 0 ? 'معك مساعد ∞، وإيجاز 30 ثانية: ' : '';
+  const lead = BR.i === 0 ? 'معك مساعد إنفنيتي، وإيجاز 30 ثانية: ' : '';
   /* نص طبيعي من الذكاء المتصل إن وصل، وإلا بطاقة الإيجاز المحلية فورًا */
   const natural = (BR.lines && BR.lines[BR.i]) ? String(BR.lines[BR.i]) : (String(x.t || '') + '. ' + briefSum(x));
   const text = lead + natural;
@@ -8590,7 +8840,7 @@ function ctxHTML(){
     + list.map(q => '<button data-ctx="' + escHtml(q) + '">' + escHtml(q) + '</button>').join('') + '</div></div>';
 }
 /* ---------- الصوت: محرك نطق موثوق + اختيار صوت عربي ---------- */
-const TTS={voices:[], ar:null, tried:0};
+const TTS={voices:[], ar:null, en:null, tried:0};
 function androidTTS(){ try{ return window.AndroidTTS && window.AndroidTTS.isAvailable && window.AndroidTTS.isAvailable(); }catch(e){ return false; } }
 let TTS_BUSY = false;
 function ttsOk(){ return androidTTS() || (('speechSynthesis' in window) && !!window.SpeechSynthesisUtterance); }
@@ -8601,6 +8851,7 @@ function ttsRefresh(){
     if(!vs.length) return false;
     TTS.voices=vs;
     TTS.ar=vs.find(v=>/^ar[-_]SA/i.test(v.lang)) || vs.find(v=>/^ar/i.test(v.lang)) || null;
+    TTS.en=vs.find(v=>/^en[-_]US/i.test(v.lang)) || vs.find(v=>/^en/i.test(v.lang)) || null;
     return true;
   }catch(e){ return false; }
 }
@@ -8642,8 +8893,10 @@ function ttsSpeakDevice(text, hooks){
   if(!TTS.voices.length) ttsRefresh();
   try{
     const u=new SpeechSynthesisUtterance(String(text));
-    u.lang='ar-SA'; u.rate=1.03; u.pitch=1; u.volume=1;
-    if(TTS.ar) u.voice=TTS.ar;
+    const en=(palLang()==='en');
+    u.lang=en?'en-US':'ar-SA'; u.rate=1.03; u.pitch=1; u.volume=1;
+    const vv=en?TTS.en:TTS.ar;
+    if(vv) u.voice=vv;
     if(hooks.start) u.onstart=()=>hooks.start();
     if(hooks.end) u.onend=()=>hooks.end();
     u.onerror=e=>{ if(hooks.fail) hooks.fail((e&&e.error)||'error'); };
@@ -8668,7 +8921,7 @@ const GQ_VOICES = [
   {id:'noura', n:'نورة — سعودي'}, {id:'lulwa', n:'لولوة — سعودي'}, {id:'aisha', n:'عائشة — سعودي'},
   {id:'abdullah', n:'عبدالله — سعودي'}, {id:'fahad', n:'فهد — سعودي'}, {id:'sultan', n:'سلطان — سعودي'}
 ];
-const VOICE_GREET = 'أهلًا بك، أنا مساعد ∞. هذا اختبار للصوت السعودي، وأتمنى أن تكون القراءة واضحة وطبيعية.';
+const VOICE_GREET = 'أهلًا بك، أنا مساعد إنفنيتي. هذا اختبار للصوت السعودي، وأتمنى أن تكون القراءة واضحة وطبيعية.';
 
 /* ---------- v2.7 · صوت الانترو: المقطع المعتمد (صوت منصور + الموسيقى) ----------
    مقطع واحد 4.20 ثانية مضمّن base64، فيعمل أونلاين وأوفلاين بلا أي طلب ولا مفتاح API.
@@ -9084,78 +9337,162 @@ async function briefScript(){
   }
 }
 
-/* ---------- محادثة صوتية مباشرة: مايك → رد → نطق → مايك ---------- */
-let VM={on:false, rec:null, listening:false, speaking:false, busy:false};
+/* ---------- v37 · محادثة صوتية مباشرة: مايك → رد → نطق → مايك (حلقة متصلة) ----------
+   الضمانات: جيل (gen) لكل متعرّف حتى لا يتصادم onend/onerror القديم مع الجلسة الجديدة،
+   ومؤقت أمان للنطق لأن speechSynthesis على أندرويد/كروم لا يطلق onend دائمًا،
+   وإعادة تشغيل مجدولة واحدة فقط (لا تكرار) ما دام الزر مفعّلًا. */
+let VM={on:false, rec:null, listening:false, speaking:false, busy:false, gen:0, speakGen:0, restartT:0, endT:0};
 function vmSR(){ return window.SpeechRecognition || window.webkitSpeechRecognition; }
+function palLang(){ try{ return (window.__infI18N && window.__infI18N.lang==='en') ? 'en' : 'ar'; }catch(e){ return 'ar'; } }
 function vmPaint(state, cls){
   const b=document.getElementById('palTalk'), s=document.getElementById('palVState');
-  if(b){ b.classList.toggle('on', VM.on===true); b.setAttribute('aria-pressed', VM.on===true?'true':'false'); }
+  if(b){
+    const on=(VM.on===true);
+    b.classList.toggle('on', on);
+    b.setAttribute('aria-pressed', on?'true':'false');
+    b.dataset.state = !on ? 'off' : (VM.speaking ? 'speak' : (VM.busy ? 'think' : (VM.listening ? 'listen' : 'idle')));
+  }
   if(s && state!==undefined && state!==null){ s.className='vState'+(cls?' '+cls:''); s.textContent=state; }
   else if(s && cls){ s.className='vState '+cls; }
 }
-function vmStopRec(){ VM.listening=false; if(VM.rec){ const r=VM.rec; VM.rec=null; try{ r.abort(); }catch(e){} } }
+function vmStopRec(){
+  VM.gen++;                 /* كل ردّ من متعرّف سابق يصبح بلا أثر */
+  VM.listening=false;
+  const r=VM.rec; VM.rec=null;
+  if(r){ try{ r.abort(); }catch(e){} }
+}
+function vmSchedule(delay){
+  clearTimeout(VM.restartT);
+  VM.restartT=setTimeout(()=>{
+    VM.restartT=0;
+    if(VM.on!==true || VM.busy===true || VM.speaking===true || VM.listening===true) return;
+    vmListen();
+  }, Math.max(120, delay||380));
+}
 function vmOff(msg){
-  VM.on=false; VM.busy=false; VM.speaking=false; vmStopRec(); ttsStop();
-  vmPaint(msg||'المحادثة الصوتية متوقفة');
+  VM.on=false; VM.busy=false; VM.speaking=false;
+  VM.speakGen++; clearTimeout(VM.endT); VM.endT=0;
+  clearTimeout(VM.restartT); VM.restartT=0;
+  vmStopRec(); ttsStop();
+  vmPaint(msg || (palLang()==='en'?'Live voice is off':'المحادثة المباشرة متوقفة'));
 }
 function vmListen(){
   if(VM.on!==true || VM.busy===true || VM.speaking===true) return;
-  const SR=vmSR();
-  if(!SR) return;
+  const SR=vmSR(); if(!SR) return;
   vmStopRec();
+  const gen=VM.gen, en=(palLang()==='en');
   const rec=new SR();
-  rec.lang='ar-SA'; rec.interimResults=false; rec.continuous=false; rec.maxAlternatives=1;
+  rec.lang = en ? 'en-US' : 'ar-SA';
+  rec.interimResults=false; rec.continuous=false; rec.maxAlternatives=1;
   VM.rec=rec;
-  rec.onstart=()=>{ VM.listening=true; vmPaint('أسمعك… اتكلم','on'); };
+  rec.onstart=()=>{
+    if(gen!==VM.gen || VM.on!==true) return;
+    VM.listening=true;
+    vmPaint(en?'Listening… speak':'أسمعك… اتكلم','on');
+  };
   rec.onresult=(e)=>{
+    if(gen!==VM.gen) return;
     let q='';
     try{ q=(e.results && e.results[0] && e.results[0][0] && e.results[0][0].transcript || '').trim(); }catch(_e){}
-    if(q){ VM.busy=true; VM.speaking=false; vmStopRec(); vmPaint('جاري التفكير…','on'); chatSend(q,{voice:true}); }
+    VM.listening=false;
+    if(!q){ vmSchedule(500); return; }
+    VM.busy=true; VM.speaking=false;
+    vmStopRec();
+    vmPaint(en?'Thinking…':'أفكّر…','on');
+    try{
+      Promise.resolve(chatSend(q,{voice:true})).catch(()=>{ VM.busy=false; vmSchedule(700); });
+    }catch(err){ VM.busy=false; vmSchedule(700); }
   };
   rec.onerror=(ev)=>{
+    if(gen!==VM.gen) return;
     VM.listening=false;
     const er=(ev&&ev.error)||'';
-    if(er==='not-allowed' || er==='service-not-allowed'){ vmOff('المايك مرفوض من المتصفح'); chatSay(micHelpMsg()); }
-    else if(er==='audio-capture'){ vmOff('ما لقيت مايك على هذا الجهاز'); }
-    else if(er==='no-speech' || er==='aborted'){ if(VM.on===true && VM.busy!==true) setTimeout(()=>vmListen(),450); }
-    else { vmPaint('تعذر السماع ('+er+') — أكمل بالكتابة','bad'); if(VM.on===true && VM.busy!==true) setTimeout(()=>vmListen(),900); }
-  };
-  rec.onend=()=>{
-    VM.listening=false;
-    if(VM.on===true && VM.busy!==true && VM.speaking!==true){
-      setTimeout(()=>{ if(VM.on===true && VM.busy!==true && VM.speaking!==true && VM.listening!==true) vmListen(); },450);
+    if(er==='not-allowed' || er==='service-not-allowed'){
+      vmOff(en?'Microphone blocked by the browser':'المايك مرفوض من المتصفح');
+      chatSay(micHelpMsg()); return;
+    }
+    if(er==='audio-capture'){
+      vmOff(en?'No microphone found on this device':'ما لقيت مايك على هذا الجهاز'); return;
+    }
+    if(er==='no-speech' || er==='aborted'){
+      if(VM.on===true && VM.busy!==true) vmSchedule(450);
+      return;
+    }
+    /* أخطاء شبكة/محرك عابرة: لا نُسقط الوضع، نعيد المحاولة بهدوء */
+    if(VM.on===true && VM.busy!==true){
+      vmPaint(en?'Listening again…':'أعيد المحاولة…','on');
+      vmSchedule(850);
     }
   };
-  try{ rec.start(); }catch(e){ if(VM.on===true) setTimeout(()=>vmListen(),600); }
+  rec.onend=()=>{
+    if(gen!==VM.gen) return;
+    VM.listening=false;
+    if(VM.on===true && VM.busy!==true && VM.speaking!==true) vmSchedule(420);
+  };
+  try{ rec.start(); }
+  catch(e){
+    /* InvalidStateError: start() أثناء جلسة قائمة — نعيد الجدولة بدل إسقاط الوضع */
+    if(VM.on===true && VM.busy!==true) vmSchedule(650);
+  }
+}
+function vmSpeechDone(my){
+  if(my!==VM.speakGen) return;
+  VM.speakGen++;                 /* يمنع onend المتأخر من نفس الدور */
+  VM.speaking=false;
+  clearTimeout(VM.endT); VM.endT=0;
+  if(VM.on===true){ vmPaint(palLang()==='en'?'Your turn — speak':'دورك — اتكلم','on'); vmSchedule(260); }
+}
+function vmSpeechFail(my, why){
+  if(my!==VM.speakGen) return;
+  VM.speakGen++;
+  VM.speaking=false;
+  clearTimeout(VM.endT); VM.endT=0;
+  vmPaint((palLang()==='en'?'Voice playback failed':'النطق ما اشتغل على هذا الجهاز')+(why?' ('+why+')':'')+(palLang()==='en'?' — the reply is written above':' — الرد مكتوب فوق'),'bad');
+  if(VM.on===true) vmSchedule(950);
 }
 function vmSpeak(text){
+  const en=(palLang()==='en');
   if(VM.on!==true){ VM.busy=false; return; }
-  const plain=String(text||'').replace(/\s+/g,' ').trim().slice(0,900);
-  if(!plain){ VM.busy=false; vmListen(); return; }
+  const plain=String(text||'').replace(/\s+/g,' ').trim().slice(0,1200);
+  if(!plain){ VM.busy=false; vmSchedule(300); return; }
+  const my=++VM.speakGen;
   VM.speaking=true; VM.busy=false;
-  vmPaint('أتكلم…','on');
-  const ok=ttsSpeak(plain,{
-    end:()=>{ VM.speaking=false; if(VM.on===true){ vmPaint('دورك — اتكلم','on'); vmListen(); } },
-    fail:(why)=>{ VM.speaking=false; vmPaint('النطق ما اشتغل على هذا الجهاز ('+why+') — الرد مكتوب فوق','bad'); if(VM.on===true) setTimeout(()=>vmListen(),900); }
-  });
-  if(!ok){ VM.speaking=false; if(VM.on===true) setTimeout(()=>vmListen(),600); }
+  vmPaint(en?'Speaking…':'أتحدّث…','on');
+  /* مؤقت أمان: لو تأخر/غاب onend (أندرويد غالبًا) نعتبر النطق منتهيًا ونرجّع المايك */
+  const words=plain.split(/\s+/).length;
+  const guard=Math.min(60000, Math.max(4000, Math.round(words*380)+2500));
+  clearTimeout(VM.endT);
+  VM.endT=setTimeout(()=>{ if(my===VM.speakGen) vmSpeechDone(my); }, guard);
+  let ok=false;
+  try{
+    ok=ttsSpeak(plain,{
+      start:()=>{ if(my===VM.speakGen) vmPaint(en?'Speaking…':'أتحدّث…','on'); },
+      end:()=>{ vmSpeechDone(my); },
+      fail:(why)=>{ vmSpeechFail(my, why); }
+    });
+  }catch(e){ vmSpeechFail(my,'error'); return; }
+  if(!ok) vmSpeechFail(my,'no-tts');
 }
 function vmOn(){
   const SR=vmSR();
-  if(!SR){ vmPaint('المتصفح ما يدعم المايك — استخدم 🎙 أو اكتب سؤالك','bad'); return; }
+  if(!SR){ vmPaint(palLang()==='en'?'This browser has no mic — use 🎙 or type':'المتصفح ما يدعم المايك — استخدم 🎙 أو اكتب سؤالك','bad'); return; }
   micDenied().then(denied=>{
-    if(denied){ VM.on=false; vmPaint('المايك مرفوض من المتصفح','bad'); chatSay(micHelpMsg()); return; }
+    if(denied){ VM.on=false; vmPaint(palLang()==='en'?'Microphone blocked by the browser':'المايك مرفوض من المتصفح','bad'); chatSay(micHelpMsg()); return; }
     vmOnGo();
   });
 }
 function vmOnGo(){
+  const en=(palLang()==='en');
   VM.on=true; VM.busy=false; VM.speaking=false;
-  vmPaint('أسمعك… اتكلم','on');
-  if(!voiceReady() || (!vCloudReady() && !ttsRefresh())) vmPaint('المايك شغّال، لكن ما فيه صوت نطق — الرد بيظهر نصًا','bad');
-  chatSay('وضع المحادثة الصوتية مفعّل: اتكلم وأنا أرد عليك بالصوت، ولما أسكت أرجّع المايك لك. اضغط الزر مرة ثانية للإيقاف.');
+  clearTimeout(VM.restartT); VM.restartT=0;
+  vmPaint(en?'Listening… speak':'أسمعك… اتكلم','on');
+  if(!voiceReady() || (!vCloudReady() && !ttsRefresh())) vmPaint(en?'Mic is on, but no speech engine — replies will appear as text':'المايك شغّال، لكن ما فيه صوت نطق — الرد بيظهر نصًا','bad');
+  chatSay(en ? 'Live voice is on: speak and I will answer by voice, then hand the mic back. Press the button again to stop.'
+             : 'وضع المحادثة المباشرة مفعّل: اتكلم وأنا أرد عليك بالصوت، وكل ما أخلّص أرجّع لك المايك. اضغط الزر مرة ثانية للإيقاف.');
   vmListen();
 }
 function vmToggle(){ if(VM.on===true) vmOff(); else vmOn(); }
+
 let __micRec=null;
 function micBoot(){
   const SR=vmSR();
@@ -10702,7 +11039,23 @@ addEventListener('load',()=>{ try{ favSweep(); favBoard(); }catch(e){} });
     'المفضلة': 'Favorites',
     'تطوير الذات': 'Self-Growth',
     'إيجاز 30 ثانية': '30s Brief',
-    'إعدادات مساعد ∞ (API)': '∞ Assistant Settings',
+    'إعدادات مساعد إنفنيتي (API)': 'Infinity Assistant Settings',
+    'مساعد إنفنيتي': 'Infinity Assistant',
+    'محادثة مباشرة': 'Live voice',
+    'جاهز — اضغط واتكلم': 'Ready — tap to talk',
+    'أسمعك… اتكلم': 'Listening… speak',
+    'أفكّر…': 'Thinking…',
+    'أتحدّث…': 'Speaking…',
+    'دورك — اتكلم': 'Your turn — speak',
+    'أبحث في الإنترنت…': 'Searching the internet…',
+    'أعيد المحاولة…': 'Listening again…',
+    'المحادثة المباشرة متوقفة': 'Live voice is off',
+    'محرك إنفنيتي · بلا مفتاح': 'Infinity engine · no key',
+    'بحث في المنصة': 'Search the platform',
+    'محرك إنفنيتي المحلي — بلا مفتاح وبلا انتظار': 'Infinity local engine — no key, no waiting',
+    'بحث حرفي فوري في كل المنصة': 'Instant search across the platform',
+    'اسأل إنفنيتي عن هذا': 'Ask Infinity about this',
+    'اسأل إنفنيتي': 'Ask Infinity',
     'أقسام وأدوات': 'Sections & Tools',
     'عرض سريع': 'Quick view',
     'وضع العرض السريع — عناوين فقط بلا صور وملخصات': 'Quick view — headlines only, no images or summaries',
@@ -10710,7 +11063,7 @@ addEventListener('load',()=>{ try{ favSweep(); favBoard(); }catch(e){} });
     'ابحث في The ∞ Engineer...': 'Search The ∞ Engineer...',
     'ابحث في The ∞ Engineer': 'Search The ∞ Engineer',
     'القائمة': 'Menu',
-    'مساعد ∞': '∞ Assistant',
+    'مساعد إنفنيتي': 'Infinity Assistant',
     'صوت الانترو': 'Intro sound',
     'تشغيل الصوت': 'Play sound',
     '🔊 تشغيل الصوت': '🔊 Play sound',
@@ -11004,7 +11357,7 @@ addEventListener('load',()=>{ try{ favSweep(); favBoard(); }catch(e){} });
     'المعدل': 'Average',
     'نقاط المطابقة': 'Match score',
     'زيارة الأداة ↗': 'Visit tool ↗',
-    'اسأل ∞': 'Ask ∞',
+    'اسأل إنفنيتي': 'Ask Infinity',
     'تفاصيل': 'Details',
     'أقل': 'Lower',
     'أعلى': 'Higher',
