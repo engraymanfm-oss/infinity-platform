@@ -7358,7 +7358,7 @@ function paintTrStat(){
   const el = document.getElementById('trStat'); if(!el) return;
   let s = {on:false, ai:0, gt:0, src:''};
   try{ if(window.__infI18N && window.__infI18N.aiStats) s = window.__infI18N.aiStats(); }catch(e){}
-  const cb = document.getElementById('trAI'); if(cb) cb.checked = !!(window.__infI18N && window.__infI18N.aiOn ? window.__infI18N.aiOn() : aiReady());
+  const cb = document.getElementById('trAI'); if(cb) cb.checked = !!(window.__infI18N && window.__infI18N.trEnabled ? window.__infI18N.trEnabled() : true);
   if(s.on){
     el.textContent = 'مفعّلة ✓ — تُترجم الآن عبر ' + aiLabel() + ' · كاش ذكي ' + s.ai + ' نصًا';
     el.className = 'aiHint ok';
@@ -12697,6 +12697,8 @@ addEventListener('load',()=>{ try{ favSweep(); favBoard(); }catch(e){} });
       tryAI: function (list) { return aiTranslate(list || []); },
       /* إعدادات الترجمة الذكية: تشغيل/إيقاف + إعادة الترجمة + مسح الذاكرة */
       aiOn: function () { return aiTrReady(); },
+      /* الإعداد نفسه (مربع التشغيل) منفصل عن توفّر المفتاح */
+      trEnabled: function () { return aiTrOn(); },
       aiToggle: function (on) {
         aiTrSet(!!on);
         if (st.en) { revertAll(); scan(document.body); }
