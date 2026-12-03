@@ -2553,7 +2553,7 @@ html[dir=ltr] .step:not(:last-child)::after{content:'▶';left:auto;right:-14px}
 #palWrap .msg{max-width:86%;padding:8px 11px;border-radius:14px;font-size:.79rem;line-height:1.8;box-shadow:none}
 #palWrap .msg.user{align-self:flex-start;background:linear-gradient(158deg,#14508F,#0A3468);color:#fff;
   border:1px solid rgba(240,225,196,.26);border-end-start-radius:5px}
-#palWrap .msg.bot{align-self:flex-end;background:rgba(8,59,113,.4);color:#EDE7DA;
+#palWrap .msg.bot{align-self:flex-end;background:rgba(10,64,118,.55);color:#F1EBDF;
   border:1px solid rgba(127,178,229,.18);border-end-end-radius:5px}
 #palWrap .msg.bot b{color:#F0E1C4}
 #palWrap .msg .meta{font-size:.56rem;color:rgba(222,214,194,.5);margin-top:5px}
@@ -2611,8 +2611,11 @@ html[dir=ltr] .step:not(:last-child)::after{content:'▶';left:auto;right:-14px}
   #palWrap .palFoot{padding:8px 11px 9px}
   #palWrap .msg{font-size:.78rem;max-width:88%}
 }
+html[dir="rtl"] #palWrap .palSend{transform:scaleX(-1)}
+html[dir="rtl"] #palWrap .palSend:active{transform:scaleX(-1) scale(.94)}
 @media(max-width:430px){
   #palWrap .palWho small{display:none}
+  #palWrap #palBrief{display:none}
   #palWrap .palTabs button{padding:3px 8px;font-size:.61rem}
   #palWrap .palVoice button b{font-size:.66rem}
   #palWrap .palVoice .vState{font-size:.62rem}
@@ -6675,7 +6678,7 @@ function setPalMode(m){
 
 function chatWelcome(){
   if(!CHAT.length){
-    CHAT.push({role:'bot', html:'<b>أهلًا، أنا مساعد إنفنيتي</b><ul><li>اسألني عن أي خبر أو فيلم أو أنمي أو تطبيق أو هاتف أو أداة ذكاء.</li><li>ولو ما لقيته في المنصة، أبحث لك في الإنترنت وأرجع لك بالخلاصة.</li><li>اضغط أي بطاقة ثم «اسأل إنفنيتي عن هذا» وأشرحها لك في نقاط.</li><li>فعّل المحادثة المباشرة وتكلّم بلا يدين — أو الذكاء الحي من ⚙ بمفتاح مجاني.</li></ul>'});
+    CHAT.push({role:'bot', welcome:true, html:'<b>أهلًا، أنا مساعد إنفنيتي</b><ul><li>اسألني عن أي خبر أو فيلم أو أنمي أو تطبيق أو هاتف أو أداة ذكاء.</li><li>ولو ما لقيته في المنصة، أبحث لك في الإنترنت وأرجع لك بالخلاصة.</li><li>اضغط أي بطاقة ثم «اسأل إنفنيتي عن هذا» وأشرحها لك في نقاط.</li><li>فعّل المحادثة المباشرة وتكلّم بلا يدين — أو الذكاء الحي من ⚙ بمفتاح مجاني.</li></ul>'});
   }
   chatRender();
   const chips=document.getElementById('chatChips');
@@ -7212,6 +7215,7 @@ async function chatSend(q, opts){
   q=String(q||'').trim(); if(!q) return '';
   setPalMode('chat');
   CHAT.push({role:'user', html:escHtml(q), plain:q});
+  if(CHAT.length>1 && CHAT[0] && CHAT[0].welcome) CHAT.shift();
   const pending={role:'bot', html:'<span class="typing">●●●</span>', pending:true};
   CHAT.push(pending); chatRender();
   if(VM.on===true) vmPaint(palLangTag()==='en'?'Thinking…':'أفكّر…','on');
