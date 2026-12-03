@@ -2330,7 +2330,7 @@ body.cmpct .n-item .mood,body.cmpct .n-item .crown{display:none}
   transform:translate3d(calc(var(--px,0) * -5px),calc(var(--py,0) * -4px),0)}
 .infMark{position:relative;z-index:2;width:clamp(128px,29vw,196px);animation:infFloat 7.5s ease-in-out infinite alternate}
 @keyframes infFloat{from{transform:translateY(0)}to{transform:translateY(-7px)}}
-.infMark svg{display:block;width:100%;height:auto;overflow:visible;filter:drop-shadow(0 0 9px rgba(143,185,255,.55)) drop-shadow(0 0 22px rgba(110,160,255,.28))}
+.infMark svg{display:block;width:100%;height:auto;overflow:visible;filter:drop-shadow(0 0 8px rgba(150,190,255,.5)) drop-shadow(0 0 20px rgba(214,180,96,.3))}
 .infMark path{fill:none;stroke-linecap:round;stroke-linejoin:round}
 .infMark .line{stroke:url(#infHeroGrad);stroke-width:5.2;stroke-dasharray:1;stroke-dashoffset:1;animation:infDraw 1.5s cubic-bezier(.65,0,.35,1) .12s forwards}
 @keyframes infDraw{to{stroke-dashoffset:0}}
@@ -3612,8 +3612,12 @@ function homeHero(){
       </div>
       <div class="infMark" aria-hidden="true">
         <svg viewBox="0 0 200 120">
-          <defs><linearGradient id="infHeroGrad" x1="0" y1="0" x2="1" y2="1">
-            <stop offset="0" stop-color="#FFFFFF"/><stop offset=".45" stop-color="#D6E7FF"/><stop offset="1" stop-color="#8FB9FF"/>
+          <defs><linearGradient id="infHeroGrad" x1="-0.9" y1="0" x2="0.1" y2="0">
+            <stop offset="0" stop-color="#FFFFFF"/><stop offset=".34" stop-color="#D6E7FF"/>
+            <stop offset=".47" stop-color="#FFE6A6"/><stop offset=".53" stop-color="#E8C86A"/>
+            <stop offset=".66" stop-color="#D6E7FF"/><stop offset="1" stop-color="#FFFFFF"/>
+            <animate attributeName="x1" values="-0.9;1.9" dur="4.6s" repeatCount="indefinite"/>
+            <animate attributeName="x2" values="0.1;2.9" dur="4.6s" repeatCount="indefinite"/>
           </linearGradient></defs>
           <path class="line" pathLength="1" d="M100 60 C100 18 160 18 160 60 C160 102 100 102 100 60 C100 18 40 18 40 60 C40 102 100 102 100 60 Z"/>
         </svg>
