@@ -11316,7 +11316,12 @@ addEventListener('load',()=>{ try{ favSweep(); favBoard(); }catch(e){} });
       if (!live) { st.q.delete(s); return; }
       (seen ? vis : off).push(s);
     });
-    var batch = vis.concat(off).slice(0, 16);
+    var pool2 = vis.concat(off), batch = [], chars = 0;
+    for (var bi = 0; bi < pool2.length && batch.length < 16; bi++) {
+      var addLen = pool2[bi].length * 6 + 3;
+      if (batch.length && chars + addLen > 1700) break;
+      batch.push(pool2[bi]); chars += addLen;
+    }
     if (!batch.length) return;
 
     st.busy = true;
@@ -11379,7 +11384,7 @@ addEventListener('load',()=>{ try{ favSweep(); favBoard(); }catch(e){} });
           if (parts.length !== arr.length) throw { align: 1 };
           return { parts: parts.map(function (x) { return norm(flip(x)); }) };
         })
-        .catch(function (e) { return { net: !!(e && e.net) }; });
+        .catch(function (e) { st.lastErr = (e && e.net) ? 'net' : ((e && e.align) ? 'align' : String(e && e.message || e)); return { net: !!(e && e.net) }; });
     }
     function rec(arr) {
       return one(arr).then(function (res) {
@@ -11537,7 +11542,8 @@ addEventListener('load',()=>{ try{ favSweep(); favBoard(); }catch(e){} });
       set: setLang,
       toggle: function () { setLang(st.en ? 'ar' : 'en'); },
       scan: function (el) { scan(el || document.body); },
-      t: function (s) { return lookup(norm(s)) || s; }
+      t: function (s) { return lookup(norm(s)) || s; },
+      stat: function () { return { q: st.q.size, busy: st.busy, fails: st.fails, tries: TRIES.size, err: st.lastErr || '', cache: Object.keys(cache).length, sample: Array.from(st.q.keys()).slice(0, 5) }; }
     };
   }
 
