@@ -5236,7 +5236,7 @@ function mvCard(x, ix, genre){
     + (rank===1?'<span class="crown">#1 المتصدر</span>':'<span class="mood tech anRank">#'+rank+'</span>')
     + '<button class="bookBtn" data-save="'+escHtml(String(nm).slice(0,90))+'" data-sub="فيلم · '+(x.y||'')+' · IMDb '+x.r+'" data-url="'+escHtml(x.u||'')+'">☆</button></div>'
     + '<div class="t">'+escHtml(nm)+'</div>'
-    + '<div class="mvEn">'+escHtml(x.t)+'</div>'
+    + (document.documentElement.lang === 'en' ? '' : '<div class="mvEn">'+escHtml(x.t)+'</div>')
     + '<div class="mvRateRow"><b>★ '+x.r+'</b><span class="mvRt '+mvRtClass(x.rt)+'">'+rt+'</span><span>'+(x.y||'')+'</span></div>'
     + '<div class="mvActs"><a class="btn trailer-btn" href="'+ytSearch(x.t+' '+(x.y||'')+' official trailer')+'" target="_blank" rel="noopener noreferrer" data-nogo="1">▶ تريلر يوتيوب</a>'
     + '<a class="btn" href="'+escHtml(x.u||'#')+'" target="_blank" rel="noopener noreferrer" data-nogo="1">IMDb ↗</a>'
