@@ -11493,11 +11493,11 @@ addEventListener('load',()=>{ try{ favSweep(); favBoard(); }catch(e){} });
   function pump() {
     st.pumpTimer = 0;   /* مهم: معرّف المؤقت المنتهي يبقى صحيحًا فيمنع أي جدولة قادمة */
     if (!st.en || st.inflight >= 3 || !st.q.size) return;
-    var vis = [], off = [];
+    var vis = [], off = [], checks = 0;
     st.q.forEach(function (e, s) {
       var live = false, seen = false;
       e.nodes.forEach(function (n) {
-        if (n.isConnected) { live = true; if (!seen && onScreen(n)) seen = true; }
+        if (n.isConnected) { live = true; if (!seen && checks < 90) { checks++; if (onScreen(n)) seen = true; } }
       });
       if (!live) { st.q.delete(s); return; }
       (seen ? vis : off).push(s);
