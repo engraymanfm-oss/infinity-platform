@@ -2333,22 +2333,22 @@ body.cmpct .n-item .mood,body.cmpct .n-item .crown{display:none}
 .infMarkWrap:active .infMark svg{transform:scale(.985)}
 
 /* ===== v34 · نافذة التعريف بالمنصة (تُفتح من ∞) ===== */
-#infAbout{position:fixed;inset:0;z-index:450}
+/* v35 · البطاقة تتوسط الشاشة دائمًا — جوال وسطح مكتب — كأنها رسالة من المؤسس */
+#infAbout{position:fixed;inset:0;z-index:450;display:flex;align-items:center;justify-content:center;
+  padding:16px;padding-bottom:calc(16px + env(safe-area-inset-bottom))}
+#infAbout[hidden]{display:none}
 .iaBack{position:absolute;inset:0;background:radial-gradient(620px 420px at 50% 10%,rgba(11,60,122,.58),rgba(4,6,12,.92) 62%),rgba(4,6,12,.90);animation:iaFade .22s ease}
 @keyframes iaFade{from{opacity:0}to{opacity:1}}
-.iaCard{position:absolute;inset-inline:auto;left:50%;bottom:0;transform:translateX(-50%);
-  width:min(560px,100%);max-height:92vh;overflow:auto;-webkit-overflow-scrolling:touch;
-  padding:26px 22px calc(20px + env(safe-area-inset-bottom));text-align:center;
+.iaCard{position:relative;display:flex;flex-direction:column;width:min(560px,100%);
+  max-height:88vh;max-height:88dvh;overflow:hidden;
   background:linear-gradient(170deg,#0A2F5C 0%,#04203F 48%,#05070D 100%);
-  border:1px solid rgba(240,225,196,.30);border-bottom:0;border-radius:24px 24px 0 0;
-  box-shadow:0 -24px 60px rgba(5,5,6,.72),0 0 0 1px rgba(127,178,229,.10) inset;
-  animation:iaUp .28s cubic-bezier(.2,.8,.2,1)}
-@keyframes iaUp{from{transform:translate(-50%,38px);opacity:0}to{transform:translate(-50%,0);opacity:1}}
-@media (min-width:761px){
-  .iaCard{top:50%;bottom:auto;transform:translate(-50%,-50%);border-radius:22px;border-bottom:1px solid rgba(240,225,196,.30);animation:iaIn .24s ease}
-  @keyframes iaIn{from{transform:translate(-50%,-48%);opacity:0}to{transform:translate(-50%,-50%);opacity:1}}
-}
-.iaX{position:absolute;top:10px;inset-inline-end:12px;width:34px;height:34px;border-radius:50%;padding:0;
+  border:1px solid rgba(240,225,196,.30);border-radius:22px;
+  box-shadow:0 26px 64px rgba(5,5,6,.75),0 0 0 1px rgba(127,178,229,.10) inset;
+  animation:iaPop .26s cubic-bezier(.2,.8,.2,1)}
+@keyframes iaPop{from{transform:translateY(16px) scale(.975);opacity:0}to{transform:none;opacity:1}}
+.iaScroll{overflow-y:auto;-webkit-overflow-scrolling:touch;overscroll-behavior:contain;
+  padding:26px 22px 20px;text-align:center}
+.iaX{position:absolute;z-index:3;top:10px;inset-inline-end:12px;width:34px;height:34px;border-radius:50%;padding:0;
   background:rgba(5,7,13,.75);border:1px solid rgba(127,178,229,.42);color:#F0E1C4;
   font-family:inherit;font-size:.92rem;line-height:1;cursor:pointer;transition:color .2s,border-color .2s,transform .25s}
 .iaX:hover{color:#fff;border-color:rgba(240,225,196,.75);transform:rotate(90deg)}
@@ -2360,7 +2360,9 @@ body.cmpct .n-item .mood,body.cmpct .n-item .crown{display:none}
   background:linear-gradient(180deg,#FFF9EC 4%,#F0E1C4 52%,#C6A56E 100%);-webkit-background-clip:text;background-clip:text;color:transparent}
 .iaTitle span{white-space:nowrap}
 .iaDiv{height:1px;width:70px;margin:14px auto 15px;background:linear-gradient(90deg,transparent,rgba(240,225,196,.62),transparent)}
-.iaBio{margin:0 0 11px;color:rgba(222,214,194,.88);font-size:clamp(.84rem,3.3vw,.92rem);line-height:2;text-align:start}
+.iaBio{margin:0 0 11px;color:rgba(222,214,194,.88);font-size:clamp(.84rem,3.3vw,.92rem);line-height:2;text-align:center}
+.iaSign{margin:14px 0 0;color:rgba(240,225,196,.88);font-family:'STC Forward','Amiri',serif;
+  font-size:clamp(.78rem,3.1vw,.85rem);letter-spacing:.02em;text-shadow:0 0 14px rgba(240,225,196,.28)}
 .iaBio:last-of-type{margin-bottom:0}
 .iaGold{color:#F0E1C4;font-weight:700;text-shadow:0 0 16px rgba(240,225,196,.55)}
 .iaFoot{position:relative;margin-top:18px;padding-top:15px;font-family:'STC Forward','Amiri',serif;
@@ -2436,6 +2438,7 @@ body.infLock{overflow:hidden}
   .infMark .line{stroke-dashoffset:0}
   .infDepth .infRing::before{animation:none!important;opacity:.6}
   .infMarkWrap .infMark svg,.iaX{transition:none!important}
+  .iaCard,.iaBack{animation:none!important}
   [data-tilt]{transform:none!important;transition:none}
   [data-mag]{transform:none!important}
 }
@@ -10374,6 +10377,7 @@ addEventListener('load',()=>{ try{ favSweep(); favBoard(); }catch(e){} });
   <div class="iaBack" aria-hidden="true"></div>
   <div class="iaCard" role="document">
     <button class="iaX" type="button" aria-label="إغلاق نافذة التعريف" data-close>✕</button>
+    <div class="iaScroll">
     <div class="iaMark" aria-hidden="true">
       <svg viewBox="0 0 200 120">
         <defs><linearGradient id="iaGrad" x1="0" y1="0" x2="1" y2="1">
@@ -10384,9 +10388,10 @@ addEventListener('load',()=>{ try{ favSweep(); favBoard(); }catch(e){} });
     </div>
     <h2 class="iaTitle" id="iaTitle">Infinity <span>Platform</span></h2>
     <div class="iaDiv" aria-hidden="true"></div>
-    <p class="iaBio" id="iaBio1">منصة صمّمها وبناها <b class="iaGold">The ∞ Engineer</b> — م. أيمن مجلد.</p>
-    <p class="iaBio">تجمع في مكانٍ واحد شغف التقنية والذكاء الاصطناعي، والأخبار العاجلة، والأفلام والأنمي، والرياضة، ومقارنات الأجهزة والموديلات، وغيرها الكثير.</p>
-    <p class="iaBio">تأسست في <b class="iaGold">27 نوفمبر 2026</b>، وتهدف لأن تكون المنصة الشاملة لكل من يملك الشغف نفسه.</p>
+    <p class="iaBio" id="iaBio1">أهلاً بك في <b class="iaGold">Infinity Platform</b> — منصةٌ صمّمها وبناها <b class="iaGold">The ∞ Engineer</b> (م. أيمن مجلد).</p>
+    <p class="iaBio">تجمع في مكانٍ واحد شغف التقنية والذكاء الاصطناعي، والأخبار العاجلة، وشباك التذاكر، والأفلام والأنمي، والرياضة ونتائج المباريات، وأبرز التطبيقات والألعاب، ومقارنات الأجهزة والموديلات، وغيرها الكثير.</p>
+    <p class="iaBio">تأسست في <b class="iaGold">27 نوفمبر 2026</b>، لتكون المنصة الشاملة لكل من يملك الشغف نفسه.</p>
+    <div class="iaSign">— المؤسس · م. أيمن مجلد</div>
     <div class="iaFoot">إنفنيتي... متعةٌ لعالمٍ لا ينتهي</div>
     <div class="iaWorks">
       <div class="iaWorksT">شاهد أعمالنا المميزة:</div>
@@ -10398,6 +10403,7 @@ addEventListener('load',()=>{ try{ favSweep(); favBoard(); }catch(e){} });
           <span class="iaWorkGo" aria-hidden="true">↗</span>
         </a>
       </div>
+    </div>
     </div>
   </div>
 </div>
