@@ -11526,11 +11526,11 @@ addEventListener('load',()=>{ try{ favSweep(); favBoard(); }catch(e){} });
     [/^(\d+)\s*فوز$/, '$1 W'],
     [/^(\d+)\s*خسارة$/, '$1 L'],
     [/^(\d+)\s*تعادل$/, '$1 D'],
-    [/^(.+?)\s*\((\d+)\)$/, function (m) { var h = lookup(norm(m[1])); return h ? h + ' (' + m[2] + ')' : m[0]; }],
-    [/^\/\s*(.+)$/, function (m) { var h = lookup(norm(m[1])); return h ? '/ ' + h : '/ ' + m[1]; }],
+    [/^(.+?)\s*\((\d+)\)$/, function (all, g1, g2) { var h = lookup(norm(g1)); return h ? h + ' (' + g2 + ')' : all; }],
+    [/^\/\s*(.+)$/, function (all, g1) { var h = lookup(norm(g1)); return '/ ' + (h || g1); }],
     [/^دوّر في (.+?)… اسم أو تصنيف أو مطوّر$/, 'Search $1… name, genre or developer'],
-    [/^(مجاني|مدفوع) · (مفتوح المصدر|مفتوح)(.*)$/, function (m) {
-      return (m[1] === 'مجاني' ? 'Free' : 'Paid') + ' · Open source' + m[3];
+    [/^(مجاني|مدفوع) · (مفتوح المصدر|مفتوح)(.*)$/, function (all, g1, g2, g3) {
+      return (g1 === 'مجاني' ? 'Free' : 'Paid') + ' · Open source' + (g3 || '');
     }],
     [/^متجر مفتوح$/, 'Open-source store'],
     [/^قائمة مرجعية$/, 'Reference list'],
@@ -11547,22 +11547,22 @@ addEventListener('load',()=>{ try{ favSweep(); favBoard(); }catch(e){} });
     [/^(\d{1,2})\s+سبتمبر(?:\s+(\d{1,2}:\d{2}))?$/, 'Sep $1 $2'],
     [/^(\d{1,2})\s+أكتوبر(?:\s+(\d{1,2}:\d{2}))?$/, 'Oct $1 $2'],
     [/^(\d{1,2})\s+نوفمبر(?:\s+(\d{1,2}:\d{2}))?$/, 'Nov $1 $2'],
-    [/^(السبت|الأحد|الاثنين|الثلاثاء|الأربعاء|الخميس|الجمعة)\s+(.+)$/, function (m) {
-      var d = { 'السبت': 'Sat', 'الأحد': 'Sun', 'الاثنين': 'Mon', 'الثلاثاء': 'Tue', 'الأربعاء': 'Wed', 'الخميس': 'Thu', 'الجمعة': 'Fri' }[m[1]];
-      return d + ' ' + m[2];
+    [/^(السبت|الأحد|الاثنين|الثلاثاء|الأربعاء|الخميس|الجمعة)\s+(.+)$/, function (all, g1, g2) {
+      var d = { 'السبت': 'Sat', 'الأحد': 'Sun', 'الاثنين': 'Mon', 'الثلاثاء': 'Tue', 'الأربعاء': 'Wed', 'الخميس': 'Thu', 'الجمعة': 'Fri' }[g1];
+      return d + ' ' + (lookup(norm(g2)) || g2);
     }],
 
     /* v37 · قوالب مركّبة بأرقام وأسماء تتغيّر (بطاقات، إحصاءات، مصفوفة، أزرار) */
     [/^أهمية\s+(\d{1,3})\s*%$/, 'Significance $1%'],
     [/^المتسابقون:\s*(\d+)$/, 'Contenders: $1'],
     [/^المحاور:\s*(\d+)$/, 'Axes: $1'],
-    [/^أفضل\s+(\d+)\s*—\s*(.+)$/, function (m) {
-      var g = lookup(norm(m[2])) || m[2];
-      return 'Top ' + m[1] + ' — ' + g;
+    [/^أفضل\s+(\d+)\s*—\s*(.+)$/, function (all, g1, g2) {
+      var g = lookup(norm(g2)) || g2;
+      return 'Top ' + g1 + ' — ' + g;
     }],
     [/^أفضل\s+(\d+)$/, 'Top $1'],
-    [/^من الأفضل في «(.+)»$/, function (m) {
-      var g = lookup(norm(m[1])) || m[1];
+    [/^من الأفضل في «(.+)»$/, function (all, g1) {
+      var g = lookup(norm(g1)) || g1;
       return 'Top picks in «' + g + '»';
     }],
     [/^(\d+)\s*فيلمًا$/, '$1 movies'],
@@ -11584,19 +11584,19 @@ addEventListener('load',()=>{ try{ favSweep(); favBoard(); }catch(e){} });
     [/^([\d,]+) فيلمًا · (\d+) تصنيفًا · IMDb وRotten Tomatoes$/, '$1 movies · $2 genres · IMDb & Rotten Tomatoes'],
     [/^([\d,]+) عملًا · (\d+) نوعًا · AniList$/, '$1 titles · $2 genres · AniList'],
     [/^عملًا في (\d+) نوعًا$/, 'titles in $1 types'],
-    [/^(.+?)\s*\((\d+)\)$/, function (m) {
-      var g = lookup(norm(m[1])) || m[1];
-      return g + ' (' + m[2] + ')';
+    [/^(.+?)\s*\((\d+)\)$/, function (all, g1, g2) {
+      var g = lookup(norm(g1)) || g1;
+      return g + ' (' + g2 + ')';
     }],
-    [/^(\d{1,2}) (محرم|صفر|ربيع الأول|ربيع الآخر|جمادى الأولى|جمادى الآخرة|رجب|شعبان|رمضان|شوال|ذو القعدة|ذو الحجة) (\d{4}) هـ$/, function (m) {
+    [/^(\d{1,2}) (محرم|صفر|ربيع الأول|ربيع الآخر|جمادى الأولى|جمادى الآخرة|رجب|شعبان|رمضان|شوال|ذو القعدة|ذو الحجة) (\d{4}) هـ$/, function (all, g1, g2, g3) {
       var H = { 'محرم': 'Muharram', 'صفر': 'Safar', 'ربيع الأول': 'Rabi I', 'ربيع الآخر': 'Rabi II', 'جمادى الأولى': 'Jumada I', 'جمادى الآخرة': 'Jumada II', 'رجب': 'Rajab', 'شعبان': 'Sha\'ban', 'رمضان': 'Ramadan', 'شوال': 'Shawwal', 'ذو القعدة': 'Dhu al-Qi\'dah', 'ذو الحجة': 'Dhu al-Hijjah' };
-      return m[1] + ' ' + (H[m[2]] || m[2]) + ' ' + m[3] + ' AH';
+      return g1 + ' ' + (H[g2] || g2) + ' ' + g3 + ' AH';
     }],
-    [/^(\d{1,2}) (ديسمبر|نوفمبر|أكتوبر|سبتمبر|أغسطس|يوليو|يونيو|مايو|أبريل|مارس|فبراير|يناير) (\d{4})، (\d{1,2}:\d{2})$/, function (m) {
+    [/^(\d{1,2}) (ديسمبر|نوفمبر|أكتوبر|سبتمبر|أغسطس|يوليو|يونيو|مايو|أبريل|مارس|فبراير|يناير) (\d{4})، (\d{1,2}:\d{2})$/, function (all, g1, g2, g3, g4) {
       var M = { 'ديسمبر': 'Dec', 'نوفمبر': 'Nov', 'أكتوبر': 'Oct', 'سبتمبر': 'Sep', 'أغسطس': 'Aug', 'يوليو': 'Jul', 'يونيو': 'Jun', 'مايو': 'May', 'أبريل': 'Apr', 'مارس': 'Mar', 'فبراير': 'Feb', 'يناير': 'Jan' };
-      return (M[m[2]] || m[2]) + ' ' + m[1] + ', ' + m[3] + ', ' + m[4];
+      return (M[g2] || g2) + ' ' + g1 + ', ' + g3 + ', ' + g4;
     }],
-    [/^شباك العالم · (.*)$/, function (m) { return 'World box office · ' + (lookup(norm(m[1])) || m[1]); }]
+    [/^شباك العالم · (.*)$/, function (all, g1) { return 'World box office · ' + (lookup(norm(g1)) || g1); }]
   ];
 
   var TITLES = {

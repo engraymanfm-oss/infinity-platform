@@ -1,6 +1,5 @@
 {
  "قسم واحد مستقل عن الأخبار: تختار": "A standalone section, separate from the news: you pick",
- "وبعدها تدخل القسم كامل ببحثه وتصنيفاته وبطاقاته": ", then you open the full section with its search, genres and cards",
  "فيلمًا في": "movies in",
  "عملًا في": "titles in",
  "تصنيفًا": "genres",
@@ -22,7 +21,7 @@
  "كل الأفلام ←": "All movies →",
  "كل الأنمي ←": "All anime →",
  "المتصدر #1": "No. 1",
- "#1 المتصدر": "#1 — No. 1",
+ "#1 المتصدر": "No. 1",
  "المتصدر": "Top pick",
  "أهمية": "Significance",
  "بطاقة الأنمي": "Anime card",
@@ -164,5 +163,6 @@
  "سينما آسيوية": "Asian cinema",
  "أفلام قصيرة": "Short films",
  "السينما السعودية الآن": "Saudi cinemas now",
- "أهمية الخبر": "Story significance"
+ "أهمية الخبر": "Story significance",
+ "، وبعدها تدخل القسم كامل ببحثه وتصنيفاته وبطاقاته": ", then you open the full section with its search, genres and cards"
 }
