@@ -9468,14 +9468,14 @@ function vmSpeechFail(my, why){
 function vmSpeak(text){
   const en=(palLang()==='en');
   if(VM.on!==true){ VM.busy=false; return; }
-  const plain=String(text||'').replace(/\s+/g,' ').trim().slice(0,1200);
+  const plain=String(text||'').replace(/\s+/g,' ').trim().slice(0,900);
   if(!plain){ VM.busy=false; vmSchedule(300); return; }
   const my=++VM.speakGen;
   VM.speaking=true; VM.busy=false;
   vmPaint(en?'Speaking…':'أتحدّث…','on');
   /* مؤقت أمان: لو تأخر/غاب onend (أندرويد غالبًا) نعتبر النطق منتهيًا ونرجّع المايك */
   const words=plain.split(/\s+/).length;
-  const guard=Math.min(60000, Math.max(4000, Math.round(words*380)+2500));
+  const guard=Math.min(90000, Math.max(4000, Math.round(words*430)+3000));
   clearTimeout(VM.endT);
   VM.endT=setTimeout(()=>{ if(my===VM.speakGen) vmSpeechDone(my); }, guard);
   let ok=false;
@@ -9502,8 +9502,11 @@ function vmOnGo(){
   clearTimeout(VM.restartT); VM.restartT=0;
   vmPaint(en?'Listening… speak':'أسمعك… اتكلم','on');
   if(!voiceReady() || (!vCloudReady() && !ttsRefresh())) vmPaint(en?'Mic is on, but no speech engine — replies will appear as text':'المايك شغّال، لكن ما فيه صوت نطق — الرد بيظهر نصًا','bad');
-  chatSay(en ? 'Live voice is on: speak and I will answer by voice, then hand the mic back. Press the button again to stop.'
-             : 'وضع المحادثة المباشرة مفعّل: اتكلم وأنا أرد عليك بالصوت، وكل ما أخلّص أرجّع لك المايك. اضغط الزر مرة ثانية للإيقاف.');
+  if(VM.greeted!==true){
+    VM.greeted=true;
+    chatSay(en ? 'Live voice is on: speak and I will answer by voice, then hand the mic back. Press the button again to stop.'
+               : 'وضع المحادثة المباشرة مفعّل: اتكلم وأنا أرد عليك بالصوت، وكل ما أخلّص أرجّع لك المايك. اضغط الزر مرة ثانية للإيقاف.');
+  }
   vmListen();
 }
 function vmToggle(){ if(VM.on===true) vmOff(); else vmOn(); }
