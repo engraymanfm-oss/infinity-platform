@@ -11550,7 +11550,35 @@ addEventListener('load',()=>{ try{ favSweep(); favBoard(); }catch(e){} });
     [/^(السبت|الأحد|الاثنين|الثلاثاء|الأربعاء|الخميس|الجمعة)\s+(.+)$/, function (m) {
       var d = { 'السبت': 'Sat', 'الأحد': 'Sun', 'الاثنين': 'Mon', 'الثلاثاء': 'Tue', 'الأربعاء': 'Wed', 'الخميس': 'Thu', 'الجمعة': 'Fri' }[m[1]];
       return d + ' ' + m[2];
-    }]
+    }],
+
+    /* v37 · قوالب مركّبة بأرقام وأسماء تتغيّر (بطاقات، إحصاءات، مصفوفة، أزرار) */
+    [/^أهمية\s+(\d{1,3})\s*%$/, 'Significance $1%'],
+    [/^المتسابقون:\s*(\d+)$/, 'Contenders: $1'],
+    [/^المحاور:\s*(\d+)$/, 'Axes: $1'],
+    [/^أفضل\s+(\d+)\s*—\s*(.+)$/, function (m) {
+      var g = lookup(norm(m[2])) || m[2];
+      return 'Top ' + m[1] + ' — ' + g;
+    }],
+    [/^أفضل\s+(\d+)$/, 'Top $1'],
+    [/^من الأفضل في «(.+)»$/, function (m) {
+      var g = lookup(norm(m[1])) || m[1];
+      return 'Top picks in «' + g + '»';
+    }],
+    [/^(\d+)\s*فيلمًا$/, '$1 movies'],
+    [/^(\d+)\s*عملًا$/, '$1 titles'],
+    [/^(\d+)\s*مباراة$/, '$1 matches'],
+    [/^(\d+)\s*عنوانًا(?:\s+مطابقًا)?$/, '$1 titles'],
+    [/^(\d+)\s*تصنيفًا$/, '$1 genres'],
+    [/^(\d+)\s*نوعًا$/, '$1 genres'],
+    [/^(\d+)\s*شركة\s*×\s*(\d+)\s*محورًا$/, '$1 companies × $2 axes'],
+    [/^اختر متسابقين ومحاور$/, 'Pick contenders and axes'],
+    [/^(\d+)\s*محوراً$/, '$1 axes'],
+    [/^آخر تحديث للكتالوج$/, 'Catalog last updated'],
+    [/^(\d+)\s*عملًا في القسم$/, '$1 titles in this section'],
+    [/^(\d+)\s*فيلمًا في القسم$/, '$1 movies in this section'],
+    [/^تراكمي · (\d+) فيلمًا محفوظًا في هذا النوع$/, 'Cumulative · $1 movies saved in this genre'],
+    [/^شباك العالم · (.*)$/, function (m) { return 'World box office · ' + (lookup(norm(m[1])) || m[1]); }]
   ];
 
   var TITLES = {
@@ -11764,9 +11792,76 @@ addEventListener('load',()=>{ try{ favSweep(); favBoard(); }catch(e){} });
     }, 1200);
   }
 
+  /* ---------- v37 · قاموس إنجليزي مسبق: نصوص الواجهة كلها بلا انتظار شبكة ---------- */
+  var EN = window.__INF_EN || null, ENSK = window.__INF_EN_SK || null;
+  var DICT_URL = 'i18n/en-dict.js';
+  var dictLoad = { busy: false, fails: 0, cbs: [] };
+  function loadDict(cb) {
+    if (EN) { if (cb) cb(); return; }
+    if (cb) dictLoad.cbs.push(cb);
+    if (dictLoad.busy || dictLoad.fails >= 3) return;
+    dictLoad.busy = true;
+    var s = document.createElement('script');
+    s.src = DICT_URL;
+    s.async = true;
+    s.onload = function () {
+      EN = window.__INF_EN || {};
+      ENSK = window.__INF_EN_SK || {};
+      dictLoad.busy = false;
+      var list = dictLoad.cbs; dictLoad.cbs = [];
+      for (var i = 0; i < list.length; i++) { try { list[i](); } catch (e) {} }
+    };
+    s.onerror = function () {
+      dictLoad.busy = false; dictLoad.fails++;
+      var list = dictLoad.cbs; dictLoad.cbs = [];
+      for (var i = 0; i < list.length; i++) { try { list[i](); } catch (e) {} }
+    };
+    (document.head || document.documentElement).appendChild(s);
+  }
+
+  var ARKEEP = /[\u0600-\u06FF\u0750-\u077F\uFB50-\uFDFF\uFE70-\uFEFF0-9\u0660-\u0669\u06F0-\u06F9\s،؛؟%٪]/;
+  var NUMRUN = /\d[\d,.\u0660-\u0669]*/g;
+  function skelLookup(s) {
+    if (!ENSK) return null;
+    var nums = s.match(NUMRUN);
+    if (!nums) return null;
+    var tpl = ENSK[s.replace(NUMRUN, '\u0001')];
+    if (tpl == null) return null;
+    var i = 0;
+    var out = tpl.replace(/\u0001/g, function () { return i < nums.length ? nums[i++] : ''; });
+    return hasAr(out) ? null : out;
+  }
+  function coreHit(core) {
+    var hit = lookup(core);
+    if (hit != null) return hit;
+    hit = skelLookup(core);
+    if (hit != null) return hit;
+    var m = core.match(/^(.*?)([\s.,،!?؟…:;]+)$/);
+    if (m && m[1] && hasAr(m[1])) {
+      hit = lookup(m[1]);
+      if (hit == null) hit = skelLookup(m[1]);
+      if (hit != null) return hit + m[2];
+    }
+    return null;
+  }
+  /* يترجم نصاً كاملاً مع رموزه وأرقامه الطرفية (▶ · % · رقم في البداية) */
+  function resolve(s) {
+    var hit = lookup(s);
+    if (hit != null) return hit;
+    var i = 0, j = s.length;
+    while (i < j && !ARKEEP.test(s.charAt(i))) i++;
+    while (j > i && !ARKEEP.test(s.charAt(j - 1))) j--;
+    var pre = s.slice(0, i), core = s.slice(i, j), post = s.slice(j);
+    if (!core) return null;
+    hit = coreHit(core);
+    if (hit == null) return null;
+    return pre + hit + flip(post);
+  }
+
   /* ---------- الترجمة الفورية ---------- */
   function lookup(s) {
     if (Object.prototype.hasOwnProperty.call(DICT, s)) return DICT[s];
+    if (EN && Object.prototype.hasOwnProperty.call(EN, s)) return flip(EN[s]);
     if (Object.prototype.hasOwnProperty.call(BRANDS, s)) return BRANDS[s];
     if (Object.prototype.hasOwnProperty.call(cache, s)) return flip(cache[s]);
     for (var i = 0; i < PAT.length; i++) {
@@ -11807,7 +11902,7 @@ addEventListener('load',()=>{ try{ favSweep(); favBoard(); }catch(e){} });
     if (!raw) return;
     var s = norm(raw);
     if (s.length < 2 || !hasAr(s)) return;
-    var hit = lookup(s);
+    var hit = resolve(s);
     if (hit != null) writeTranslation(node, s, hit);
     else queueString(s, node);
   }
@@ -11817,7 +11912,7 @@ addEventListener('load',()=>{ try{ favSweep(); favBoard(); }catch(e){} });
     if (!v) return;
     var s = norm(v);
     if (s.length < 2 || !hasAr(s)) return;
-    var hit = lookup(s);
+    var hit = resolve(s);
     if (hit == null) { queueString(s, el); return; }
     var store = origAttr.get(el);
     if (!store) { store = {}; origAttr.set(el, store); }
@@ -12049,6 +12144,7 @@ addEventListener('load',()=>{ try{ favSweep(); favBoard(); }catch(e){} });
       try { if (typeof clock === 'function') clock(); } catch (e) {}
       scan(document.body);
       applyTitle();
+      loadDict(function () { if (!st.en) return; scan(document.body); applyTitle(); });
       /* التمرير البصري قد يؤجل الرسم — نمسح مرة أخرى بعد استقرار الصفحة */
       setTimeout(function () { if (st.en) { scan(document.body); applyTitle(); } }, 160);
       setTimeout(function () { if (st.en) applyTitle(); }, 640);
@@ -12115,6 +12211,7 @@ addEventListener('load',()=>{ try{ favSweep(); favBoard(); }catch(e){} });
       set: setLang,
       toggle: function () { setLang(st.en ? 'ar' : 'en'); },
       scan: function (el) { scan(el || document.body); },
+      dict: function () { return !!(EN); },
       t: function (s) { return lookup(norm(s)) || s; },
       stat: function () { return { q: st.q.size, busy: st.inflight, fails: st.fails, tries: TRIES.size, err: st.lastErr || '', cache: Object.keys(cache).length, sample: Array.from(st.q.keys()).slice(0, 5) }; }
     };
