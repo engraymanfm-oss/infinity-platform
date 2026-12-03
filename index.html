@@ -2907,7 +2907,13 @@ td.loss{color:var(--txt-3)}
   .fxUni .fxLgBlock + .fxLgBlock{border-inline-start:1px solid var(--hair);padding-inline-start:16px}
   .fxUni .yallaStrip,.fxUni .fxNote,.fxUni .fxNoteWrap{grid-column:1/-1}
   .fxUni .fxLg{margin-top:0}
-  .fxUni .fxRowU{padding:6px 2px}
+  .fxUni .fxRowU{padding:6px 2px;grid-template-columns:46px minmax(0,1fr) 20px minmax(0,1fr);gap:3px}
+  .fxUni .fxRowU .tm{gap:4px;font-size:.72rem;min-width:0}
+  .fxUni .fxRowU .tm span{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  .fxUni .fxRowU .crest{width:18px !important;height:18px !important;flex:0 0 auto}
+  .fxUni .fxRowU .d{font-size:.62rem}
+  .fxUni .fxLg b{font-size:.76rem}
+  .fxUni .fxLg small{font-size:.62rem;color:var(--txt-3)}
 }
 @media (max-width:1099px){
   .fxUni .fxLgBlock + .fxLgBlock{margin-top:10px}
