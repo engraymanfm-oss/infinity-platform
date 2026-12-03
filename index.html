@@ -2330,7 +2330,7 @@ body.cmpct .n-item .mood,body.cmpct .n-item .crown{display:none}
   transform:translate3d(calc(var(--px,0) * -5px),calc(var(--py,0) * -4px),0)}
 .infMark{position:relative;z-index:2;width:clamp(128px,29vw,196px);animation:infFloat 7.5s ease-in-out infinite alternate}
 @keyframes infFloat{from{transform:translateY(0)}to{transform:translateY(-7px)}}
-.infMark svg{display:block;width:100%;height:auto;overflow:visible}
+.infMark svg{display:block;width:100%;height:auto;overflow:visible;filter:drop-shadow(0 0 9px rgba(143,185,255,.55)) drop-shadow(0 0 22px rgba(110,160,255,.28))}
 .infMark path{fill:none;stroke-linecap:round;stroke-linejoin:round}
 .infMark .line{stroke:url(#infHeroGrad);stroke-width:5.2;stroke-dasharray:1;stroke-dashoffset:1;animation:infDraw 1.5s cubic-bezier(.65,0,.35,1) .12s forwards}
 @keyframes infDraw{to{stroke-dashoffset:0}}
@@ -3613,7 +3613,7 @@ function homeHero(){
       <div class="infMark" aria-hidden="true">
         <svg viewBox="0 0 200 120">
           <defs><linearGradient id="infHeroGrad" x1="0" y1="0" x2="1" y2="1">
-            <stop offset="0" stop-color="#6FA8FF"/><stop offset=".5" stop-color="#E8C86A"/><stop offset="1" stop-color="#C9A227"/>
+            <stop offset="0" stop-color="#FFFFFF"/><stop offset=".45" stop-color="#D6E7FF"/><stop offset="1" stop-color="#8FB9FF"/>
           </linearGradient></defs>
           <path class="line" pathLength="1" d="M100 60 C100 18 160 18 160 60 C160 102 100 102 100 60 C100 18 40 18 40 60 C40 102 100 102 100 60 Z"/>
         </svg>
@@ -9167,7 +9167,6 @@ const EL_VOICES = [
   {id:'FGY2WhTYpPnrIDTdsKH5', n:'لورا — متاح مجانًا'},
   {id:'Xb7hH8MSUJpSbSDYk0k2', n:'أليس — متاح مجانًا'},
   {id:'cgSgspJ2msm6clMCkdW9', n:'جيسيكا — متاح مجانًا'},
-  {id:'EXAVITQu4vr4xnSDxMaL', n:'نورة — سعودي (يتطلب باقة Creator+)'},
   {id:'XgwA88S7GusfDYlhZ3jt', n:'لينا — سعودي (يتطلب باقة Creator+)'},
   {id:'4vnBc21AifKbktKYIRdd', n:'صفاء — سعودي (يتطلب باقة Creator+)'}
 ];
