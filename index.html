@@ -6457,7 +6457,12 @@ function palBuild(){
   const inp=document.getElementById('palIn');
   inp.addEventListener('input',()=>{ if(PAL_MODE==='search') palRender(inp.value); });
   inp.addEventListener('keydown',palKeys);
-  document.getElementById('palSend').addEventListener('click',()=>{ const v=document.getElementById('palIn').value; document.getElementById('palIn').value=''; chatSend(v); });
+  document.getElementById('palSend').addEventListener('click',()=>{
+    const el=document.getElementById('palIn'); if(!el) return;
+    const v=el.value;
+    if(PAL_MODE==='search'){ if(PAL_ROWS.length) palGo(PAL_SEL); return; }   /* في البحث: يفتح النتيجة المحددة */
+    el.value=''; chatSend(v);
+  });
   document.getElementById('palTabs').addEventListener('click',e=>{ const b=e.target.closest('button'); if(b) setPalMode(b.dataset.m); });
   document.getElementById('palGear').addEventListener('click',()=>aiSetToggle());
   const pb=document.getElementById('palBrief'); if(pb) pb.addEventListener('click',()=>{ palClose(); try{ openBrief(); }catch(e){} });
