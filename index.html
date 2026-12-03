@@ -4030,7 +4030,7 @@ function v9Home(){
               return '<div class="fxLg"><b>' + escHtml(lg.n) + '</b><small>' + escHtml(lg.round || '') + ' · ' + lg.fx.length + ' مباراة</small></div>' + rows;
             }).join('') + '</div>'
           + yallaLiveStrip()
-          + '<div class="fxNote">المصدر: ' + escHtml(String(F.src || '').replace(/\s*·\s*بتوقيت الرياض\s*$/, '')) + ' · ' + escHtml(F.updated) + ' · بتوقيت الرياض · ما له مباراة قادمة لا يُعرض.</div>';
+          + '<div class="fxNote">المصدر: ' + escHtml(F.src) + ' · ' + escHtml(String(F.updated || '').replace(/\s*·?\s*بتوقيت الرياض\s*$/, '')) + ' · بتوقيت الرياض · ما له مباراة قادمة لا يُعرض.</div>';
       } else {
         fxBox.innerHTML = '<div class="bkHead"><h2>' + IC.ball + 'جدول المباريات القادمة</h2></div>'
           + '<div class="panel">ما فيه مباريات قادمة معلنة الآن في الدوريات المسجّلة.</div>';
