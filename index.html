@@ -2488,6 +2488,8 @@ body.cmpct .sideTools #tbCmpt svg{color:var(--gold)}
 html[dir=ltr] body,html[dir=ltr] button,html[dir=ltr] input,html[dir=ltr] select,html[dir=ltr] textarea{
   font-family:'STC Forward','IBM Plex Sans Arabic','Segoe UI',system-ui,-apple-system,'Helvetica Neue',Arial,sans-serif}
 html[dir=ltr] #nav button.on{box-shadow:inset 2px 0 0 var(--gold),0 6px 18px rgba(5,5,6,.35)}
+/* شبكة المصادر: الحرف الأول عربي بطبيعته — نخفيه في الإنجليزية */
+html[dir=ltr] .srcCard .ic{display:none}
 html[dir=ltr] .step:not(:last-child)::after{content:'▶';left:auto;right:-14px}
 @media (max-width:1080px){
   html[dir=ltr] .side{transform:translateX(-112%);box-shadow:18px 0 50px rgba(5,5,6,.72)}
@@ -11003,6 +11005,53 @@ addEventListener('load',()=>{ try{ favSweep(); favBoard(); }catch(e){} });
     'أقل': 'Lower',
     'أعلى': 'Higher',
 
+    /* مصادر المنصة (شبكة المصادر أسفل الأخبار) */
+    'وكالة الأنباء السعودية (واس)': 'Saudi Press Agency (SPA)',
+    'العربية': 'Al Arabiya',
+    'الإخبارية': 'Al Ekhbariya',
+    'الجزيرة نت': 'Al Jazeera Net',
+    'BBC عربي': 'BBC Arabic',
+    'الشرق للأخبار': 'Asharq News',
+    'رويترز': 'Reuters',
+    'صحيفة عكاظ': 'Okaz',
+    'الاقتصادية': 'Al Eqtisadiah',
+    'الشرق بلومبرغ': 'Asharq Bloomberg',
+    'Investing السعودية': 'Investing Saudi Arabia',
+    'البوابة التقنية': 'Tech Portal',
+    'التقنية اليوم': 'Tech Today',
+    'تكنولوجيا العربية': 'Al Arabiya Tech',
+    'كووورة': 'Kooora',
+    'في الجول': 'FilGoal',
+    'Goal السعودية': 'Goal Saudi Arabia',
+    'ماركا': 'Marca',
+    'Sport360 عربي': 'Sport360 Arabic',
+    'السينما.كوم': 'ElCinema.com',
+    'ET بالعربي': 'ET Bil Arabi',
+    'عرب جي تي': 'ArabGT',
+    'عرب أوتو': 'ArabAuto',
+    'دليل سيارة': 'Syarah Car Guide',
+    'منصة X': 'X Platform',
+    'CNN بالعربية': 'CNN Arabic',
+    'التقنية بلا حدود': 'Unlimited Tech',
+    'تيك بيلز': 'Tech Pills',
+    'عمر دايزر': 'Omar Dizer',
+    'دليل موب': 'Daleel Mob',
+    'موبيزل': 'Mobizil',
+    'دليل AI': 'Daleel AI',
+    'عقل': 'Aql',
+    'أخبار': 'News',
+    'رسمي': 'Official',
+    'وكالة': 'Agency',
+    'صحيفة': 'Newspaper',
+    'اقتصاد': 'Economy',
+    'أسواق': 'Markets',
+    'بيانات رسمية': 'Official data',
+    'تقنية': 'Tech',
+    'رياضة': 'Sports',
+    'سينما': 'Cinema',
+    'سيارات': 'Cars',
+    'لحظي': 'Realtime',
+
     /* أيام وشهور وأزمنة */
     'الخميس': 'Thursday',
     'الأحد': 'Sunday',
@@ -11301,10 +11350,10 @@ addEventListener('load',()=>{ try{ favSweep(); favBoard(); }catch(e){} });
         /* لا تقدّم: نحسب محاولة لكل نص ونتركه بعد ثلاث، ونتراجع بهدوء */
         batch.forEach(function (k) {
           var n = (TRIES.get(k) || 0) + 1;
-          if (n >= 3) { TRIES.delete(k); st.q.delete(k); } else TRIES.set(k, n);
+          if (n >= 4) { TRIES.delete(k); st.q.delete(k); } else TRIES.set(k, n);
         });
         st.fails++;
-        if (st.fails > 6) { st.q.clear(); return; }
+        if (st.fails > 8) { st.pumpTimer = setTimeout(pump, 45000); return; }
         st.pumpTimer = setTimeout(pump, 900 * Math.min(st.fails, 4));
         return;
       }
@@ -11324,6 +11373,8 @@ addEventListener('load',()=>{ try{ favSweep(); favBoard(); }catch(e){} });
           var segs = (d && d[0]) || [], out = '';
           for (var i = 0; i < segs.length; i++) if (segs[i] && segs[i][0]) out += segs[i][0];
           out = out.replace(/\n+$/, '');
+          /* نص واحد: أي فاصل أسطر في الرد جزء من الترجمة نفسها، لا نرفضها */
+          if (arr.length === 1) return { parts: [norm(flip(out))] };
           var parts = out.split('\n');
           if (parts.length !== arr.length) throw { align: 1 };
           return { parts: parts.map(function (x) { return norm(flip(x)); }) };
