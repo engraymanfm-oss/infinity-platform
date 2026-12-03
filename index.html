@@ -11900,6 +11900,14 @@ addEventListener('load',()=>{ try{ favSweep(); favBoard(); }catch(e){} });
     }
     return null;
   }
+  /* عبارات تظهر وسط نص إنجليزي أصلاً — تُستبدل بلا ترجمة كاملة */
+  var PHR = [
+    ['بتوقيت الرياض', 'Riyadh time'],
+    ['يلا كورة', 'Yalla Kora'],
+    ['ما له مباراة قادمة لا يُعرض', 'matches without an upcoming fixture are not shown'],
+    ['وغيرها', 'and more'],
+    ['كرة القدم', 'football']
+  ];
   /* يترجم نصاً كاملاً مع رموزه وأرقامه الطرفية (▶ · % · رقم في البداية) */
   function resolve(s, noCache) {
     var hit = lookup(s, noCache);
@@ -11910,7 +11918,11 @@ addEventListener('load',()=>{ try{ favSweep(); favBoard(); }catch(e){} });
     var pre = s.slice(0, i), core = s.slice(i, j), post = s.slice(j);
     if (!core) return null;
     hit = coreHit(core, noCache);
-    if (hit == null) return null;
+    if (hit == null) {
+      var alt = s;
+      for (var k = 0; k < PHR.length; k++) alt = alt.split(PHR[k][0]).join(PHR[k][1]);
+      return (alt !== s && !hasAr(alt)) ? alt : null;
+    }
     return pre + hit + flip(post);
   }
 
