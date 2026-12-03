@@ -3226,7 +3226,9 @@ window.__infLocale = function(loc){
 function timeAgo(t){ const s=(Date.now()-t)/1e3; const u=[[60,'second',1],[3600,'minute',60],[86400,'hour',3600],[604800,'day',86400],[2592e3,'week',604800]]; for(const [lim,unit,div] of u){ if(s<lim) return fmt.format(-Math.round(s/div),unit); } return fmt.format(-Math.round(s/2592e3),'month'); }
 function clock(){ const now=new Date();
   $('#clock').textContent = new Intl.DateTimeFormat(L,{hour:'2-digit',minute:'2-digit',timeZone:'Asia/Riyadh'}).format(now);
-  $('#hijri').textContent = new Intl.DateTimeFormat(L+'-ca-islamic-umalqura',{day:'numeric',month:'long',year:'numeric'}).format(now);
+  /* v36: امتداد الهجري يتبع اللغة — en-u-… لا en-GB-ca-… */
+  const hijL = /^en/.test(L) ? 'en-u-ca-islamic-umalqura' : (L+'-ca-islamic-umalqura');
+  $('#hijri').textContent = new Intl.DateTimeFormat(hijL,{day:'numeric',month:'long',year:'numeric'}).format(now);
 }
 setInterval(clock, 3e4); clock();
 const stamp = () => { const el=$('#lastUpd'); if(!el) return;
