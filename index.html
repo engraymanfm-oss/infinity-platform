@@ -2332,7 +2332,9 @@ body.cmpct .n-item .mood,body.cmpct .n-item .crown{display:none}
 @keyframes infFloat{from{transform:translateY(0)}to{transform:translateY(-7px)}}
 .infMark svg{display:block;width:100%;height:auto;overflow:visible;filter:drop-shadow(0 0 8px rgba(150,190,255,.5)) drop-shadow(0 0 20px rgba(214,180,96,.3))}
 .infMark path{fill:none;stroke-linecap:round;stroke-linejoin:round}
-.infMark .line{stroke:url(#infHeroGrad);stroke-width:5.2;stroke-dasharray:1;stroke-dashoffset:1;animation:infDraw 1.5s cubic-bezier(.65,0,.35,1) .12s forwards}
+.infMark .line{stroke:url(#infHeroGrad);stroke-opacity:.22;stroke-width:5.2;stroke-dasharray:1;stroke-dashoffset:1;animation:infDraw 1.5s cubic-bezier(.65,0,.35,1) .12s forwards}
+.infMark .ink{stroke:url(#infHeroGrad);stroke-width:5.4;stroke-dasharray:1;stroke-dashoffset:1;filter:drop-shadow(0 0 5px rgba(232,200,106,.95)) drop-shadow(0 0 13px rgba(143,185,255,.65));animation:inkDraw 4.4s cubic-bezier(.55,0,.45,1) .2s infinite}
+@keyframes inkDraw{0%{stroke-dashoffset:1;opacity:0}6%{stroke-dashoffset:1;opacity:1}62%{stroke-dashoffset:0;opacity:1}88%{stroke-dashoffset:0;opacity:1}100%{stroke-dashoffset:0;opacity:0}}
 @keyframes infDraw{to{stroke-dashoffset:0}}
 .infTitle{position:relative;z-index:2;text-align:center}
 .infHero h1{margin:0;font-family:'STC Forward','Amiri',serif;font-weight:800;line-height:1.12;letter-spacing:.01em;
@@ -3622,6 +3624,7 @@ function homeHero(){
             <animate attributeName="x2" values="0.4;2.4" dur="3.6s" repeatCount="indefinite"/>
           </linearGradient></defs>
           <path class="line" pathLength="1" d="M100 60 C100 18 160 18 160 60 C160 102 100 102 100 60 C100 18 40 18 40 60 C40 102 100 102 100 60 Z"/>
+          <path class="ink" pathLength="1" d="M100 60 C100 18 160 18 160 60 C160 102 100 102 100 60 C100 18 40 18 40 60 C40 102 100 102 100 60 Z"/>
         </svg>
       </div>
     </div>
