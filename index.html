@@ -11306,6 +11306,7 @@ addEventListener('load',()=>{ try{ favSweep(); favBoard(); }catch(e){} });
   var TRIES = new Map();
 
   function pump() {
+    st.pumpTimer = 0;   /* مهم: معرّف المؤقت المنتهي يبقى صحيحًا فيمنع أي جدولة قادمة */
     if (!st.en || st.busy || !st.q.size) return;
     var vis = [], off = [];
     st.q.forEach(function (e, s) {
@@ -11331,6 +11332,7 @@ addEventListener('load',()=>{ try{ favSweep(); favBoard(); }catch(e){} });
     catch (e) { promise = Promise.resolve(batch.map(function () { return null; })); }
     promise.then(function (out) {
       st.busy = false;
+      try {
       var outArr = out || [];
       var gone = false;
       for (var i = 0; i < batch.length; i++) {
@@ -11363,6 +11365,10 @@ addEventListener('load',()=>{ try{ favSweep(); favBoard(); }catch(e){} });
         return;
       }
       if (st.q.size) st.pumpTimer = setTimeout(pump, 220);
+      } catch (err) {
+        st.lastErr = String(err && err.message || err);
+        if (st.q.size) st.pumpTimer = setTimeout(pump, 600);
+      }
     }).catch(function () {
       st.busy = false;
       st.fails++;
@@ -11528,7 +11534,7 @@ addEventListener('load',()=>{ try{ favSweep(); favBoard(); }catch(e){} });
     setInterval(function () { if (st.en) applyTitle(); }, 900);
     /* حارس: طلب معلّق لا يجمّد بقية الترجمات */
     setInterval(function () {
-      if (st.busy && Date.now() - st.busyAt > 12000) { st.busy = false; if (st.q.size && !st.pumpTimer) st.pumpTimer = setTimeout(pump, 400); }
+      if (st.busy && Date.now() - st.busyAt > 12000) { st.busy = false; st.pumpTimer = 0; if (st.q.size) st.pumpTimer = setTimeout(pump, 400); }
     }, 5000);
 
     var scrollT = 0;
