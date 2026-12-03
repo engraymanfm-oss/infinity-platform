@@ -12234,7 +12234,7 @@ addEventListener('load',()=>{ try{ favSweep(); favBoard(); }catch(e){} });
     injectScript(AI_DICT_URL, function () { fin(); });
   }
 
-  var ARKEEP = /[\u0600-\u06FF\u0750-\u077F\uFB50-\uFDFF\uFE70-\uFEFF0-9\u0660-\u0669\u06F0-\u06F9\s،؛؟%٪]/;
+  var ARKEEP = /[\u0600-\u06FF\u0750-\u077F\uFB50-\uFDFF\uFE70-\uFEFF0-9\u0660-\u0669\u06F0-\u06F9A-Za-z\s،؛؟%٪]/;
   var NUMRUN = /\d[\d,.\u0660-\u0669]*/g;
   function skelLookup(s) {
     if (!ENSK) return null;
