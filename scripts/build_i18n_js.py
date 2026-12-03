@@ -58,6 +58,17 @@ def main():
              json.dumps(skel, ensure_ascii=False, separators=(',', ':')),
              json.dumps(ov_clean, ensure_ascii=False, separators=(',', ':'))))
     open('i18n/en-dict.js', 'w', encoding='utf-8').write(js)
+    # كسر كاش المتصفح: بصمة الملف داخل رابط التحميل في index.html
+    import hashlib
+    ver = hashlib.sha1(js.encode('utf-8')).hexdigest()[:10]
+    try:
+        html = open('index.html', encoding='utf-8').read()
+        html2 = re.sub(r"var DICT_URL = 'i18n/en-dict\.js(\?v=[^']*)?';",
+                       "var DICT_URL = 'i18n/en-dict.js?v=%s';" % ver, html)
+        if html2 != html:
+            open('index.html', 'w', encoding='utf-8').write(html2)
+    except FileNotFoundError:
+        pass
     print('exact', len(exact), 'skel', len(skel), 'ov', len(ov_clean), 'skipped', bad,
           'bytes', len(js.encode('utf-8')))
 
