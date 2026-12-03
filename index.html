@@ -12277,13 +12277,17 @@ addEventListener('load',()=>{ try{ favSweep(); favBoard(); }catch(e){} });
     while (j > i && !ARKEEP.test(s.charAt(j - 1))) j--;
     var pre = s.slice(0, i), core = s.slice(i, j), post = s.slice(j);
     if (!core) return null;
+    /* v38: مسافة بعد إيموجي أو قبل شرطة كانت تمنع مطابقة القاموس */
+    var padL = /^\s/.test(core) ? ' ' : '', padR = /\s$/.test(core) ? ' ' : '';
+    core = core.replace(/^\s+|\s+$/g, '');
+    if (!core) return null;
     hit = coreHit(core, noCache);
     if (hit == null) {
       var alt = s;
       for (var k = 0; k < PHR.length; k++) alt = alt.split(PHR[k][0]).join(PHR[k][1]);
-      return (alt !== s && !hasAr(alt)) ? alt : null;
+      return (alt !== s && !hasAr(alt)) ? norm(alt) : null;
     }
-    return pre + hit + flip(post);
+    return norm(pre + padL + hit + padR + flip(post));
   }
 
   /* ---------- الترجمة الفورية ---------- */
@@ -12683,6 +12687,8 @@ addEventListener('load',()=>{ try{ favSweep(); favBoard(); }catch(e){} });
       dict: function () { return !!(EN); },
       t: function (s) { return lookup(norm(s)) || s; },
       probe: function (s) { return resolve(norm(s), true); },
+      /* فحص مباشر لمسار الترجمة الذكية (تشخيص) */
+      tryAI: function (list) { return aiTranslate(list || []); },
       /* إعدادات الترجمة الذكية: تشغيل/إيقاف + إعادة الترجمة + مسح الذاكرة */
       aiOn: function () { return aiTrReady(); },
       aiToggle: function (on) {
