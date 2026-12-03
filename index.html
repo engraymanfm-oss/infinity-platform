@@ -2963,16 +2963,16 @@ const FEEDS = {
   RT:   {u:'https://arabic.rt.com/rss/', v:['r2j'], n:'RT عربي'},
   SKY:  {u:'https://www.skynewsarabia.com/rss', v:['direct','r2j'], n:'سكاي نيوز عربية'},
   CNN:  {u:'https://arabic.cnn.com/api/v1/rss/rss.xml', v:['direct','r2j'], n:'CNN بالعربية'},
-  ARG:  {u:'https://www.argaam.com/ar/rss/ho-main-news?sectionid=1523', v:['direct'], n:'أرقام'},
-  ARGW: {u:'https://www.argaam.com/ar/rss/internationmarket-mainnewsar?sectionid=1334', v:['direct'], n:'أرقام — أسواق عالمية'},
-  ARGB: {u:'https://www.argaam.com/ar/rss/breaking-news?sectionid=1585', v:['direct'], n:'أرقام — عاجل'},
+  ARG:  {u:'https://news.google.com/rss/search?hl=ar&gl=SA&ceid=SA:ar&q=site:argaam.com+when:3d', v:['r2j'], n:'أرقام'},
+  ARGW: {u:'https://news.google.com/rss/search?hl=ar&gl=SA&ceid=SA:ar&q=site:argaam.com+(%D8%A7%D9%84%D8%A3%D8%B3%D9%88%D8%A7%D9%82+%D8%A7%D9%84%D8%B9%D8%A7%D9%84%D9%85%D9%8A%D8%A9+OR+%D9%88%D9%88%D9%84+%D8%B3%D8%AA%D8%B1%D9%8A%D8%AA)+when:7d', v:['r2j'], n:'أرقام — أسواق عالمية'},
+  ARGB: {u:'https://news.google.com/rss/search?hl=ar&gl=SA&ceid=SA:ar&q=site:argaam.com+(%D8%B9%D8%A7%D8%AC%D9%84+OR+%D8%B3%D9%88%D9%82)+when:3d', v:['r2j'], n:'أرقام — عاجل'},
   AIT:  {u:'https://www.aitnews.com/feed/', v:['r2j'], n:'تقنية الأخبار'},
   VERGE:{u:'https://www.theverge.com/rss/index.xml', v:['r2j'], n:'The Verge'},
   VARIETY:{u:'https://variety.com/feed/', v:['r2j'], n:'فارايتي'},
   ANN:  {u:'https://www.animenewsnetwork.com/all/rss.xml', v:['r2j'], n:'أنمي نيوز نتورك'},
   IGN:  {u:'https://feeds.ign.com/ign/games-all', v:['direct','r2j'], n:'آي جي إن'},
   AJEL: {u:'https://ajel.sa/feed', v:['direct','r2j'], n:'عاجل'},
-  ARAB: {u:'https://www.alarabiya.net/ar/rss.xml', v:['direct','r2j'], n:'العربية'},
+  ARAB: {u:'https://news.google.com/rss/search?hl=ar&gl=SA&ceid=SA:ar&q=site:alarabiya.net+when:2d', v:['r2j'], n:'العربية'},
   NINE5:{u:'https://9to5mac.com/feed/', v:['r2j'], n:'9to5Mac'},
   ANDR: {u:'https://www.androidauthority.com/feed/', v:['r2j'], n:'Android Authority'},
   XDA:  {u:'https://www.xda-developers.com/feed/', v:['r2j'], n:'XDA'},
@@ -2995,9 +2995,9 @@ const FEEDS = {
   ARCARS:{u:'https://news.google.com/rss/search?hl=ar&gl=SA&ceid=SA:ar&q=site:arabgt.com+OR+site:arabsauto.com+OR+site:syarah.com+when:7d', v:['r2j'], n:'سيارات — مصادر التقرير'},
   /* v19 — المصادر المطلوبة */
   ARNEW19:{u:'https://news.google.com/rss/search?hl=ar&gl=SA&ceid=SA:ar&q=site:reuters.com+OR+site:arabic.cnn.com+OR+site:cnn.com+OR+site:mbc.net+when:2d', v:['r2j'], n:'رويترز وCNN وMBC'},
-  ARTECH19:{u:'https://news.google.com/rss/search?hl=ar&gl=SA&ceid=SA:ar&q=site:unlimited-tech.com+OR+site:techpills.net+OR+site:omardizer.com+when:3d', v:['r2j'], n:'التقنية بلا حدود وتيك بيلز وعمر دايزر'}
+  ARTECH19:{u:'https://news.google.com/rss/search?hl=ar&gl=SA&ceid=SA:ar&q=site:unlimit-tech.com+OR+site:techpills.net+OR+site:omardizer.com+when:14d', v:['r2j'], n:'التقنية بلا حدود وتيك بيلز وعمر دايزر'}
 };
-const GN_KEYS = {GNKSA:1, GNKSAE:1, AIAR:1, GAMES:1, BARCAFEED:1, FOOTFEED:1, MIDFEED:1};
+const GN_KEYS = {GNKSA:1, GNKSAE:1, AIAR:1, GAMES:1, BARCAFEED:1, FOOTFEED:1, MIDFEED:1, ARAB:1, ARG:1, ARGB:1, ARGW:1, ARTECH19:1};
 /* كل قسم من خلاصاته المتخصصة فقط — لا CNN عربية في الأقسام المتخصصة */
 const SEC_FEEDS = {
   latest:['CNN','SKY','AJ','ARNEW19'],

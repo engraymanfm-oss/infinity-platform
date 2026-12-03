@@ -181,7 +181,8 @@ def parse_feed(raw: bytes, source_name: str) -> list[dict]:
 
 # ===== قواعد كل خلاصة: كل قسم من مصادره وبكلماته، بلا خلط ولا تكرار =====
 # الخلاصات التي تحمل اسماً عربياً في العنوان «الخبر - الناشر» تُفصل ليظهر الناشر كمصدر.
-GN_KEYS = {"GNKSA", "GNKSAE", "AIAR", "GAMES", "BARCAFEED", "FOOTFEED"}
+GN_KEYS = {"GNKSA", "GNKSAE", "AIAR", "GAMES", "BARCAFEED", "FOOTFEED", "MIDFEED",
+           "ARAB", "ARG", "ARGB", "ARGW", "ARTECH19"}
 
 KEY_RULES: dict[str, dict] = {
     "GNKSA": {
@@ -1054,7 +1055,7 @@ SOURCE_FEEDS = {
                 "site:reuters.com+OR+site:arabic.cnn.com+OR+site:cnn.com+OR+site:mbc.net+when:2d",
                 "رويترز وCNN وMBC"),
     "ARTECH19": ("https://news.google.com/rss/search?hl=ar&gl=SA&ceid=SA:ar&q="
-                 "site:unlimited-tech.com+OR+site:techpills.net+OR+site:omardizer.com+when:3d",
+                 "site:unlimit-tech.com+OR+site:techpills.net+OR+site:omardizer.com+when:14d",
                  "التقنية بلا حدود وتيك بيلز وعمر دايزر"),
 }
 
