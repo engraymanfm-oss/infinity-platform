@@ -2827,16 +2827,37 @@ function blockData(id){
 <!-- v32 · لا كتالوجات ثقيلة عند الفتح: كل ملف data/*.js يُطلب عند الحاجة فقط،
      ثم تتوالى البقية في الخلفية ملفًا واحدًا في كل مرة بعد أن تصبح الرئيسية جاهزة. -->
 <script>
-/* محمّل الكتالوجات: ensureData(مفتاح) يعيد Promise — يُحمّل السكربت مرة واحدة فقط،
-   ويستفيد من أي نسخة محمّلة سابقًا في window.__INF_D. */
+/* محمّل الكتالوجات: ensureData(مفتاح) يعيد Promise — يُحمّل الملف مرة واحدة فقط،
+   ويستفيد من أي نسخة محمّلة سابقًا في window.__INF_D.
+   v39: الكتالوجات الأربعة تُقرأ من data/*.json عبر fetch (مصدر واحد، بلا مرايا .js)،
+   والملخصات synData تبقى على data/syn-data.js لأنه أصغر من synopses.json. */
 (function(){
   var SRC={
-    appsPlatformsData:'data/apps-platforms.js',
-    mvTop30Data:'data/movies-top30.js',
-    anCatalogData:'data/anime-catalog.js',
+    appsPlatformsData:'data/apps-platforms.json',
+    mvTop30Data:'data/movies-top30.json',
+    anCatalogData:'data/anime-catalog.json',
     synData:'data/syn-data.js',
-    anTop30Data:'data/anime-top30.js'
+    anTop30Data:'data/anime-top30.json'
   };
+  var IS_JS={synData:1};   /* ملفات سكربت (window.__INF_D) بدل JSON صافٍ */
+  function loadJson(k){
+    return fetch(SRC[k]).then(function(r){
+      if(!r.ok) throw new Error('HTTP '+r.status);
+      return r.json();
+    }).then(function(d){
+      window.__INF_D=window.__INF_D||{}; window.__INF_D[k]=d;
+      return true;
+    });
+  }
+  function loadJs(k){
+    return new Promise(function(res){
+      var sc=document.createElement('script');
+      sc.src=SRC[k]; sc.async=true;
+      sc.onload=function(){ res(true); };
+      sc.onerror=function(){ res(false); };
+      document.head.appendChild(sc);
+    });
+  }
   var Q={}, DONE={};
   function loaded(k){ return !!(DONE[k] || (window.__INF_D && window.__INF_D[k])); }
   /* بعد وصول أي ملف: صفّر الكاشات المشتقة كي يقرأ الرسم النسخة الكاملة */
@@ -2856,13 +2877,11 @@ function blockData(id){
       if(loaded(k)){ DONE[k]=1; return Promise.resolve(true); }
       if(Q[k]) return Q[k];
       if(!SRC[k]) return Promise.resolve(false);
-      Q[k]=new Promise(function(res){
-        var sc=document.createElement('script');
-        sc.src=SRC[k]; sc.async=true;
-        sc.onload=function(){ DONE[k]=1; refresh(k); res(true); };
-        sc.onerror=function(){ try{ delete Q[k]; }catch(e){} res(false); };
-        document.head.appendChild(sc);
-      });
+      var load=IS_JS[k]?loadJs(k):loadJson(k);
+      Q[k]=load.then(function(ok){
+        if(!ok){ try{ delete Q[k]; }catch(e){} return false; }
+        DONE[k]=1; refresh(k); return true;
+      }, function(){ try{ delete Q[k]; }catch(e){} return false; });
       return Q[k];
     })).then(function(r){ return r.indexOf(false)<0; });
   }

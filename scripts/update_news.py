@@ -880,40 +880,6 @@ def fetch_anime_catalog() -> int:
     return len(cat["recent"]) + len(cat["upcoming"])
 
 
-def sync_inline_data() -> int:
-    """v30: يزامن كتالوجات data/*.json إلى ملفات data/*.js التي تحمّلها الصفحة.
-
-    كانت النسخ تُدمج داخل index.html فتضيف ~4.5MB قبل السكربت الرئيسي وتؤخر
-    الانترو والمنصة. الآن كل كتالوج ملف مستقل يُحمَّل بالتوازي، ويُقرأ في الواجهة
-    من window.__INF_D (عبر blockData) أو data/*.json كاحتياط. لا تُعاد الدمج
-    داخل index.html أبدًا.
-    """
-    total = 0
-    for tag, name in (("mvTop30Data", "movies-top30.json"),
-                      ("anTop30Data", "anime-top30.json"),
-                      ("anCatalogData", "anime-catalog.json"),
-                      ("appsPlatformsData", "apps-platforms.json")):
-        path = ROOT / "data" / name
-        if not path.exists():
-            continue
-        payload = path.read_text(encoding="utf-8").strip()
-        if not payload:
-            continue
-        try:
-            json.loads(payload)           # لا نكتب ملفًا لا يُقرأ
-        except Exception:
-            continue
-        payload = payload.replace("\u2028", "\\u2028").replace("\u2029", "\\u2029")
-        out = ("/* %s — نسخة قابلة للتحميل منفصلة عن index.html (يولّدها scripts/update_news.py) */\n"
-               "window.__INF_D=window.__INF_D||{};window.__INF_D[%s]=%s;\n"
-               % (name, json.dumps(tag), payload))
-        js = ROOT / "data" / (name[:-5] + ".js")
-        if not js.exists() or js.read_text(encoding="utf-8") != out:
-            js.write_text(out, encoding="utf-8")
-            total += 1
-    return total
-
-
 def refresh_movies_top30() -> int:
     """يحدّث data/movies-top30.json (أفضل 100 لكل نوع) من IMDb وRotten Tomatoes.
 
@@ -1276,12 +1242,6 @@ def main() -> int:
             print(f"anime catalog · {n_cat}", file=sys.stderr)
     except Exception as exc:  # noqa: BLE001
         print(f"   !! كتالوج الأنمي تعذّر: {type(exc).__name__}", file=sys.stderr)
-    try:
-        n_sync = sync_inline_data()
-        if n_sync:
-            print(f"inline data synced · {n_sync}", file=sys.stderr)
-    except Exception as exc:  # noqa: BLE001
-        print(f"   !! مزامنة البيانات المدمجة تعذّرت: {type(exc).__name__}", file=sys.stderr)
 
     # v27: جدول المباريات (ESPN + يلا كورة) ثم بيانات الزبدة للأفلام والأنمي
     try:

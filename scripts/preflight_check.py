@@ -7,11 +7,12 @@
  3) أي رابط http:// في الوسائط/الأكواد (يُحجب في صفحة https) — كتل بيانات الأخبار مستثناة.
  4) أي ملف محلي مذكور في src/href وغير موجود.
  5) ميزانية حجم index.html.
- 6) انحراف مرايا البيانات .js عن مصادرها .json.
+ 6) ممنوع عودة مرايا البيانات .js المحذوفة (يُسمح بـ syn-data.js وi18n/*.js).
+ 7) مصادر data/*.json الأربعة موجودة.
 
 لا يحتاج أي تبعية خارجية غير node (متاح على runners جيت هب؛ وإن غاب يُتخطّى الفحص 1 بتحذير).
 """
-import re, os, sys, json, subprocess, tempfile, collections, shutil
+import re, os, sys, json, subprocess, tempfile, collections, shutil, glob
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 INDEX = os.path.join(ROOT, "index.html")
@@ -110,23 +111,23 @@ if mb > MAX_MB:
 elif mb > WARN_MB:
     warn(f"index.html قريب من الحد: {mb:.2f} MB (الحد {MAX_MB} MB)")
 
-# ---------- 6) انحراف مرايا البيانات .js عن مصادرها .json ----------
-PAIRS = [("movies-top30", "mvTop30Data"), ("anime-top30", "anTop30Data"),
-         ("apps-platforms", "appsPlatformsData"), ("anime-catalog", "anCatalogData")]
-for stem, key in PAIRS:
-    jp = os.path.join(ROOT, "data", stem + ".json")
-    sp = os.path.join(ROOT, "data", stem + ".js")
-    if not (os.path.exists(jp) and os.path.exists(sp)):
-        continue
-    try:
-        src = json.load(open(jp, encoding="utf-8"))
-        txt = open(sp, encoding="utf-8").read()
-        m = re.search(re.escape(json.dumps(key)) + r"\]\s*=\s*(\{.*\})\s*;?\s*$", txt, re.S)
-        mirror = json.loads(m.group(1)) if m else None
-        if mirror is not None and mirror != src:
-            warn(f"مرآة متقادمة: data/{stem}.js لا يطابق data/{stem}.json")
-    except Exception as e:
-        warn(f"تعذّر فحص مرآة {stem}: {type(e).__name__}")
+# ---------- 6) ممنوع عودة مرايا البيانات .js المحذوفة ----------
+# v39: الصفحة تقرأ data/*.json مباشرة؛ أي مرآة .js تُعاد لأحد هذه الملفات الأربعة
+# تعني مسارًا ثانيًا للبيانات وانحرافًا محتملًا، فتُرفض. المسموح: syn-data.js وi18n/*.js.
+BANNED_MIRRORS = ["movies-top30.js", "anime-top30.js", "apps-platforms.js", "anime-catalog.js"]
+for name in BANNED_MIRRORS:
+    if os.path.exists(os.path.join(ROOT, "data", name)):
+        fail(f"مرآة بيانات ممنوعة عادت: data/{name} (المصدر هو data/{name[:-3]}.json)")
+for js in sorted(glob.glob(os.path.join(ROOT, "data", "*.js"))):
+    base = os.path.basename(js)
+    if base == "syn-data.js" or base in BANNED_MIRRORS:
+        continue                                  # syn-data مسموح، والممنوعة أُبلغ عنها أعلاه
+    warn(f"ملف .js غير متوقع داخل data/: {base}")
+
+# ---------- 7) الكتالوجات تقرأ JSON لا مرايا .js ----------
+for name in BANNED_MIRRORS:
+    if not os.path.exists(os.path.join(ROOT, "data", name[:-3] + ".json")):
+        fail(f"مصدر بيانات مفقود: data/{name[:-3]}.json")
 
 # ---------- الملخص (بعد كل الفحوص) ----------
 print("─" * 56)

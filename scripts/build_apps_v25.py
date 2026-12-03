@@ -821,21 +821,14 @@ for fname, new in (("android-games.json", ANDROID_NEW_GAMES), ("switch2-full.jso
     old.extend([x for x in new if x["n"] not in names])
     path.write_text(json.dumps(old, ensure_ascii=False, indent=1), encoding="utf-8")
 
-# ---------------------------------------------------------------- حقن الكتالوج في index.html
-payload = json.dumps(CATALOG, ensure_ascii=False, separators=[",", ":"]).replace("</", "<\\/")
-block = ('<!-- v25: كتالوج التطبيقات والألعاب الموحّد (6 منصات) — يُزامن من data/apps-platforms.json -->\n'
-         '<script src="data/apps-platforms.js"></script>\n'
+# ---------------------------------------------------------------- كتالوج التطبيقات
+# v39: لم يبقَ ملف مرآة data/apps-platforms.js — الصفحة تقرأ data/apps-platforms.json
+# مباشرة عبر ensureData/fetch، فلا حقن وسم <script src> ولا كتابة مرآة.
+block = ('<!-- v39: كتالوج التطبيقات والألعاب الموحّد (6 منصات) — يقرأه ensureData من data/apps-platforms.json -->\n'
          '<script>const APPS_CAT=blockData("appsPlatformsData")||{};</script>\n')
 
-# v30: الكتالوج لم يعد يُدمج داخل index.html — يُكتب في data/apps-platforms.js ويُزامن في الدورة
-apps_js = ROOT / "data" / "apps-platforms.js"
-apps_js.write_text(
-    '/* data/apps-platforms.js — نسخة قابلة للتحميل منفصلة عن index.html */\n'
-    'window.__INF_D=window.__INF_D||{};window.__INF_D["appsPlatformsData"]=' + payload + ';\n',
-    encoding="utf-8")
-
-if '<script src="data/apps-platforms.js"' in HTML:
-    pass                                    # الوسم موجود — لا شيء نضيفه
+if "blockData(\"appsPlatformsData\")" in HTML:
+    pass                                    # السطر موجود — لا شيء نضيفه
 elif "id=\"appsPlatformsData\"" in HTML:
     # إعادة بناء: نستبدل الكتلة القديمة
     HTML = re.sub(r'<!-- v25:.*?APPS_CAT=[^<]*</script>\n', lambda m: block, HTML, count=1, flags=re.S)
