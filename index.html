@@ -1336,6 +1336,41 @@ body{overflow-x:hidden}
 .vSec label.vChk{display:flex;flex-direction:row;direction:rtl;justify-content:flex-start;align-items:center;gap:8px;color:var(--stone);font-size:.72rem;margin:12px 0 2px;cursor:pointer;text-align:right}
 .vSec label.vChk input{width:16px;height:16px;accent-color:#3875B0;margin:0}
 .aiSet .st.bad{color:#e8a1a1}
+/* ===== v38 · لوحة إعدادات موحّدة — زجاج رويال بلو ===== */
+.infSet{position:fixed;inset:0;z-index:12050;display:none}
+.infSet.on{display:block}
+.infSet .infVeil{position:absolute;inset:0;background:rgba(3,8,16,.68);backdrop-filter:blur(7px);-webkit-backdrop-filter:blur(7px)}
+.infSet .infCard{position:absolute;left:0;right:0;bottom:0;margin:0 auto;max-width:640px;height:88vh;display:flex;flex-direction:column;overflow:hidden;
+  border-radius:22px 22px 0 0;border:1px solid rgba(127,178,229,.34);border-bottom:0;
+  background:linear-gradient(165deg,rgba(11,60,122,.93),rgba(6,14,28,.97) 58%,rgba(5,5,6,.98));
+  box-shadow:0 -14px 60px rgba(0,0,0,.62),inset 0 1px 0 rgba(255,255,255,.07);
+  backdrop-filter:blur(20px) saturate(140%);-webkit-backdrop-filter:blur(20px) saturate(140%)}
+@media(min-width:700px){.infSet .infCard{inset:6vh auto auto 50%;transform:translateX(-50%);height:auto;max-height:88vh;border-radius:22px;border-bottom:1px solid rgba(127,178,229,.34)}}
+.infSet .infHead{display:flex;align-items:center;gap:10px;padding:14px 16px 12px;border-bottom:1px solid rgba(127,178,229,.16);flex:0 0 auto}
+.infSet .infBadge{width:34px;height:34px;display:grid;place-items:center;border-radius:50%;font-size:1rem;color:var(--gold);
+  background:radial-gradient(circle at 30% 25%,rgba(127,178,229,.45),rgba(8,59,113,.7));border:1px solid rgba(240,225,196,.4)}
+.infSet .infWho{display:flex;flex-direction:column;gap:2px;min-width:0}
+.infSet .infWho b{color:#fff;font-size:.95rem;font-family:'STC Forward','Amiri',serif}
+.infSet .infWho small{color:var(--dim);font-size:.62rem;letter-spacing:.2px}
+.infSet .infX{margin-inline-start:auto;background:rgba(5,5,6,.5);border:1px solid rgba(127,178,229,.4);color:var(--gold);
+  border-radius:10px;width:32px;height:32px;font-family:inherit;font-size:.8rem;cursor:pointer;line-height:1}
+.infSet .infX:hover{border-color:var(--gold);background:rgba(8,59,113,.6)}
+.infSet .infTabs{display:flex;gap:6px;overflow-x:auto;padding:10px 14px;border-bottom:1px solid rgba(127,178,229,.12);flex:0 0 auto;scrollbar-width:none}
+.infSet .infTabs::-webkit-scrollbar{display:none}
+.infSet .infTabs button{white-space:nowrap;background:rgba(5,5,6,.4);border:1px solid rgba(56,117,176,.4);color:var(--stone);
+  border-radius:99px;padding:6px 13px;font-family:inherit;font-size:.72rem;cursor:pointer}
+.infSet .infTabs button.on{background:linear-gradient(135deg,rgba(56,117,176,.85),rgba(11,60,122,.85));border-color:rgba(240,225,196,.6);color:#fff}
+.infSet .aiSet{display:block;flex:1 1 auto;max-height:none;overflow:auto;padding:4px 16px 26px;scroll-behavior:smooth}
+.infSet .infSec{padding-top:14px;margin-top:12px;border-top:1px solid rgba(127,178,229,.14)}
+.infSet .infSec:first-child{border-top:0;margin-top:0;padding-top:6px}
+.infSet .infSec h3{color:var(--gold);font-size:1rem;display:flex;align-items:center;gap:8px;margin:0 0 6px;font-family:'STC Forward','Amiri',serif}
+.infSet .aiHint.ok{color:#9fd7b3}
+.infSet .aiHint.bad{color:#e8a1a1}
+.infSet .aiHint a{color:var(--sky)}
+.infSet input.aiRange{width:100%;accent-color:#3875B0;margin:6px 0 2px}
+.infSet label[for=vSpeed]{display:flex;align-items:center;justify-content:space-between}
+.infSet label[for=vSpeed] b{color:var(--gold);font-size:.72rem}
+html[dir=ltr] .infSet .infWho small{letter-spacing:0}
 .msgSay{margin-top:6px;background:rgba(8,59,113,.5);border:1px solid rgba(127,178,229,.35);color:var(--gold);border-radius:99px;padding:2px 10px;font-family:inherit;font-size:.66rem;cursor:pointer;line-height:1.7}
 .msgSay:hover,.msgSay.on{border-color:var(--gold);color:#fff}
 @media (max-width:640px){
@@ -6452,7 +6487,6 @@ function palBuild(){
       <div class="palCompose"><input id="palIn" type="search" placeholder="اسألني: لخص لي أهم الأخبار · أفضل أداة للبرمجة · مباراة برشلونة…" autocomplete="off" spellcheck="false"><button class="palSend" id="palSend" type="button" title="أرسل" aria-label="أرسل">➤</button></div>
       <div class="palFootBar"><span class="palKbd"><kbd>Enter</kbd> إرسال</span><span class="palHint" id="palHint">محرك إنفنيتي المحلي — بلا مفتاح وبلا انتظار</span></div>
     </div>
-    <div class="aiSet" id="aiSet"></div>
   </div>`;
   document.body.appendChild(w);
   document.getElementById('palBack').addEventListener('click',palClose);
@@ -7265,14 +7299,103 @@ function chatAbout(it){
 }
 
 /* ---------- إعدادات الذكاء الحي ---------- */
+/* ===== v38 · لوحة إعدادات واحدة موحّدة: المساعد + المحادثة المباشرة + الصوت + الترجمة ===== */
+function infSetEnsure(){
+  let el = document.getElementById('infSet');
+  if(el) return el;
+  el = document.createElement('div');
+  el.id = 'infSet'; el.className = 'infSet';
+  el.setAttribute('role', 'dialog'); el.setAttribute('aria-modal', 'true');
+  el.setAttribute('aria-label', 'إعدادات إنفنيتي');
+  el.innerHTML = '<div class="infVeil" id="infSetVeil"></div>'
+    + '<div class="infCard">'
+    + '<header class="infHead"><span class="infBadge" aria-hidden="true">⚙</span>'
+    + '<div class="infWho"><b>إعدادات إنفنيتي</b><small id="infSetSub">المساعد · المحادثة المباشرة · الصوت · الترجمة</small></div>'
+    + '<button class="infX" id="infSetX" type="button" aria-label="إغلاق الإعدادات">✕</button></header>'
+    + '<div class="infTabs" id="infTabs">'
+    + '<button type="button" data-k="api" class="on">الذكاء والـAPI</button>'
+    + '<button type="button" data-k="live">المحادثة المباشرة</button>'
+    + '<button type="button" data-k="voice">الصوت</button>'
+    + '<button type="button" data-k="tr">الترجمة الذكية</button>'
+    + '</div>'
+    + '<div class="aiSet" id="aiSet"></div>'
+    + '</div>';
+  document.body.appendChild(el);
+  el.querySelector('#infSetVeil').addEventListener('click', closeSettings);
+  el.querySelector('#infSetX').addEventListener('click', closeSettings);
+  el.querySelector('#infTabs').addEventListener('click', e => {
+    const b = e.target.closest('button'); if(b) infSetGo(b.dataset.k);
+  });
+  return el;
+}
+function infSetGo(k, quiet){
+  const map = {api:'api', live:'live', voice:'voice', tr:'tr'};
+  const key = map[k] || 'api';
+  document.querySelectorAll('#infTabs button').forEach(b => b.classList.toggle('on', b.dataset.k === key));
+  const sec = document.getElementById('infSec-' + key);
+  if(sec && !quiet) sec.scrollIntoView({block:'start', behavior:'smooth'});
+  if(key === 'tr') paintTrStat();
+  if(key === 'live') paintLiveStat();
+  return key;
+}
+function openSettings(k){
+  infSetEnsure(); aiSetBuild();
+  const el = document.getElementById('infSet');
+  if(el) el.classList.add('on');
+  document.body.classList.add('setOpen');
+  paintTrStat(); paintLiveStat();
+  infSetGo(k || 'api', true);
+  const sec = document.getElementById('infSec-' + (k || 'api'));
+  if(sec) setTimeout(() => { try{ sec.scrollIntoView({block:'start'}); }catch(e){} }, 80);
+}
+function closeSettings(){
+  const el = document.getElementById('infSet');
+  if(el) el.classList.remove('on');
+  document.body.classList.remove('setOpen');
+}
+/* حالة الترجمة الذكية — تُرسم داخل القسم */
+function paintTrStat(){
+  const el = document.getElementById('trStat'); if(!el) return;
+  let s = {on:false, ai:0, gt:0, src:''};
+  try{ if(window.__infI18N && window.__infI18N.aiStats) s = window.__infI18N.aiStats(); }catch(e){}
+  const cb = document.getElementById('trAI'); if(cb) cb.checked = !!(window.__infI18N && window.__infI18N.aiOn ? window.__infI18N.aiOn() : aiReady());
+  if(s.on){
+    el.textContent = 'مفعّلة ✓ — تُترجم الآن عبر ' + aiLabel() + ' · كاش ذكي ' + s.ai + ' نصًا';
+    el.className = 'aiHint ok';
+  }else if(aiReady()){
+    el.textContent = 'المفتاح موجود لكن الترجمة الذكية متوقفة — شغّلها من المربع أعلاه، والآن تُستخدم ترجمة قوقل كخيار أخير.';
+    el.className = 'aiHint';
+  }else{
+    el.textContent = 'بلا مفتاح: ترجمة قوقل الحرفية تعمل كخيار أخير فقط. أضف مفتاحًا مجانيًا من قسم «الذكاء والـAPI» لتصير الترجمة إنجليزية طبيعية.';
+    el.className = 'aiHint';
+  }
+}
+function infSetReloadTr(){
+  try{ if(window.__infI18N && window.__infI18N.reload) window.__infI18N.reload(); }catch(e){}
+  const g=document.getElementById('palGear');
+  try{ if(g) g.classList.toggle('live', aiReady()); }catch(e){}
+  paintTrStat();
+}
+function paintLiveStat(){
+  const el = document.getElementById('lvStat'); if(!el) return;
+  let on = false; try{ on = (typeof VM !== 'undefined' && VM.on === true); }catch(e){}
+  const sr = ('webkitSpeechRecognition' in window) || ('SpeechRecognition' in window);
+  if(!sr){ el.textContent = 'هذا المتصفح ما يدعم التعرّف على الصوت — المحادثة المباشرة تحتاج Chrome أو Edge.'; el.className = 'aiHint bad'; }
+  else if(on){ el.textContent = 'المحادثة المباشرة شغّالة الآن — اتكلم وهو يرد عليك بالصوت.'; el.className = 'aiHint ok'; }
+  else { el.textContent = 'جاهزة — صوت الرد: ' + voiceLabel() + '. المايك يحتاج إذن المتصفح أول مرة.'; el.className = 'aiHint'; }
+  const b = document.getElementById('lvStart');
+  if(b) b.textContent = on ? 'إيقاف المحادثة المباشرة' : 'ابدأ المحادثة المباشرة';
+}
+
 function aiSetBuild(){
+  infSetEnsure();
   const box=document.getElementById('aiSet'); if(!box || box.dataset.built) return;
   box.dataset.built='1';
   const c=aiCfg();
   const opts=AI_PROVIDERS.map(p=>'<option value="'+p.id+'"'+(p.id===c.pid?' selected':'')+'>'+escHtml(p.n)+'</option>').join('');
-  box.innerHTML='<h3>⚙ إعدادات المساعد — أي API <button class="x" id="aiSetX" type="button">إغلاق ✕</button></h3>'
-    +'<button class="back" id="aiSetBack" type="button">↩ رجوع للمحادثة</button>'
-    +'<p>مساعد إنفنيتي يشتغل فورًا بلا مفتاح من بيانات المنصة. ولو تبي إجابات حيّة أعمق، اختر أي مزوّد من القائمة (كلهم بمفاتيح مجانية) أو أضف خدمتك الخاصة المتوافقة مع OpenAI. كل شيء يُحفظ في متصفحك فقط ولا يُرسل لأي مكان غير المزوّد نفسه.</p>'
+  box.innerHTML='<div class="infSec" id="infSec-api">'
+    +'<h3>🤖 الذكاء الحي والـAPI <span class="vTag">API</span></h3>'
+    +'<p>مساعد إنفنيتي يشتغل فورًا بلا مفتاح من بيانات المنصة. ولو تبي إجابات حيّة أعمق وترجمة إنجليزية احترافية لوضع E، اختر أي مزوّد من القائمة (كلهم بمفاتيح مجانية) أو أضف خدمتك الخاصة المتوافقة مع OpenAI. كل شيء يُحفظ في متصفحك فقط ولا يُرسل لأي مكان غير المزوّد نفسه.</p>'
     +'<label for="aiProv">المزوّد</label><select id="aiProv" class="aiSel">'+opts+'</select>'
     +'<div class="aiHint" id="aiProvNote"></div>'
     +'<label for="aiBase">Base URL</label><input id="aiBase" type="text" dir="ltr" spellcheck="false" autocomplete="off" placeholder="https://api.example.com/v1">'
@@ -7282,7 +7405,19 @@ function aiSetBuild(){
     +'<div class="row"><button class="save" id="aiKeySave" type="button">حفظ الإعداد</button><a class="ghost" id="aiKeyLink" href="https://aistudio.google.com/apikey" target="_blank" rel="noopener noreferrer">خذ مفتاح مجاني ↗</a></div>'
     +'<div class="row"><button class="ghost" id="aiKeyTest" type="button">اختبر الآن</button><button class="danger" id="aiKeyDel" type="button">حذف المفتاح من جهازي</button></div>'
     +'<span class="st" id="aiKeySt"></span>'
-    + '<div class="vSec" id="vSec">'
+    +'</div>'
+
+    +'<div class="infSec vSec" id="infSec-live">'
+    +'<h3>🎙 المحادثة المباشرة <span class="vTag">Live voice</span></h3>'
+    +'<p>حلقة صوتية مستمرة: تتكلم، يسمعك المساعد، يرد عليك بالصوت، ثم يرجّع لك المايك تلقائيًا — بلا لمس الشاشة. تستخدم صوت المساعد المختار من قسم «الصوت».</p>'
+    +'<div class="aiHint" id="lvStat">—</div>'
+    +'<label class="vChk" for="vAuto"><input type="checkbox" id="vAuto"> اقرأ ردود المساعد تلقائيًا بالصوت</label>'
+    +'<label class="vChk" for="vIntro"><input type="checkbox" id="vIntro"> صوت الانترو عند فتح المنصة (الموسيقى + صوت منصور)</label>'
+    +'<div class="row"><button class="save" id="lvStart" type="button">ابدأ المحادثة المباشرة</button><button class="ghost" id="lvVoice" type="button">إعدادات الصوت</button></div>'
+    +'</div>'
+
+    + '<div class="vSec infSec" id="infSec-voice" data-vsec="1">'
+    + '<div id="vSec" style="display:contents">'
     + '<h3>🔊 صوت المساعد والإيجاز <span class="vTag">Voice / TTS</span></h3>'
     + '<p>صوت المساعد الشخصي وإيجاز 30 ثانية وردود المساعد كلها بمزوّد واحد تختاره هنا. المفاتيح تُحفظ في متصفحك فقط ولا تُكتب في الكود ولا في المستودع، وElevenLabs يعطّل أي مفتاح يظهر في GitHub تلقائيًا.</p>'
     + '<label for="vProv">مزوّد الصوت</label>'
@@ -7308,10 +7443,21 @@ function aiSetBuild(){
     + '<input id="vGqKey" type="password" dir="ltr" spellcheck="false" autocomplete="off" placeholder="الصق مفتاح Groq هنا">'
     + '<div class="aiHint">لو مزوّد الذكاء أعلاه Groq يكفي مفتاحه، ويُستخدم تلقائيًا للصوت.</div>'
     + '</div>'
-    + '<label class="vChk" for="vAuto"><input type="checkbox" id="vAuto"> اقرأ ردود المساعد تلقائيًا بنفس الصوت</label>'
-    + '<label class="vChk" for="vIntro"><input type="checkbox" id="vIntro"> صوت الانترو عند فتح المنصة (الموسيقى + صوت منصور)</label>'
+    + '<label for="vSpeed">سرعة القراءة <b id="vSpeedVal">1.0×</b></label>'
+    + '<input id="vSpeed" type="range" min="0.7" max="1.4" step="0.05" value="1" class="aiRange">'
+    + '<div class="aiHint">تنطبق على صوت الجوال وElevenLabs. Groq Orpheus يقرأ بسرعته الثابتة.</div>'
     + '<div class="row"><button class="save" id="vSave" type="button">حفظ الصوت</button><button class="ghost" id="vTest" type="button">اختبار الصوت</button></div>'
     + '<span class="st" id="vSt"></span>'
+    + '</div>'
+    + '</div>'
+
+    + '<div class="vSec infSec" id="infSec-tr">'
+    + '<h3>🌐 الترجمة بالذكاء الاصطناعي <span class="vTag">AI translation</span></h3>'
+    + '<p>في وضع E تُترجم نصوص المنصة المتجددة — عناوين الأخبار والملخصات والنقاط وردود المساعد — بالذكاء الاصطناعي وبإنجليزية طبيعية، بدل ترجمة قوقل الحرفية. تستخدم نفس مفتاح الـAPI أعلاه، والنتيجة تُحفظ في متصفحك فلا يُترجم النص مرتين.</p>'
+    + '<label class="vChk" for="trAI"><input type="checkbox" id="trAI"> ترجمة المحتوى المتجدد بالذكاء الاصطناعي</label>'
+    + '<div class="aiHint" id="trStat">—</div>'
+    + '<div class="row"><button class="ghost" id="trRetry" type="button">إعادة ترجمة الصفحة الآن</button><button class="danger" id="trClear" type="button">مسح كاش الترجمة</button></div>'
+    + '<div class="aiHint">بلا مفتاح تبقى ترجمة قوقل تعمل كخيار أخير فقط، وذاكرتها تُنظّف أول ما تضيف مفتاحًا.</div>'
     + '</div>';
   const $id=id=>document.getElementById(id);
   const fill=()=>{
@@ -7339,14 +7485,12 @@ function aiSetBuild(){
     const sb=document.getElementById('palSub');
     if(sb) sb.textContent=ok?('ذكاء حي · '+aiLabel()):'محرك إنفنيتي · بلا مفتاح';
   };
-  const closeSet=()=>{ box.classList.remove('on'); const w=document.getElementById('palWrap'); if(w) w.classList.remove('setOpen'); };
-  $id('aiSetX').addEventListener('click',closeSet);
-  $id('aiSetBack').addEventListener('click',closeSet);
+  const closeSet=closeSettings;
   $id('aiProv').addEventListener('change',()=>{
     const pid=$id('aiProv').value;
     const P=aiProvider(pid);
     aiCfgSave({pid:pid, base:P.base||'', model:P.model||'', key:aiCfg().key&&aiCfg().pid!==pid?'':(aiCfg().key||''), acct:''});
-    fill(); st();
+    fill(); st(); infSetReloadTr();
   });
   $id('aiKeySave').addEventListener('click',()=>{
     const el=$id('aiKeySt');
@@ -7354,12 +7498,12 @@ function aiSetBuild(){
                key:($id('aiKey').value||'').trim() || aiCfg().key, acct:$id('aiAcct').value.trim()};
     if(!cfg.base || !cfg.model){ el.textContent='أكمل Base URL واسم الموديل أولًا'; el.className='st bad'; return; }
     if(!cfg.key && cfg.pid!=='llm7' && cfg.pid!=='ovh'){ el.textContent='الصق مفتاح الـAPI أولًا (أو اختر مزوّدًا بلا مفتاح)'; el.className='st bad'; return; }
-    aiCfgSave(cfg); $id('aiKey').value=''; st();
+    aiCfgSave(cfg); $id('aiKey').value=''; st(); infSetReloadTr();
   });
   $id('aiKeyDel').addEventListener('click',()=>{
     const c2=aiCfg(); c2.key=''; aiCfgSave(c2);
     try{ localStorage.removeItem(GEMINI_LS); }catch(e){}
-    $id('aiKey').value=''; st();
+    $id('aiKey').value=''; st(); infSetReloadTr();
   });
   $id('aiKeyTest').addEventListener('click',async ()=>{
     const el=$id('aiKeySt');
@@ -7372,16 +7516,40 @@ function aiSetBuild(){
   });
   fill(); st();
   try{ voiceSetWire(); }catch(e){}
+  /* v38 · ربط قسمي المحادثة المباشرة والترجمة */
+  const trAI=$id('trAI');
+  if(trAI) trAI.addEventListener('change',()=>{
+    try{ if(window.__infI18N && window.__infI18N.aiToggle) window.__infI18N.aiToggle(trAI.checked); }catch(e){}
+    paintTrStat();
+  });
+  const trClear=$id('trClear');
+  if(trClear) trClear.addEventListener('click',()=>{
+    try{ if(window.__infI18N && window.__infI18N.clearCache) window.__infI18N.clearCache(); }catch(e){}
+    paintTrStat();
+    const el=$id('trStat'); if(el){ el.textContent='مُسح كاش الترجمة — النصوص تُترجم من جديد عند تصفحها.'; el.className='aiHint ok'; }
+  });
+  const trRetry=$id('trRetry');
+  if(trRetry) trRetry.addEventListener('click',()=>{
+    try{ if(window.__infI18N && window.__infI18N.reload) window.__infI18N.reload(); }catch(e){}
+    paintTrStat();
+  });
+  const lvStart=$id('lvStart');
+  if(lvStart) lvStart.addEventListener('click',()=>{
+    const on=(typeof VM!=='undefined' && VM.on===true);
+    closeSettings();
+    try{ palOpen(''); setTimeout(()=>{ try{ vmToggle(); }catch(e){} paintLiveStat(); }, 220); }catch(e){}
+    if(on) paintLiveStat();
+  });
+  const lvVoice=$id('lvVoice');
+  if(lvVoice) lvVoice.addEventListener('click',()=>infSetGo('voice'));
+  paintTrStat(); paintLiveStat();
 }
 
+/* متوافق مع النداء القديم — كل الإعدادات صارت لوحة واحدة */
 function aiSetToggle(){
-  aiSetBuild();
-  const box=document.getElementById('aiSet'); if(!box) return;
-  const w=document.getElementById('palWrap');
-  const open=box.classList.toggle('on');
-  if(w) w.classList.toggle('setOpen',open);
-  if(open){ const i=document.getElementById('aiKey'); if(i) setTimeout(()=>i.focus(),60);
-    const vi=document.getElementById('vIntro'); if(vi) vi.checked = introSndOn(); }
+  const el = document.getElementById('infSet');
+  if(el && el.classList.contains('on')) closeSettings();
+  else openSettings('api');
 }
 
 /* ===== الربط العام ===== */
@@ -7465,7 +7633,7 @@ function buildNav(){
       e.preventDefault(); closeNav();
       if(b.dataset.go) location.hash=b.dataset.go;
       else if(b.dataset.brief) setTimeout(()=>{ try{ openBrief(); }catch(_e){} }, 160);
-      else if(b.dataset.sets) setTimeout(()=>{ try{ palOpen(''); aiSetToggle(); }catch(_e){} }, 160);
+      else if(b.dataset.sets) setTimeout(()=>{ try{ openSettings('api'); }catch(_e){} }, 160);
     });
   }
   /* ربط واحد مفوّض لزر ☰ — يشتغل حتى لو تغيّر الزر داخل الهيدر */
@@ -8903,7 +9071,7 @@ function ttsSpeakDevice(text, hooks){
     try{
       TTS_BUSY = true;
       if(hooks.start) hooks.start();
-      window.AndroidTTS.speak(String(text), '1.0');
+      window.AndroidTTS.speak(String(text), String((vcfg().speed || 1).toFixed(2)));
       const words = String(text).split(/\s+/).length;
       const ms = Math.min(45000, Math.max(2500, words * 420));
       clearTimeout(window.__ttsT);
@@ -8916,7 +9084,7 @@ function ttsSpeakDevice(text, hooks){
   try{
     const u=new SpeechSynthesisUtterance(String(text));
     const en=(palLang()==='en');
-    u.lang=en?'en-US':'ar-SA'; u.rate=1.03; u.pitch=1; u.volume=1;
+    u.lang=en?'en-US':'ar-SA'; u.rate=1.03*(vcfg().speed||1); u.pitch=1; u.volume=1;
     const vv=en?TTS.en:TTS.ar;
     if(vv) u.voice=vv;
     if(hooks.start) u.onstart=()=>hooks.start();
@@ -9007,12 +9175,14 @@ function vcfg(){
     elKey: String(o.elKey || '').trim(),
     gqVoice: String(o.gqVoice || 'noura'),
     gqKey: String(o.gqKey || '').trim(),
-    auto: !!o.auto};
+    auto: !!o.auto,
+    speed: (function(){ const x = Number(o.speed); return (x >= 0.7 && x <= 1.4) ? x : 1; })()};
 }
 function vcfgSave(c){
   try{
     localStorage.setItem(VOICE_LS, JSON.stringify({provider:c.provider, elVoice:c.elVoice, elModel:c.elModel,
-      elKey:String(c.elKey || ''), gqVoice:c.gqVoice, gqKey:String(c.gqKey || ''), auto:!!c.auto}));
+      elKey:String(c.elKey || ''), gqVoice:c.gqVoice, gqKey:String(c.gqKey || ''), auto:!!c.auto,
+      speed: (c.speed >= 0.7 && c.speed <= 1.4) ? Number(c.speed) : 1}));
   }catch(e){}
 }
 function vGroqKey(){
@@ -9081,7 +9251,7 @@ async function vFetchAudio(c, text){
       const r = await fetch(url, {method:'POST', signal: ctrl ? ctrl.signal : undefined,
         headers:{'xi-api-key': String(c.elKey || '').trim(), 'Content-Type':'application/json', 'Accept':'audio/mpeg'},
         body: JSON.stringify({text:String(text || ''), model_id: c.elModel || 'eleven_flash_v2_5',
-          voice_settings:{stability:0.45, similarity_boost:0.8, style:0.28, use_speaker_boost:true}})});
+          voice_settings:{stability:0.45, similarity_boost:0.8, style:0.28, use_speaker_boost:true, speed: Number(c.speed||1)}})});
       if(!r.ok){
         let m = ''; try{ m = (await r.text()).slice(0, 180); }catch(e){}
         throw new Error('ElevenLabs HTTP ' + r.status + (m ? ' · ' + m : ''));
@@ -9232,7 +9402,8 @@ function voiceSetWire(){
       elKey: ($id('vElKey').value || '').trim() || c.elKey,
       gqVoice: gqSel ? (gqSel.value || c.gqVoice) : c.gqVoice,
       gqKey: ($id('vGqKey').value || '').trim() || c.gqKey,
-      auto: !!$id('vAuto').checked};
+      auto: !!$id('vAuto').checked,
+      speed: (function(){ const el = $id('vSpeed'); const x = el ? Number(el.value) : c.speed; return (x >= 0.7 && x <= 1.4) ? x : 1; })()};
   };
   const paint = () => {
     const c = vcfg();
@@ -9244,6 +9415,8 @@ function voiceSetWire(){
     $id('vElCustom').value = EL_VOICES.some(v => v.id === c.elVoice) ? '' : c.elVoice;
     if(gqSel) gqSel.value = c.gqVoice;
     $id('vAuto').checked = !!c.auto;
+    if($id('vSpeed')){ $id('vSpeed').value = c.speed; }
+    if($id('vSpeedVal')){ $id('vSpeedVal').textContent = (Math.round(c.speed * 100) / 100).toFixed(2).replace(/0$/, '') + '×'; }
     if($id('vIntro')) $id('vIntro').checked = introSndOn();
     $id('vElKey').value = ''; $id('vGqKey').value = '';
     $id('vElBox').style.display = '';
@@ -9285,6 +9458,14 @@ function voiceSetWire(){
   });
   const ac = $id('vAuto');
   if(ac) ac.addEventListener('change', () => saveUI(true));
+  const sp = $id('vSpeed');
+  if(sp){
+    sp.addEventListener('input', () => {
+      const v = Math.round(Number(sp.value) * 100) / 100;
+      if($id('vSpeedVal')) $id('vSpeedVal').textContent = v.toFixed(2).replace(/0$/, '') + '×';
+    });
+    sp.addEventListener('change', () => saveUI(true));
+  }
   const iv = $id('vIntro');
   if(iv) iv.addEventListener('change', () => introSndSet(iv.checked));
   const sv = $id('vSave');
@@ -11047,7 +11228,9 @@ addEventListener('load',()=>{ try{ favSweep(); favBoard(); }catch(e){} });
 
   var AR = /[\u0600-\u06FF\u0750-\u077F\uFB50-\uFDFF\uFE70-\uFEFF]/;
   var LS_LANG = 'inf_lang_v1';
-  var LS_CACHE = 'inf_i18n_cache_v1';
+  var LS_CACHE = 'inf_i18n_cache_v1';        /* ذاكرة قوقل — خيار أخير فقط */
+  var LS_AICACHE = 'inf_i18n_ai_v1';         /* ذاكرة الترجمة بالذكاء الاصطناعي */
+  var LS_TR = 'inf_tr_ai_v1';                /* مفتاح تشغيل الترجمة الذكية من الإعدادات */
   var GT = 'https://translate.googleapis.com/translate_a/single?client=gtx&sl=ar&tl=en&dt=t&q=';
 
   /* ---------- قاموس الواجهة (مفتاح: النص العربي كما هو في الصفحة) ---------- */
@@ -11801,8 +11984,9 @@ addEventListener('load',()=>{ try{ favSweep(); favBoard(); }catch(e){} });
   }
 
   /* ---------- الحالة ---------- */
-  var cache = loadCache();
-  var st = { en: false, q: new Map(), fails: 0, inflight: 0, busyAt: 0, pumpTimer: 0, saveTimer: 0, scanRaf: 0, roots: new Set(), obs: null };
+  var cache = readCache(LS_CACHE);
+  var aC = readCache(LS_AICACHE);
+  var st = { en: false, q: new Map(), fails: 0, inflight: 0, busyAt: 0, pumpTimer: 0, saveTimer: 0, aiSaveTimer: 0, scanRaf: 0, roots: new Set(), obs: null };
   var origTxt = new WeakMap();
   var wroteTxt = new WeakMap();
   var origAttr = new WeakMap();
@@ -11814,65 +11998,240 @@ addEventListener('load',()=>{ try{ favSweep(); favBoard(); }catch(e){} });
   /* الأسهم في RTL تشير لليسار — في الإنجليزية تنقلب لليمين */
   function flip(s) {
     return String(s).replace(/←/g, '→').replace(/◀/g, '▶').replace(/↤/g, '↦')
-      .replace(/(\d)\s*nano\b/g, '$1nm').replace(/\(\s*(\d)\s*nm\s*\)/g, '($1nm)');
+      .replace(/(\d)\s*nano\b/g, '$1nm').replace(/\(\s*(\d)\s*nm\s*\)/g, '($1nm)')
+      /* تكرار «Riyadh time» من النص العربي نفسه (بتوقيت الرياض مرتين) */
+      .replace(/(Riyadh time)(\s*·\s*Riyadh time)+/gi, '$1')
+      /* مسافة زائدة قبل علامة ترقيم إنجليزية */
+      .replace(/\s+([,.;:!?])(\s|$)/g, '$1$2');
   }
   function safeEnc(s) {
     try { return encodeURIComponent(s); }
     catch (e) { return encodeURIComponent(String(s).replace(/[\uD800-\uDFFF]/g, '')); }
   }
 
-  /* ---------- ذاكرة الترجمة ---------- */
-  function loadCache() {
+  /* ==================================================================
+     v38 · الترجمة بالذكاء الاصطناعي — مفتاح مساعد إنفنيتي نفسه
+     ترجمة إنجليزية طبيعية للنصوص المتجددة (أخبار، ملخصات، ردود) بدل
+     ترجمة قوقل الحرفية. قوقل يصير خيارًا أخيرًا فقط عند غياب المفتاح
+     أو فشل الطلب، وبكاش منفصل يُنظَّف أول ما يتوفر المفتاح.
+     ================================================================== */
+  var TR_SYS = 'You are the Arabic→English editor of an Arabic news and technology platform. '
+    + 'Translate every item of the JSON array you receive into natural, professional, idiomatic English, the way a native editor writes for a magazine — meaning first, never word for word. '
+    + 'Keep names, brands, products, numbers, dates, clocks, URLs and emoji exactly as they are; keep Arabic proper nouns that have a Latin form in that Latin form. '
+    + 'Headlines stay headlines, buttons stay buttons, captions stay captions, and each translation keeps about the same length as its source. '
+    + 'Never add notes, explanations, transliteration or quotation marks around the result, never merge or split items. '
+    + 'Reply with a JSON array of strings only: exactly one English string per item, same order and same count. If an item is already English, return it unchanged.';
+
+  var aiTrS = { ok: false, at: 0 };
+  /* هل الترجمة الذكية متاحة الآن؟ (مفتاح محفوظ + الإعداد مفعّل) */
+  function aiTrOn() {
     try {
-      var raw = localStorage.getItem(LS_CACHE);
+      var v = localStorage.getItem(LS_TR);
+      return v === null ? true : v === '1';
+    } catch (e) { return true; }
+  }
+  function aiTrSet(on) {
+    try { localStorage.setItem(LS_TR, on ? '1' : '0'); } catch (e) {}
+    aiTrRefresh();
+  }
+  function aiTrRefresh() { aiTrS.at = 0; aiTrS.ok = false; aiTrReady(); }
+  function aiTrReady() {
+    var now = Date.now();
+    if (now - aiTrS.at < 4000) return aiTrS.ok;
+    aiTrS.at = now;
+    aiTrS.ok = false;
+    try { aiTrS.ok = !!(aiTrOn() && typeof aiReady === 'function' && aiReady()); } catch (e) { aiTrS.ok = false; }
+    return aiTrS.ok;
+  }
+  /* ذاكرة قوقل القديمة تُمسح أول ما يتوفر مفتاح — فلا تبقى صياغتها الحرفية */
+  var aiPurged = false;
+  function dropLegacyCache() {
+    if (aiPurged || !aiTrReady()) return;
+    aiPurged = true;
+    cache = {};
+    try { localStorage.removeItem(LS_CACHE); } catch (e) {}
+  }
+
+  function aiTrChunks(list, maxItems, maxChars) {
+    var out = [], cur = [], chars = 0;
+    for (var i = 0; i < list.length; i++) {
+      var add = list[i].length + 6;
+      if (cur.length && (cur.length >= maxItems || chars + add > maxChars)) { out.push(cur); cur = []; chars = 0; }
+      cur.push(list[i]); chars += add;
+    }
+    if (cur.length) out.push(cur);
+    return out;
+  }
+  function parseJsonList(txt, n) {
+    if (!txt) return null;
+    var t = String(txt).replace(/^\s*```(?:json)?\s*/i, '').replace(/\s*```\s*$/, '').trim();
+    var a = t.indexOf('['), b = t.lastIndexOf(']');
+    if (a < 0 || b <= a) return null;
+    try {
+      var arr = JSON.parse(t.slice(a, b + 1));
+      if (Object.prototype.toString.call(arr) === '[object Array]' && arr.length === n) {
+        for (var i = 0; i < n; i++) if (typeof arr[i] !== 'string') return null;
+        return arr;
+      }
+    } catch (e) {}
+    return null;
+  }
+
+  /* طلب ترجمة واحد لمزوّد المساعد (Gemini / أي خدمة OpenAI-compatible / Cohere) */
+  function aiTrRequest(list) {
+    var c;
+    try { c = aiCfg(); } catch (e) { return Promise.resolve(null); }
+    var base = '';
+    try { base = aiBase(c) || ''; } catch (e) { base = ''; }
+    base = String(base).replace(/\/+$/, '');
+    if (!base || !c.model) return Promise.resolve(null);
+    var isGem = c.pid === 'gemini';
+    var userText = JSON.stringify(list);
+    var ctrl = null, timer = 0;
+    try { ctrl = new AbortController(); } catch (e) { ctrl = null; }
+    if (ctrl) timer = setTimeout(function () { try { ctrl.abort(); } catch (e) {} }, 22000);
+
+    function call(stripMime) {
+      var url, body, headers = { 'Content-Type': 'application/json' };
+      if (isGem) {
+        url = base + '/models/' + encodeURIComponent(c.model) + ':generateContent?key=' + encodeURIComponent(c.key);
+        var gc = { temperature: 0.15, maxOutputTokens: 2600 };
+        if (!stripMime) gc.responseMimeType = 'application/json';
+        body = { systemInstruction: { parts: [{ text: TR_SYS }] },
+                 contents: [{ role: 'user', parts: [{ text: userText }] }],
+                 generationConfig: gc };
+      } else if (c.kind === 'cohere') {
+        url = base + '/chat';
+        headers['Authorization'] = 'Bearer ' + c.key;
+        body = { model: c.model, temperature: 0.15, max_tokens: 2600,
+                 messages: [{ role: 'system', content: TR_SYS }, { role: 'user', content: userText }] };
+      } else {
+        url = base + '/chat/completions';
+        if (c.key) headers['Authorization'] = 'Bearer ' + c.key;
+        if (/openrouter\.ai/i.test(base)) { headers['HTTP-Referer'] = location.origin; headers['X-Title'] = 'The Infinity Engineer'; }
+        body = { model: c.model, temperature: 0.15, max_tokens: 2600, stream: false,
+                 messages: [{ role: 'system', content: TR_SYS }, { role: 'user', content: userText }] };
+      }
+      return fetch(url, { method: 'POST', headers: headers, body: JSON.stringify(body), signal: ctrl ? ctrl.signal : undefined })
+        .then(function (r) {
+          return r.json().catch(function () { return {}; }).then(function (d) {
+            if (!r.ok) {
+              var msg = String((d && d.error && (d.error.message || d.error)) || (d && d.message) || ('HTTP ' + r.status));
+              var err = new Error(msg); err.status = r.status; throw err;
+            }
+            var txt = '';
+            if (isGem) {
+              var cand = (d.candidates && d.candidates[0]) || {};
+              txt = ((cand.content && cand.content.parts) || []).map(function (p) { return p.text || ''; }).join('');
+            } else if (c.kind === 'cohere') {
+              txt = ((d.message && d.message.content) || []).map(function (x) { return x.text || ''; }).join('\n');
+            } else {
+              var ch = (d.choices && d.choices[0]) || {};
+              txt = String((ch.message && ch.message.content) || ch.text || '');
+            }
+            return parseJsonList(txt, list.length);
+          });
+        });
+    }
+    return call(false).catch(function (e) {
+      /* موديل لا يدعم responseMimeType → محاولة واحدة بدونه */
+      if (isGem && e && e.status === 400) return call(true);
+      return null;
+    }).then(function (res) {
+      if (timer) clearTimeout(timer);
+      return res;
+    });
+  }
+
+  /* يرجّع مصفوفة بنفس الطول (null لما لم يُترجم) أو null لو فشل كل شيء */
+  function aiTranslate(list) {
+    var src = list.map(preMap);
+    var chunks = aiTrChunks(src, 8, 1500);
+    var seq = Promise.resolve([]);
+    for (var i = 0; i < chunks.length; i++) {
+      (function (ch) {
+        seq = seq.then(function (acc) {
+          return aiTrRequest(ch).then(function (arr) {
+            var part = ch.map(function (x, k) {
+              var t = arr ? arr[k] : null;
+              if (!t) return null;
+              t = norm(flip(t));
+              return (t && !hasAr(t)) ? t : null;
+            });
+            return acc.concat(part);
+          });
+        });
+      })(chunks[i]);
+    }
+    return seq.then(function (all) {
+      for (var i = 0; i < all.length; i++) if (all[i]) return all;
+      return null;
+    });
+  }
+
+  /* ---------- ذاكرة الترجمة ---------- */
+  function readCache(name) {
+    try {
+      var raw = localStorage.getItem(name);
       if (!raw) return {};
       var o = JSON.parse(raw);
       return (o && typeof o === 'object') ? o : {};
     } catch (e) { return {}; }
   }
-  function saveCacheSoon() {
-    if (st.saveTimer) return;
-    st.saveTimer = setTimeout(function () {
-      st.saveTimer = 0;
-      try {
-        var keys = Object.keys(cache);
-        var raw = JSON.stringify(cache);
-        if (raw.length > 420000) {
-          var keep = {}, from = Math.floor(keys.length * 0.35);
-          for (var i = from; i < keys.length; i++) keep[keys[i]] = cache[keys[i]];
-          cache = keep; raw = JSON.stringify(cache);
-        }
-        localStorage.setItem(LS_CACHE, raw);
-      } catch (e) { /* الحصة ممتلئة — نكمل بالذاكرة الحية */ }
+  function writeCache(name, obj) {
+    try {
+      var keys = Object.keys(obj);
+      var raw = JSON.stringify(obj);
+      if (raw.length > 420000) {                 /* حصة المتصفح — نحتفظ بأحدث الأجزاء */
+        var keep = {}, from = Math.floor(keys.length * 0.4);
+        for (var i = from; i < keys.length; i++) keep[keys[i]] = obj[keys[i]];
+        raw = JSON.stringify(keep);
+        for (var k in obj) delete obj[k];
+        for (var k2 in keep) obj[k2] = keep[k2];
+      }
+      localStorage.setItem(name, raw);
+    } catch (e) { /* الحصة ممتلئة — نكمل بالذاكرة الحية */ }
+  }
+  function saveSoon(which) {
+    var t = which === 'ai' ? 'aiSaveTimer' : 'saveTimer';
+    if (st[t]) return;
+    st[t] = setTimeout(function () {
+      st[t] = 0;
+      writeCache(which === 'ai' ? LS_AICACHE : LS_CACHE, which === 'ai' ? aC : cache);
     }, 1200);
   }
 
   /* ---------- v37 · قاموس إنجليزي مسبق: نصوص الواجهة كلها بلا انتظار شبكة ---------- */
   var EN = window.__INF_EN || null, ENSK = window.__INF_EN_SK || null, ENOV = window.__INF_EN_OV || null;
-  var DICT_URL = 'i18n/en-dict.js?v=0d5b83a780';
+  var DICT_URL = 'i18n/en-dict.js?v=e19c5cfa48';
+  /* v38: قاموس تولّده دورة البوت بالذكاء الاصطناعي (صغير، يتغيّر مع الأخبار) */
+  var AI_DICT_URL = 'i18n/en-ai-dict.js?v=bdfefddf';
   var dictLoad = { busy: false, fails: 0, cbs: [] };
+  function injectScript(url, done) {
+    var s = document.createElement('script');
+    s.src = url; s.async = true;
+    s.onload = function () { done(true); };
+    s.onerror = function () { done(false); };
+    (document.head || document.documentElement).appendChild(s);
+  }
   function loadDict(cb) {
     if (EN) { if (cb) cb(); return; }
     if (cb) dictLoad.cbs.push(cb);
     if (dictLoad.busy || dictLoad.fails >= 3) return;
     dictLoad.busy = true;
-    var s = document.createElement('script');
-    s.src = DICT_URL;
-    s.async = true;
-    s.onload = function () {
+    var left = 2;
+    function fin() {
+      left--;
+      if (left > 0) return;
       EN = window.__INF_EN || {};
       ENSK = window.__INF_EN_SK || {};
       ENOV = window.__INF_EN_OV || {};
       dictLoad.busy = false;
       var list = dictLoad.cbs; dictLoad.cbs = [];
       for (var i = 0; i < list.length; i++) { try { list[i](); } catch (e) {} }
-    };
-    s.onerror = function () {
-      dictLoad.busy = false; dictLoad.fails++;
-      var list = dictLoad.cbs; dictLoad.cbs = [];
-      for (var i = 0; i < list.length; i++) { try { list[i](); } catch (e) {} }
-    };
-    (document.head || document.documentElement).appendChild(s);
+    }
+    injectScript(DICT_URL, function (ok) { if (!ok) { dictLoad.fails++; } fin(); });
+    injectScript(AI_DICT_URL, function () { fin(); });
   }
 
   var ARKEEP = /[\u0600-\u06FF\u0750-\u077F\uFB50-\uFDFF\uFE70-\uFEFF0-9\u0660-\u0669\u06F0-\u06F9\s،؛؟%٪]/;
@@ -11931,6 +12290,7 @@ addEventListener('load',()=>{ try{ favSweep(); favBoard(); }catch(e){} });
   function lookup(s, noCache) {
     if (Object.prototype.hasOwnProperty.call(DICT, s)) return DICT[s];
     if (ENOV && Object.prototype.hasOwnProperty.call(ENOV, s)) return flip(ENOV[s]);
+    if (window.__INF_EN_AI && Object.prototype.hasOwnProperty.call(window.__INF_EN_AI, s)) return flip(window.__INF_EN_AI[s]);
     if (Object.prototype.hasOwnProperty.call(BRANDS, s)) return BRANDS[s];
     for (var i = 0; i < PAT.length; i++) {
       var p = PAT[i];
@@ -11940,7 +12300,10 @@ addEventListener('load',()=>{ try{ favSweep(); favBoard(); }catch(e){} });
       }
     }
     if (EN && Object.prototype.hasOwnProperty.call(EN, s)) return flip(EN[s]);
-    if (!noCache && Object.prototype.hasOwnProperty.call(cache, s)) return flip(cache[s]);
+    if (noCache) return null;
+    if (Object.prototype.hasOwnProperty.call(aC, s)) return flip(aC[s]);
+    /* ذاكرة قوقل لا تُستعمل أبدًا وطالما مفتاح الذكاء موجود */
+    if (!aiTrReady() && Object.prototype.hasOwnProperty.call(cache, s)) return flip(cache[s]);
     return null;
   }
 
@@ -12035,7 +12398,10 @@ addEventListener('load',()=>{ try{ favSweep(); favBoard(); }catch(e){} });
 
   function pump() {
     st.pumpTimer = 0;   /* مهم: معرّف المؤقت المنتهي يبقى صحيحًا فيمنع أي جدولة قادمة */
-    if (!st.en || st.inflight >= 3 || !st.q.size) return;
+    var aiOn = aiTrReady();
+    if (aiOn) dropLegacyCache();
+    var CAP = aiOn ? 2 : 3;
+    if (!st.en || st.inflight >= CAP || !st.q.size) return;
     var vis = [], off = [], checks = 0;
     st.q.forEach(function (e, s) {
       var live = false, seen = false;
@@ -12046,9 +12412,10 @@ addEventListener('load',()=>{ try{ favSweep(); favBoard(); }catch(e){} });
       (seen ? vis : off).push(s);
     });
     var pool2 = vis.concat(off), batch = [], chars = 0;
-    for (var bi = 0; bi < pool2.length && batch.length < 18; bi++) {
+    var maxN = aiOn ? 10 : 18, maxC = aiOn ? 1700 : 1900;
+    for (var bi = 0; bi < pool2.length && batch.length < maxN; bi++) {
       var addLen = pool2[bi].length * 6 + 3;
-      if (batch.length && chars + addLen > 1900) break;
+      if (batch.length && chars + addLen > maxC) break;
       batch.push(pool2[bi]); chars += addLen;
     }
     if (!batch.length) return;
@@ -12057,17 +12424,19 @@ addEventListener('load',()=>{ try{ favSweep(); favBoard(); }catch(e){} });
     st.busyAt = Date.now();
     var promise;
     try { promise = translateBatch(batch); }
-    catch (e) { promise = Promise.resolve(batch.map(function () { return null; })); }
+    catch (e) { promise = Promise.resolve({ parts: batch.map(function () { return null; }), src: 'gt' }); }
     promise.then(function (out) {
       st.inflight = Math.max(0, st.inflight - 1);
       try {
-      var outArr = out || [];
+      var outArr = (out && out.parts) || [];
+      var srcName = (out && out.src) === 'ai' ? 'ai' : 'gt';
+      var store = srcName === 'ai' ? aC : cache;
       var gone = false;
       for (var i = 0; i < batch.length; i++) {
         var key = batch[i], tr = outArr[i];
         if (!tr || tr === key) continue;
         gone = true;
-        cache[key] = tr;
+        store[key] = tr;
         TRIES.delete(key);
         var e = st.q.get(key);
         if (!e) continue;
@@ -12080,7 +12449,7 @@ addEventListener('load',()=>{ try{ favSweep(); favBoard(); }catch(e){} });
           }
         });
       }
-      if (gone) { saveCacheSoon(); st.fails = 0; }
+      if (gone) { saveSoon(srcName); st.fails = 0; st.lastSrc = srcName; }
       if (!gone) {
         /* لا تقدّم: نحسب محاولة لكل نص ونتركه بعد ثلاث، ونتراجع بهدوء */
         batch.forEach(function (k) {
@@ -12104,7 +12473,26 @@ addEventListener('load',()=>{ try{ favSweep(); favBoard(); }catch(e){} });
     });
   }
 
+  /* يرجّع { parts: [...], src: 'ai' | 'gt' } — الذكاء أولًا ثم قوقل كخيار أخير */
   function translateBatch(list) {
+    if (!list || !list.length) return Promise.resolve({ parts: [], src: 'gt' });
+    if (!aiTrReady()) return gtBatch(list);
+    return aiTranslate(list).then(function (parts) {
+      if (!parts) return gtBatch(list);
+      var miss = [], at = [], i;
+      for (i = 0; i < parts.length; i++) if (!parts[i]) { miss.push(list[i]); at.push(i); }
+      if (!miss.length) return { parts: parts, src: 'ai' };
+      /* النصوص التي فشل فيها الذكاء تكملها قوقل — فلا يبقى نص عربي */
+      return gtBatch(miss).then(function (g) {
+        var out = parts.slice();
+        for (var j = 0; j < at.length; j++) out[at[j]] = g.parts[j];
+        return { parts: out, src: 'ai' };
+      });
+    }).catch(function () { return gtBatch(list); });
+  }
+
+  /* ترجمة قوقل — خيار أخير فقط (وبلا كتابة في ذاكرة الذكاء) */
+  function gtBatch(list) {
     function one(arr) {
       return fetch(GT + safeEnc(arr.map(preMap).join('\n')), { credentials: 'omit' })
         .then(function (r) { if (!r.ok) throw { net: 1 }; return r.json(); })
@@ -12130,7 +12518,7 @@ addEventListener('load',()=>{ try{ favSweep(); favBoard(); }catch(e){} });
         });
       });
     }
-    return rec(list);
+    return rec(list).then(function (parts) { return { parts: parts, src: 'gt' }; });
   }
 
   /* ---------- عنوان التبويب ---------- */
@@ -12152,12 +12540,16 @@ addEventListener('load',()=>{ try{ favSweep(); favBoard(); }catch(e){} });
     if (!hasAr(t)) return;
     lastTitle = t;
     var key = norm(t);
-    if (cache[key]) { document.title = cache[key]; lastTitle = cache[key]; return; }
+    var hitC = aC[key] || (!aiTrReady() ? cache[key] : null);
+    if (hitC) { document.title = hitC; lastTitle = hitC; return; }
     if (titleTried[key] || titleFails > 2) return;
     titleTried[key] = 1;
     translateBatch([key]).then(function (r) {
-      if (r && r[0] && st.en) { cache[key] = r[0]; document.title = r[0]; lastTitle = r[0]; saveCacheSoon(); }
-      else titleFails++;
+      var tr = r && r.parts && r.parts[0];
+      if (tr && st.en) {
+        if (r.src === 'ai') aC[key] = tr; else cache[key] = tr;
+        document.title = tr; lastTitle = tr; saveSoon(r.src === 'ai' ? 'ai' : 'gt');
+      } else titleFails++;
     });
   }
 
@@ -12269,6 +12661,7 @@ addEventListener('load',()=>{ try{ favSweep(); favBoard(); }catch(e){} });
 
     if (saved === 'en') setLang('en');
     else paintBtn();
+    try { dropLegacyCache(); } catch (e) {}
 
     setInterval(function () { if (st.en) applyTitle(); }, 900);
     /* حارس: طلب معلّق لا يجمّد بقية الترجمات */
@@ -12290,8 +12683,27 @@ addEventListener('load',()=>{ try{ favSweep(); favBoard(); }catch(e){} });
       dict: function () { return !!(EN); },
       t: function (s) { return lookup(norm(s)) || s; },
       probe: function (s) { return resolve(norm(s), true); },
+      /* إعدادات الترجمة الذكية: تشغيل/إيقاف + إعادة الترجمة + مسح الذاكرة */
+      aiOn: function () { return aiTrReady(); },
+      aiToggle: function (on) {
+        aiTrSet(!!on);
+        if (st.en) { revertAll(); scan(document.body); }
+        return aiTrReady();
+      },
+      aiStats: function () {
+        return { on: aiTrReady(), ai: Object.keys(aC).length, gt: Object.keys(cache).length, src: st.lastSrc || '' };
+      },
+      clearCache: function () {
+        aC = {}; cache = {}; aiPurged = false;
+        try { localStorage.removeItem(LS_AICACHE); localStorage.removeItem(LS_CACHE); } catch (e) {}
+        if (st.en) { revertAll(); scan(document.body); }
+      },
+      reload: function () {
+        aiTrRefresh(); dropLegacyCache();
+        if (st.en) { revertAll(); scan(document.body); applyTitle(); }
+      },
 
-      stat: function () { return { q: st.q.size, busy: st.inflight, fails: st.fails, tries: TRIES.size, err: st.lastErr || '', cache: Object.keys(cache).length, sample: Array.from(st.q.keys()).slice(0, 5) }; }
+      stat: function () { return { q: st.q.size, busy: st.inflight, fails: st.fails, tries: TRIES.size, err: st.lastErr || '', cache: Object.keys(cache).length, aiCache: Object.keys(aC).length, ai: aiTrReady(), src: st.lastSrc || '', sample: Array.from(st.q.keys()).slice(0, 5) }; }
     };
   }
 

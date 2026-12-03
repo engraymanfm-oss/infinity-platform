@@ -1289,6 +1289,15 @@ def main() -> int:
     except Exception as exc:                                    # noqa: BLE001
         print(f"   !! بيانات الزبدة تعذّرت: {type(exc).__name__}: {exc}", file=sys.stderr)
 
+    # v38: ترجمة إنجليزية بالذكاء الاصطناعي للعناوين والنقاط المتجددة.
+    # تعمل فقط لو وُجد GEMINI_API_KEY أو GROQ_API_KEY أو OPENAI_API_KEY في البيئة،
+    # وبلا مفتاح تطبع سطرًا وتنتهي — الدورة لا تتأثر.
+    try:
+        import build_i18n_ai
+        build_i18n_ai.main()
+    except Exception as exc:                                    # noqa: BLE001
+        print(f"   !! ترجمة en بالذكاء الاصطناعي تعذّرت: {type(exc).__name__}: {exc}", file=sys.stderr)
+
     total = sum(len(v) for v in results.values())
     print(f"{'updated' if changed else 'no content change'} · {len(results)}/{len(keys)} feeds · "
           f"{total} items fetched · CURATED_AT={now.isoformat()}")

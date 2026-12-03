@@ -61,16 +61,37 @@ def main():
     # كسر كاش المتصفح: بصمة الملف داخل رابط التحميل في index.html
     import hashlib
     ver = hashlib.sha1(js.encode('utf-8')).hexdigest()[:10]
+
+    # v38: قاموس الذكاء الاصطناعي — ملف صغير منفصل يتغيّر مع كل دورة أخبار
+    # (قاموس قوقل الكبير يبقى ثابتًا فلا يُعاد تحميله كل أربع ساعات)
+    ai = {}
+    if os.path.exists('i18n/en-ai.json'):
+        try:
+            ai = json.load(open('i18n/en-ai.json', encoding='utf-8'))
+        except Exception:
+            ai = {}
+    ai_clean = {}
+    for k, v in ai.items():
+        if isinstance(v, str) and v.strip() and not AR.search(v) and k not in exact:
+            ai_clean[k] = re.sub(r'\s+', ' ', v).strip()
+    ai_js = ('/* Infinity · English dictionary written by AI (bot cycle) — scripts/build_i18n_ai.py\n'
+             '   %d entries. Do not edit by hand. */\n'
+             'window.__INF_EN_AI=Object.assign(window.__INF_EN_AI||{},%s);\n'
+             % (len(ai_clean), json.dumps(ai_clean, ensure_ascii=False, separators=(',', ':'))))
+    open('i18n/en-ai-dict.js', 'w', encoding='utf-8').write(ai_js)
+    ver_ai = hashlib.sha1(ai_js.encode('utf-8')).hexdigest()[:8]
     try:
         html = open('index.html', encoding='utf-8').read()
         html2 = re.sub(r"var DICT_URL = 'i18n/en-dict\.js(\?v=[^']*)?';",
                        "var DICT_URL = 'i18n/en-dict.js?v=%s';" % ver, html)
+        html2 = re.sub(r"var AI_DICT_URL = 'i18n/en-ai-dict\.js(\?v=[^']*)?';",
+                       "var AI_DICT_URL = 'i18n/en-ai-dict.js?v=%s';" % ver_ai, html2)
         if html2 != html:
             open('index.html', 'w', encoding='utf-8').write(html2)
     except FileNotFoundError:
         pass
-    print('exact', len(exact), 'skel', len(skel), 'ov', len(ov_clean), 'skipped', bad,
-          'bytes', len(js.encode('utf-8')))
+    print('exact', len(exact), 'skel', len(skel), 'ov', len(ov_clean), 'ai', len(ai_clean),
+          'skipped', bad, 'bytes', len(js.encode('utf-8')))
 
 
 if __name__ == '__main__':
