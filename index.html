@@ -5224,7 +5224,7 @@ function anIsClean(x){
 }
 function mvRtClass(v){ return v==null?'low':(v>=90?'fresh':(v>=60?'mid':'low')); }
 function mvCard(x, ix, genre){
-  const nm=x.a || x.t;
+  const nm=(document.documentElement.lang === 'en' && x.t) ? x.t : (x.a || x.t);
   const poster=x.i || fbImg(x.t,'🎬');
   const rank=ix+1;
   const rt=(x.rt==null)?'🍅 —':('🍅 '+x.rt+'%');
@@ -5451,7 +5451,7 @@ async function anFetchTop(g, timeoutMs){
   return out;
 }
 function anCard(x, ix, g0){
-  const nm = arTitle({title:{romaji:x.t, english:x.e}}) || x.t;
+  const nm = (document.documentElement.lang === 'en') ? (x.e || x.t) : (arTitle({title:{romaji:x.t, english:x.e}}) || x.t);
   const cov = x.i || fbImg(x.t, 'ア');
   const k = vReg({t:nm, d:'أنمي · ' + (x.f||'') + (x.y? ' · '+x.y : ''), s:'AniList', l:x.u||'', img:cov, p:Date.now(), sec:'anime'},
     {anime:x, an:{t:x.t, e:x.e||'', y:x.y, ep:x.ep, sc:x.sc, f:x.f||'', g:(g0||''), rank:ix+1, u:x.u, i:cov}});
@@ -11603,6 +11603,11 @@ addEventListener('load',()=>{ try{ favSweep(); favBoard(); }catch(e){} });
     }],
     [/^شباك العالم · (.*)$/, function (all, g1) { return 'World box office · ' + (lookup(norm(g1)) || g1); }],
     [/^تفاصيل\s+(.+)$/, function (all, g1) { var n = lookup(norm(g1)) || flip(g1); return n + ' — details'; }],
+    [/^حلقات\s+(\d+)$/, '$1 episodes'],
+    [/^حلقة\s+(\d+)$/, '$1 episode'],
+    [/^محدَّث\s+(.+?)\s*·\s*تحقق مساء\s+(.+)$/, function (all, g1, g2) { return 'Updated ' + (lookup(norm(g1)) || g1) + ' · verified on the evening of ' + (lookup(norm(g2)) || g2); }],
+    [/^محدَّث\s+(.+)$/, function (all, g1) { return 'Updated ' + (lookup(norm(g1)) || g1); }],
+    [/^عطلة\s+(\d{1,2})–(\d{1,2})\s+(يناير|فبراير|مارس|أبريل|مايو|يونيو|يوليو|أغسطس|سبتمبر|أكتوبر|نوفمبر|ديسمبر)\s+(\d{4})$/, function (all, a, b, mo, y) { return 'holiday ' + (MONTH_EN[mo] || mo) + ' ' + a + '–' + b + ', ' + y; }],
     [/^(\d{1,2}:\d{2})\s*(ص|م)$/, function (all, g1, g2) { return g1 + ' ' + ampm(g2); }],
     [/^(السبت|الأحد|الاثنين|الثلاثاء|الأربعاء|الخميس|الجمعة)،?\s*(\d{1,2})\s+(يناير|فبراير|مارس|أبريل|مايو|يونيو|يوليو|أغسطس|سبتمبر|أكتوبر|نوفمبر|ديسمبر)\s+(\d{4})\s+في\s+(\d{1,2}:\d{2})\s*(ص|م)\s*·\s*بتوقيت الرياض$/, function (all, d, n, mo, y, t, ap) {
       return (DAY_EN[d] || d) + ', ' + (MONTH_EN[mo] || mo) + ' ' + n + ', ' + y + ' at ' + t + ' ' + ampm(ap) + ' · Riyadh time';
