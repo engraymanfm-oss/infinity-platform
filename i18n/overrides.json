@@ -28,7 +28,7 @@
  "بطاقة الفيلم": "Movie card",
  "الحلقات": "Episodes",
  "الترتيب": "Rank",
- "النوع": "Genre",
+ "النوع": "Type",
  "الحالة": "Status",
  "أنيميشن": "Animation",
  "يعرض في السينما الآن": "In cinemas now",
@@ -183,5 +183,7 @@
  "صفاء — سعودي (يتطلب باقة Creator+)": "Safaa — Saudi (needs Creator+ plan)",
  "ElevenLabs (صوت عربي احترافي)": "ElevenLabs (professional Arabic voice)",
  "Groq Orpheus (صوت سعودي)": "Groq Orpheus (Saudi voice)",
- "Voice ID مخصص (اختياري)": "Custom Voice ID (optional)"
+ "Voice ID مخصص (اختياري)": "Custom Voice ID (optional)",
+ "وبعدها تدخل القسم كامل ببحثه وتصنيفاته وبطاقاته": ", then you can open the full section with its search, genres and cards",
+ "فيلمًا في 21 تصنيفًا": "movies in 21 genres"
 }

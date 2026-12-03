@@ -12267,15 +12267,7 @@ addEventListener('load',()=>{ try{ favSweep(); favBoard(); }catch(e){} });
       dict: function () { return !!(EN); },
       t: function (s) { return lookup(norm(s)) || s; },
       probe: function (s) { return resolve(norm(s), true); },
-      dbg: function (s) {
-        var out = [];
-        for (var i = 0; i < PAT.length; i++) {
-          try {
-            if (PAT[i][0].test(s)) out.push([i, typeof PAT[i][1], String(s.replace(PAT[i][0], PAT[i][1])).slice(0, 70)]);
-          } catch (e) { out.push([i, 'ERR', String(e && e.message || e)]); }
-        }
-        return out;
-      },
+
       stat: function () { return { q: st.q.size, busy: st.inflight, fails: st.fails, tries: TRIES.size, err: st.lastErr || '', cache: Object.keys(cache).length, sample: Array.from(st.q.keys()).slice(0, 5) }; }
     };
   }
