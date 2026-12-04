@@ -2727,7 +2727,7 @@ html[dir="rtl"] #palWrap .palSend:active{transform:scaleX(-1) scale(.94)}
   </button>
   <button class="spSkip" id="spSkipBtn" type="button" aria-label="تخطي المقدمة">تخطي ←</button>
 </div>
-<audio id="spAudioEl" preload="auto" playsinline aria-hidden="true" src="assets/intro/intro-v2.mp3"></audio>
+<audio id="spAudioEl" preload="auto" playsinline aria-hidden="true" src="assets/intro/intro-v3.mp3"></audio>
 <script>
 /* v40 · مشغّل الانترو المبكّر — مستقل تمامًا عن السكربت الرئيسي.
    - الصوت يبدأ من أول الصفحة، وتوقيت ظهور الشعار والنصوص يُحسب من مدة المقطع نفسه.
@@ -2741,7 +2741,7 @@ html[dir="rtl"] #palWrap .palSend:active{transform:scaleX(-1) scale(.94)}
   var skipBtn = document.getElementById('spSkipBtn');
   var KEY = 'inf_intro_sound';
   var RM = window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches;
-  var D = 4.95, TAIL = 140;            /* مدة المقطع المعتمد + ذيل أمان */
+  var D = 4.81, TAIL = 140;            /* مدة المقطع المعتمد + ذيل أمان */
   function sndOn(){ try{ return localStorage.getItem(KEY) !== '0'; }catch(e){ return true; } }
   function sndSet(v){ try{ localStorage.setItem(KEY, v ? '1' : '0'); }catch(e){} }
 
@@ -9306,15 +9306,16 @@ const GQ_VOICES = [
 const VOICE_GREET = 'أهلًا بك، أنا مساعد Infinity. هذا اختبار للصوت السعودي، وأتمنى أن تكون القراءة واضحة وطبيعية.';
 
 /* ---------- v2.7 · صوت الانترو: المقطع المعتمد (صوت منصور + الموسيقى) ----------
-   مقطع واحد 4.20 ثانية مضمّن base64، فيعمل أونلاين وأوفلاين بلا أي طلب ولا مفتاح API.
-   التوقيت: الموسيقى من 0.00، والصوت داخل المقطع، وتلاشٍ عند 3.60 حتى 4.20. */
+   مقطع واحد 4.81 ثانية، فيعمل بلا أي طلب ولا مفتاح API.
+   النطق: «Infinity Platform» بالحروف اللاتينية في نص ElevenLabs (لا بالتعريب) كي يُنطق إنجليزيًا صحيحًا.
+   التوقيت: الموسيقى من 0.00، والاسم 0.18–1.34، والعبارة العربية 2.03–3.92، وتلاشٍ عند 4.41 حتى 4.81. */
 const INTRO_SND_LS = 'inf_intro_sound';
 const INTRO_SND = {
-  src: 'assets/intro/intro-v2.mp3',
-  dur: 4.95,      /* مدة المقطع المعتمد (صوت منصور + الموسيقى) */
-  fadeAt: 4.55,   /* بداية تلاشي الصوت */
+  src: 'assets/intro/intro-v3.mp3',
+  dur: 4.81,      /* مدة المقطع المعتمد (صوت منصور + الموسيقى) */
+  fadeAt: 4.41,   /* بداية تلاشي الصوت */
   fadeMs: 400,
-  closeAt: 4.9    /* بداية خروج شاشة الانترو */
+  closeAt: 4.76   /* بداية خروج شاشة الانترو */
 };
 function introSndOn(){ try{ return localStorage.getItem(INTRO_SND_LS) !== '0'; }catch(e){ return true; } }
 function introSndSet(on){ try{ localStorage.setItem(INTRO_SND_LS, on ? '1' : '0'); }catch(e){} }
