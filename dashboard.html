@@ -491,7 +491,7 @@ button{font:inherit;color:inherit}
 .xbtn{width:30px;height:30px;border-radius:8px;border:1px solid var(--line);background:transparent;cursor:pointer;display:grid;place-items:center;flex:none}
 .xbtn svg{width:14px;height:14px;stroke:var(--dim);fill:none;stroke-width:2}
 .xbtn:hover{border-color:var(--goldLine)}
-.ibody{max-height:60vh;overflow:auto;margin-top:14px;padding-inline-end:4px}
+.ibody{max-height:60vh;overflow:auto;margin-top:14px;padding-inline-end:4px;padding-bottom:10px;scrollbar-gutter:stable}
 .ibody::-webkit-scrollbar{width:8px}
 .ibody::-webkit-scrollbar-thumb{background:rgba(127,178,229,.25);border-radius:8px}
 .ibody h4{font-size:12px;color:var(--dim);font-weight:600;margin:16px 0 8px}
@@ -2123,7 +2123,7 @@ function openError(idx) {
   const body =
     '<div class="meta-grid">' +
       '<div><b>المستودع</b> ' + repoLogoImg(e.repo, "flogo") + " " + esc(e.repo) + "</div>" +
-      '<div><b>الملف</b> ' + esc(e.file) + "</div>" +
+      '<div><b>الملف</b> <span dir="ltr" style="unicode-bidi:embed">' + esc(e.file) + "</span></div>" +
       '<div><b>الخطورة</b> <span class="badge ' + e.sev + '">' + SEV_AR[e.sev] + "</span></div>" +
       '<div><b>الوقت</b> ' + dateAr(e.time) + " · " + clock(e.time) + "</div>" +
       (e.runId ? '<div><b>رقم التشغيل</b> ' + esc(e.runId) + "</div>" : "") +
