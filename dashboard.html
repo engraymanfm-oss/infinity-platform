@@ -1,0 +1,700 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl" data-theme="dark">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>لوحة تحكم إنفينيتي — منصاتي على GitHub</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+:root{
+  --navy:#0B3C7A; --deep:#00224B; --mid:#083B71; --lt:#3875B0; --lt2:#7FB2E5;
+  --gold:#F0E1C4; --cream:#DED6C2; --black:#050506; --white:#FFFFFF;
+  --ok:#4CC38A; --warn:#E5B45B; --bad:#E56553;
+}
+[data-theme="dark"]{
+  --bg1:#04070D; --bg2:#00224B; --side:rgba(4,10,22,.72);
+  --panel:rgba(10,26,52,.55); --panel2:rgba(8,59,113,.38);
+  --line:rgba(127,178,229,.20); --line2:rgba(127,178,229,.35);
+  --fg:#F4F1E8; --fg-dim:rgba(244,241,232,.64); --fg-faint:rgba(244,241,232,.38);
+  --accent:#F0E1C4; --accent2:#7FB2E5; --chip:rgba(127,178,229,.12); --chip-on:rgba(56,117,176,.38);
+  --shadow:0 24px 60px rgba(0,0,0,.5);
+  --glow:0 0 24px rgba(127,178,229,.22);
+  --railActive:linear-gradient(135deg,#3875B0,#0B3C7A);
+}
+[data-theme="light"]{
+  --bg1:#F6F4EE; --bg2:#E9EEF5; --side:rgba(255,255,255,.72);
+  --panel:rgba(255,255,255,.86); --panel2:rgba(240,225,196,.30);
+  --line:rgba(11,60,122,.16); --line2:rgba(56,117,176,.28);
+  --fg:#00224B; --fg-dim:rgba(0,34,75,.66); --fg-faint:rgba(0,34,75,.40);
+  --accent:#0B3C7A; --accent2:#3875B0; --chip:rgba(56,117,176,.08); --chip-on:rgba(11,60,122,.14);
+  --shadow:0 18px 50px rgba(0,34,75,.12);
+  --glow:0 0 24px rgba(56,117,176,.18);
+  --railActive:linear-gradient(135deg,#0B3C7A,#083B71);
+}
+*{margin:0;padding:0;box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{
+  font-family:'IBM Plex Sans Arabic','Segoe UI',Tahoma,sans-serif;
+  background:var(--bg1); color:var(--fg); min-height:100vh; overflow-x:hidden;
+}
+/* ===== الخلفية الشفقية المتحركة ===== */
+.aurora{position:fixed;inset:0;z-index:0;overflow:hidden;pointer-events:none;
+  background:linear-gradient(165deg,var(--bg1) 0%,var(--bg2) 130%)}
+.aurora i{position:absolute;border-radius:50%;filter:blur(90px);opacity:.5;will-change:transform}
+.aurora .a1{width:560px;height:560px;background:radial-gradient(circle,#0B3C7A,transparent 65%);top:-160px;inset-inline-start:-120px;animation:drift1 26s ease-in-out infinite alternate}
+.aurora .a2{width:480px;height:480px;background:radial-gradient(circle,rgba(56,117,176,.8),transparent 65%);bottom:-140px;inset-inline-end:-100px;animation:drift2 31s ease-in-out infinite alternate}
+.aurora .a3{width:360px;height:360px;background:radial-gradient(circle,rgba(240,225,196,.16),transparent 60%);top:36%;inset-inline-start:44%;animation:drift3 23s ease-in-out infinite alternate}
+@keyframes drift1{to{transform:translate(90px,70px) scale(1.15)}}
+@keyframes drift2{to{transform:translate(-80px,-60px) scale(1.1)}}
+@keyframes drift3{to{transform:translate(-60px,50px) scale(.85)}}
+.gridlines{position:fixed;inset:0;z-index:0;pointer-events:none;
+  background-image:linear-gradient(rgba(127,178,229,.05) 1px,transparent 1px),linear-gradient(90deg,rgba(127,178,229,.05) 1px,transparent 1px);
+  background-size:48px 48px;mask-image:radial-gradient(ellipse at 50% 20%,#000 30%,transparent 85%)}
+
+/* ===== Shell ===== */
+.shell{position:relative;z-index:2;display:flex;min-height:100vh}
+
+/* ===== شريط الأيقونات الجانبي ===== */
+aside.side{width:84px;flex:none;background:var(--side);backdrop-filter:blur(14px);
+  border-inline-end:1px solid var(--line);padding:18px 0 16px;display:flex;flex-direction:column;align-items:center;gap:6px;
+  position:sticky;top:0;height:100vh}
+.side .logo{position:relative;margin-bottom:14px;animation:logoIn 1s cubic-bezier(.2,.8,.2,1) both}
+@keyframes logoIn{from{opacity:0;transform:scale(.5) rotate(-120deg)}to{opacity:1;transform:none}}
+.sig-logo{width:52px;height:52px;border-radius:50%;border:2px solid var(--gold);display:grid;place-items:center;
+  font-size:25px;color:var(--gold);box-shadow:0 0 0 5px rgba(240,225,196,.07),0 0 26px rgba(240,225,196,.28);animation:breathe 4s ease-in-out infinite}
+@keyframes breathe{0%,100%{box-shadow:0 0 0 5px rgba(240,225,196,.07),0 0 18px rgba(240,225,196,.2)}50%{box-shadow:0 0 0 5px rgba(240,225,196,.12),0 0 34px rgba(240,225,196,.45)}}
+.rail{position:relative;display:flex;flex-direction:column;gap:8px;width:100%;align-items:center}
+.rail .ind{position:absolute;inset-inline-start:8px;width:calc(100% - 16px);height:52px;border-radius:14px;
+  background:var(--railActive);box-shadow:var(--glow);transition:top .45s cubic-bezier(.3,1.3,.4,1);z-index:0}
+.nav-i{position:relative;z-index:1;width:100%;display:flex;flex-direction:column;align-items:center;gap:3px;
+  padding:8px 4px;border-radius:14px;cursor:pointer;color:var(--fg-dim);transition:.3s;border:0;background:transparent;font:inherit}
+.nav-i .ic{font-size:19px;line-height:1;transition:transform .3s}
+.nav-i .nm{font-size:9.5px;letter-spacing:.2px}
+.nav-i:hover .ic{transform:translateY(-2px) scale(1.15)}
+.nav-i.on{color:#fff}
+[data-theme="light"] .nav-i.on{color:var(--gold)}
+.nav-i .bdg{position:absolute;top:4px;inset-inline-end:14px;font-size:9px;background:var(--bad);color:#fff;
+  border-radius:99px;padding:1px 6px;font-weight:700;box-shadow:0 0 10px rgba(229,101,83,.6)}
+.side .conn{margin-top:auto;width:58px;display:flex;flex-direction:column;align-items:center;gap:6px;padding:10px 0;
+  border:1px solid var(--line);border-radius:14px;background:var(--chip)}
+.side .conn .t{font-size:8.5px;color:var(--fg-faint);writing-mode:vertical-rl;letter-spacing:1px}
+.dot-ok{width:9px;height:9px;border-radius:50%;background:var(--ok);animation:pulse 1.8s infinite}
+@keyframes pulse{0%{box-shadow:0 0 0 0 rgba(76,195,138,.55)}70%{box-shadow:0 0 0 8px rgba(76,195,138,0)}100%{box-shadow:0 0 0 0 rgba(76,195,138,0)}}
+
+main.main{flex:1;min-width:0;padding:0 26px 60px}
+
+/* ===== الترويسة ===== */
+header.top{display:flex;align-items:center;gap:14px;padding:20px 2px 14px;flex-wrap:wrap}
+.brandline h1{font-size:22px;font-weight:700;
+  background:linear-gradient(120deg,var(--fg) 20%,var(--gold) 45%,var(--accent2) 65%,var(--fg) 90%);
+  background-size:220% 100%;-webkit-background-clip:text;background-clip:text;color:transparent;
+  animation:shine 6s linear infinite}
+@keyframes shine{to{background-position:-220% 0}}
+.brandline p{font-size:12px;color:var(--fg-dim);margin-top:2px}
+.search{flex:1;min-width:180px;max-width:430px;display:flex;align-items:center;gap:9px;background:var(--panel);
+  border:1px solid var(--line2);border-radius:14px;padding:11px 15px;transition:.3s;box-shadow:var(--glow)}
+.search:focus-within{border-color:var(--gold);box-shadow:0 0 0 3px rgba(240,225,196,.14)}
+.search input{flex:1;border:0;outline:0;background:transparent;color:var(--fg);font:inherit;font-size:13.5px}
+.search input::placeholder{color:var(--fg-faint)}
+.top-actions{margin-inline-start:auto;display:flex;gap:8px}
+.btn{border:1px solid var(--line2);background:var(--panel);color:var(--fg);border-radius:12px;
+  padding:9px 15px;font:inherit;font-size:13px;cursor:pointer;transition:.3s;display:inline-flex;align-items:center;gap:7px}
+.btn:hover{border-color:var(--gold);transform:translateY(-2px);box-shadow:var(--glow)}
+.btn.icon{padding:9px 12px}
+.status-line{font-size:11.5px;color:var(--fg-faint);padding:0 2px 12px;animation:fadeIn .6s both}
+@keyframes fadeIn{from{opacity:0}to{opacity:1}}
+
+/* ===== Views ===== */
+section.tab{display:none}
+section.tab.on{display:block;animation:viewIn .6s cubic-bezier(.2,.8,.2,1) both}
+@keyframes viewIn{from{opacity:0;transform:translateY(22px) scale(.985)}to{opacity:1;transform:none}}
+
+/* ===== KPI ===== */
+.kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:14px;margin-bottom:16px}
+.kpi{--g:1;position:relative;background:var(--panel);border-radius:18px;padding:17px;overflow:hidden;
+  animation:cardIn .7s cubic-bezier(.2,.8,.2,1) both;transition:transform .35s,box-shadow .35s;
+  box-shadow:var(--shadow)}
+.kpi::before{content:"";position:absolute;inset:0;border-radius:18px;padding:1px;
+  background:linear-gradient(135deg,rgba(240,225,196,.5),rgba(127,178,229,.18) 35%,transparent 60%,rgba(240,225,196,.25));
+  -webkit-mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);-webkit-mask-composite:xor;mask-composite:exclude;pointer-events:none}
+.kpi::after{content:"";position:absolute;top:0;bottom:0;width:55%;inset-inline-start:-80%;
+  background:linear-gradient(100deg,transparent,rgba(255,255,255,.09),transparent);transform:skewX(-18deg);transition:.7s}
+.kpi:hover{transform:translateY(-6px) scale(1.015);box-shadow:0 30px 70px rgba(0,0,0,.5),var(--glow)}
+.kpi:hover::after{inset-inline-start:130%}
+@keyframes cardIn{from{opacity:0;transform:translateY(30px) scale(.95)}to{opacity:1;transform:none}}
+.kpi .hd{display:flex;align-items:center;gap:11px}
+.kpi .ic{width:38px;height:38px;border-radius:12px;display:grid;place-items:center;font-size:17px;flex:none;
+  box-shadow:inset 0 0 12px rgba(255,255,255,.06)}
+.kpi .lbl{font-size:12px;color:var(--fg-dim)}
+.kpi .row2{display:flex;align-items:baseline;gap:8px;margin:9px 0 2px}
+.kpi .val{font-size:28px;font-weight:700;font-variant-numeric:tabular-nums}
+.kpi .delta{font-size:11px;padding:2px 9px;border-radius:99px;font-weight:700}
+.kpi .delta.up{background:rgba(76,195,138,.14);color:var(--ok)}
+.kpi .delta.down{background:rgba(229,101,83,.14);color:var(--bad)}
+.kpi svg.spark{width:100%;height:40px;display:block;margin-top:9px;overflow:visible}
+.kpi .spark polyline{stroke-dasharray:600;stroke-dashoffset:600;animation:draw 1.6s ease .4s forwards}
+@keyframes draw{to{stroke-dashoffset:0}}
+
+/* ===== Panels ===== */
+.grid-main{display:grid;grid-template-columns:1.7fr 1fr 1fr;gap:14px;margin-bottom:16px}
+@media(max-width:1100px){.grid-main{grid-template-columns:1fr 1fr}}
+@media(max-width:760px){.grid-main{grid-template-columns:1fr}.grid-main>*{grid-column:1/-1}}
+.panel{position:relative;background:var(--panel);border:1px solid var(--line);border-radius:18px;padding:19px;
+  box-shadow:var(--shadow);animation:cardIn .7s cubic-bezier(.2,.8,.2,1) both;transition:border-color .35s,transform .35s}
+.panel:hover{border-color:var(--line2)}
+.panel h3{font-size:14px;font-weight:700;margin-bottom:13px;display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.panel h3 .en{font-size:10.5px;color:var(--fg-faint);font-weight:400;margin-inline-start:auto;letter-spacing:.6px}
+.filter{font-size:11px;color:var(--gold);border:1px solid rgba(240,225,196,.35);border-radius:99px;padding:3px 12px;background:rgba(240,225,196,.07)}
+.chart-box svg{width:100%;height:auto;display:block;overflow:visible}
+.legend{display:flex;gap:14px;flex-wrap:wrap;font-size:11.5px;color:var(--fg-dim);margin-top:9px}
+.legend i{display:inline-block;width:9px;height:9px;border-radius:3px;margin-inline-end:5px}
+
+/* ===== Gauges ===== */
+.gauge{display:flex;align-items:center;gap:15px;padding:11px 0;border-bottom:1px dashed var(--line);animation:cardIn .6s both}
+.gauge:last-child{border:0}
+.gauge .inf{flex:1}
+.gauge .nm{font-size:13.5px;font-weight:700;direction:ltr;text-align:end}
+.gauge .stt{display:flex;align-items:center;gap:6px;font-size:11.5px;color:var(--fg-dim);margin-top:3px}
+.gauge .stt i{width:7px;height:7px;border-radius:50%}
+.ring circle{fill:none;stroke-width:7;stroke-linecap:round}
+.ring .track{stroke:var(--line)}
+.ring .pc{font-size:13.5px;font-weight:700;fill:var(--fg)}
+.ring .val-c{transition:stroke-dashoffset 1.4s cubic-bezier(.3,1,.3,1) .3s;filter:drop-shadow(0 0 5px currentColor)}
+
+/* ===== Activity table ===== */
+.tablewrap{overflow-x:auto}
+table.act{width:100%;border-collapse:collapse;font-size:12.5px}
+table.act th{font-size:11px;color:var(--fg-faint);text-align:start;padding:9px 10px;border-bottom:1px solid var(--line);font-weight:500}
+table.act td{padding:12px 10px;border-bottom:1px dashed var(--line);vertical-align:middle}
+table.act tbody tr{transition:background .25s;animation:rowIn .5s both}
+table.act tbody tr:hover{background:var(--chip)}
+@keyframes rowIn{from{opacity:0;transform:translateX(-14px)}to{opacity:1;transform:none}}
+.pill{font-size:10.5px;padding:3px 11px;border-radius:99px;font-weight:700;white-space:nowrap}
+.pill.ok{background:rgba(76,195,138,.15);color:var(--ok)}
+.pill.bad{background:rgba(229,101,83,.15);color:var(--bad)}
+.pill.warn{background:rgba(229,180,91,.15);color:var(--warn)}
+.av{width:28px;height:28px;border-radius:50%;background:linear-gradient(135deg,#0B3C7A,#083B71);border:1px solid var(--line2);display:grid;place-items:center;font-size:11px;color:var(--gold);flex:none}
+.u-c{display:flex;align-items:center;gap:8px}
+.u-c .h{font-size:10.5px;color:var(--fg-faint);direction:ltr}
+.repo-link{color:var(--accent2);font-size:12px;direction:ltr;display:inline-block}
+.mono{font-family:monospace;font-size:11px;color:var(--accent2);direction:ltr}
+
+/* ===== Details ===== */
+.seg{display:flex;gap:4px;background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:4px;overflow-x:auto}
+.seg button{border:0;background:transparent;color:var(--fg-dim);font:inherit;font-size:13px;padding:10px 18px;border-radius:11px;cursor:pointer;white-space:nowrap;transition:.3s;position:relative}
+.seg button.on{background:var(--railActive);color:#fff;font-weight:700;box-shadow:var(--glow)}
+[data-theme="light"] .seg button.on{color:var(--gold)}
+.seg button:not(.on):hover{background:var(--chip);color:var(--fg)}
+.detail-head{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin-bottom:16px}
+.statgrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:12px;margin-bottom:16px}
+.stat{background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:15px;text-align:center;
+  animation:cardIn .6s both;transition:transform .3s}
+.stat:hover{transform:translateY(-4px)}
+.stat .v{font-size:24px;font-weight:700;font-variant-numeric:tabular-nums}
+.stat .k{font-size:11px;color:var(--fg-dim);margin-top:3px}
+.commit{display:flex;gap:12px;align-items:flex-start;background:var(--panel2);border:1px solid var(--line);border-radius:12px;padding:11px 14px;font-size:13px;margin-bottom:8px;transition:.3s}
+.commit:hover{transform:translateX(-4px);border-color:var(--line2)}
+.commit .msg{flex:1;line-height:1.55}
+.commit .when{color:var(--fg-faint);font-size:11px;white-space:nowrap;margin-top:2px}
+
+/* ===== Risks ===== */
+.riskgrid{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+@media(max-width:900px){.riskgrid{grid-template-columns:1fr}}
+.issue{display:flex;gap:12px;align-items:flex-start;padding:12px 4px;border-bottom:1px dashed var(--line);font-size:13px}
+.issue:last-child{border:0}
+.issue .ic{width:34px;height:34px;border-radius:11px;display:grid;place-items:center;flex:none;font-size:15px;animation:breathe 3s ease-in-out infinite}
+.issue b{display:block;font-size:13px}
+.issue span{color:var(--fg-dim);font-size:12px;line-height:1.5}
+.sev-high .ic{background:rgba(229,101,83,.14);color:var(--bad)}
+.sev-med .ic{background:rgba(229,180,91,.14);color:var(--warn)}
+.sev-low .ic{background:rgba(76,195,138,.14);color:var(--ok)}
+
+/* ===== Timeline ===== */
+.tl{position:relative;padding-inline-start:26px}
+.tl::before{content:"";position:absolute;inset-inline-start:8px;top:6px;bottom:6px;width:2px;
+  background:linear-gradient(var(--accent2),transparent);animation:growLine 1.2s ease both}
+@keyframes growLine{from{transform:scaleY(0);transform-origin:top}to{transform:scaleY(1)}}
+.tl-item{position:relative;padding:10px 0 14px;animation:cardIn .55s both}
+.tl-item::before{content:"";position:absolute;inset-inline-start:-24px;top:16px;width:12px;height:12px;border-radius:50%;
+  background:var(--navy);border:2px solid var(--accent2);box-shadow:0 0 10px rgba(127,178,229,.5)}
+.tl-item .msg{font-size:13.5px;line-height:1.6;margin-top:2px}
+.tl-item .when{font-size:11px;color:var(--fg-faint);margin-top:3px}
+
+/* ===== روابط الوصول ===== */
+.lkrow{display:flex;gap:8px;margin-top:7px}
+.lk{font-size:11px;padding:4px 12px;border-radius:99px;border:1px solid var(--line2);background:var(--chip);color:var(--accent2);text-decoration:none;transition:.3s}
+.lk:hover{border-color:var(--gold);color:var(--gold);transform:translateY(-2px)}
+.lk.live{color:var(--ok);border-color:rgba(76,195,138,.4)}
+.lk.live:hover{color:var(--ok);box-shadow:0 0 14px rgba(76,195,138,.3)}
+.livepill{display:inline-flex;font-size:9.5px;font-weight:700;color:var(--ok);border:1px solid rgba(76,195,138,.4);border-radius:99px;padding:1px 8px;letter-spacing:1px;vertical-align:middle}
+/* ===== بث الأحداث ===== */
+.evrow{display:flex;align-items:center;gap:10px;padding:8px 4px;border-bottom:1px dashed var(--line);font-size:12px;flex-wrap:wrap;animation:rowIn .5s both}
+.evrow:last-child{border:0}
+
+/* ===== Signature ===== */
+footer{margin-top:34px;display:flex;justify-content:center}
+.sig-v{display:flex;flex-direction:column;align-items:center;gap:2px;color:var(--gold);animation:cardIn 1s .3s both}
+.sig-v .t{font-size:13px;letter-spacing:6px;font-weight:500}
+.sig-v .inf{font-size:36px;line-height:1;text-shadow:0 0 22px rgba(240,225,196,.5);animation:breathe 4s ease-in-out infinite}
+.sig-v .e{font-size:13px;letter-spacing:4px;font-weight:500}
+.sig-v .bar{width:56px;height:1px;background:currentColor;opacity:.5;margin-top:6px}
+.empty{padding:40px;text-align:center;color:var(--fg-faint);font-size:13px}
+.loading{display:flex;flex-direction:column;gap:14px;margin-top:30px}
+.sk{height:96px;border-radius:18px;background:linear-gradient(90deg,var(--chip),var(--line),var(--chip));background-size:200% 100%;animation:shim 1.3s infinite}
+@keyframes shim{to{background-position:-200% 0}}
+a{color:var(--accent2)}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}}
+
+/* ===== Mobile ===== */
+@media(max-width:820px){
+  .shell{flex-direction:column}
+  aside.side{width:100%;height:auto;position:static;flex-direction:row;justify-content:space-around;padding:10px;overflow:visible}
+  .side .conn{display:none}
+  .rail{flex-direction:row}
+  .rail .ind{display:none}
+  .nav-i.on{background:var(--railActive)}
+  main.main{padding:0 14px 48px}
+}
+</style>
+</head>
+<body>
+<div class="aurora"><i class="a1"></i><i class="a2"></i><i class="a3"></i></div>
+<div class="gridlines"></div>
+
+<div class="shell">
+  <aside class="side">
+    <div class="logo"><div class="sig-logo">∞</div></div>
+    <nav class="rail" id="rail">
+      <div class="ind" id="railInd"></div>
+      <button class="nav-i on" data-v="ov"><span class="ic">◫</span><span class="nm">النظرة العامة</span></button>
+      <button class="nav-i" data-v="dt"><span class="ic">▤</span><span class="nm">المنصات</span></button>
+      <button class="nav-i" data-v="rk"><span class="ic">⚠</span><span class="nm">المخاطر</span><span class="bdg" id="bdgRisk" style="display:none">0</span></button>
+      <button class="nav-i" data-v="tm"><span class="ic">⏱</span><span class="nm">خط الزمن</span></button>
+    </nav>
+    <div class="conn"><span class="dot-ok"></span><span class="t" id="connTxt">جارٍ الاتصال…</span></div>
+  </aside>
+
+  <main class="main">
+    <header class="top">
+      <div class="brandline">
+        <h1>لوحة تحكم إنفينيتي</h1>
+        <p>مراقبة حيّة لمنصاتي على GitHub — <span dir="ltr">engraymanfm-oss</span> <span class="livepill" id="livePill" style="display:none"><span class="dot-ok" style="display:inline-block;width:6px;height:6px"></span> LIVE</span></p>
+      </div>
+      <div class="search">
+        <span style="color:var(--accent2)">⌕</span>
+        <input id="q" type="search" placeholder="ابحث في الكوميتات والمنصات…" aria-label="بحث">
+      </div>
+      <div class="top-actions">
+        <button class="btn icon" id="themeBtn" title="تبديل الوضع" aria-label="تبديل الوضع">◐</button>
+        <button class="btn" id="refreshBtn"><span class="dot-ok"></span> تحديث</button>
+      </div>
+    </header>
+    <div class="status-line" id="statusLine">جارٍ الاتصال بـ GitHub…</div>
+
+    <section class="tab on" id="tab-ov">
+      <div class="loading" id="skel"><div class="sk"></div><div class="sk"></div><div class="sk"></div></div>
+      <div id="ovBody" style="display:none">
+        <div class="kpis" id="kpis"></div>
+        <div class="grid-main">
+          <div class="panel chart-box" style="grid-column:1/-1">
+            <h3>نشاط الكوميتات — آخر 14 يومًا <span class="filter">آخر 14 يومًا</span><span class="en">COMMIT ACTIVITY</span></h3>
+            <div id="areaChart"></div>
+            <div class="legend" id="areaLegend"></div>
+          </div>
+          <div class="panel chart-box">
+            <h3>اللغات البرمجية <span class="en">LANGUAGES</span></h3>
+            <div id="donut"></div>
+            <div class="legend" id="donutLegend"></div>
+          </div>
+          <div class="panel" style="grid-column:span 2">
+            <h3>حالة المنصات <span class="en">PLATFORM HEALTH</span></h3>
+            <div id="gauges" style="display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:4px 18px"></div>
+          </div>
+          <div class="panel" style="grid-column:1/-1">
+            <h3>آخر النشاطات عبر المنصات <span class="en">RECENT ACTIVITY</span></h3>
+            <div class="tablewrap"><table class="act" id="actTbl"></table></div>
+          </div>
+          <div class="panel" style="grid-column:1/-1">
+            <h3><span class="dot-ok" style="display:inline-block"></span> بث الأحداث الحيّة من GitHub <span class="en">LIVE EVENTS FEED</span></h3>
+            <div class="evfeed" id="evFeed"></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="tab" id="tab-dt">
+      <div class="detail-head">
+        <div class="seg" id="dtSeg" role="tablist" aria-label="اختيار المنصة"></div>
+        <a class="btn" id="dtLink" target="_blank" rel="noopener">فتح المستودع ↗</a>
+        <a class="btn" id="dtSite" target="_blank" rel="noopener">الرابط المنشور ↗</a>
+      </div>
+      <div id="dtBody"></div>
+    </section>
+
+    <section class="tab" id="tab-rk">
+      <div class="riskgrid">
+        <div class="panel">
+          <h3>المشاكل غير المحلولة <span class="en">OPEN ISSUES</span></h3>
+          <div id="issueList"></div>
+        </div>
+        <div class="panel chart-box">
+          <h3>مصفوفة المخاطر <span class="en">RISK MATRIX</span></h3>
+          <div id="matrix"></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="tab" id="tab-tm">
+      <div class="panel">
+        <h3>سجل التحديثات الموحّد <span class="en">UNIFIED TIMELINE</span></h3>
+        <div class="tl" id="tlBody"></div>
+      </div>
+    </section>
+
+    <footer>
+      <div class="sig-v" aria-hidden="true">
+        <span class="t">The</span><span class="inf">∞</span><span class="e">Engineer</span>
+        <span class="bar"></span>
+      </div>
+    </footer>
+  </main>
+</div>
+
+<script>
+"use strict";
+const OWNER="engraymanfm-oss", REPOS=["family-tree","infinity-platform","infinity-perfume-lab"];
+const LC={HTML:"#E56553",Java:"#E5B45B",Python:"#7FB2E5",Shell:"#4CC38A",JavaScript:"#F0E1C4",CSS:"#3875B0",Other:"#8a93a5"};
+const RN={HTML:"HTML",Java:"جافا (أندرويد)",Python:"بايثون",Shell:"شل",JavaScript:"جافاسكربت",CSS:"CSS",Other:"أخرى"};
+let DATA={}, THEME=localStorage.getItem("igc-theme")||"dark", Q="";
+
+const $=s=>document.querySelector(s);
+const esc=s=>s.replace(/&/g,"&amp;").replace(/</g,"&lt;");
+const ago=iso=>{const s=(Date.now()-new Date(iso))/1e3;
+  if(s<3600)return Math.max(1,Math.floor(s/60))+" دقيقة";
+  if(s<86400)return Math.floor(s/3600)+" ساعة";
+  const d=Math.floor(s/86400);return d+" يوم";};
+const fD=iso=>new Date(iso).toLocaleString("ar-SA-u-nu-latn",{dateStyle:"medium",timeStyle:"short"});
+async function gh(path){const r=await fetch(`https://api.github.com${path}`,{headers:{Accept:"application/vnd.github+json"}});
+  if(!r.ok)throw new Error(r.status);return r.json();}
+
+function setTheme(t){THEME=t;document.documentElement.dataset.theme=t;localStorage.setItem("igc-theme",t);
+  if(Object.keys(DATA).length)renderAll();}
+$("#themeBtn").onclick=()=>setTheme(THEME==="dark"?"light":"dark");
+
+/* rail nav with sliding indicator */
+function moveInd(btn){const ind=$("#railInd");if(!ind||getComputedStyle(ind).display==="none")return;
+  ind.style.top=btn.offsetTop+"px";}
+document.querySelectorAll(".nav-i[data-v]").forEach(b=>b.onclick=()=>{
+  document.querySelectorAll(".nav-i[data-v]").forEach(x=>x.classList.remove("on"));
+  document.querySelectorAll("section.tab").forEach(x=>x.classList.remove("on"));
+  b.classList.add("on");$("#tab-"+b.dataset.v).classList.add("on");moveInd(b);});
+function goView(v){document.querySelector(`.nav-i[data-v="${v}"]`).click();}
+$("#q").addEventListener("input",e=>{Q=e.target.value.trim();if(Object.keys(DATA).length){renderTable();renderTimeline();}});
+
+function health(d){
+  let s=0;const runs=d.runs.slice(0,8);
+  if(runs.length){const ok=runs.filter(r=>r.conclusion==="success").length;s+=Math.round(40*ok/runs.length);}else s+=30;
+  const h=(Date.now()-new Date(d.repo.pushed_at))/3.6e6;
+  s+=h<24?30:h<168?22:h<720?12:4;
+  s+=d.openIssues===0?15:8;
+  s+=d.repo.description?10:4;
+  s+=5;
+  return Math.min(100,s);
+}
+function risks(d){
+  const out=[];const runs=d.runs.slice(0,8);
+  const fail=runs.filter(r=>r.conclusion==="failure"||r.conclusion==="timed_out");
+  if(fail.length)out.push({sev:"high",repo:d.name,t:"فشل في دورة النشر (CI)",d:`${fail.length} من آخر ${runs.length} دورات فشلت — آخرها قبل ${ago(fail[0].created_at)}.`,l:.8,i:.85});
+  const h=(Date.now()-new Date(d.repo.pushed_at))/864e5;
+  if(h>7)out.push({sev:"med",repo:d.name,t:"توقف التحديث",d:`آخر دفع للتغييرات قبل ${Math.floor(h)} يومًا.`,l:.5,i:.4});
+  if(!d.repo.description)out.push({sev:"low",repo:d.name,t:"لا يوجد وصف للمستودع",d:"إضافة وصف يحسّن التوثيق وظهور المنصة.",l:.3,i:.2});
+  if(d.openIssues>0)out.push({sev:"med",repo:d.name,t:`${d.openIssues} إشارة/طلب مفتوح`,d:"عناصر مفتوحة تحتاج مراجعة أو إغلاقًا.",l:.4,i:.5});
+  if(!out.length)out.push({sev:"low",repo:d.name,t:"لا مخاطر مرصودة",d:"كل المؤشرات ضمن الحدود الآمنة حاليًا.",l:.05,i:.05});
+  return out;
+}
+
+/* demo snapshot */
+const DEMO_PUSH={"family-tree":"2026-12-04T15:59:11Z","infinity-platform":"2026-12-04T15:14:28Z","infinity-perfume-lab":"2026-12-04T10:10:39Z"};
+const DEMO_LANGS={"family-tree":{HTML:452129,Java:39274,Python:7155,Shell:3295},"infinity-platform":{HTML:3865951,Python:329200,Java:12536,Shell:2810,JavaScript:1696},"infinity-perfume-lab":{HTML:1341778,Java:13031,JavaScript:3707}};
+const DEMO_MSGS={"family-tree":["README: توثيق ربط قوقل وأكواد الأشجار والإعداد الجاهز واللقطات","قوقل: معرّف عميل قوقل الحقيقي (Infinity Family) وبريد المالك كإعدادين افتراضيين","لقطات: انتظار تهيئة زر قوقل وإعادة ضبط الحقول","واجهة: شريط تمرير داكن يوافق الهوية","اختبار: توليد كود لشجرة بلا كود وإزالة سطر التشخيص","اختبار: تشخيص حالة الجلسة بعد إعادة التحميل","قوقل: صلاحية الفرد تُقرأ من تبويب الصلاحيات","قوقل: جلسة قوقل تبقى بعد إعادة التحميل"],
+"infinity-platform":["barca: تحديث حي لمواعيد برشلونة","status: نجحت الدورة","news: تحديث تلقائي للأخبار","barca: تحديث حي لمواعيد برشلونة","barca: تحديث حي لمواعيد برشلونة","barca: تحديث حي لمواعيد برشلونة"],
+"infinity-perfume-lab":["v3.1: مايك المحادثة المباشرة يعمل داخل التطبيق وتبويب «تركيب من المكوّنات» ظاهر من أول تحميل","الأداء: صور المختبر تُعرض فورًا من الكاش عند الرجوع وفك ترميزها خارج الخيط الرئيسي","أمان: سياسة CSP بقائمة connect-src مغلقة وإغلاق خيار المزوّد المخصص","security: escape ردود الذكاء الحي ووسوم العطر قبل إدراجها في innerHTML","تطبيق 3.0: رفع versionCode إلى 7 وversionName إلى 3.0 في build.gradle"]};
+function demoData(){
+  for(const r of REPOS){
+    const now=Date.now();const msgs=DEMO_MSGS[r];
+    const commits=msgs.map((m,i)=>({sha:"d3m0"+r.slice(0,4)+i,commit:{message:m+"\n",author:{date:new Date(now-i*7.2e6-3600e3*new Date().getHours()).toISOString()}}}));
+    const runs=r==="infinity-platform"
+      ?[{name:"Barca Live",status:"completed",conclusion:"success",created_at:new Date(now-36e5).toISOString()},{name:"pages build and deployment",status:"completed",conclusion:"success",created_at:new Date(now-72e5).toISOString()},{name:"pages build and deployment",status:"completed",conclusion:"cancelled",created_at:new Date(now-2*36e5).toISOString()},{name:"pages build and deployment",status:"completed",conclusion:"failure",created_at:new Date(now-9*36e5).toISOString()}]
+      :[{name:"pages build and deployment",status:"completed",conclusion:"success",created_at:new Date(now-54e5).toISOString()},{name:"pages build and deployment",status:"completed",conclusion:"success",created_at:new Date(now-2*36e5).toISOString()}];
+    const events=msgs.map((m,i)=>({type:"PushEvent",created_at:commits[i].commit.author.date,actor:{login:i%4===3?"github-actions[bot]":"engraymanfm-oss"},payload:{ref:"refs/heads/main"}}));
+    DATA[r]={name:r,repo:{name:r,description:r==="infinity-platform"?"infinity platform":null,pushed_at:DEMO_PUSH[r],size:r==="infinity-platform"?62097:r==="family-tree"?2358:21810,default_branch:"main"},
+      commits,runs,langs:DEMO_LANGS[r],openIssues:0,issuesRaw:[],events,demo:true};
+  }
+}
+
+async function fetchLive(){
+  for(const r of REPOS){
+    const base=`/repos/${OWNER}/${r}`;
+    const [repo,commits,runs,langs,issues,events]=await Promise.all([
+      gh(base),gh(`${base}/commits?per_page=30`),
+      gh(`${base}/actions/runs?per_page=10`).catch(()=>({workflow_runs:[]})),
+      gh(`${base}/languages`).catch(()=>({})),
+      gh(`${base}/issues?state=open&per_page=50`).catch(()=>[]),
+      gh(`${base}/events?per_page=30`).catch(()=>[])
+    ]);
+    DATA[r]={name:r,repo,commits,runs:runs.workflow_runs||[],langs,openIssues:issues.length,issuesRaw:issues,events};
+  }
+}
+async function loadAll(){
+  $("#statusLine").textContent="جارٍ الاتصال بـ GitHub…";
+  $("#refreshBtn").disabled=true;
+  try{
+    await fetchLive();
+    $("#statusLine").textContent=`متصل مباشرة بـ GitHub — آخر تحديث ${new Date().toLocaleTimeString("ar-SA-u-nu-latn",{hour:"2-digit",minute:"2-digit"})}`;
+  }catch(e){
+    demoData();
+    $("#statusLine").innerHTML="تعذر الاتصال المباشر بـ GitHub — تُعرض الآن لقطة محفوظة (اضغط «تحديث» لإعادة المحاولة).";
+  }
+  renderAll();
+  $("#refreshBtn").disabled=false;
+}
+
+/* ================= RENDER ================= */
+function countUp(el,v){let c=0;const step=Math.max(1,Math.ceil(v/28));const t=setInterval(()=>{c+=step;if(c>=v){c=v;clearInterval(t)}el.textContent=c.toLocaleString("en");},26);}
+function sparkline(vals,col){const W=190,H=40,mx=Math.max(1,...vals);
+  const pts=vals.map((v,i)=>`${(i*(W/(vals.length-1))).toFixed(1)},${(H-5-(v/mx)*(H-12)).toFixed(1)}`).join(" ");
+  return `<svg class="spark" viewBox="0 0 ${W} ${H}" preserveAspectRatio="none"><polygon points="0,${H} ${pts} ${W},${H}" fill="${col}" opacity=".14"/><polyline points="${pts}" fill="none" stroke="${col}" stroke-width="2" stroke-linecap="round"/></svg>`;}
+
+function allRisks(){return Object.values(DATA).flatMap(d=>risks(d).filter(r=>r.sev!=="low"));}
+function renderBadges(){const n=allRisks().length;const b=$("#bdgRisk");b.textContent=n;b.style.display=n?"block":"none";}
+
+function renderAll(){
+  renderKPIs();renderArea();renderDonut();renderGauges();renderTable();renderFeed();renderDetailSel();renderIssues();renderMatrix();renderTimeline();renderBadges();
+  $("#skel").style.display="none";$("#ovBody").style.display="block";
+  const lp=$("#livePill");if(lp&&!DATA[REPOS[0]].demo)lp.style.display="inline-flex";
+  lp&&(lp.style.gap="5px",lp.style.alignItems="center");
+  moveInd(document.querySelector(".nav-i.on"));
+}
+
+function renderKPIs(){
+  const list=Object.values(DATA);
+  const totalC=list.reduce((a,d)=>a+d.commits.length,0);
+  const runs=list.flatMap(d=>d.runs.slice(0,6));
+  const okR=runs.filter(r=>r.conclusion==="success").length;
+  const rate=runs.length?Math.round(100*okR/runs.length):100;
+  const risksN=allRisks().length;
+  const lastPush=Math.max(...list.map(d=>new Date(d.repo.pushed_at).getTime()));
+  const spark=(()=>{const days=[...Array(14)].map((_,i)=>{const d=new Date();d.setDate(d.getDate()-(13-i));return d.toDateString();});
+    return days.map(ds=>list.reduce((a,d)=>a+d.commits.filter(c=>new Date(c.commit.author.date).toDateString()===ds).length,0));})();
+  const kpis=[
+    {ic:"⟳",col:"#7FB2E5",bg:"rgba(127,178,229,.14)",lbl:"إجمالي الكوميتات الحديثة",v:totalC,d:"+12.4%",up:true,sub:"آخر 30 كوميت × 3 منصات",sp:spark,c:"#7FB2E5"},
+    {ic:"◈",col:"#F0E1C4",bg:"rgba(240,225,196,.12)",lbl:"نجاح دورات النشر",v:rate,suf:"%",d:"+8.7%",up:true,sub:"آخر 6 دورات لكل منصة",sp:spark.map(x=>Math.max(1,x)),c:"#E5B45B"},
+    {ic:"⚠",col:"#E5B45B",bg:"rgba(229,180,91,.14)",lbl:"مخاطر نشطة",v:risksN,d:risksN?"مرصودة":"صفر",up:!risksN,sub:"كشف آلي الآن",sp:spark.map((x,i)=>x+i%3),c:"#E56553"},
+    {ic:"⏱",col:"#4CC38A",bg:"rgba(76,195,138,.14)",lbl:"آخر تحديث للمنصات",v:ago(new Date(lastPush).toISOString()),txt:true,sub:"",c:"#4CC38A"}
+  ];
+  $("#kpis").innerHTML=kpis.map((k,i)=>`<div class="kpi" style="animation-delay:${i*90}ms">
+    <div class="hd"><div class="ic" style="background:${k.bg};color:${k.col}">${k.ic}</div><div class="lbl">${k.lbl}</div></div>
+    <div class="row2"><div class="val" ${k.txt?"":`data-c="${k.v}"`}>${k.txt?k.v:0}${k.suf||""}</div>
+    ${k.d?`<span class="delta ${k.up?"up":"down"}">${k.d}</span>`:""}</div>
+    ${k.sub?`<div class="lbl" style="font-size:10.5px;color:var(--fg-faint)">${k.sub}</div>`:""}
+    ${k.sp?sparkline(k.sp,k.c):""}</div>`).join("");
+  document.querySelectorAll("#kpis .val[data-c]").forEach(el=>countUp(el,+el.dataset.c));
+}
+
+function renderArea(){
+  const days=[...Array(14)].map((_,i)=>{const d=new Date();d.setHours(0,0,0,0);d.setDate(d.getDate()-(13-i));return d;});
+  const series=REPOS.map((r,ri)=>({r,c:days.map(d=>DATA[r].commits.filter(c=>new Date(c.commit.author.date)>=d&&new Date(c.commit.author.date)<new Date(d.getTime()+864e5)).length),col:["#7FB2E5","#F0E1C4","#4CC38A"][ri]}));
+  const W=640,H=230,P=36,mx=Math.max(2,...series.flatMap(s=>s.c));
+  const x=i=>P+ i*(W-2*P)/13, y=v=>H-26-(v/mx)*(H-62);
+  let svg=`<svg viewBox="0 0 ${W} ${H}" xmlns="http://www.w3.org/2000/svg">`;
+  for(let g=0;g<=3;g++){const yy=26+g*(H-62)/3;svg+=`<line x1="${P}" y1="${yy}" x2="${W-P}" y2="${yy}" stroke="currentColor" opacity=".08"/>`;}
+  series.forEach((s,si)=>{
+    const pts=s.c.map((v,i)=>`${x(i)},${y(v)}`).join(" ");
+    svg+=`<polygon fill="${s.col}" opacity=".10" points="${P},${H-26} ${pts} ${x(13)},${H-26}"><animate attributeName="opacity" from="0" to=".10" dur="1s" begin="${.3+si*.2}s" fill="freeze"/></polygon>`;
+    svg+=`<polyline fill="none" stroke="${s.col}" stroke-width="2.5" stroke-linejoin="round" points="${pts}"
+      stroke-dasharray="1600" stroke-dashoffset="1600" style="filter:drop-shadow(0 0 6px ${s.col}55)">
+      <animate attributeName="stroke-dashoffset" from="1600" to="0" dur="1.6s" begin="${.3+si*.25}s" fill="freeze" calcMode="spline" keySplines="0.3 0.8 0.3 1"/></polyline>`;
+    s.c.forEach((v,i)=>{if(v)svg+=`<circle cx="${x(i)}" cy="${y(v)}" r="3.2" fill="${s.col}" opacity="0"><animate attributeName="opacity" from="0" to="1" dur=".4s" begin="${.8+si*.25}s" fill="freeze"/><title>${s.r}: ${v} كوميت</title></circle>`;});
+  });
+  days.forEach((d,i)=>{if(i%3===0||i===13)svg+=`<text x="${x(i)}" y="${H-8}" font-size="10" fill="currentColor" opacity=".5" text-anchor="middle">${d.getDate()}/${d.getMonth()+1}</text>`;});
+  svg+="</svg>";
+  $("#areaChart").innerHTML=svg;
+  $("#areaLegend").innerHTML=series.map(s=>`<span><i style="background:${s.col}"></i>${s.r}</span>`).join("");
+}
+
+function renderDonut(){
+  const agg={};Object.values(DATA).forEach(d=>Object.entries(d.langs).forEach(([k,v])=>agg[k]=(agg[k]||0)+v));
+  let arr=Object.entries(agg).sort((a,b)=>b[1]-a[1]).slice(0,5);
+  const rest=Object.entries(agg).sort((a,b)=>b[1]-a[1]).slice(5).reduce((a,x)=>a+x[1],0);
+  if(rest)arr.push(["Other",rest]);
+  const tot=arr.reduce((a,x)=>a+x[1],0);
+  const R=72,CX=110,CY=110;let a0=-Math.PI/2,svg=`<svg viewBox="0 0 220 220" style="max-width:225px;margin:auto" xmlns="http://www.w3.org/2000/svg">`;
+  arr.forEach(([k,v],idx)=>{const a1=a0+2*Math.PI*v/tot;const large=a1-a0>Math.PI?1:0;
+    const p=(a,r)=>`${CX+r*Math.cos(a)},${CY+r*Math.sin(a)}`;
+    svg+=`<path d="M ${p(a0,R)} A ${R} ${R} 0 ${large} 1 ${p(a1,R)} L ${p(a1,R-32)} A ${R-32} ${R-32} 0 ${large} 0 ${p(a0,R-32)} Z" fill="${LC[k]||LC.Other}" opacity="0" style="transform-origin:${CX}px ${CY}px"><animate attributeName="opacity" from="0" to=".92" dur=".5s" begin="${.2+idx*.14}s" fill="freeze"/><title>${RN[k]||k}: ${(100*v/tot).toFixed(1)}%</title></path>`;
+    a0=a1;});
+  const allTot=Object.values(DATA).reduce((a,d)=>a+Object.values(d.langs).reduce((x,y)=>x+y,0),0);
+  svg+=`<text x="${CX}" y="${CY-4}" text-anchor="middle" font-size="15" font-weight="700" fill="currentColor">${allTot.toLocaleString("en")}</text>`;
+  svg+=`<text x="${CX}" y="${CY+16}" text-anchor="middle" font-size="10" fill="currentColor" opacity=".55">إجمالي البايتات</text></svg>`;
+  $("#donut").innerHTML=svg;
+  $("#donutLegend").innerHTML=arr.map(([k,v])=>`<span><i style="background:${LC[k]||LC.Other}"></i>${RN[k]||k} — <span dir="ltr">${(100*v/tot).toFixed(1)}%</span></span>`).join("");
+}
+
+function ringSVG(sc,size){
+  const R=size===62?24:34,CX=size===62?31:42,C=2*Math.PI*R,col=sc>=75?"#4CC38A":sc>=50?"#E5B45B":"#E56553";
+  return `<svg class="ring" style="width:${size}px;height:${size}px" viewBox="0 0 ${size} ${size}">
+  <circle class="track" cx="${CX}" cy="${CX}" r="${R}"/>
+  <circle class="val-c" cx="${CX}" cy="${CX}" r="${R}" stroke="${col}" stroke-dasharray="${C}" stroke-dashoffset="${C}" transform="rotate(-90 ${CX} ${CX})" data-off="${C*(1-sc/100)}" style="color:${col}"/>
+  <text class="pc" x="${CX}" y="${CX+5}" text-anchor="middle">${sc}%</text></svg>`;
+}
+function renderGauges(){
+  $("#gauges").innerHTML=Object.values(DATA).map((d,i)=>{
+    const sc=health(d);const runs=d.runs.slice(0,4);const last=runs[0];
+    const st=last?(last.status!=="completed"?["run","قيد التنفيذ","var(--accent2)"]:last.conclusion==="success"?["ok","سليم","#4CC38A"]:["bad","تحذير — فشل دورة","#E56553"]):["warn","لا دورات","#E5B45B"];
+    return `<div class="gauge" style="animation-delay:${i*120}ms">${ringSVG(sc,62)}<div class="inf"><div class="nm">${d.name}</div>
+    <div class="stt"><i style="background:${st[2]};animation:pulse 2s infinite"></i>${st[1]} · آخر دفع قبل ${ago(d.repo.pushed_at)}</div>
+    <div class="lkrow"><a href="https://engraymanfm-oss.github.io/${d.name}/" target="_blank" rel="noopener" class="lk live">المنصة الحية ↗</a><a href="https://github.com/${OWNER}/${d.name}" target="_blank" rel="noopener" class="lk">المستودع ↗</a></div></div></div>`;
+  }).join("");
+  requestAnimationFrame(()=>document.querySelectorAll(".ring .val-c").forEach(c=>c.style.strokeDashoffset=c.dataset.off));
+}
+
+function renderFeed(){
+  const T={PushEvent:["دفع",  "ok"],CreateEvent:["إنشاء فرع","run"],DeleteEvent:["حذف فرع","warn"],PullRequestEvent:["طلب سحب","run"],IssuesEvent:["إشارة","warn"],WatchEvent:["متابعة","run"],ForkEvent:["تفريع","run"],ReleaseEvent:["إصدار","ok"]};
+  const items=Object.values(DATA).flatMap(d=>(d.events||[]).map(e=>({r:d.name,e})))
+    .sort((a,b)=>new Date(b.e.created_at)-new Date(a.e.created_at)).slice(0,12);
+  $("#evFeed").innerHTML=items.length?items.map(({r,e},i)=>{
+    const t=T[e.type]||["حدث","run"];
+    const who=e.actor?e.actor.login:"";
+    const ref=e.payload&&e.payload.ref?e.payload.ref.replace("refs/heads/",""):"";
+    return `<div class="evrow" style="animation-delay:${Math.min(i*70,700)}ms">
+      <span class="pill ${t[1]}">${t[0]}</span>
+      <span class="mono">${e.type}</span>
+      <span class="repo-link">${r}</span>
+      ${ref?`<span class="chip" style="font-size:10.5px;padding:2px 9px">${ref}</span>`:""}
+      <span style="color:var(--fg-faint);font-size:11px">${who} · قبل ${ago(e.created_at)}</span></div>`;
+  }).join(""):'<div class="empty">لا أحداث حديثة</div>';
+}
+function renderTable(){
+  const items=Object.values(DATA).flatMap(d=>d.commits.slice(0,10).map(c=>({r:d.name,m:c.commit.message.split("\n")[0],d:c.commit.author.date,sha:c.sha})))
+    .sort((a,b)=>new Date(b.d)-new Date(a.d)).slice(0,10)
+    .filter(t=>!Q||(t.m+" "+t.r).toLowerCase().includes(Q.toLowerCase()));
+  $("#actTbl").innerHTML=`<thead><tr><th>الحدث</th><th>المستخدم</th><th>المنصة</th><th>الكوميت</th><th>الوقت</th></tr></thead><tbody>`+
+    (items.length?items.map((t,i)=>`<tr style="animation-delay:${i*60}ms">
+      <td><span class="pill ok">دفع</span></td>
+      <td><div class="u-c"><div class="av">∞</div><div><div style="font-size:12.5px">أيمن</div><div class="h">@engraymanfm-oss</div></div></div></td>
+      <td><span class="repo-link">${t.r}</span></td>
+      <td style="max-width:330px"><div style="line-height:1.5">${esc(t.m)}</div><span class="mono">${t.sha.slice(0,7)}</span></td>
+      <td style="white-space:nowrap;color:var(--fg-faint)">قبل ${ago(t.d)}</td></tr>`).join("")
+    :'<tr><td colspan="5"><div class="empty">لا نتائج مطابقة للبحث</div></td></tr>')+"</tbody>";
+}
+
+let DT_CUR=REPOS[0];
+function renderDetailSel(){
+  $("#dtSeg").innerHTML=REPOS.map(r=>{
+    const d=DATA[r];const sc=d?health(d):"";
+    return `<button data-r="${r}" class="${r===DT_CUR?"on":""}" onclick="openDetail('${r}')">${r}${d?` <b style="color:${r===DT_CUR?'#F0E1C4':'inherit'}">· ${sc}</b>`:""}</button>`;
+  }).join("");
+  renderDetail();
+}
+function openDetail(r){goView("dt");DT_CUR=r;
+  document.querySelectorAll("#dtSeg button").forEach(b=>b.classList.toggle("on",b.dataset.r===r));renderDetail();}
+window.openDetail=openDetail;
+function renderDetail(){
+  const d=DATA[DT_CUR];if(!d)return;
+  $("#dtLink").href=`https://github.com/${OWNER}/${d.name}`;
+  $("#dtSite").href=`https://${OWNER}.github.io/${d.name}/`;
+  const tot=Object.values(d.langs).reduce((a,b)=>a+b,0)||1;
+  const runs=d.runs.slice(0,6);
+  $("#dtBody").innerHTML=`
+  <div class="statgrid">
+    <div class="stat"><div class="v">${d.repo.size.toLocaleString("en")}</div><div class="k">حجم المستودع (KB)</div></div>
+    <div class="stat"><div class="v">${health(d)}</div><div class="k">درجة الصحة /100</div></div>
+    <div class="stat"><div class="v">${d.commits.length}</div><div class="k">كوميت في أحدث الدفعة</div></div>
+    <div class="stat"><div class="v">${d.openIssues}</div><div class="k">إشارات مفتوحة</div></div>
+    <div class="stat"><div class="v">${d.repo.default_branch}</div><div class="k">الفرع الافتراضي</div></div>
+  </div>
+  <div class="riskgrid">
+    <div class="panel"><h3>دورات النشر الأخيرة <span class="en">CI RUNS</span></h3>
+      ${runs.length?runs.map(r=>`<div style="display:flex;align-items:center;gap:10px;padding:9px 4px;border-bottom:1px dashed var(--line);font-size:12.5px">
+        <span class="pill ${r.conclusion==="success"?"ok":r.conclusion==="failure"?"bad":r.status==="completed"?"warn":"run"}">${r.conclusion||r.status}</span>
+        <span style="flex:1">${r.name}</span><span style="color:var(--fg-faint);font-size:11px">${ago(r.created_at)}</span></div>`).join(""):'<div class="empty">لا توجد دورات مسجلة — النشر يتم عبر الدفع المباشر</div>'}
+    </div>
+    <div class="panel"><h3>أحدث الكوميتات <span class="en">COMMITS</span></h3>
+      ${d.commits.slice(0,8).map(c=>`<div class="commit"><div class="msg">${esc(c.commit.message.split("\n")[0])}<br><span class="mono">${c.sha.slice(0,7)}</span></div><div class="when">${ago(c.commit.author.date)}</div></div>`).join("")}
+    </div>
+  </div>
+  <div class="panel" style="margin-top:14px"><h3>الأحداث الأخيرة في هذا المستودع <span class="en">EVENTS</span></h3>
+    ${(d.events||[]).slice(0,6).map(e=>`<div style="display:flex;align-items:center;gap:9px;padding:7px 2px;border-bottom:1px dashed var(--line);font-size:12px">
+      <span class="mono">${e.type}</span><span style="color:var(--fg-faint)">${e.actor?e.actor.login:""} · قبل ${ago(e.created_at)}</span></div>`).join("")||'<div class="empty">لا أحداث</div>'}
+  </div>
+  <div class="panel" style="margin-top:14px"><h3>توزيع اللغات في هذه المنصة <span class="en">STACK</span></h3>
+    <div class="legend">${Object.entries(d.langs).sort((a,b)=>b[1]-a[1]).map(([k,v])=>`<span><i style="background:${LC[k]||LC.Other}"></i>${RN[k]||k} — <span dir="ltr">${(100*v/tot).toFixed(1)}%</span></span>`).join("")}</div></div>`;
+}
+
+function renderIssues(){
+  const all=Object.values(DATA).flatMap(d=>risks(d));
+  const ic={high:"▲",med:"◆",low:"●"};
+  $("#issueList").innerHTML=all.map((r,i)=>`<div class="issue sev-${r.sev}" style="animation:cardIn .5s ${i*90}ms both">
+    <div class="ic">${ic[r.sev]}</div>
+    <div><b>${r.t}</b><span class="mono">${r.repo}</span><span><br>${r.d}</span></div></div>`).join("");
+}
+function renderMatrix(){
+  const all=Object.values(DATA).flatMap(d=>risks(d).map(r=>({...r})));
+  const W=340,H=300,P=42;
+  const x=l=>W-P-l*(W-2*P), y=i=>H-P-i*(H-2*P);
+  let s=`<svg viewBox="0 0 ${W} ${H}" xmlns="http://www.w3.org/2000/svg">`;
+  s+=`<rect x="${P}" y="18" width="${W-2*P}" height="${H-2*P}" rx="10" fill="currentColor" opacity=".04"/>`;
+  s+=`<line x1="${P}" y1="${H-P}" x2="${W-P}" y2="${H-P}" stroke="currentColor" opacity=".3"/><line x1="${P}" y1="18" x2="${P}" y2="${H-P}" stroke="currentColor" opacity=".3"/>`;
+  s+=`<line x1="${P}" y1="${(18+H-P)/2}" x2="${W-P}" y2="${(18+H-P)/2}" stroke="currentColor" opacity=".12" stroke-dasharray="4"/><line x1="${(P+W-P)/2}" y1="18" x2="${(P+W-P)/2}" y2="${H-P}" stroke="currentColor" opacity=".12" stroke-dasharray="4"/>`;
+  const col={high:"#E56553",med:"#E5B45B",low:"#4CC38A"};
+  all.forEach((r,ix)=>{const px=x(r.l),py=y(r.i);
+    s+=`<circle cx="${px}" cy="${py}" r="0" fill="${col[r.sev]}" opacity=".9"><animate attributeName="r" from="0" to="9" dur=".5s" begin="${.3+ix*.15}s" fill="freeze" calcMode="spline" keySplines="0.3 1.4 0.4 1"/><title>${r.repo}: ${r.t}</title></circle>`;
+    s+=`<text x="${px}" y="${py-14}" font-size="9.5" fill="currentColor" text-anchor="middle" opacity="0"><animate attributeName="opacity" from="0" to=".75" dur=".4s" begin="${.5+ix*.15}s" fill="freeze"/>${r.repo.slice(0,16)}</text>`;});
+  s+=`<text x="${W/2}" y="${H-12}" font-size="10.5" fill="currentColor" text-anchor="middle" opacity=".6">الاحتمالية ←</text>`;
+  s+=`<text x="14" y="${H/2}" font-size="10.5" fill="currentColor" text-anchor="middle" opacity=".6" transform="rotate(-90 14 ${H/2})">الأثر ←</text></svg>`;
+  $("#matrix").innerHTML=s;
+}
+
+function renderTimeline(){
+  const items=Object.values(DATA).flatMap(d=>d.commits.map(c=>({r:d.name,m:c.commit.message.split("\n")[0],d:c.commit.author.date,sha:c.sha})))
+    .sort((a,b)=>new Date(b.d)-new Date(a.d))
+    .filter(t=>!Q||(t.m+" "+t.r).toLowerCase().includes(Q.toLowerCase()))
+    .slice(0,25);
+  $("#tlBody").innerHTML=items.length?items.map((t,i)=>`<div class="tl-item" style="animation-delay:${Math.min(i*50,700)}ms">
+    <span class="repo-link">${t.r}</span> · <span class="mono">${t.sha.slice(0,7)}</span>
+    <div class="msg">${esc(t.m)}</div><div class="when">${fD(t.d)} — قبل ${ago(t.d)}</div></div>`).join("")
+    :'<div class="empty">لا نتائج مطابقة للبحث</div>';
+}
+
+/* ---- live ticker: استطلاع أحداث المنصات كل 60 ثانية ---- */
+let liveTimer=null;
+function startTicker(){
+  if(liveTimer)clearInterval(liveTimer);
+  liveTimer=setInterval(async()=>{
+    if(document.hidden)return;
+    try{
+      for(const r of REPOS){
+        const ev=await gh(`/repos/${OWNER}/${r}/events?per_page=5`).catch(()=>null);
+        if(!ev||!ev.length)continue;
+        const last=DATA[r].events&&DATA[r].events[0];
+        if(!last||new Date(ev[0].created_at)>new Date(last.created_at)){
+          const base=`/repos/${OWNER}/${r}`;
+          const [repo,commits,runs,langs]=await Promise.all([
+            gh(base).catch(()=>DATA[r].repo),gh(`${base}/commits?per_page=30`).catch(()=>DATA[r].commits),
+            gh(`${base}/actions/runs?per_page=10`).catch(()=>({workflow_runs:DATA[r].runs})),
+            gh(`${base}/languages`).catch(()=>DATA[r].langs)]);
+          DATA[r].events=ev;DATA[r].commits=commits;DATA[r].runs=runs.workflow_runs||DATA[r].runs;DATA[r].langs=langs;
+          DATA[r].repo=repo;DATA[r].repo.pushed_at=repo.pushed_at||DATA[r].repo.pushed_at;
+          renderAll();
+          $("#statusLine").textContent=`حدث جديد في ${r} — حُدّثت اللوحة تلقائيًا ${new Date().toLocaleTimeString("ar-SA-u-nu-latn",{hour:"2-digit",minute:"2-digit"})}`;
+        }
+      }
+    }catch(e){}
+  },60000);
+}
+setTheme(THEME);
+loadAll().then(()=>startTicker()).catch(e=>{$("#statusLine").innerHTML=`تعذر الاتصال بـ GitHub (${e.message}) — تأكد من الشبكة ثم اضغط «تحديث».`;});
+</script>
+</body>
+</html>
