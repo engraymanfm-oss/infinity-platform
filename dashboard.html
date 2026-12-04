@@ -347,6 +347,9 @@ button{font:inherit;color:inherit}
 .card .acts .btn.ghost{flex:0 0 auto}
 .card a.link{color:var(--sky);text-decoration:underline;text-underline-offset:2px}
 .card .state{margin-top:11px;font-size:11px;padding:7px 10px;border-radius:8px;background:var(--chip);border:1px solid var(--line);color:var(--dim)}
+.card .alt{margin-top:9px;font-size:11.5px;display:none}
+.card .alt.on{display:block}
+.card .alt a{display:inline-flex;align-items:center;gap:6px;color:var(--sky);border-bottom:1px dashed currentColor;padding-bottom:1px}
 
 /* ============ التنبيه ============ */
 #toast{position:fixed;inset-inline-start:50%;bottom:26px;transform:translate(-50%,26px);z-index:80;
@@ -559,6 +562,7 @@ button{font:inherit;color:inherit}
       <button class="btn primary" id="patSave">حفظ</button>
     </div>
     <div class="state" id="patState">الحالة: غير مربوط</div>
+    <div class="alt" id="patAlt"></div>
     <div class="note">
       يُحفظ التوكن في متصفحك فقط (<b>localStorage</b>) ولا يُرسل إلى أي جهة غير <b>api.github.com</b>.
       يحتاج صلاحية <b>Actions: read &amp; write</b> على مستودع <b>infinity-platform</b> لتشغيل الـWorkflows، و<b>Contents: read</b> لبقية القراءات.
@@ -1249,7 +1253,7 @@ function renderActions() {
 
 async function dispatchFlow(file, btn) {
   const pat = localStorage.getItem(PAT_KEY);
-  if (!pat) { openToken(); return; }
+  if (!pat) { openToken(file); return; }
   const wf = WORKFLOWS.find(w => w.file === file);
   btn.classList.remove("done", "err"); btn.classList.add("busy"); btn.disabled = true;
   try {
@@ -1484,8 +1488,17 @@ function setTheme(t) {
 $("#themeBtn").onclick = () => setTheme(document.documentElement.dataset.theme === "dark" ? "light" : "dark");
 
 /* ===================== التوكن ===================== */
-function openToken() {
+function openToken(wfFile) {
   const t = localStorage.getItem(PAT_KEY);
+  const alt = $("#patAlt");
+  if (wfFile) {
+    const wf = WORKFLOWS.find(w => w.file === wfFile);
+    alt.innerHTML = 'أو <a href="https://github.com/' + OWNER + '/infinity-platform/actions/workflows/' + encodeURIComponent(wfFile) + '" target="_blank" rel="noopener">افتح صفحة ' + esc(wf ? wf.ar : wfFile) + ' في GitHub Actions</a> ثم اضغط Run workflow';
+    alt.classList.add("on");
+  } else {
+    alt.innerHTML = 'أو <a href="https://github.com/' + OWNER + '/infinity-platform/actions" target="_blank" rel="noopener">تصفح كل دورات Actions في المستودع</a>';
+    alt.classList.add("on");
+  }
   $("#patState").textContent = t
     ? "الحالة: مربوط · التوكن " + t.slice(0, 4) + "…" + t.slice(-4) + " · الحد حتى 5000 طلب/ساعة"
     : "الحالة: غير مربوط · الحد 60 طلب/ساعة";
@@ -1494,7 +1507,7 @@ function openToken() {
   setTimeout(() => $("#patInput").focus(), 80);
 }
 function closeToken() { $("#tokenModal").classList.remove("on"); }
-$("#tokenBtn").onclick = openToken;
+$("#tokenBtn").onclick = () => openToken();
 $("#patClose").onclick = closeToken;
 $("#tokenModal").onclick = e => { if (e.target.id === "tokenModal") closeToken(); };
 $("#patSave").onclick = async () => {
