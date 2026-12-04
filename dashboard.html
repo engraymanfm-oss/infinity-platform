@@ -624,9 +624,15 @@ button{font:inherit;color:inherit}
           <mask id="barsMask" maskUnits="userSpaceOnUse" x="130" y="62" width="56" height="80">
             <rect x="130" y="62" width="56" height="80" fill="url(#barFade)"/>
           </mask>
-          <filter id="barGlow" x="-70%" y="-70%" width="240%" height="240%">
-            <feGaussianBlur stdDeviation="2.4" result="b"/>
-            <feMerge><feMergeNode in="b"/><feMergeNode in="b"/><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge>
+          <filter id="barGlow" x="-85%" y="-85%" width="270%" height="270%">
+            <feGaussianBlur in="SourceGraphic" stdDeviation="3.4" result="wide"/>
+            <feComponentTransfer in="wide" result="wide2"><feFuncA type="linear" slope=".42"/></feComponentTransfer>
+            <feGaussianBlur in="SourceGraphic" stdDeviation="1.15" result="tight"/>
+            <feMerge>
+              <feMergeNode in="wide2"/>
+              <feMergeNode in="tight"/>
+              <feMergeNode in="SourceGraphic"/>
+            </feMerge>
           </filter>
           <radialGradient id="glowCore" cx=".5" cy=".5" r=".5">
             <stop offset="0" stop-color="#7FB2E5" stop-opacity=".22"/>
@@ -666,10 +672,10 @@ button{font:inherit;color:inherit}
         </g>
 
         <g class="bars" filter="url(#barGlow)" mask="url(#barsMask)">
-          <rect x="139.2" y="119" width="5.6" height="18" rx="2.2" fill="url(#barGrad)" opacity=".88"/>
-          <rect x="149.2" y="109" width="5.6" height="28" rx="2.2" fill="url(#barGrad)" opacity=".93"/>
-          <rect x="159.2" y="97"  width="5.6" height="40" rx="2.2" fill="url(#barGrad)"/>
-          <rect x="169.2" y="77"  width="5.6" height="60" rx="2.2" fill="url(#barGrad)"/>
+          <rect x="136.7" y="121" width="6" height="16" rx="1.6" fill="url(#barGrad)" opacity=".9"/>
+          <rect x="148.2" y="111" width="6" height="26" rx="1.6" fill="url(#barGrad)" opacity=".95"/>
+          <rect x="159.7" y="99"  width="6" height="38" rx="1.6" fill="url(#barGrad)"/>
+          <rect x="171.2" y="79"  width="6" height="58" rx="1.6" fill="url(#barGrad)"/>
         </g>
       </svg>
     </div>
