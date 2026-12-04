@@ -2833,12 +2833,14 @@ html[dir="rtl"] #palWrap .palSend:active{transform:scaleX(-1) scale(.94)}
     paint();
     muteBtn.addEventListener('click', function(ev){
       ev.stopPropagation(); ev.preventDefault();
-      if(sndOn()){
+      /* إن كان التشغيل التلقائي محظورًا فالنقرة الأولى تشغيل لا كتم */
+      var playing = !!(au && !au.paused && au.currentTime > 0);
+      if(blocked || !sndOn() || !playing){
+        sndSet(true); blocked = false; paint(); play();
+      }else{
         sndSet(false);
         try{ if(au) au.pause(); }catch(e){}
         blocked = false; paint();
-      }else{
-        sndSet(true); blocked = false; paint(); play();
       }
     });
   }
