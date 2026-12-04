@@ -127,14 +127,15 @@ button{font:inherit;color:inherit}
 @keyframes heroIn{from{opacity:0;transform:scale(.86) rotate(-6deg)}to{opacity:1;transform:none}}
 .radar{transform-box:fill-box;transform-origin:50% 50%;animation:radarSpin 24s linear infinite;will-change:transform;filter:drop-shadow(0 0 5px rgba(240,225,196,.28))}
 @keyframes radarSpin{from{transform:rotate(0deg)}to{transform:rotate(360deg)}}
-.inf,.bars{transform-box:view-box;transform-origin:120px 120px;transform:scale(1.2)}
+.inf{transform-box:view-box;transform-origin:120px 120px;transform:scale(1.2)}
 .flow{animation:flowDash 7s linear infinite}
 .fa{animation-delay:0s}
 .fb{animation-delay:-3.5s}
 @keyframes flowDash{from{stroke-dashoffset:100}to{stroke-dashoffset:0}}
 .bars rect{transform-box:fill-box;transform-origin:50% 100%;animation:barPulse 3.6s ease-in-out infinite}
-.bars rect:nth-child(2){animation-delay:.5s}
-.bars rect:nth-child(3){animation-delay:1s}
+.bars rect:nth-child(2){animation-delay:.45s}
+.bars rect:nth-child(3){animation-delay:.9s}
+.bars rect:nth-child(4){animation-delay:1.35s}
 @keyframes barPulse{0%,100%{transform:scaleY(1)}50%{transform:scaleY(.88)}}
 .ring{position:absolute;border-radius:50%;pointer-events:none}
 .r1{inset:0;border:1px solid rgba(240,225,196,.14)}
@@ -608,11 +609,25 @@ button{font:inherit;color:inherit}
             <stop offset="1" stop-color="#7FB2E5"/>
             <animateTransform attributeName="gradientTransform" type="rotate" values="0 .5 .5;360 .5 .5" dur="10s" repeatCount="indefinite"/>
           </linearGradient>
-          <linearGradient id="barGrad" x1="0" y1="1" x2="0" y2="0">
+          <linearGradient id="barGrad" x1="0" y1="137" x2="0" y2="71" gradientUnits="userSpaceOnUse">
             <stop offset="0" stop-color="#7FB2E5"/>
-            <stop offset=".55" stop-color="#F0E1C4"/>
-            <stop offset="1" stop-color="#E9C98B"/>
+            <stop offset=".5" stop-color="#F0E1C4"/>
+            <stop offset=".86" stop-color="#E9C98B"/>
+            <stop offset=".95" stop-color="#FFF6E2"/>
+            <stop offset="1" stop-color="#FFFFFF"/>
           </linearGradient>
+          <linearGradient id="barFade" x1="0" y1="124" x2="0" y2="137" gradientUnits="userSpaceOnUse">
+            <stop offset="0" stop-color="#FFFFFF"/>
+            <stop offset=".5" stop-color="#FFFFFF" stop-opacity=".55"/>
+            <stop offset="1" stop-color="#000000"/>
+          </linearGradient>
+          <mask id="barsMask" maskUnits="userSpaceOnUse" x="130" y="62" width="56" height="80">
+            <rect x="130" y="62" width="56" height="80" fill="url(#barFade)"/>
+          </mask>
+          <filter id="barGlow" x="-70%" y="-70%" width="240%" height="240%">
+            <feGaussianBlur stdDeviation="2.4" result="b"/>
+            <feMerge><feMergeNode in="b"/><feMergeNode in="b"/><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge>
+          </filter>
           <radialGradient id="glowCore" cx=".5" cy=".5" r=".5">
             <stop offset="0" stop-color="#7FB2E5" stop-opacity=".22"/>
             <stop offset=".55" stop-color="#F0E1C4" stop-opacity=".10"/>
@@ -639,12 +654,6 @@ button{font:inherit;color:inherit}
           <circle class="dot" cx="120" cy="7.5" r="1.6" fill="#FFF6E2"/>
         </g>
 
-        <g class="bars">
-          <rect x="144" y="122" width="6.5" height="14" rx="2.4" fill="url(#barGrad)" opacity=".9"/>
-          <rect x="154" y="116" width="6.5" height="20" rx="2.4" fill="url(#barGrad)" opacity=".95"/>
-          <rect x="164" y="108" width="6.5" height="28" rx="2.4" fill="url(#barGrad)"/>
-        </g>
-
         <g class="inf">
           <path d="M58 120 C58 95 88 95 120 120 C152 145 182 145 182 120 C182 95 152 95 120 120 C88 145 58 145 58 120"
                 fill="none" stroke="#F0E1C4" stroke-opacity=".16" stroke-width="17" stroke-linecap="round"/>
@@ -654,6 +663,13 @@ button{font:inherit;color:inherit}
                 fill="none" stroke="#F0E1C4" stroke-width="4.4" stroke-linecap="round" stroke-dasharray="13 87"/>
           <path class="flow fb" pathLength="100" d="M58 120 C58 95 88 95 120 120 C152 145 182 145 182 120 C182 95 152 95 120 120 C88 145 58 145 58 120"
                 fill="none" stroke="#7FB2E5" stroke-width="4.4" stroke-linecap="round" stroke-dasharray="10 90"/>
+        </g>
+
+        <g class="bars" filter="url(#barGlow)" mask="url(#barsMask)">
+          <rect x="139.2" y="119" width="5.6" height="18" rx="2.2" fill="url(#barGrad)" opacity=".88"/>
+          <rect x="149.2" y="109" width="5.6" height="28" rx="2.2" fill="url(#barGrad)" opacity=".93"/>
+          <rect x="159.2" y="97"  width="5.6" height="40" rx="2.2" fill="url(#barGrad)"/>
+          <rect x="169.2" y="77"  width="5.6" height="60" rx="2.2" fill="url(#barGrad)"/>
         </g>
       </svg>
     </div>
@@ -837,7 +853,7 @@ const PAT_KEY = "igc-pat", CACHE_KEY = "igc-cache-v3", THEME_KEY = "igc-theme", 
 const MONTHS = ["يناير","فبراير","مارس","أبريل","مايو","يونيو","يوليو","أغسطس","سبتمبر","أكتوبر","نوفمبر","ديسمبر"];
 const REPOS = [
   {id:"infinity-platform",   ar:"منصة إنفينيتي", color:"#F0E1C4", site:"https://engraymanfm-oss.github.io/infinity-platform/",  icon:"stack",
-   logo:"assets/logo-circle-dark.png", logoLight:"assets/logo-circle-light.png",
+   logo:"icons/icon-192.png", logoLight:"icons/icon-192.png",
    desc:"منصة الأخبار والمقارنات العربية — The ∞ Engineer"},
   {id:"infinity-perfume-lab",ar:"مختبر العطور",  color:"#7FB2E5", site:"https://engraymanfm-oss.github.io/infinity-perfume-lab/", icon:"flask",
    logo:"https://engraymanfm-oss.github.io/infinity-perfume-lab/icons/icon-192.png", logoLight:"https://engraymanfm-oss.github.io/infinity-perfume-lab/icons/icon-192.png",
