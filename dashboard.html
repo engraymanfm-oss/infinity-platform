@@ -349,7 +349,8 @@ button{font:inherit;color:inherit}
 .card .state{margin-top:11px;font-size:11px;padding:7px 10px;border-radius:8px;background:var(--chip);border:1px solid var(--line);color:var(--dim)}
 .card .alt{margin-top:9px;font-size:11.5px;display:none}
 .card .alt.on{display:block}
-.card .alt a{display:inline-flex;align-items:center;gap:6px;color:var(--sky);border-bottom:1px dashed currentColor;padding-bottom:1px}
+.card .alt a{display:inline;color:var(--sky);text-decoration:underline;text-decoration-style:dashed;text-underline-offset:3px}
+.card .alt .rw{color:var(--faint);font-size:10.5px}
 
 /* ============ التنبيه ============ */
 #toast{position:fixed;inset-inline-start:50%;bottom:26px;transform:translate(-50%,26px);z-index:80;
@@ -396,9 +397,9 @@ button{font:inherit;color:inherit}
   .sig-v{justify-self:center;border-inline-start:0}
 }
 @media(max-width:560px){
-  .slicer{font-size:11px;padding:11px 8px;gap:6px}
-  .slicer>span:not(.cnt){white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:96px}
-  .slicer .cnt{font-size:9.5px;padding:0 4px}
+  .slicer{font-size:10.5px;padding:11px 6px;gap:6px}
+  .slicer>span:not(.cnt){white-space:nowrap}
+  .slicer .cnt{display:none}
   .chartwrap svg{max-height:240px}
   .kpi{min-height:150px}
   .kpi-v{font-size:30px}
@@ -905,6 +906,7 @@ function renderSlicers() {
   $$(".slicer", wrap).forEach(b => b.onclick = () => {
     state.sel = b.dataset.r;
     state.showAllErr = false;
+    state.hidden = {};
     apply(FROM_CACHE);
   });
 }
@@ -1493,7 +1495,7 @@ function openToken(wfFile) {
   const alt = $("#patAlt");
   if (wfFile) {
     const wf = WORKFLOWS.find(w => w.file === wfFile);
-    alt.innerHTML = 'أو <a href="https://github.com/' + OWNER + '/infinity-platform/actions/workflows/' + encodeURIComponent(wfFile) + '" target="_blank" rel="noopener">افتح صفحة ' + esc(wf ? wf.ar : wfFile) + ' في GitHub Actions</a> ثم اضغط Run workflow';
+    alt.innerHTML = 'أو <a href="https://github.com/' + OWNER + '/infinity-platform/actions/workflows/' + encodeURIComponent(wfFile) + '" target="_blank" rel="noopener">افتح صفحة ' + esc(wf ? wf.ar : wfFile) + ' في GitHub Actions ↗</a> <span class="rw">(ثم Run workflow)</span>';
     alt.classList.add("on");
   } else {
     alt.innerHTML = 'أو <a href="https://github.com/' + OWNER + '/infinity-platform/actions" target="_blank" rel="noopener">تصفح كل دورات Actions في المستودع</a>';
