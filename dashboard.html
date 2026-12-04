@@ -3,10 +3,11 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>لوحة القيادة التنفيذية — The ∞ Engineer</title>
+<title>Infinity Dashboard — The ∞ Engineer</title>
+<link rel="apple-touch-icon" href="assets/dashboard-logo.png">
 <meta name="description" content="لوحة قيادة تنفيذية حيّة لمستودعات إنفينيتي على GitHub: تحديثات، بناء، أخطاء، وإجراءات تشغيل.">
 <meta name="theme-color" content="#04070E">
-<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect width='100' height='100' rx='22' fill='%2300224B'/%3E%3Cpath d='M50 50C50 34 26 34 26 50s24 16 24 0 24-16 24 0-24 16-24 0' fill='none' stroke='%23F0E1C4' stroke-width='7' stroke-linecap='round'/%3E%3C/svg%3E">
+<link rel="icon" href="assets/dashboard-icon-192.png">
 <style>
 @font-face{font-family:'STC Forward';font-style:normal;font-weight:100;font-display:swap;src:url('fonts/STCForward-Thin.woff2') format('woff2')}
 @font-face{font-family:'STC Forward';font-style:normal;font-weight:300;font-display:swap;src:url('fonts/STCForward-Light.woff2') format('woff2')}
@@ -112,6 +113,76 @@ button{font:inherit;color:inherit}
 .pill.bad i{background:var(--bad);animation:pulse 2s infinite}
 @keyframes pulse{0%{box-shadow:0 0 0 0 rgba(76,195,138,.45)}70%{box-shadow:0 0 0 7px rgba(76,195,138,0)}100%{box-shadow:0 0 0 0 rgba(76,195,138,0)}}
 .last{font-size:11px;color:var(--faint);white-space:nowrap}
+
+/* ============ الشريط العلوي + الهيرو ============ */
+.topbar{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:6px 2px 0;flex-wrap:wrap}
+.tb-brand{display:flex;align-items:center;gap:8px;font-size:12px;color:var(--dim);letter-spacing:.4px}
+.tb-brand img{width:24px;height:24px;border-radius:50%;border:1px solid var(--line2)}
+.tb-status{display:flex;align-items:center;gap:12px;flex-wrap:wrap}
+
+.hero{display:flex;flex-direction:column;align-items:center;text-align:center;padding:22px 0 20px}
+.hero-mark{position:relative;width:236px;height:236px;display:grid;place-items:center;margin-bottom:12px}
+.hero-svg{width:236px;height:236px;display:block;position:relative;z-index:2;
+  animation:heroIn 1.1s cubic-bezier(.2,.8,.2,1) both;filter:drop-shadow(0 12px 34px rgba(0,0,0,.45))}
+@keyframes heroIn{from{opacity:0;transform:scale(.86) rotate(-6deg)}to{opacity:1;transform:none}}
+.radar{transform-box:fill-box;transform-origin:50% 50%;animation:radarSpin 24s linear infinite;will-change:transform}
+@keyframes radarSpin{from{transform:rotate(0deg)}to{transform:rotate(360deg)}}
+.inf,.bars{transform-box:view-box;transform-origin:120px 120px;transform:scale(1.2)}
+.flow{animation:flowDash 7s linear infinite}
+.fa{animation-delay:0s}
+.fb{animation-delay:-3.5s}
+@keyframes flowDash{from{stroke-dashoffset:100}to{stroke-dashoffset:0}}
+.bars rect{transform-box:fill-box;transform-origin:50% 100%;animation:barPulse 3.6s ease-in-out infinite}
+.bars rect:nth-child(2){animation-delay:.5s}
+.bars rect:nth-child(3){animation-delay:1s}
+@keyframes barPulse{0%,100%{transform:scaleY(1)}50%{transform:scaleY(.88)}}
+.ring{position:absolute;border-radius:50%;pointer-events:none}
+.r1{inset:0;border:1px solid rgba(240,225,196,.14)}
+.r3{inset:19px;border:1px solid rgba(240,225,196,.18);box-shadow:inset 0 0 34px rgba(240,225,196,.08)}
+[data-lite="1"] .radar,[data-lite="1"] .flow,[data-lite="1"] .bars rect,[data-lite="1"] .hero-svg{animation:none!important}
+@media(prefers-reduced-motion:reduce){.radar,.flow,.bars rect{animation:none!important}}
+.hero h1{font-size:clamp(26px,3vw,38px);font-weight:800;letter-spacing:-.4px;
+  background:linear-gradient(100deg,var(--fg) 8%,var(--num) 42%,#fff 54%,var(--fg) 94%);background-size:250% 100%;
+  -webkit-background-clip:text;background-clip:text;color:transparent;animation:shine 7s linear infinite}
+[data-theme="light"] .hero h1{background:linear-gradient(100deg,#00224B 8%,#0B3C7A 42%,#3875B0 54%,#00224B 94%);background-size:250% 100%;-webkit-background-clip:text;background-clip:text}
+.h-sig{font-size:11px;letter-spacing:4.6px;text-transform:uppercase;color:var(--num);margin-top:7px;opacity:.85}
+.h-tag{font-size:13px;color:var(--dim);margin-top:6px;direction:ltr}
+[data-theme="light"] .r1{border-color:rgba(11,60,122,.16)}
+[data-theme="light"] .r2{border-color:rgba(11,60,122,.22)}
+[data-theme="light"] .r3{border-color:rgba(11,60,122,.20);box-shadow:inset 0 0 30px rgba(11,60,122,.07)}
+[data-theme="light"] .hero-svg{filter:drop-shadow(0 10px 22px rgba(0,34,75,.18))}
+
+/* ============ بطاقة المنصات ============ */
+.platcard{max-width:1020px;margin:0 auto 16px;padding:13px 14px 14px}
+.pc-head{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:0 2px 10px}
+.pc-t{display:flex;align-items:baseline;gap:9px;flex-wrap:wrap}
+.pc-t b{font-size:13px;font-weight:600}
+.pc-t span{font-size:10.5px;color:var(--faint)}
+.pc-all{border:1px solid var(--line2);background:var(--chip);border-radius:9px;padding:6px 14px;font-size:11.5px;cursor:pointer;transition:.2s;color:var(--dim)}
+.pc-all:hover{border-color:var(--goldLine);color:var(--num)}
+.pc-all.on{border-color:var(--goldLine);background:linear-gradient(140deg,rgba(240,225,196,.16),rgba(240,225,196,.03));color:var(--num);font-weight:700}
+.pc-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
+.pitem{position:relative;display:flex;align-items:center;gap:11px;padding:11px 12px 15px;border-radius:12px;
+  border:1px solid var(--line2);background:var(--panel-2);cursor:pointer;transition:.25s;overflow:hidden}
+.pitem:hover{border-color:var(--goldLine);transform:translateY(-1px)}
+.pitem.on{border-color:var(--goldLine);background:linear-gradient(140deg,rgba(240,225,196,.15),rgba(240,225,196,.03));
+  box-shadow:0 0 0 1px rgba(240,225,196,.10) inset}
+.plogo{width:40px;height:40px;border-radius:50%;flex:none;object-fit:cover;border:1px solid var(--line2);background:#0B3C7A}
+.pmeta{min-width:0;flex:1;display:flex;flex-direction:column;gap:2px}
+.pmeta b{font-size:12.5px;font-weight:600;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.pmeta em{font-style:normal;font-size:10px;color:var(--faint)}
+.pstate{display:flex;align-items:center;gap:5px;font-size:10.5px;color:var(--dim);margin-top:1px}
+.pstate i{width:6px;height:6px;border-radius:50%;background:var(--faint);flex:none}
+.pstate.ok i{background:var(--ok);box-shadow:0 0 7px rgba(76,195,138,.7)}
+.pstate.bad i{background:var(--bad);box-shadow:0 0 7px rgba(229,101,83,.7)}
+.pstate.warn i{background:var(--warn)}
+.popen{width:26px;height:26px;border-radius:8px;display:grid;place-items:center;border:1px solid var(--line);flex:none;transition:.2s}
+.popen svg{width:12px;height:12px;stroke:var(--dim);fill:none;stroke-width:2}
+.popen:hover{border-color:var(--goldLine);background:rgba(240,225,196,.08)}
+.popen:hover svg{stroke:var(--num)}
+.ph{position:absolute;inset-inline:12px;bottom:8px;height:3px;border-radius:3px;background:var(--track);overflow:hidden}
+.ph i{display:block;height:100%;border-radius:3px;background:linear-gradient(90deg,#7FB2E5,#F0E1C4);transition:width .8s cubic-bezier(.2,.8,.2,1);box-shadow:0 0 6px rgba(240,225,196,.45)}
+.ph{height:3.5px}
 
 /* ============ شريط الأدوات ============ */
 .toolbar{display:flex;align-items:center;gap:10px;flex-wrap:wrap;padding:0 2px 10px}
@@ -270,7 +341,7 @@ button{font:inherit;color:inherit}
   font-size:10.5px;color:var(--faint);font-weight:500}
 .errhead span:nth-child(1){grid-column:1}
 .errrows{padding:2px 0 0}
-.erow{padding:11px 18px;border-bottom:1px solid rgba(127,178,229,.07);font-size:12px;transition:.2s;animation:rowIn .35s both}
+.erow{padding:11px 18px;border-bottom:1px solid rgba(127,178,229,.07);font-size:12px;transition:.2s;animation:rowIn .35s both;cursor:pointer}
 .erow:hover{background:rgba(127,178,229,.045)}
 @keyframes rowIn{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
 .erow .repo{font-size:11.5px;color:var(--dim);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
@@ -363,6 +434,82 @@ button{font:inherit;color:inherit}
 #toast.bad{border-color:rgba(229,101,83,.5);background:rgba(32,8,6,.97);color:#FFE7E2}
 #toast.bad svg{stroke:#E56553}
 
+/* ============ لوجو المنصات ============ */
+.slogo{width:20px;height:20px;border-radius:50%;object-fit:cover;flex:none;border:1px solid var(--line2);background:#0B3C7A}
+.flogo{width:15px;height:15px;border-radius:50%;object-fit:cover;flex:none;border:1px solid var(--line);background:#0B3C7A}
+.erow .repo{display:flex;align-items:center;gap:6px}
+
+/* ============ البطاقات قابلة للنقر ============ */
+.kpi{cursor:pointer}
+.kpi .peek{position:absolute;bottom:7px;inset-inline-start:14px;font-size:9.5px;color:var(--faint);
+  opacity:0;transition:.25s;pointer-events:none;background:var(--panel-2);padding:2px 7px;border-radius:6px;border:1px solid var(--line)}
+.kpi:hover .peek{opacity:1}
+.kpi-d.neutral b{color:var(--dim)}
+
+/* ============ وضع الخفة ============ */
+[data-lite="1"] body::before{background:var(--bg);background-image:none}
+[data-lite="1"] body::after{display:none}
+[data-lite="1"] *{backdrop-filter:none!important;box-shadow:none!important}
+[data-lite="1"] .mark{filter:none!important}
+[data-lite="1"] .mark path{filter:none!important;animation:none!important}
+[data-lite="1"] .kpi::before,[data-lite="1"] .kpi::after{display:none}
+[data-lite="1"] .htitle h1{animation:none!important}
+[data-lite="1"] .dseg{filter:none!important}
+
+/* ============ لوحة الأداء ============ */
+.perf{margin-bottom:14px;padding-bottom:14px}
+.perfgrid{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;padding:12px 18px 0}
+.perf-act{text-align:start}
+.perf-act.on{border-color:var(--goldLine);background:linear-gradient(140deg,rgba(240,225,196,.14),rgba(240,225,196,.03))}
+.perf-act.on .aic{background:rgba(240,225,196,.16)}
+.perfres{padding:10px 18px 0;display:flex;flex-wrap:wrap;gap:8px;font-size:11.5px;color:var(--dim)}
+.perfres .chip{display:inline-flex;align-items:center;gap:7px;border:1px solid var(--line);border-radius:8px;padding:5px 10px;background:var(--chip)}
+.perfres .chip b{color:var(--num);font-weight:700}
+.perfres .chip.ok{border-color:rgba(76,195,138,.35)}
+.perfres .chip.bad{border-color:rgba(229,101,83,.4)}
+
+/* ============ نافذة التفاصيل ============ */
+.card.wide{max-width:780px}
+.sheet-head{display:flex;align-items:flex-start;justify-content:space-between;gap:12px}
+.sheet-head h3{font-size:16px;line-height:1.5}
+.sheet-head h3 code{font-family:ui-monospace,'STC Forward',monospace;font-size:12px;color:var(--sky);background:rgba(127,178,229,.10);border:1px solid rgba(127,178,229,.18);border-radius:6px;padding:2px 7px;margin-inline-end:6px}
+.xbtn{width:30px;height:30px;border-radius:8px;border:1px solid var(--line);background:transparent;cursor:pointer;display:grid;place-items:center;flex:none}
+.xbtn svg{width:14px;height:14px;stroke:var(--dim);fill:none;stroke-width:2}
+.xbtn:hover{border-color:var(--goldLine)}
+.ibody{max-height:60vh;overflow:auto;margin-top:14px;padding-inline-end:4px}
+.ibody::-webkit-scrollbar{width:8px}
+.ibody::-webkit-scrollbar-thumb{background:rgba(127,178,229,.25);border-radius:8px}
+.ibody h4{font-size:12px;color:var(--dim);font-weight:600;margin:16px 0 8px}
+.ibody h4:first-child{margin-top:0}
+.dgrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(120px,1fr));gap:8px}
+.dstat{border:1px solid var(--line);border-radius:10px;padding:9px 11px;background:var(--chip)}
+.dstat b{display:block;font-size:19px;color:var(--num);font-weight:800}
+.dstat span{font-size:10.5px;color:var(--faint)}
+.dtable{width:100%;border-collapse:collapse;font-size:11.5px}
+.dtable th{font-size:10px;color:var(--faint);font-weight:500;text-align:start;padding:6px 6px;border-bottom:1px solid var(--line)}
+.dtable td{padding:7px 6px;border-bottom:1px solid rgba(127,178,229,.07);color:var(--dim)}
+.dtable td:first-child{color:var(--fg)}
+.dtable .rlink{color:var(--sky);text-decoration:underline;text-underline-offset:2px}
+.meta-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:8px 14px;font-size:11.5px}
+.meta-grid div{display:flex;gap:7px;align-items:baseline;color:var(--dim)}
+.meta-grid b{color:var(--faint);font-weight:500;font-size:10.5px;min-width:62px}
+.block{margin-top:12px;border:1px solid var(--line);border-radius:10px;padding:12px 13px;background:var(--chip)}
+.block .bt{font-size:10.5px;color:var(--faint);margin-bottom:5px;display:flex;align-items:center;gap:6px}
+.block .bc{font-size:12.5px;line-height:1.8}
+.block.fix{border-color:var(--goldLine);background:linear-gradient(140deg,rgba(240,225,196,.10),transparent)}
+.steps{list-style:none;display:flex;flex-direction:column;gap:6px}
+.steps li{display:flex;align-items:center;gap:8px;font-size:11.5px;color:var(--dim)}
+.steps li .sd{width:7px;height:7px;border-radius:50%;background:var(--faint);flex:none}
+.steps li.fail .sd{background:var(--bad);box-shadow:0 0 8px rgba(229,101,83,.6)}
+.steps li.fail{color:var(--fg)}
+.steps li.ok .sd{background:var(--ok)}
+.fixinput{width:100%;margin-top:8px;padding:9px 11px;border-radius:9px;border:1px solid var(--line2);background:rgba(4,12,26,.45);color:var(--fg);font:inherit;font-size:12px}
+[data-theme="light"] .fixinput{background:#fff}
+.sheet-foot{display:flex;gap:8px;flex-wrap:wrap;margin-top:14px;padding-top:12px;border-top:1px solid var(--line)}
+.sheet-foot .btn{flex:0 1 auto}
+.sheet-foot .btn.gold{border-color:var(--goldLine);background:linear-gradient(140deg,rgba(240,225,196,.18),rgba(240,225,196,.04));color:var(--num);font-weight:700}
+[data-theme="light"] .sheet-foot .btn.gold{color:#0B3C7A}
+
 /* ============ استجابة ============ */
 @media(max-width:1180px){
   .charts{grid-template-columns:1fr}
@@ -370,6 +517,13 @@ button{font:inherit;color:inherit}
   .errhead,.erow{grid-template-columns:126px 168px minmax(140px,1fr) 94px 88px 96px 42px}
 }
 @media(max-width:980px){
+  .hero{padding:14px 0 12px}
+  .hero-mark{width:200px;height:200px;margin-bottom:8px}
+  .hero-svg{width:200px;height:200px}
+  .pc-grid{grid-template-columns:1fr}
+  .platcard{max-width:none}
+  .perfgrid{grid-template-columns:1fr}
+  .ibody{max-height:56vh}
   .wrap{padding:14px 14px 8px}
   .hdr{grid-template-columns:1fr;gap:12px;text-align:center}
   .brand{justify-self:center}
@@ -420,38 +574,86 @@ button{font:inherit;color:inherit}
 <body>
 <div class="wrap">
 
-  <header class="hdr">
-    <div class="brand">
-      <svg class="mark" viewBox="0 0 120 120" aria-hidden="true">
-        <defs>
-          <linearGradient id="goldGrad" x1="0" y1="0" x2="1" y2="1">
-            <stop offset="0" stop-color="#FFF8EA"/><stop offset=".45" stop-color="#F0E1C4"/><stop offset="1" stop-color="#C6A167"/>
-          </linearGradient>
-          <filter id="glowF" x="-70%" y="-70%" width="240%" height="240%">
-            <feGaussianBlur stdDeviation="4.4" result="_b"/>
-            <feMerge><feMergeNode in="_b"/><feMergeNode in="SourceGraphic"/></feMerge>
-          </filter>
-        </defs>
-        <path pathLength="1" d="M60 60 C60 41 33 41 33 60 C33 79 60 79 60 60 C60 41 87 41 87 60 C87 79 60 79 60 60"
-              fill="none" stroke="url(#goldGrad)" stroke-width="7.5" stroke-linecap="round" filter="url(#glowF)"/>
-      </svg>
-      <div class="brand-cap">
-        <b>إنفينيتي للابتكار</b>
-        <span class="en">Infinity for Innovation</span>
-      </div>
-    </div>
-
-    <div class="htitle">
-      <h1>لوحة القيادة التنفيذية</h1>
-      <p>إدارة ومراقبة مستودعاتي الثلاثة على GitHub</p>
-      <p class="en">Command Center</p>
-    </div>
-
-    <div class="hstatus">
+  <div class="topbar">
+    <div class="tb-brand"><img src="assets/dashboard-icon-192.png" alt=""><span>Infinity Dashboard</span></div>
+    <div class="tb-status">
       <div class="pill" id="sysPill"><i></i><span id="sysTxt">جارٍ الاتصال…</span></div>
       <div class="last" id="lastUpd">آخر تحديث: —</div>
     </div>
-  </header>
+  </div>
+
+  <section class="hero">
+    <div class="hero-mark">
+      <span class="ring r1"></span><span class="ring r3"></span>
+      <svg class="hero-svg" id="heroSvg" viewBox="0 0 240 240" role="img" aria-label="Infinity Dashboard">
+        <defs>
+          <linearGradient id="infGrad" x1="0" y1="0" x2="1" y2="1">
+            <stop offset="0" stop-color="#7FB2E5"/>
+            <stop offset=".45" stop-color="#F0E1C4"/>
+            <stop offset="1" stop-color="#7FB2E5"/>
+            <animateTransform attributeName="gradientTransform" type="rotate" values="0 .5 .5;360 .5 .5" dur="10s" repeatCount="indefinite"/>
+          </linearGradient>
+          <linearGradient id="barGrad" x1="0" y1="1" x2="0" y2="0">
+            <stop offset="0" stop-color="#7FB2E5"/>
+            <stop offset=".55" stop-color="#F0E1C4"/>
+            <stop offset="1" stop-color="#E9C98B"/>
+          </linearGradient>
+          <radialGradient id="glowCore" cx=".5" cy=".5" r=".5">
+            <stop offset="0" stop-color="#7FB2E5" stop-opacity=".22"/>
+            <stop offset=".55" stop-color="#F0E1C4" stop-opacity=".10"/>
+            <stop offset="1" stop-color="#F0E1C4" stop-opacity="0"/>
+          </radialGradient>
+          <filter id="softGlow" x="-45%" y="-45%" width="190%" height="190%">
+            <feGaussianBlur stdDeviation="3" result="b"/>
+            <feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge>
+          </filter>
+        </defs>
+
+        <circle cx="120" cy="120" r="112" fill="url(#glowCore)"/>
+
+        <g class="radar">
+          <circle cx="120" cy="120" r="113" fill="none" stroke="#F0E1C4" stroke-width="5" stroke-dasharray="0.8 4.3" opacity=".55"/>
+          <circle cx="120" cy="120" r="113" fill="none" stroke="#F0E1C4" stroke-width="9" stroke-dasharray="0.9 19" opacity=".35"/>
+          <circle cx="120" cy="120" r="103" fill="none" stroke="#F0E1C4" stroke-width=".7" opacity=".30"/>
+          <circle cx="120" cy="120" r="95" fill="none" stroke="#7FB2E5" stroke-width=".8" stroke-dasharray="1.4 5" opacity=".35"/>
+          <path d="M120 7.5 A112.5 112.5 0 0 1 201 41" fill="none" stroke="#F0E1C4" stroke-width="2" stroke-linecap="round" opacity=".9" filter="url(#softGlow)"/>
+          <path d="M39 199 A112.5 112.5 0 0 1 7.5 120" fill="none" stroke="#E9C98B" stroke-width="1.6" stroke-linecap="round" opacity=".75" filter="url(#softGlow)"/>
+          <path d="M203 160 A112.5 112.5 0 0 1 160 203" fill="none" stroke="#7FB2E5" stroke-width="1.4" stroke-linecap="round" opacity=".6"/>
+          <circle cx="201" cy="41" r="2.6" fill="#F0E1C4"/>
+          <circle cx="7.5" cy="120" r="2" fill="#E9C98B"/>
+          <circle cx="120" cy="7.5" r="1.6" fill="#FFF6E2"/>
+        </g>
+
+        <g class="bars">
+          <rect x="144" y="122" width="6.5" height="14" rx="2.4" fill="url(#barGrad)" opacity=".9"/>
+          <rect x="154" y="116" width="6.5" height="20" rx="2.4" fill="url(#barGrad)" opacity=".95"/>
+          <rect x="164" y="108" width="6.5" height="28" rx="2.4" fill="url(#barGrad)"/>
+        </g>
+
+        <g class="inf">
+          <path d="M58 120 C58 95 88 95 120 120 C152 145 182 145 182 120 C182 95 152 95 120 120 C88 145 58 145 58 120"
+                fill="none" stroke="#F0E1C4" stroke-opacity=".16" stroke-width="17" stroke-linecap="round"/>
+          <path d="M58 120 C58 95 88 95 120 120 C152 145 182 145 182 120 C182 95 152 95 120 120 C88 145 58 145 58 120"
+                fill="none" stroke="url(#infGrad)" stroke-width="14" stroke-linecap="round" filter="url(#softGlow)"/>
+          <path class="flow fa" pathLength="100" d="M58 120 C58 95 88 95 120 120 C152 145 182 145 182 120 C182 95 152 95 120 120 C88 145 58 145 58 120"
+                fill="none" stroke="#F0E1C4" stroke-width="4.4" stroke-linecap="round" stroke-dasharray="13 87"/>
+          <path class="flow fb" pathLength="100" d="M58 120 C58 95 88 95 120 120 C152 145 182 145 182 120 C182 95 152 95 120 120 C88 145 58 145 58 120"
+                fill="none" stroke="#7FB2E5" stroke-width="4.4" stroke-linecap="round" stroke-dasharray="10 90"/>
+        </g>
+      </svg>
+    </div>
+    <h1>Infinity Dashboard</h1>
+    <p class="h-sig">The ∞ Engineer</p>
+    <p class="h-tag" dir="ltr">Infinity Dashboard... قيادةٌ ذكيةٌ برؤيةٍ لا تنتهي</p>
+  </section>
+
+  <section class="panel platcard">
+    <div class="pc-head">
+      <div class="pc-t"><b>المنصات الثلاث</b><span>اختر منصة لفلترة اللوحة كاملة</span></div>
+      <button class="pc-all" id="pcAll">الكل</button>
+    </div>
+    <div class="pc-grid" id="pcGrid"></div>
+  </section>
 
   <div class="toolbar">
     <label class="search" for="q">
@@ -480,8 +682,6 @@ button{font:inherit;color:inherit}
     <span id="srcLine"></span>
   </div>
   <div class="banner" id="banner"></div>
-
-  <nav class="slicers" id="slicers" role="tablist" aria-label="فلترة المستودعات"></nav>
 
   <section class="kpis" id="kpis" aria-label="المؤشرات الرئيسية"></section>
 
@@ -514,6 +714,28 @@ button{font:inherit;color:inherit}
     </div>
     <div class="actgrid" id="actGrid"></div>
     <div class="actnote" id="actNote"></div>
+  </section>
+
+  <section class="panel perf">
+    <div class="phead">
+      <h2>تسريع المنصة وإدارة الكاش</h2>
+      <span class="hint" id="perfHint">أدوات أداء تعمل في متصفحك</span>
+    </div>
+    <div class="perfgrid">
+      <button class="act perf-act" id="clearCacheBtn" title="يمسح كاش اللوحة و CacheStorage ثم يعيد الجلب النظيف">
+        <span class="aic"><svg viewBox="0 0 24 24"><path d="M4 7h16M9 7V5h6v2M6.5 7l1 13h9l1-13"/><path d="M10 11v6M14 11v6"/></svg></span>
+        <span class="atx"><b>حذف الكاش وتسريع</b><i>Clear cache &amp; refetch</i></span>
+      </button>
+      <button class="act perf-act" id="liteBtn" title="يوقف التمويه الثقيل والخلفية المتحركة لتخفيف البطارية">
+        <span class="aic"><svg viewBox="0 0 24 24"><path d="M13 2L5 13h5l-1 9 8-11h-5l1-9z"/></svg></span>
+        <span class="atx"><b>وضع الخفة</b><i>Lite mode</i></span>
+      </button>
+      <button class="act perf-act" id="speedBtn" title="يقيس زمن وحجم استجابة المواقع الحية الثلاثة">
+        <span class="aic"><svg viewBox="0 0 24 24"><path d="M12 20a8 8 0 1 1 8-8"/><path d="M12 12l4-3"/><circle cx="12" cy="20" r="1.4" fill="currentColor"/></svg></span>
+        <span class="atx"><b>فحص سرعة المنصات</b><i>Speed test</i></span>
+      </button>
+    </div>
+    <div class="perfres" id="perfres"></div>
   </section>
 
   <section class="panel errors">
@@ -577,6 +799,17 @@ button{font:inherit;color:inherit}
   </div>
 </div>
 
+<div class="modal" id="sheetModal" role="dialog" aria-modal="true" aria-labelledby="sheetTitle">
+  <div class="card wide">
+    <div class="sheet-head">
+      <h3 id="sheetTitle"></h3>
+      <button class="xbtn" id="sheetClose" aria-label="إغلاق"><svg viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18"/></svg></button>
+    </div>
+    <div class="ibody" id="sheetBody"></div>
+    <div class="sheet-foot" id="sheetFoot"></div>
+  </div>
+</div>
+
 <div id="toast"><svg viewBox="0 0 24 24"><path d="M4 12.5l5 5L20 6.5"/></svg><span id="toastTxt">تم النسخ</span></div>
 
 <script>
@@ -585,13 +818,22 @@ button{font:inherit;color:inherit}
 /* ===================== ثوابت ===================== */
 const OWNER = "engraymanfm-oss";
 const DAY = 86400000, WINDOW = 14, TTL = 5 * 60000;
-const PAT_KEY = "igc-pat", CACHE_KEY = "igc-cache-v3", THEME_KEY = "igc-theme";
+const PAT_KEY = "igc-pat", CACHE_KEY = "igc-cache-v3", THEME_KEY = "igc-theme", LITE_KEY = "igc-lite";
 const MONTHS = ["يناير","فبراير","مارس","أبريل","مايو","يونيو","يوليو","أغسطس","سبتمبر","أكتوبر","نوفمبر","ديسمبر"];
 const REPOS = [
-  {id:"infinity-platform",   ar:"منصة إنفينيتي", color:"#F0E1C4", site:"https://engraymanfm-oss.github.io/infinity-platform/",  icon:"stack"},
-  {id:"infinity-perfume-lab",ar:"مختبر العطور",  color:"#7FB2E5", site:"https://engraymanfm-oss.github.io/infinity-perfume-lab/", icon:"flask"},
-  {id:"family-tree",         ar:"شجرة العائلة",  color:"#4CC38A", site:"https://engraymanfm-oss.github.io/family-tree/",          icon:"tree"}
+  {id:"infinity-platform",   ar:"منصة إنفينيتي", color:"#F0E1C4", site:"https://engraymanfm-oss.github.io/infinity-platform/",  icon:"stack",
+   logo:"assets/logo-circle-dark.png", logoLight:"assets/logo-circle-light.png",
+   desc:"منصة الأخبار والمقارنات العربية — The ∞ Engineer"},
+  {id:"infinity-perfume-lab",ar:"مختبر العطور",  color:"#7FB2E5", site:"https://engraymanfm-oss.github.io/infinity-perfume-lab/", icon:"flask",
+   logo:"https://engraymanfm-oss.github.io/infinity-perfume-lab/icons/icon-192.png", logoLight:"https://engraymanfm-oss.github.io/infinity-perfume-lab/icons/icon-192.png",
+   desc:"مختبر العطور إنفينيتي — تركيب عطور تفاعلي وحساب النتائج"},
+  {id:"family-tree",         ar:"شجرة العائلة",  color:"#4CC38A", site:"https://engraymanfm-oss.github.io/family-tree/",          icon:"tree",
+   logo:"https://engraymanfm-oss.github.io/family-tree/assets/icon-192.png", logoLight:"https://engraymanfm-oss.github.io/family-tree/assets/icon-192.png",
+   desc:"شجرة عائلة إنفينيتي — توثيق الأجيال وربط أفراد العائلة"}
 ];
+function logoOf(r) {
+  return (document.documentElement.dataset.theme === "light" && r.logoLight) ? r.logoLight : r.logo;
+}
 const WORKFLOWS = [
   {file:"update-news.yml", ar:"تحديث الأخبار", en:"Update News", icon:"news"},
   {file:"barca-live.yml",  ar:"برشلونة لايف",  en:"Barca Live",  icon:"live"},
@@ -736,11 +978,11 @@ async function checkLive() {
     try {
       const ctl = new AbortController();
       const to = setTimeout(() => ctl.abort(), 8000);
-      await fetch(r.site, { mode: "no-cors", cache: "no-store", signal: ctl.signal });
+      const res = await fetch(r.site, { method: "HEAD", cache: "no-store", signal: ctl.signal });
       clearTimeout(to);
-      LIVE[r.id] = { ok: true, ms: Math.round(performance.now() - t0), at: Date.now() };
+      LIVE[r.id] = { ok: res.ok, status: res.status, ms: Math.round(performance.now() - t0), at: Date.now() };
     } catch (e) {
-      LIVE[r.id] = { ok: false, ms: null, at: Date.now(), err: e.name || "network" };
+      LIVE[r.id] = { ok: false, status: 0, ms: null, at: Date.now(), err: e.name || "network" };
     }
   }));
 }
@@ -755,10 +997,37 @@ function readCache() {
     return c;
   } catch (e) { return null; }
 }
+function slimData() {
+  const out = {};
+  for (const id in DATA) {
+    const d = DATA[id];
+    out[id] = {
+      info: d.info ? {
+        pushed_at: d.info.pushed_at, updated_at: d.info.updated_at, description: d.info.description,
+        open_issues_count: d.info.open_issues_count, has_pages: d.info.has_pages, default_branch: d.info.default_branch
+      } : null,
+      error: d.error, partial: d.partial || [],
+      commits: (d.commits || []).map(c => ({
+        sha: c.sha, html_url: c.html_url,
+        commit: { message: (c.commit && c.commit.message) || "", author: { date: c.commit && c.commit.author ? c.commit.author.date : null } },
+        author: c.author ? { login: c.author.login } : null
+      })),
+      runs: (d.runs || []).map(r => ({
+        id: r.id, name: r.name, path: r.path, status: r.status, conclusion: r.conclusion,
+        created_at: r.created_at, updated_at: r.updated_at, run_started_at: r.run_started_at,
+        html_url: r.html_url, head_sha: r.head_sha, head_branch: r.head_branch, event: r.event, run_number: r.run_number
+      })),
+      issues: (d.issues || []).map(i => ({ number: i.number, title: i.title, html_url: i.html_url, created_at: i.created_at, labels: (i.labels || []).map(l => ({ name: l.name })) }))
+    };
+  }
+  return out;
+}
 function writeCache(ts) {
   try {
-    localStorage.setItem(CACHE_KEY, JSON.stringify({ ts, data: DATA, live: LIVE, rate: RATE }));
-  } catch (e) { /* تجاهل تجاوز الحصة */ }
+    localStorage.setItem(CACHE_KEY, JSON.stringify({ ts, data: slimData(), live: LIVE, rate: RATE }));
+  } catch (e) {
+    try { localStorage.removeItem(CACHE_KEY); } catch (e2) {}
+  }
 }
 
 /* ===================== التحميل ===================== */
@@ -821,16 +1090,21 @@ function apply(fromCache) {
   if (AUTH_BAD) showBanner("التوكن المحفوظ غير صالح (401). اضغط «ربط التوكن» ثم «إزالة التوكن» لتعود للقراءة العامة.");
   else if (RATE_EXHAUSTED) showBanner("تم بلوغ حد GitHub المجاني (60 طلبًا في الساعة لهذا العنوان). البيانات المعروضة هي آخر ما وصل، وتُستأنف القراءة تلقائيًا بعد تصفير الحد — وربط توكن يرفعه إلى 5000 طلب.");
   renderStatus(fromCache);
-  renderSlicers();
+  renderPlatformCard();
   renderKPIs();
   renderArea();
   renderDonut();
   renderActions();
   renderErrors();
   renderFeed();
+  renderPerf();
 }
 
 function activeRepos() { return state.sel === "all" ? REPOS : REPOS.filter(r => r.id === state.sel); }
+function repoLogoImg(repoId, cls) {
+  const r = REPOS.find(x => x.id === repoId);
+  return r ? '<img class="' + cls + '" src="' + esc(logoOf(r)) + '" alt="" loading="lazy">' : "";
+}
 function setPill(kind, txt) {
   const p = $("#sysPill");
   p.className = "pill " + kind;
@@ -876,9 +1150,9 @@ const SLICER_ICONS = {
   tree: '<svg viewBox="0 0 24 24"><circle cx="12" cy="6" r="2.6"/><circle cx="6" cy="18" r="2.4"/><circle cx="18" cy="18" r="2.4"/><path d="M12 8.6V13M12 13H6v2.6M12 13h6v2.6"/></svg>'
 };
 function renderNoData() {
-  $("#slicers").innerHTML = REPOS.concat([]).map(r =>
-    '<button class="slicer" disabled>' + (SLICER_ICONS[r.icon] || "") + "<span>" + esc(r.id) + "</span></button>"
-  ).join("") || '<button class="slicer" disabled><span>لا بيانات</span></button>';
+  $("#pcGrid").innerHTML = REPOS.map(r =>
+    '<div class="pitem"><img class="plogo" src="' + esc(logoOf(r)) + '" alt=""><div class="pmeta"><b>' + esc(PLATFORM_NAMES[r.id].en) + '</b><span class="pstate"><i></i>لا بيانات</span></div></div>'
+  ).join("");
   $("#kpis").innerHTML = ['إجمالي التحديثات', 'معدل نجاح البناء', 'متوسط وقت البناء', 'الأخطاء المكتشفة'].map(l =>
     '<article class="kpi"><div class="kpi-h"><h3>' + l + '</h3></div><div class="kpi-v">—</div><div class="kpi-d">لا بيانات متاحة الآن</div></article>'
   ).join("");
@@ -894,22 +1168,60 @@ function renderNoData() {
   renderActions();
 }
 
-function renderSlicers() {
-  const wrap = $("#slicers");
-  const total = REPOS.reduce((a, r) => a + ((DATA[r.id] && DATA[r.id].commits) ? DATA[r.id].commits.length : 0), 0);
-  const items = [{ id: "all", label: "الكل", icon: "all", n: total }].concat(
-    REPOS.map(r => ({ id: r.id, label: r.id, icon: r.icon, n: (DATA[r.id] && DATA[r.id].commits) ? DATA[r.id].commits.length : 0 }))
-  );
-  wrap.innerHTML = items.map(it => `
-    <button class="slicer ${state.sel === it.id ? "on" : ""}" data-r="${esc(it.id)}" role="tab" aria-selected="${state.sel === it.id}">
-      ${SLICER_ICONS[it.icon] || ""}<span>${esc(it.label)}</span><span class="cnt">${nf(it.n)}</span>
-    </button>`).join("");
-  $$(".slicer", wrap).forEach(b => b.onclick = () => {
-    state.sel = b.dataset.r;
-    state.showAllErr = false;
-    state.hidden = {};
-    apply(FROM_CACHE);
+const PLATFORM_NAMES = {
+  "infinity-platform": { en: "Infinity Platform", ar: "منصة إنفينيتي" },
+  "infinity-perfume-lab": { en: "Infinity Perfume", ar: "مختبر العطور" },
+  "family-tree": { en: "Infinity Family", ar: "شجرة العائلة" }
+};
+function healthOf(r) {
+  const d = DATA[r.id];
+  if (!d || !d.info) return null;
+  let s = 0;
+  const runs = (d.runs || []).filter(x => x.conclusion).slice(0, 10);
+  const ok = runs.filter(x => x.conclusion === "success").length;
+  s += runs.length ? Math.round(45 * ok / runs.length) : 28;
+  const days = (Date.now() - new Date(d.info.pushed_at).getTime()) / DAY;
+  s += days < 1 ? 20 : days < 3 ? 17 : days < 7 ? 12 : days < 14 ? 6 : 2;
+  s += (d.issues || []).length === 0 ? 15 : ((d.issues || []).length < 3 ? 10 : 5);
+  s += d.info.description ? 10 : 5;
+  const lv = LIVE[r.id];
+  s += lv ? (lv.ok ? 10 : 0) : 6;
+  return Math.max(0, Math.min(100, s));
+}
+function platformState(r) {
+  const d = DATA[r.id];
+  if (!d || !d.info) return { cls: "", txt: "لا بيانات" };
+  const lv = LIVE[r.id];
+  if (lv && lv.ok === false) return { cls: "bad", txt: "لا يستجيب" };
+  if (lv && lv.ok) return { cls: "ok", txt: "يعمل" };
+  return { cls: "warn", txt: "غير مفحوص" };
+}
+function renderPlatformCard() {
+  const grid = $("#pcGrid");
+  if (!grid) return;
+  grid.innerHTML = REPOS.map(r => {
+    const h = healthOf(r), st = platformState(r);
+    return '<div class="pitem ' + (state.sel === r.id ? "on" : "") + '" data-r="' + esc(r.id) + '" role="button" tabindex="0" aria-pressed="' + (state.sel === r.id) + '">' +
+      '<img class="plogo" src="' + esc(logoOf(r)) + '" alt="" loading="lazy">' +
+      '<div class="pmeta"><b>' + esc(PLATFORM_NAMES[r.id].en) + '</b><em>' + esc(PLATFORM_NAMES[r.id].ar) + '</em>' +
+        '<span class="pstate ' + st.cls + '"><i></i>' + esc(st.txt) + (h != null ? " · صحة " + h + "%" : "") + '</span></div>' +
+      '<a class="popen" href="' + esc(r.site) + '" target="_blank" rel="noopener" title="فتح الموقع الحي" aria-label="فتح الموقع الحي"><svg viewBox="0 0 24 24"><path d="M14 4h6v6"/><path d="M20 4l-8.5 8.5"/><path d="M19 14v5a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1V6a1 1 0 0 1 1-1h5"/></svg></a>' +
+      '<span class="ph"><i style="width:' + (h || 0) + '%"></i></span>' +
+    "</div>";
+  }).join("");
+  $$("#pcGrid .pitem").forEach(el => {
+    const sel = () => {
+      state.sel = el.dataset.r;
+      state.showAllErr = false;
+      state.hidden = {};
+      apply(FROM_CACHE);
+    };
+    el.onclick = ev => { if (ev.target.closest(".popen")) return; sel(); };
+    el.onkeydown = ev => { if (ev.key === "Enter" || ev.key === " ") { ev.preventDefault(); sel(); } };
   });
+  const allBtn = $("#pcAll");
+  allBtn.classList.toggle("on", state.sel === "all");
+  allBtn.onclick = () => { state.sel = "all"; state.showAllErr = false; state.hidden = {}; apply(FROM_CACHE); };
 }
 
 /* ===================== الحسابات ===================== */
@@ -1012,27 +1324,27 @@ function renderKPIs() {
 
   const cards = [
     {
-      label: "إجمالي التحديثات", tag: "7 أيام", value: s.last7, dec: 0, color: C("#F0E1C4"),
+      k: "commits", label: "إجمالي التحديثات", tag: "7 أيام", value: s.last7, dec: 0, color: C("#F0E1C4"),
       delta: delta, deltaTxt: delta == null ? null : (delta > 0 ? "+" : "") + delta.toFixed(1) + "%",
       note: "من الأسبوع الماضي",
       sub: nf(s.commits.length) + " كوميت في 14 يومًا عبر " + s.reps.length + " مستودع",
       spark: s.daily
     },
     {
-      label: "معدل نجاح البناء", tag: nf(s.done.length) + " دورة", value: s.rate, dec: 1, suffix: "%", color: C("#4CC38A"), txt: s.rate == null,
+      k: "build", label: "معدل نجاح البناء", tag: nf(s.done.length) + " دورة", value: s.rate, dec: 1, suffix: "%", color: C("#4CC38A"), txt: s.rate == null,
       delta: rDelta, deltaTxt: rDelta == null ? null : (rDelta > 0 ? "+" : "") + rDelta.toFixed(1) + " نقطة",
       note: "مقارنة بالـ24 ساعة السابقة",
       sub: s.done.length ? nf(s.done.filter(r => r.conclusion === "success").length) + " ناجحة من " + nf(s.done.length) + " مكتملة" : "لا دورات مكتملة بعد",
       spark: s.dRate, sparkOpt: { zeroBase: false }
     },
     {
-      label: "متوسط وقت البناء", tag: "mm:ss", value: s.avg == null ? null : mmss(s.avg), txt: true, color: C("#7FB2E5"),
+      k: "dur", label: "متوسط وقت البناء", tag: "mm:ss", value: s.avg == null ? null : mmss(s.avg), txt: true, color: C("#7FB2E5"),
       delta: null, note: "",
       sub: s.avg == null ? "لا دورات مكتملة بعد" : "من " + nf(s.done.length) + " دورة مكتملة",
       spark: s.dDur
     },
     {
-      label: "الأخطاء المكتشفة", tag: "الآن", value: errs.length, dec: 0, color: C("#E56553"),
+      k: "err", label: "الأخطاء المكتشفة", tag: "الآن", value: errs.length, dec: 0, color: C("#E56553"),
       delta: null, note: "",
       sub: "حرج: " + eC + " · تحذير: " + eW + " · معلومات: " + eI,
       spark: s.dFail
@@ -1044,8 +1356,12 @@ function renderKPIs() {
     if (k.txt) {
       dHtml = '<div class="kpi-d">' + esc(k.sub) + "</div>";
     } else if (k.deltaTxt) {
-      const up = k.delta > 0;
-      dHtml = '<div class="kpi-d ' + (up ? "up" : "down") + '"><b>' + (up ? "↑" : "↓") + " " + esc(k.deltaTxt) + "</b><span>" + esc(k.note) + "</span></div>";
+      if (Math.abs(k.delta) < 0.05) {
+        dHtml = '<div class="kpi-d neutral"><b>مستقر 0.0</b><span>' + esc(k.note) + "</span></div>";
+      } else {
+        const up = k.delta > 0;
+        dHtml = '<div class="kpi-d ' + (up ? "up" : "down") + '"><b>' + (up ? "↑" : "↓") + " " + esc(k.deltaTxt) + "</b><span>" + esc(k.note) + "</span></div>";
+      }
     } else if (k.value !== null && k.delta === null && k.label === "إجمالي التحديثات") {
       dHtml = '<div class="kpi-d"><span class="new">جديد</span><span>' + esc(k.note) + "</span></div>";
     } else {
@@ -1054,14 +1370,19 @@ function renderKPIs() {
     const valueHtml = k.txt
       ? '<div class="kpi-v">' + esc(k.value == null ? "—" : (k.dec ? Number(k.value).toFixed(k.dec) : k.value)) + (k.value != null && k.suffix ? esc(k.suffix) : "") + "</div>"
       : '<div class="kpi-v" data-to="' + (k.value || 0) + '" data-dec="' + (k.dec || 0) + '" data-suffix="' + esc(k.suffix || "") + '">0</div>';
-    return '<article class="kpi" style="animation-delay:' + (i * 80) + 'ms">' +
+    return '<article class="kpi" data-k="' + k.k + '" role="button" tabindex="0" title="اضغط للتفاصيل" style="animation-delay:' + (i * 80) + 'ms">' +
       '<div class="kpi-h"><h3>' + esc(k.label) + '</h3><span class="tag">' + esc(k.tag) + "</span></div>" +
       valueHtml + dHtml +
       '<div style="margin-top:auto">' + sparkline(k.spark, k.color, k.sparkOpt) + "</div>" +
+      '<span class="peek">اضغط للتفاصيل ↗</span>' +
       "</article>";
   }).join("");
 
   $$("#kpis .kpi-v[data-to]").forEach(el => animNum(el, +el.dataset.to, +el.dataset.dec, el.dataset.suffix));
+  $$("#kpis .kpi").forEach(el => {
+    el.onclick = () => openKpi(el.dataset.k);
+    el.onkeydown = e => { if (e.key === "Enter" || e.key === " ") { e.preventDefault(); openKpi(el.dataset.k); } };
+  });
 }
 
 /* ===================== الرسم المساحي ===================== */
@@ -1237,21 +1558,120 @@ const WF_ICONS = {
   news: '<svg viewBox="0 0 24 24"><path d="M4 5h11v14H4z"/><path d="M15 8h4a1 1 0 0 1 1 1v8a2 2 0 0 1-2 2h-3"/><path d="M7 9h5M7 12h5M7 15h3"/></svg>',
   live: '<svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="2.2"/><path d="M7.8 7.8a6 6 0 0 0 0 8.4M16.2 16.2a6 6 0 0 0 0-8.4"/><path d="M4.6 4.6a10.5 10.5 0 0 0 0 14.8M19.4 19.4a10.5 10.5 0 0 0 0-14.8"/></svg>',
   check: '<svg viewBox="0 0 24 24"><path d="M9 4h6v3h4v13H5V7h4z"/><path d="M9 13l2.2 2.2L15.5 11"/></svg>',
-  android: '<svg viewBox="0 0 24 24"><path d="M6 10h12v8a2 2 0 0 1-2 2H8a2 2 0 0 1-2-2z"/><path d="M8 10a4 4 0 0 1 8 0"/><path d="M7 4l1.6 2.4M17 4l-1.6 2.4"/><circle cx="10" cy="7.4" r=".5" fill="currentColor"/><circle cx="14" cy="7.4" r=".5" fill="currentColor"/></svg>'
+  android: '<svg viewBox="0 0 24 24"><path d="M6 10h12v8a2 2 0 0 1-2 2H8a2 2 0 0 1-2-2z"/><path d="M8 10a4 4 0 0 1 8 0"/><path d="M7 4l1.6 2.4M17 4l-1.6 2.4"/><circle cx="10" cy="7.4" r=".5" fill="currentColor"/><circle cx="14" cy="7.4" r=".5" fill="currentColor"/></svg>',
+  rerun: '<svg viewBox="0 0 24 24"><path d="M20 11a8 8 0 1 0-2.3 6.3"/><path d="M20 5v6h-6"/></svg>',
+  repo: '<svg viewBox="0 0 24 24"><path d="M4 5.5A2.5 2.5 0 0 1 6.5 3H19v18H6.5A2.5 2.5 0 0 1 4 18.5z"/><path d="M7 3v18"/><path d="M11 8h5M11 12h5"/></svg>',
+  db: '<svg viewBox="0 0 24 24"><ellipse cx="12" cy="6" rx="7.5" ry="3"/><path d="M4.5 6v6c0 1.7 3.4 3 7.5 3s7.5-1.3 7.5-3V6"/><path d="M4.5 12v6c0 1.7 3.4 3 7.5 3s7.5-1.3 7.5-3v-6"/></svg>',
+  probe: '<svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="2"/><path d="M7.5 7.5a6.4 6.4 0 0 0 0 9M16.5 16.5a6.4 6.4 0 0 0 0-9"/><path d="M4.5 4.5a10.6 10.6 0 0 0 0 15M19.5 19.5a10.6 10.6 0 0 0 0-15"/></svg>'
 };
+
+const ACTIONS_BY_REPO = {
+  "infinity-platform": WORKFLOWS.map(w => ({ kind: "wf", file: w.file, ar: w.ar, en: w.en, icon: w.icon })),
+  "infinity-perfume-lab": [
+    { kind: "probe", repo: "infinity-perfume-lab", icon: "probe", ar: "فحص الموقع الحي", en: "Check Live Site" },
+    { kind: "rerun", repo: "infinity-perfume-lab", icon: "rerun", ar: "إعادة تشغيل آخر بناء Pages", en: "Rerun Last Pages Build" },
+    { kind: "link", icon: "android", ar: "تنزيل آخر APK (v3.1)", en: "Latest APK", href: "https://github.com/engraymanfm-oss/infinity-perfume-lab/releases/latest" },
+    { kind: "link", icon: "repo", ar: "فتح المستودع / Actions", en: "Repository · Actions", href: "https://github.com/engraymanfm-oss/infinity-perfume-lab/actions" }
+  ],
+  "family-tree": [
+    { kind: "probe", repo: "family-tree", icon: "probe", ar: "فحص الموقع الحي", en: "Check Live Site" },
+    { kind: "supabase", icon: "db", ar: "فحص اتصال Supabase", en: "Check Supabase" },
+    { kind: "rerun", repo: "family-tree", icon: "rerun", ar: "إعادة تشغيل آخر بناء Pages", en: "Rerun Last Pages Build" },
+    { kind: "link", icon: "android", ar: "تنزيل آخر APK (v1.0)", en: "Latest APK", href: "https://github.com/engraymanfm-oss/family-tree/releases/latest" }
+  ]
+};
+
 function renderActions() {
-  const enabled = state.sel === "all" || state.sel === "infinity-platform";
-  $("#actGrid").innerHTML = WORKFLOWS.map(w =>
-    '<button class="act" data-wf="' + esc(w.file) + '"' + (enabled ? "" : " disabled") + '>' +
-      '<span class="st"></span>' +
-      '<span class="aic">' + (WF_ICONS[w.icon] || "") + "</span>" +
-      '<span class="atx"><b>' + esc(w.ar) + "</b><i>" + esc(w.en) + "</i></span>" +
-    "</button>"
-  ).join("");
-  $$("#actGrid .act").forEach(b => b.onclick = () => dispatchFlow(b.dataset.wf, b));
-  $("#actNote").textContent = enabled
-    ? "تُشغَّل على engraymanfm-oss/infinity-platform · main" + (localStorage.getItem(PAT_KEY) ? " · التوكن مربوط، التشغيل مباشر" : " · اربط توكنًا لتعمل الأزرار مباشرة، أو ستُفتح صفحة GitHub Actions")
-    : "الإجراءات الأربعة تخص مستودع infinity-platform — اختر «الكل» أو infinity-platform لتشغيلها.";
+  const rid = state.sel === "all" ? "infinity-platform" : state.sel;
+  const list = ACTIONS_BY_REPO[rid] || [];
+  $("#actGrid").innerHTML = list.map(a => {
+    const inner = '<span class="st"></span><span class="aic">' + (WF_ICONS[a.icon] || "") + "</span>" +
+      '<span class="atx"><b>' + esc(a.ar) + "</b><i>" + esc(a.en) + "</i></span>";
+    if (a.kind === "link") return '<a class="act" href="' + esc(a.href) + '" target="_blank" rel="noopener">' + inner + "</a>";
+    return '<button class="act" data-kind="' + a.kind + '" data-file="' + esc(a.file || "") + '" data-repo="' + esc(a.repo || rid) + '">' + inner + "</button>";
+  }).join("");
+  $$("#actGrid .act[data-kind]").forEach(b => b.onclick = () => runAction(b));
+  const hasPat = !!localStorage.getItem(PAT_KEY);
+  let note;
+  if (rid === "infinity-platform") {
+    note = "تُشغَّل على engraymanfm-oss/infinity-platform · main" +
+      (hasPat ? " · التوكن مربوط، التشغيل مباشر" : " · اربط توكنًا لتعمل الأزرار مباشرة، أو ستُفتح صفحة GitHub Actions");
+    if (state.sel === "all") note += " · اختر مستودعًا آخر لتظهر أدواته الخاصة";
+  } else {
+    note = "أدوات " + rid + " — فحص حي وإعادة تشغيل وتنزيل آخر إصدار" +
+      (hasPat ? " · إعادة التشغيل مباشرة" : " · إعادة التشغيل تحتاج توكنًا أو تفتح صفحة Actions");
+  }
+  $("#actNote").textContent = note;
+}
+
+function runAction(btn) {
+  const k = btn.dataset.kind;
+  if (k === "wf") return dispatchFlow(btn.dataset.file, btn);
+  if (k === "probe") return probeSite(btn.dataset.repo, btn);
+  if (k === "rerun") return rerunLast(btn.dataset.repo, btn);
+  if (k === "supabase") return probeSupabase(btn);
+}
+
+async function probeSite(repoId, btn) {
+  const r = REPOS.find(x => x.id === repoId);
+  if (!r) return;
+  if (btn) btn.classList.add("busy");
+  const t0 = performance.now();
+  try {
+    const res = await fetch(r.site, { method: "HEAD", cache: "no-store" });
+    const ms = Math.round(performance.now() - t0);
+    const len = res.headers.get("content-length");
+    LIVE[r.id] = { ok: res.ok, status: res.status, ms, at: Date.now() };
+    toast("✓ " + r.id + ": HTTP " + res.status + " · " + ms + " ms" + (len ? " · " + (len / 1024).toFixed(0) + " KB" : ""));
+    apply(FROM_CACHE);
+  } catch (e) {
+    LIVE[r.id] = { ok: false, status: 0, ms: null, at: Date.now(), err: e.name };
+    toast("تعذر الوصول إلى " + r.id + ": " + e.message, true);
+    apply(FROM_CACHE);
+  }
+}
+
+async function probeSupabase(btn) {
+  if (btn) btn.classList.add("busy");
+  const t0 = performance.now();
+  try {
+    const res = await fetch("https://gyufbddujnllmmahysdz.supabase.co/rest/v1/", { cache: "no-store" });
+    const ms = Math.round(performance.now() - t0);
+    toast("✓ Supabase يستجيب: HTTP " + res.status + " · " + ms + " ms" + (res.status === 401 ? " · يلزم مفتاح publishable للبيانات" : ""));
+    if (btn) { btn.classList.remove("busy"); btn.classList.add("done"); setTimeout(() => btn.classList.remove("done"), 4000); }
+  } catch (e) {
+    if (btn) { btn.classList.remove("busy"); btn.classList.add("err"); setTimeout(() => btn.classList.remove("err"), 4000); }
+    toast("تعذر الوصول إلى Supabase: " + e.message, true);
+  }
+}
+
+async function rerunLast(repoId, btn) {
+  const pat = localStorage.getItem(PAT_KEY);
+  const d = DATA[repoId] || {};
+  const runs = (d.runs || []).filter(x => x.status === "completed");
+  const pages = runs.find(x => /pages/i.test(x.name || ""));
+  const run = pages || runs[0];
+  if (!pat) { openToken(null, repoId); return; }
+  if (!run) { toast("لا توجد دورة مكتملة لإعادتها في " + repoId, true); return; }
+  if (btn) { btn.classList.remove("done", "err"); btn.classList.add("busy"); btn.disabled = true; }
+  try {
+    const res = await fetch("https://api.github.com/repos/" + OWNER + "/" + repoId + "/actions/runs/" + run.id + "/rerun", {
+      method: "POST", headers: authHeaders()
+    });
+    if (res.status === 201 || res.status === 204) {
+      if (btn) { btn.classList.remove("busy"); btn.classList.add("done"); }
+      toast("✓ أُعيد تشغيل آخر بناء " + (pages ? "Pages" : "") + ((run.name) ? " · " + run.name : ""));
+      setTimeout(() => refreshRepoRuns(repoId), 5000);
+      setTimeout(() => btn && btn.classList.remove("done"), 6000);
+    } else {
+      let m = "HTTP " + res.status;
+      try { const b = await res.json(); if (b && b.message) m = b.message; } catch (e) {}
+      throw new Error(m);
+    }
+  } catch (e) {
+    if (btn) { btn.classList.remove("busy"); btn.classList.add("err"); setTimeout(() => btn.classList.remove("err"), 5000); }
+    toast(dispatchHint(e.message), true);
+  } finally { if (btn) btn.disabled = false; }
 }
 
 async function dispatchFlow(file, btn) {
@@ -1286,15 +1706,16 @@ async function dispatchFlow(file, btn) {
 }
 function dispatchHint(msg) {
   const m = String(msg || "");
-  if (/scope|not accessible|permission|403/i.test(m)) return "التوكن لا يملك صلاحية Actions: write على infinity-platform";
+  if (/scope|not accessible|permission|403/i.test(m)) return "التوكن لا يملك صلاحية Actions: write على المستودع";
   if (/404/i.test(m)) return "التوكن لا يرى المستودع أو ملف الـWorkflow";
   return "تعذر التشغيل: " + m;
 }
-async function pollSoon() {
+async function pollSoon() { return refreshRepoRuns("infinity-platform"); }
+async function refreshRepoRuns(repoId) {
   try {
-    const info = await api("/repos/" + OWNER + "/infinity-platform/actions/runs?per_page=50");
-    if (DATA["infinity-platform"]) {
-      DATA["infinity-platform"].runs = (info.data && info.data.workflow_runs) || [];
+    const info = await api("/repos/" + OWNER + "/" + repoId + "/actions/runs?per_page=50");
+    if (DATA[repoId]) {
+      DATA[repoId].runs = (info.data && info.data.workflow_runs) || [];
       STAMP = Date.now();
       writeCache(STAMP);
       apply(false);
@@ -1316,8 +1737,15 @@ function collectErrors() {
     }
     const lv = LIVE[r.id];
     if (lv && lv.ok === false) {
-      out.push({ sev: "critical", repo: r.id, file: "GitHub Pages", code: "LIVE-NET",
-        msg: "الموقع الحي لا يستجيب على الشبكة", detail: r.site, link: r.site, time: lv.at, sortT: lv.at, kind: "live" });
+      out.push({ sev: "critical", repo: r.id, file: "GitHub Pages", code: lv.status ? "LIVE-" + lv.status : "LIVE-NET",
+        msg: lv.status ? ("الموقع الحي يعيد HTTP " + lv.status) : "الموقع الحي لا يستجيب على الشبكة",
+        detail: r.site, link: r.site, time: lv.at, sortT: lv.at, kind: "live" });
+    }
+    if (!d.info.description) {
+      out.push({ sev: "info", repo: r.id, file: "About", code: "DESC-EMPTY",
+        msg: "وصف المستودع فارغ", detail: "وصف قصير يحسّن العرض والبحث في GitHub",
+        link: "https://github.com/" + OWNER + "/" + r.id, time: new Date(d.info.updated_at || d.info.pushed_at).getTime(),
+        sortT: new Date(d.info.updated_at || d.info.pushed_at).getTime(), kind: "desc" });
     }
     const stale = (now - new Date(d.info.pushed_at).getTime()) / DAY;
     if (stale > 7) {
@@ -1397,8 +1825,8 @@ function renderErrors() {
 
   $("#errList").innerHTML = shown.map((e, i) => {
     const idx = CUR.indexOf(e);
-    return '<div class="erow" data-sev="' + e.sev + '">' +
-      '<div class="repo">' + esc(e.repo) + "</div>" +
+    return '<div class="erow" data-sev="' + e.sev + '" data-i="' + idx + '" title="اضغط لتفاصيل الخطأ والحل">' +
+      '<div class="repo">' + repoLogoImg(e.repo, "flogo") + esc(e.repo) + "</div>" +
       '<div class="file" title="' + esc(e.file) + '">' + esc(e.file) + "</div>" +
       '<div class="msg" title="' + esc(e.msg) + '">' + esc(e.msg) + "</div>" +
       "<code>" + esc(e.code) + "</code>" +
@@ -1407,11 +1835,16 @@ function renderErrors() {
       '<button class="cpy" data-i="' + idx + '" title="نسخ للـAI" aria-label="نسخ للـAI"><svg viewBox="0 0 24 24"><rect x="9" y="9" width="12" height="12" rx="2.4"/><path d="M15 5.5A2.5 2.5 0 0 0 12.5 3H5.5A2.5 2.5 0 0 0 3 5.5v7A2.5 2.5 0 0 0 5.5 15"/></svg></button>' +
       "</div>";
   }).join("");
-  $$("#errList .cpy").forEach(b => b.onclick = async () => {
+  $$("#errList .cpy").forEach(b => b.onclick = async ev => {
+    ev.stopPropagation();
     const e = CUR[+b.dataset.i];
     const ok = await copyText(errReport(e));
     if (ok) { b.classList.add("ok"); toast("✓ تم النسخ"); setTimeout(() => b.classList.remove("ok"), 1800); }
     else toast("تعذر النسخ — حدّد النص يدويًا", true);
+  });
+  $$("#errList .erow").forEach(row => row.onclick = ev => {
+    if (ev.target.closest(".cpy")) return;
+    openError(+row.dataset.i);
   });
 
   if (list.length > 12) {
@@ -1456,7 +1889,7 @@ function renderFeed() {
   $("#commitFeed").innerHTML = shown.map(c =>
     '<a class="crow" href="' + esc(c.url || "#") + '" target="_blank" rel="noopener">' +
       '<span class="cd">' + clock(c.t) + "<small>" + dateShort(c.t) + "</small></span>" +
-      '<span class="cr"><i style="background:' + c.color + '"></i>' + esc(c.repo) + "</span>" +
+      '<span class="cr">' + repoLogoImg(c.repo, "flogo") + '<i style="background:' + c.color + '"></i>' + esc(c.repo) + "</span>" +
       '<span class="cm">' + esc((c.msg || "").split("\n")[0]) + "</span>" +
       "<code>" + esc(String(c.sha || "").slice(0, 7)) + "</code>" +
     "</a>").join("") +
@@ -1491,17 +1924,17 @@ function setTheme(t) {
 $("#themeBtn").onclick = () => setTheme(document.documentElement.dataset.theme === "dark" ? "light" : "dark");
 
 /* ===================== التوكن ===================== */
-function openToken(wfFile) {
+function openToken(wfFile, repoId) {
   const t = localStorage.getItem(PAT_KEY);
   const alt = $("#patAlt");
+  const repo = repoId || "infinity-platform";
   if (wfFile) {
     const wf = WORKFLOWS.find(w => w.file === wfFile);
-    alt.innerHTML = 'أو <a href="https://github.com/' + OWNER + '/infinity-platform/actions/workflows/' + encodeURIComponent(wfFile) + '" target="_blank" rel="noopener">افتح صفحة ' + esc(wf ? wf.ar : wfFile) + ' في GitHub Actions ↗</a> <span class="rw">(ثم Run workflow)</span>';
-    alt.classList.add("on");
+    alt.innerHTML = 'أو <a href="https://github.com/' + OWNER + "/" + repo + '/actions/workflows/' + encodeURIComponent(wfFile) + '" target="_blank" rel="noopener">افتح صفحة ' + esc(wf ? wf.ar : wfFile) + ' في GitHub Actions ↗</a> <span class="rw">(ثم Run workflow)</span>';
   } else {
-    alt.innerHTML = 'أو <a href="https://github.com/' + OWNER + '/infinity-platform/actions" target="_blank" rel="noopener">تصفح كل دورات Actions في المستودع</a>';
-    alt.classList.add("on");
+    alt.innerHTML = 'أو <a href="https://github.com/' + OWNER + "/" + repo + '" target="_blank" rel="noopener">تصفح دورات Actions في ' + esc(repo) + " ↗</a>";
   }
+  alt.classList.add("on");
   $("#patState").textContent = t
     ? "الحالة: مربوط · التوكن " + t.slice(0, 4) + "…" + t.slice(-4) + " · الحد حتى 5000 طلب/ساعة"
     : "الحالة: غير مربوط · الحد 60 طلب/ساعة";
@@ -1542,6 +1975,306 @@ $("#patClear").onclick = () => {
 };
 $("#refreshBtn").onclick = () => { hideBanner(); refresh(true); };
 
+/* ===================== نافذة التفاصيل ===================== */
+function openSheet(titleHtml, bodyHtml, footHtml) {
+  $("#sheetTitle").innerHTML = titleHtml;
+  $("#sheetBody").innerHTML = bodyHtml;
+  $("#sheetFoot").innerHTML = footHtml || "";
+  $("#sheetModal").classList.add("on");
+  $("#sheetBody").scrollTop = 0;
+}
+function closeSheet() { $("#sheetModal").classList.remove("on"); }
+$("#sheetClose").onclick = closeSheet;
+$("#sheetModal").onclick = e => { if (e.target.id === "sheetModal") closeSheet(); };
+
+const BOLT = '<svg viewBox="0 0 24 24" style="width:15px;height:15px;stroke:currentColor;fill:none;stroke-width:1.8"><path d="M13 2L5 13h5l-1 9 8-11h-5l1-9z"/></svg>';
+
+function runCell(r) {
+  const map = { success: ["ok", "ناجحة"], failure: ["bad", "فاشلة"], cancelled: ["wrn", "ملغاة"], timed_out: ["bad", "تجاوزت الوقت"], action_required: ["wrn", "تنتظر إجراء"], skipped: ["", "متجاوزة"] };
+  const m = map[r.conclusion] || ["", r.conclusion || r.status || "—"];
+  const cls = m[0] === "ok" ? "info" : m[0] === "bad" ? "critical" : m[0] === "wrn" ? "warning" : "info";
+  return '<span class="badge ' + cls + '">' + esc(m[1]) + "</span>";
+}
+function runDur(r) {
+  if (!r.run_started_at || !r.updated_at) return "—";
+  return mmss((new Date(r.updated_at) - new Date(r.run_started_at)) / 1000);
+}
+
+function openKpi(kind) {
+  if (kind === "err") {
+    if (CUR.length) { openError(0); return; }
+    const sec = $(".errors");
+    if (sec) sec.scrollIntoView({ behavior: "smooth", block: "center" });
+    toast("لا أخطاء مرصودة الآن");
+    return;
+  }
+  const s = stats();
+  if (kind === "commits") {
+    const per = s.reps.map(r => {
+      const cs = s.commits.filter(c => c.repo === r.id);
+      return { r, n: cs.length, last: cs[0], n7: cs.filter(c => Date.now() - c.t < 7 * DAY).length };
+    });
+    const rows = per.map(p => '<tr><td>' + repoLogoImg(p.r.id, "flogo") + " " + esc(p.r.id) + "</td><td>" + nf(p.n7) + "</td><td>" + nf(p.n) + "</td><td>" +
+      (p.last ? dateShort(p.last.t) + " · " + clock(p.last.t) : "—") + "</td></tr>").join("");
+    const latest = s.commits.slice(0, 14).map(c => '<tr><td>' + esc(c.repo) + '</td><td><a class="rlink" href="' + esc(c.url || "#") + '" target="_blank" rel="noopener">' + esc((c.msg || "").split("\n")[0]) + "</a></td><td>" + clock(c.t) + "</td></tr>").join("");
+    openSheet("تفاصيل إجمالي التحديثات",
+      '<div class="dgrid">' +
+        '<div class="dstat"><b>' + nf(s.last7) + '</b><span>آخر 7 أيام</span></div>' +
+        '<div class="dstat"><b>' + nf(s.commits.length) + '</b><span>آخر 14 يومًا</span></div>' +
+        '<div class="dstat"><b>' + nf(s.prev7) + '</b><span>الأسبوع السابق</span></div>' +
+        '<div class="dstat"><b>' + (s.prev7 ? ((s.last7 - s.prev7) / s.prev7 * 100).toFixed(1) + "%" : "جديد") + '</b><span>التغير</span></div>' +
+      "</div>" +
+      "<h4>التوزيع حسب المنصة</h4><table class=\"dtable\"><thead><tr><th>المستودع</th><th>7 أيام</th><th>14 يومًا</th><th>آخر كوميت</th></tr></thead><tbody>" + rows + "</tbody></table>" +
+      "<h4>أحدث الكوميتات</h4><table class=\"dtable\"><thead><tr><th>المستودع</th><th>الرسالة</th><th>الوقت</th></tr></thead><tbody>" + (latest || '<tr><td colspan="3">لا كوميتات</td></tr>') + "</tbody></table>",
+      '<button class="btn" id="closeSheetBtn2">إغلاق</button>');
+  } else if (kind === "build") {
+    const done = s.done.slice().sort((a, b) => new Date(b.updated_at || b.created_at) - new Date(a.updated_at || a.created_at)).slice(0, 30);
+    const rows = done.map(r => '<tr><td>' + esc(r._repo) + "</td><td>" + esc(r.name || "—") + "</td><td>" + runCell(r) + "</td><td>" + dateShort(new Date(r.updated_at || r.created_at).getTime()) + " " + clock(new Date(r.updated_at || r.created_at).getTime()) + "</td><td>" + runDur(r) + '</td><td><a class="rlink" href="' + esc(r.html_url || "#") + '" target="_blank" rel="noopener">فتح</a></td></tr>').join("");
+    const okN = s.done.filter(r => r.conclusion === "success").length;
+    const failN = s.done.filter(r => r.conclusion === "failure" || r.conclusion === "timed_out").length;
+    const canN = s.done.filter(r => r.conclusion === "cancelled").length;
+    openSheet("تفاصيل معدل نجاح البناء",
+      '<div class="dgrid">' +
+        '<div class="dstat"><b>' + (s.rate == null ? "—" : s.rate.toFixed(1) + "%") + '</b><span>نسبة النجاح</span></div>' +
+        '<div class="dstat"><b>' + nf(s.done.length) + '</b><span>دورة مكتملة</span></div>' +
+        '<div class="dstat"><b style="color:var(--ok)">' + nf(okN) + '</b><span>ناجحة</span></div>' +
+        '<div class="dstat"><b style="color:var(--bad)">' + nf(failN) + '</b><span>فاشلة</span></div>' +
+        '<div class="dstat"><b style="color:var(--warn)">' + nf(canN) + '</b><span>ملغاة</span></div>' +
+      "</div>" +
+      (s.rate24 != null && s.rate48 != null ? '<div class="block"><div class="bt">التغير الفعلي</div><div class="bc">آخر 24 ساعة: ' + s.rate24.toFixed(1) + '% · الـ24 ساعة السابقة: ' + s.rate48.toFixed(1) + '% · الفرق: ' + (s.rate24 - s.rate48).toFixed(1) + " نقطة</div></div>" : "") +
+      "<h4>الدورات المكتملة (الأحدث أولاً)</h4><table class=\"dtable\"><thead><tr><th>المستودع</th><th>الدورة</th><th>الحالة</th><th>الوقت</th><th>المدة</th><th></th></tr></thead><tbody>" + rows + "</tbody></table>",
+      '<button class="btn" id="closeSheetBtn2">إغلاق</button>');
+  } else if (kind === "dur") {
+    const runs = s.done.filter(r => r.run_started_at && r.updated_at).map(r => ({ r, sec: (new Date(r.updated_at) - new Date(r.run_started_at)) / 1000 })).filter(x => x.sec > 0).sort((a, b) => a.sec - b.sec);
+    const fast = runs[0], slow = runs[runs.length - 1];
+    const rows = runs.slice().sort((a, b) => new Date(b.r.updated_at) - new Date(a.r.updated_at)).slice(0, 30).map(x => '<tr><td>' + esc(x.r._repo) + "</td><td>" + esc(x.r.name || "—") + "</td><td>" + mmss(x.sec) + "</td><td>" + dateShort(new Date(x.r.updated_at).getTime()) + " " + clock(new Date(x.r.updated_at).getTime()) + '</td><td><a class="rlink" href="' + esc(x.r.html_url || "#") + '" target="_blank" rel="noopener">فتح</a></td></tr>').join("");
+    openSheet("تفاصيل متوسط وقت البناء",
+      '<div class="dgrid">' +
+        '<div class="dstat"><b>' + (s.avg == null ? "—" : mmss(s.avg)) + '</b><span>المتوسط</span></div>' +
+        '<div class="dstat"><b>' + (fast ? mmss(fast.sec) : "—") + '</b><span>أسرع دورة</span></div>' +
+        '<div class="dstat"><b>' + (slow ? mmss(slow.sec) : "—") + '</b><span>أبطأ دورة</span></div>' +
+        '<div class="dstat"><b>' + nf(runs.length) + '</b><span>دورة مقيسة</span></div>' +
+      "</div>" +
+      (fast ? '<div class="block"><div class="bt">أسرع دورة</div><div class="bc">' + esc(fast.r._repo) + " · " + esc(fast.r.name || "—") + " · " + mmss(fast.sec) + "</div></div>" : "") +
+      "<h4>مدة كل دورة (الأحدث أولاً)</h4><table class=\"dtable\"><thead><tr><th>المستودع</th><th>الدورة</th><th>المدة</th><th>الوقت</th><th></th></tr></thead><tbody>" + (rows || '<tr><td colspan="5">لا دورات مكتملة بعد</td></tr>') + "</tbody></table>",
+      '<button class="btn" id="closeSheetBtn2">إغلاق</button>');
+  }
+  const cb = $("#closeSheetBtn2");
+  if (cb) cb.onclick = closeSheet;
+}
+
+function causeOf(e) {
+  const m = {
+    ci: "دورة CI انتهت بحالة غير ناجحة؛ غالبًا خطأ في الكود أو تعارض رفع أو فشل خطوة نشر. الخطوات الفاشلة تظهر بالتفصيل عند وجود توكن مربوط.",
+    stall: "الدورة ما زالت معلّقة (queued/in_progress) أكثر من 20 دقيقة؛ قد يكون السبب انتظار runner أو تعليق خطوة.",
+    issue: "إشارة مفتوحة في المستودع لم تُغلق بعد.",
+    stale: "لا دفعات للمستودع منذ أكثر من 7 أيام؛ قد تكون الجدولة متوقفة.",
+    live: "طلب الموقع الحي أعاد فشل شبكة أو رمز HTTP غير ناجح؛ غالبًا بناء Pages متوقف أو ملف ناقص.",
+    api: "طلب GitHub API فشل لهذا المستودع؛ غالبًا حد الطلبات أو صلاحية التوكن.",
+    desc: "حقل الوصف (About) في المستودع فارغ.",
+    rate: "استُهلك حد GitHub المجاني لهذا العنوان (60 طلبًا/ساعة)."
+  };
+  return m[e.kind] || "سبب غير مصنّف.";
+}
+function solutionOf(e) {
+  const m = {
+    ci: "أعد تشغيل الخطوات الفاشلة من زر الحل التلقائي. إن تكرر الفشل، افتح الدورة واقرأ سجل الخطوة الفاشلة، وتأكد أن آخر كوميت على main سليم.",
+    stall: "أعد تشغيل الدورة أو ألغها من صفحة Actions؛ إن تكرر التعليق فافحص صلاحية الـWorkflow و runner.",
+    issue: "راجع الإشارة وأغلقها إن عولجت، أو اربطها بكوميت يحلّها.",
+    stale: "شغّل تحديثًا يدويًا أو افحص جدولة الـWorkflow. إن كان المستودع مكتملًا فهذا طبيعي.",
+    live: "افحص آخر بناء Pages؛ إن فشل فأعد تشغيله، ثم أعد فحص الموقع. زر الحل التلقائي يمسح الكاش ويعيد الفحص.",
+    api: "اربط توكن GitHub من زر «ربط التوكن» لرفع الحد إلى 5000 طلب/ساعة، أو انتظر تصفير الحد.",
+    desc: "اكتب وصفًا قصيرًا واضغط الحل التلقائي لحفظه عبر GitHub API.",
+    rate: "اربط توكنًا أو انتظر حتى يُصفَّر الحد بعد الساعة."
+  };
+  return m[e.kind] || "راجع الرابط وافحص السجلات.";
+}
+function fixFor(e) {
+  if ((e.kind === "ci" || e.kind === "stall") && e.runId) return { label: "حل تلقائي الآن", hint: "إعادة تشغيل الدورة", act: () => rerunRun(e.repo, e.runId, e.conclusion) };
+  if (e.kind === "desc") return { label: "حل تلقائي الآن", hint: "حفظ الوصف المقترح", act: () => saveDesc(e.repo) };
+  if (e.kind === "live") return { label: "حل تلقائي الآن", hint: "مسح الكاش وإعادة الفحص", act: () => clearCacheAndRefresh() };
+  if (e.kind === "rate") return { label: "ربط توكن", hint: "رفع الحد إلى 5000", act: () => { closeSheet(); openToken(); } };
+  return null;
+}
+function descFor(repo) {
+  const r = REPOS.find(x => x.id === repo);
+  return (r && r.desc) || "";
+}
+
+function openError(idx) {
+  const e = CUR[idx];
+  if (!e) return;
+  const fix = fixFor(e);
+  const body =
+    '<div class="meta-grid">' +
+      '<div><b>المستودع</b> ' + repoLogoImg(e.repo, "flogo") + " " + esc(e.repo) + "</div>" +
+      '<div><b>الملف</b> ' + esc(e.file) + "</div>" +
+      '<div><b>الخطورة</b> <span class="badge ' + e.sev + '">' + SEV_AR[e.sev] + "</span></div>" +
+      '<div><b>الوقت</b> ' + dateAr(e.time) + " · " + clock(e.time) + "</div>" +
+      (e.runId ? '<div><b>رقم التشغيل</b> ' + esc(e.runId) + "</div>" : "") +
+      (e.sha ? '<div><b>الـCommit</b> ' + esc(String(e.sha).slice(0, 7)) + "</div>" : "") +
+    "</div>" +
+    '<div class="block"><div class="bt">الرسالة</div><div class="bc">' + esc(e.msg) + "</div>" +
+      (e.detail ? '<div class="bc" style="color:var(--faint);font-size:11.5px;margin-top:4px">' + esc(e.detail) + "</div>" : "") + "</div>" +
+    '<div class="block"><div class="bt">السبب المحتمل</div><div class="bc">' + esc(causeOf(e)) + "</div></div>" +
+    '<div class="block fix"><div class="bt">الحل المقترح</div><div class="bc">' + esc(solutionOf(e)) + "</div>" +
+      (e.kind === "desc" ? '<input class="fixinput" id="descInput" value="' + esc(descFor(e.repo)) + '" placeholder="وصف قصير للمستودع">' : "") + "</div>" +
+    '<div id="jobBox"></div>';
+  const foot = (fix ? '<button class="btn gold" id="fixBtn">' + BOLT + " " + esc(fix.label) + " <span style=\"font-size:10px;opacity:.65;font-weight:400\">(" + esc(fix.hint) + ")</span></button>" : "") +
+    '<button class="btn" id="copyErr">نسخ للـAI</button>' +
+    (e.link ? '<a class="btn" href="' + esc(e.link) + '" target="_blank" rel="noopener">فتح في GitHub ↗</a>' : "") +
+    '<button class="btn" id="closeSheetBtn2">إغلاق</button>';
+  openSheet('<code>' + esc(e.code) + "</code> " + SEV_AR[e.sev], body, foot);
+  $("#closeSheetBtn2").onclick = closeSheet;
+  $("#copyErr").onclick = async () => {
+    const ok = await copyText(errReport(e));
+    toast(ok ? "✓ تم النسخ" : "تعذر النسخ", !ok);
+  };
+  if (fix) $("#fixBtn").onclick = async ev => {
+    const b = ev.currentTarget;
+    b.disabled = true;
+    b.style.opacity = ".6";
+    try { await fix.act(); } finally { b.disabled = false; b.style.opacity = ""; }
+  };
+  if ((e.kind === "ci" || e.kind === "stall") && e.runId) loadJobs(e);
+}
+
+async function loadJobs(e) {
+  if (!localStorage.getItem(PAT_KEY)) return;
+  const box = $("#jobBox");
+  if (!box) return;
+  box.innerHTML = '<div class="block"><div class="bt">الخطوات</div><div class="bc">جارٍ قراءة مهام الدورة…</div></div>';
+  try {
+    const { data } = await api("/repos/" + OWNER + "/" + e.repo + "/actions/runs/" + e.runId + "/jobs");
+    const jobs = (data && data.jobs) || [];
+    if (!jobs.length) { box.innerHTML = '<div class="block"><div class="bt">الخطوات</div><div class="bc">لا مهام متاحة لهذه الدورة.</div></div>'; return; }
+    let html = "<h4>مهام الدورة والخطوات</h4>";
+    jobs.forEach(j => {
+      html += '<div class="block"><div class="bt">' + esc(j.name) + " · " + esc(j.conclusion || j.status || "—") + '</div><ul class="steps">' +
+        (j.steps || []).map(s => '<li class="' + (s.conclusion === "failure" ? "fail" : s.conclusion === "success" ? "ok" : "") + '"><i class="sd"></i>' + esc(s.name) + (s.conclusion ? " · " + esc(s.conclusion) : "") + "</li>").join("") +
+        "</ul></div>";
+    });
+    box.innerHTML = html;
+  } catch (err) {
+    box.innerHTML = '<div class="block"><div class="bt">الخطوات</div><div class="bc">تعذر قراءة المهام: ' + esc(err.message) + "</div></div>";
+  }
+}
+
+async function rerunRun(repo, id, conclusion) {
+  if (!localStorage.getItem(PAT_KEY)) { openToken(null, repo); return; }
+  const ep = conclusion === "failure" ? "rerun-failed-jobs" : "rerun";
+  try {
+    const res = await fetch("https://api.github.com/repos/" + OWNER + "/" + repo + "/actions/runs/" + id + "/" + ep, { method: "POST", headers: authHeaders() });
+    if (res.status === 201 || res.status === 204) {
+      toast("✓ أُعيد تشغيل الدورة " + id);
+      closeSheet();
+      setTimeout(() => refreshRepoRuns(repo), 5000);
+    } else {
+      let m = "HTTP " + res.status;
+      try { const b = await res.json(); if (b && b.message) m = b.message; } catch (er) {}
+      toast(dispatchHint(m), true);
+    }
+  } catch (er) { toast("تعذر إعادة التشغيل: " + er.message, true); }
+}
+
+async function saveDesc(repo) {
+  if (!localStorage.getItem(PAT_KEY)) { openToken(null, repo); return; }
+  const inp = $("#descInput");
+  const val = (inp && inp.value.trim()) || descFor(repo);
+  if (!val) { toast("اكتب وصفًا أولًا", true); return; }
+  try {
+    const res = await fetch("https://api.github.com/repos/" + OWNER + "/" + repo, {
+      method: "PATCH",
+      headers: { ...authHeaders(), "Content-Type": "application/json" },
+      body: JSON.stringify({ description: val })
+    });
+    if (res.ok) {
+      if (DATA[repo] && DATA[repo].info) DATA[repo].info.description = val;
+      toast("✓ حُفظ وصف " + repo);
+      closeSheet();
+      apply(FROM_CACHE);
+    } else {
+      let m = "HTTP " + res.status;
+      try { const b = await res.json(); if (b && b.message) m = b.message; } catch (er) {}
+      toast(/403|404/.test(m) ? "التوكن لا يملك صلاحية تعديل المستودع" : "تعذر الحفظ: " + m, true);
+    }
+  } catch (er) { toast("تعذر الحفظ: " + er.message, true); }
+}
+
+/* ===================== الأداء والكاش ===================== */
+let PERF_LAST = "";
+function cacheSize() {
+  let b = 0;
+  try { for (let i = 0; i < localStorage.length; i++) { const k = localStorage.key(i); if (/^igc-/.test(k)) b += (localStorage.getItem(k) || "").length * 2; } } catch (e) {}
+  return b;
+}
+function kb(n) { return n < 1024 ? n + " B" : (n / 1024).toFixed(n < 102400 ? 1 : 0) + " KB"; }
+function renderPerf() {
+  const lite = document.documentElement.dataset.lite === "1";
+  const el = $("#perfres");
+  if (!el) return;
+  el.innerHTML = '<span class="chip">كاش اللوحة: <b>' + kb(cacheSize()) + '</b></span>' +
+    '<span class="chip ' + (lite ? "ok" : "") + '">وضع الخفة: <b>' + (lite ? "مفعّل" : "متوقف") + '</b></span>' + PERF_LAST;
+  $("#liteBtn").classList.toggle("on", lite);
+}
+function setLite(on) {
+  document.documentElement.dataset.lite = on ? "1" : "0";
+  localStorage.setItem(LITE_KEY, on ? "1" : "0");
+  const svg = $("#heroSvg");
+  if (svg) {
+    if (on && svg.pauseAnimations) svg.pauseAnimations();
+    else if (!on && svg.unpauseAnimations) svg.unpauseAnimations();
+  }
+  renderPerf();
+  toast(on ? "وضع الخفة مفعّل — خفّت المؤثرات الثقيلة" : "وضع الخفة متوقف");
+}
+async function clearCacheAndRefresh() {
+  let freed = 0;
+  const kill = [];
+  try {
+    for (let i = 0; i < localStorage.length; i++) {
+      const k = localStorage.key(i);
+      if (/^igc-/.test(k) && k !== PAT_KEY && k !== THEME_KEY && k !== LITE_KEY) { freed += (localStorage.getItem(k) || "").length * 2; kill.push(k); }
+    }
+  } catch (e) {}
+  kill.forEach(k => { try { localStorage.removeItem(k); } catch (e) {} });
+  try { for (let i = 0; i < sessionStorage.length; i++) freed += (sessionStorage.getItem(sessionStorage.key(i)) || "").length * 2; } catch (e) {}
+  try { sessionStorage.clear(); } catch (e) {}
+  let cleared = 0;
+  try { if (window.caches) { const keys = await caches.keys(); for (const k of keys) { await caches.delete(k); cleared++; } } } catch (e) {}
+  const t0 = performance.now();
+  await refresh(true);
+  const ms = Math.round(performance.now() - t0);
+  PERF_LAST = '<span class="chip ok">حُرر ' + kb(freed) + ' من الكاش' + (cleared ? " · " + cleared + " CacheStorage" : "") + ' · استجابة ' + ms + " ms</span>";
+  renderPerf();
+  toast("✓ حُذف الكاش وأُعيد الجلب في " + ms + " ms");
+}
+async function speedTest() {
+  const btn = $("#speedBtn");
+  if (btn) btn.classList.add("busy");
+  const rows = [];
+  for (const r of REPOS) {
+    const t0 = performance.now();
+    try {
+      const head = await fetch(r.site + "?speed=" + Date.now(), { method: "HEAD", cache: "no-store" });
+      let bytes = +(head.headers.get("content-length") || 0), status = head.status, ok = head.ok;
+      if (!bytes) {
+        const res = await fetch(r.site + "?speed=" + Date.now(), { cache: "no-store" });
+        const buf = await res.arrayBuffer();
+        bytes = buf.byteLength; status = res.status; ok = res.ok;
+      }
+      rows.push({ r, ok, status, ms: Math.round(performance.now() - t0), bytes });
+    } catch (e) { rows.push({ r, ok: false, status: 0, ms: null, bytes: 0 }); }
+  }
+  if (btn) btn.classList.remove("busy");
+  PERF_LAST = rows.map(x => '<span class="chip ' + (x.ok ? "ok" : "bad") + '">' + esc(x.r.ar) + ": <b>" + (x.status || "—") + "</b> · " + (x.ms != null ? x.ms + " ms" : "—") + " · " + (x.bytes ? kb(x.bytes) : "—") + "</span>").join("");
+  renderPerf();
+  toast("✓ قياس سرعة المنصات انتهى");
+}
+$("#clearCacheBtn").onclick = () => clearCacheAndRefresh();
+$("#liteBtn").onclick = () => setLite(document.documentElement.dataset.lite !== "1");
+$("#speedBtn").onclick = () => speedTest();
+
 /* ===================== نسخ التقرير الكلي ===================== */
 $("#copyAll").onclick = async () => {
   const searched = errSearch(CUR);
@@ -1565,7 +2298,10 @@ $("#copyAll").onclick = async () => {
 
 /* ===================== بدء ===================== */
 setTheme(localStorage.getItem(THEME_KEY) || "dark");
-$("#slicers").innerHTML = '<span class="slicer on">جارٍ التحميل…</span>';
+document.documentElement.dataset.lite = localStorage.getItem(LITE_KEY) === "1" ? "1" : "0";
+const HERO_SVG = $("#heroSvg");
+if (document.documentElement.dataset.lite === "1" && HERO_SVG && HERO_SVG.pauseAnimations) HERO_SVG.pauseAnimations();
+renderPerf();
 refresh(false);
 </script>
 </body>
