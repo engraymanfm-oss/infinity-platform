@@ -2585,20 +2585,7 @@ html[dir=ltr] .step:not(:last-child)::after{content:'▶';left:auto;right:-14px}
 #palWrap .palGear:hover{background:rgba(56,117,176,.26);border-color:rgba(240,225,196,.45)}
 #palWrap .palCloseBtn{background:rgba(3,17,36,.5)}
 #palWrap .micBtn{width:28px;height:28px;font-size:.78rem;background:rgba(56,117,176,.16);border:1px solid rgba(127,178,229,.3)}
-/* ===== v49.5 · رأس المساعد: زر الإعدادات ⚙ وزر الإغلاق ✕ مفصولان بمسافة واضحة بلا تراكب ===== */
-#palWrap .palTop{display:flex;align-items:center;flex-wrap:nowrap;gap:8px;min-width:0;width:100%}
-#palWrap .palIco,#palWrap .palTabs{flex:0 0 auto}
-#palWrap .palWho{flex:1 1 auto;min-width:0;overflow:hidden}
-#palWrap .palActs{display:flex;align-items:center;flex:0 0 auto;gap:8px;margin-inline-start:6px}
-#palWrap .palActs>button{flex:0 0 auto}
-#palWrap .palActs .palCloseBtn{margin-inline-start:4px}
-@media (max-width:560px){
-  #palWrap .palTop{flex-wrap:wrap;row-gap:8px}
-  #palWrap .palWho{flex:1 1 64px}
-  #palWrap .palTabs{order:5;flex:1 0 100%;justify-content:center;margin-inline-start:0}
-  #palWrap .palActs{gap:9px;margin-inline-start:auto}
-  #palWrap .palActs .palCloseBtn{margin-inline-start:5px}
-}
+/* ===== v49.4 · رأس المساعد: الأزرار والتيب في صف واحد (نسخة v49.6 في نهاية هذا الستايل) ===== */
 
 /* شريط الحالة والمحادثة المباشرة */
 #palWrap .palVoice{padding:8px 13px;gap:9px;flex-wrap:nowrap;border-bottom:1px solid rgba(127,178,229,.1);background:rgba(3,17,36,.32)}
@@ -2706,6 +2693,42 @@ html[dir="rtl"] #palWrap .palSend:active{transform:scaleX(-1) scale(.94)}
 }
 @media (prefers-reduced-motion: reduce){
   #palWrap .palVoice button .vWave s{animation:none !important;transform:scaleY(.8)}
+}
+
+/* ===== v49.6 · رأس المساعد: صف واحد فقط، و⚙ و✕ مفصولان بمسافة ثابتة لا تتراكب أبدًا =====
+   لماذا: قاعدة v49.4 كانت تلفّ الشريحة (محادثة|بحث) إلى صف ثانٍ كامل العرض
+   (#palWrap .palTabs{order:5;flex:1 0 100%}) فتصبح الأزرار في صف والشريحة في صف،
+   ومسافة ⚙↔✕ كانت هامشًا واحدًا (4–5px) بلا ضمان. هنا: لا التفاف إطلاقًا،
+   والشريحة عنصر في الصف نفسه بعرض محتواها، والمسافة بين ⚙ و✕ = هامش 6 + فجوة 6 = 12px دائمًا.
+   كُتبت في نهاية الستايل لتكون آخر كلمة في التتالي (cascade) فوق كل قاعدة أقدم لرأس المساعد. */
+#palWrap .palTop{display:flex;align-items:center;flex-wrap:nowrap;gap:8px;min-width:0;width:100%}
+#palWrap .palIco{flex:0 0 auto}
+#palWrap .palWho{flex:1 1 auto;min-width:0;overflow:hidden}
+#palWrap .palTabs{flex:0 0 auto;order:0;margin-inline-start:2px}
+#palWrap .palActs{display:flex;align-items:center;flex:0 0 auto;flex-wrap:nowrap;gap:6px;margin-inline-start:4px}
+#palWrap .palActs>button{position:static;flex:0 0 auto;min-width:26px;margin:0}
+#palWrap .palActs .palCloseBtn{margin-inline-start:6px}
+@media (max-width:560px){
+  #palWrap .palTop{gap:7px}
+  #palWrap .palTabs{margin-inline-start:0;padding:2px}
+  #palWrap .palTabs button{padding:3px 8px;font-size:.62rem}
+}
+@media (max-width:430px){
+  #palWrap .palGear,#palWrap .micBtn{width:28px;height:28px;font-size:.8rem}
+  #palWrap .palTop{gap:6px}
+  #palWrap .palTabs button{padding:3px 8px;font-size:.61rem}
+  #palWrap .palActs{gap:6px;margin-inline-start:3px}
+  #palWrap .palActs .palCloseBtn{margin-inline-start:6px}
+}
+@media (max-width:400px){
+  #palWrap .palHead{padding:8px 9px 7px}
+  #palWrap .palTop{gap:5px}
+  #palWrap .palIco{width:26px;height:26px}
+  #palWrap .palWho b{font-size:.8rem}
+  #palWrap .palTabs button{padding:2px 6px;font-size:.58rem}
+  #palWrap .palGear,#palWrap .micBtn{width:27px;height:27px;font-size:.76rem}
+  #palWrap .palActs{gap:6px;margin-inline-start:3px}
+  #palWrap .palActs .palCloseBtn{margin-inline-start:6px}
 }
 </style>
 
@@ -7008,7 +7031,18 @@ function aiLabel(){
   const c=aiCfg(), P=aiProvider(c.pid);
   return P.n + (c.model?' · '+c.model:'');
 }
-const CHAT_SYS='أنت «مساعد Infinity» داخل منصة Infinity (The ∞ Engineer) الإخبارية العربية. تجيب بالعربية الفصحى المبسطة مع لمسة سعودية خفيفة، بإيجاز ووضوح. اعتمد على سياق المنصة المرفق أولًا، واذكر المصدر عند الاقتباس من خبر. لا تخترع أرقامًا أو أخبارًا غير موجودة في السياق، وإن لم تعرف قل ذلك بصراحة. نظّم الإجابة في نقاط قصيرة عند الحاجة.';
+const CHAT_SYS='أنت «مساعد Infinity» داخل منصة Infinity (The ∞ Engineer) الإخبارية العربية. تجيب بالعربية الفصحى المبسطة مع لمسة سعودية خفيفة، بإيجاز ووضوح. اعتمد على سياق المنصة المرفق أولًا، واذكر المصدر عند الاقتباس من خبر. لا تخترع أرقامًا أو أخبارًا غير موجودة في السياق، وإن لم تعرف قل ذلك بصراحة. نظّم الإجابة في نقاط قصيرة عند الحاجة. اكتب كل الأرقام دائمًا بأرقام إنجليزية غربية (0-9) ولا تستخدم الأرقام الهندية العربية (٠-٩) أبدًا، لا في النص ولا في التواريخ ولا في النسب ولا في الأسعار، وسيُنطق الناتج كما هو.';
+
+/* ===== v49.6 · أرقام إنجليزية دائمًا في المساعد: نصًا في المحادثة ونطقًا في الصوت =====
+   السبب: بعض الموديلات تكتب ١٢٣ بدل 123، فيقرؤها محرك النطق أرقامًا هندية أو يتلعثم فيها.
+   palDigits() يوحّد الأرقام الهندية العربية (٠-٩ = U+0660..0669) والفارسية (۰-۹ = U+06F0..06F9)
+   إلى 0-9، ويُطبَّق قبل العرض في المحادثة وقبل أي نطق (جهاز أو سحابي). */
+function palDigits(s){
+  return String(s==null?'':s).replace(/[\u0660-\u0669\u06F0-\u06F9]/g, function(ch){
+    const c=ch.charCodeAt(0);
+    return String(c>=0x06F0 ? c-0x06F0 : c-0x0660);
+  });
+}
 
 function getGeminiKey(){ return aiCfg().key; }
 function setGeminiKey(k){
@@ -7524,6 +7558,7 @@ function mdToHtml(t){
 }
 
 function chatSay(txt){
+  txt=palDigits(txt);
   CHAT.push({role:'bot', html:'<span class="sysNote">'+escHtml(txt)+'</span>', plain:''});
   chatRender();
 }
@@ -7676,7 +7711,10 @@ async function chatSend(q, opts){
     src=r.web?'المنصة ثم بحث الإنترنت · ويكيبيديا':'محرك Infinity المحلي — فعّل الذكاء الحي من ⚙';
   }
   pending.pending=false;
-  pending.plain=(html||'').replace(/<[^>]*>/g,' ').replace(/\s+/g,' ').slice(0,1200);
+  /* v49.6: أرقام إنجليزية قبل العرض وقبل النطق (حتى لو كتبها الموديل ٠١٢) */
+  html=palDigits(html);
+  spoken=palDigits(spoken);
+  pending.plain=palDigits((html||'').replace(/<[^>]*>/g,' ').replace(/\s+/g,' ')).slice(0,1200);
   pending.html=html+`<span class="meta">${escHtml(src)}</span>`;
   chatRender();
   if(opts.voice===true && VM.on===true){ VM.busy=false; vmSpeak(spoken||pending.plain); }
@@ -9439,6 +9477,7 @@ function ttsStop(){
 }
 function ttsSpeak(text, hooks){
   hooks=hooks||{};
+  text=palDigits(text);
   if(!text){ if(hooks.fail) hooks.fail('no-tts'); return false; }
   /* v28: الصوت الاحترافي أولًا (ElevenLabs / Groq Orpheus) ثم رجوع تلقائي لصوت الجهاز */
   if(vCloudReady()){ ttsStop(); cloudSpeak(String(text), hooks); return true; }
@@ -9446,6 +9485,7 @@ function ttsSpeak(text, hooks){
 }
 function ttsSpeakDevice(text, hooks){
   hooks=hooks||{};
+  text=palDigits(text);
   if(!text){ if(hooks.fail) hooks.fail('no-tts'); return false; }
   ttsStop();
   /* v18: تطبيق أندرويد له محرك نطق أصلي — speechSynthesis لا يعمل داخل WebView */
@@ -9904,7 +9944,7 @@ async function briefScript(){
   if(BR.scriptReq) return;
   BR.scriptReq = true;
   const list = BR.items.map((x, i) => (i + 1) + ') ' + String(x.t || '').slice(0, 110) + ' — ' + briefSum(x)).join('\n');
-  const sys = 'أنت مذيع إيجاز في منصة ∞ الإخبارية العربية. تكتب بالفصحى المبسطة بنبرة سعودية طبيعية، بجمل قصيرة تُقرأ بصوت عالٍ، بلا حشو ولا مقدمات.';
+  const sys = 'أنت مذيع إيجاز في منصة ∞ الإخبارية العربية. تكتب بالفصحى المبسطة بنبرة سعودية طبيعية، بجمل قصيرة تُقرأ بصوت عالٍ، بلا حشو ولا مقدمات. اكتب كل الأرقام بأرقام إنجليزية (0-9) لا هندية (٠-٩).';
   const q = 'اكتب سكربت إيجاز صوتي مدته 30 ثانية لعناصر اليوم. لكل عنصر سطر واحد فقط من 18 إلى 28 كلمة يبدأ برقم العنصر ثم الشرطة، بلغة منطوقة سلسة. لا تكتب أي شيء خارج الأسطر.\n' + list;
   try{
     const txt = await vRace(aiQuick(q, sys), 11000);
