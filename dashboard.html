@@ -896,7 +896,11 @@ html[data-ro="1"] #cloudPanel,html[data-ro="1"] #assistPanel{display:none!import
 .ssoRow .nm,.wsRow .nm{display:flex;align-items:center;gap:7px;flex-wrap:wrap;font-size:12.5px;font-weight:600}
 .ssoRow .ml,.wsRow .ml{font-size:10.5px;color:var(--faint);margin-top:3px;word-break:break-all}
 .ssoRow .rw,.wsRow .rw{display:flex;align-items:center;gap:6px;flex-wrap:wrap;margin-top:8px}
-.ssoRow .rw .mini,.wsRow .rw .mini{font-size:10.5px}
+.ssoRow .rw .mini,.wsRow .rw .mini{font-size:10.5px;padding:5px 10px;border-radius:8px;border:1px solid var(--line2);
+  background:transparent;color:var(--dim);cursor:pointer;text-decoration:none;display:inline-flex;align-items:center;gap:4px;
+  font-family:inherit;line-height:1.5}
+.ssoRow .rw .mini:hover,.wsRow .rw .mini:hover{border-color:var(--goldLine);color:var(--num)}
+.ssoRow .rw .mini.bad:hover,.wsRow .rw .mini.bad:hover{border-color:rgba(229,101,83,.55);color:#FFB9AE}
 .wsRow .key{font-family:ui-monospace,Menlo,Consolas,monospace;font-size:10.5px;color:#9FCBFF;direction:ltr}
 .cloudNote{font-size:10.5px;line-height:1.9;color:var(--faint);margin-top:10px}
 #jsonArea{width:100%;min-height:320px;box-sizing:border-box;border-radius:12px;padding:11px;font-family:ui-monospace,Menlo,Consolas,monospace;
