@@ -363,7 +363,9 @@ button{font:inherit;color:inherit}
 .sbtn[data-state="err"] .stt{color:var(--bad)}
 @keyframes secpulse{0%,100%{opacity:1;transform:scale(1)}50%{opacity:.55;transform:scale(.9)}}
 @media(max-width:980px){.secgrid{grid-template-columns:repeat(3,1fr)}}
-@media(max-width:640px){.secgrid{grid-template-columns:1fr 1fr}.sbtn .stt{display:none}}
+@media(max-width:640px){.secgrid{grid-template-columns:1fr 1fr}.sbtn{padding:10px 11px;align-items:flex-start}.sbtn .em{font-size:15px;margin-top:1px}.sbtn .stt{display:none}
+  .sbtn .lb b{white-space:normal;overflow:visible;text-overflow:clip;line-height:1.3}
+  .sbtn .lb i{white-space:normal;line-height:1.2}}
 
 /* ============ الأخطاء ============ */
 .errors{margin-bottom:14px;padding-bottom:14px}
