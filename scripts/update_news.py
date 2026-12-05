@@ -19,6 +19,7 @@ from __future__ import annotations
 
 import gzip
 import json
+import os
 import re
 import sys
 import time
@@ -54,6 +55,33 @@ CUM_KEEP_DAYS = 3650      # عمليًا: بلا حد زمني
 CUM_MAX_SNAP = 70         # ذاكرة أعمق للأرشيف التراكمي
 MAX_OG = 60               # أقصى عدد صفحات تُفتح لاستخراج og:image في التشغيل الواحد
 OG_LIMIT = 6              # صفحات لكل مصدر
+
+# v40 · التحديث اليدوي لكل قسم: UPDATE_SECTION (أو --section) يقصر الدورة على قسم واحد
+# كي يضغط زر القسم في الداشبورد فيُحدَّث ما يخصه فقط بسرعة، والدورة المجدولة تبقى all.
+SECTIONS = ("all", "news", "ai", "apps_games", "boxoffice", "anime_movies", "football", "devices")
+SECTION_FEEDS = {
+    "news": {"AJ", "BBC", "F24", "RT", "SKY", "CNN", "ARG", "ARGW", "ARGB", "AIT", "VERGE",
+             "ARNEW19", "ARTECH19", "ARTECH", "ARECON", "ARCARS", "AJEL", "ARAB", "MIDFEED",
+             "GNKSA", "GNKSAE"},
+    "ai": {"AIAR", "AIEN"},
+    "apps_games": {"GAMES", "GAMESEN", "IGN"},
+    "anime_movies": {"ANN", "MALN", "VARIETY", "ARCIN"},
+    "football": {"BARCAFEED", "FOOTFEED", "ARSP"},
+    "boxoffice": set(),
+    "devices": set(),
+}
+
+
+def chosen_section() -> str:
+    """القسم المطلوب من متغير البيئة UPDATE_SECTION أو --section، والافتراضي all."""
+    val = (os.environ.get("UPDATE_SECTION") or "").strip().lower()
+    argv = sys.argv[1:]
+    for i, a in enumerate(argv):
+        if a == "--section" and i + 1 < len(argv):
+            val = argv[i + 1].strip().lower()
+        elif a.startswith("--section="):
+            val = a.split("=", 1)[1].strip().lower()
+    return val if val in SECTIONS else "all"
 
 # علامات v8: إن غابت لا نكتب على index.html حتى لا نكسر الواجهة
 V8_MARKERS = ("function v8Home", "function openSheet", "class=\"v8acts\"")
@@ -1075,6 +1103,9 @@ def source_health() -> None:
     print(f"   · مراجع التحقق: {ok} استجابت الآن", file=sys.stderr)
 
 
+SECTION = chosen_section()
+
+
 def main() -> int:
     if not INDEX.exists():
         print(f"!! {INDEX} not found", file=sys.stderr)
@@ -1133,6 +1164,10 @@ def main() -> int:
             return key, [], f"{type(exc).__name__}: {exc}"
 
     keys = sorted(feeds)
+    if SECTION != "all":
+        wanted = SECTION_FEEDS.get(SECTION) or set()
+        keys = [k for k in keys if k in wanted]
+        print(f"   · قسم يدوي: {SECTION} — {len(keys)} خلاصة", file=sys.stderr)
     with ThreadPoolExecutor(max_workers=8) as pool:
         for key, items, err in pool.map(work, keys):
             if items:
@@ -1140,9 +1175,12 @@ def main() -> int:
             else:
                 print(f"   · {key:8s} skipped — {err}")
 
-    if not results:
+    if keys and not results:
         print("!! every feed failed; index.html left untouched", file=sys.stderr)
-        return 1
+        # في الدورة الكاملة نفشل صراحةً؛ أما القسم اليدوي فيكمل ما يخصّه (مباريات · كتالوجات)
+        if SECTION == "all":
+            return 1
+        print(f"   · قسم {SECTION}: تُكمل بقية خطوات القسم بلا أخبار", file=sys.stderr)
 
     for key, items in results.items():
         # never invent a section: refresh keys that already exist in the page data
@@ -1182,7 +1220,7 @@ def main() -> int:
             gone += len(d.get(k) or []) - len(keep)
             d[k] = keep
         return gone
-    purged = _purge(curated, 24) + _purge(snapshot, 24)
+    purged = (_purge(curated, 24) + _purge(snapshot, 24)) if SECTION in ("all", "news", "ai", "apps_games") else 0
     print(f"   · حذف أخبار أقدم من 24 ساعة: {purged}")
 
     after = (json.dumps(curated, ensure_ascii=False, sort_keys=True),
@@ -1190,17 +1228,19 @@ def main() -> int:
     changed = before != after
 
     # صور حقيقية: بوسترات الأفلام + شعارات الأندية (تُكمَّل مرة واحدة وتُحفظ في index.html)
-    html, posters = refresh_wiki_map(html, 'POSTERS', movie_titles(html))
-    html, crests = refresh_clubs(html)
-    print(f'   · صور: {posters} بوستر فيلم · {crests} شعار نادٍ')
+    posters = crests = 0
+    if SECTION in ("all", "anime_movies", "football"):
+        html, posters = refresh_wiki_map(html, 'POSTERS', movie_titles(html))
+        html, crests = refresh_clubs(html)
+        print(f'   · صور: {posters} بوستر فيلم · {crests} شعار نادٍ')
 
     # v22: مواعيد برشلونة الحقيقية — تُحدَّث في كل تشغيل مهما كانت الأخبار
-    html, n_fx = refresh_barca_fixtures(html)
-    if n_fx:
-        print(f"   · برشلونة: {n_fx} مباراة قادمة من ESPN")
-        html_touched = True
-    else:
-        html_touched = False
+    n_fx = 0
+    if SECTION in ("all", "football"):
+        html, n_fx = refresh_barca_fixtures(html)
+        if n_fx:
+            print(f"   · برشلونة: {n_fx} مباراة قادمة من ESPN")
+    html_touched = bool(n_fx or posters or crests)
 
     now = datetime.now(RIYADH).replace(microsecond=0)
     stamp_line = f'const CURATED_AT="{now.isoformat()}";'
@@ -1216,44 +1256,49 @@ def main() -> int:
             html = re.sub(r"^const SNAPSHOT=\{.*\};[ \t]*$", "const SNAPSHOT=" + js_json(snapshot) + ";",
                           html, count=1, flags=re.M)
         # كتالوج الأفلام: دمج تراكمي (لا يُحذف عنوان قديم) من scripts/catalog.json
-        html, cat_n = merge_catalog(html)
-        if cat_n:
-            print(f"movie catalog merged · {cat_n} titles", file=sys.stderr)
+        if SECTION in ("all", "anime_movies"):
+            html, cat_n = merge_catalog(html)
+            if cat_n:
+                print(f"movie catalog merged · {cat_n} titles", file=sys.stderr)
         INDEX.write_text(html, encoding="utf-8")
         # أنمي: أفضل 100 لكل نوع (AniList + Jikan) إلى data/anime-top30.json
-        try:
-            genres_n = refresh_anime_genres()
-            if genres_n:
-                print(f"anime genres refreshed · {genres_n}", file=sys.stderr)
-        except Exception as exc:  # noqa: BLE001
-            print(f"   !! الأنمي تعذّر: {type(exc).__name__}", file=sys.stderr)
-        # أفلام: أفضل 100 لكل تصنيف (IMDb + Rotten Tomatoes) إلى data/movies-top30.json
-        try:
-            mv_n = refresh_movies_top30()
-            if mv_n:
-                print(f"movie genres refreshed · {mv_n}", file=sys.stderr)
-        except Exception as exc:  # noqa: BLE001
-            print(f"   !! الأفلام تعذّرت: {type(exc).__name__}", file=sys.stderr)
+        if SECTION in ("all", "anime_movies"):
+            try:
+                genres_n = refresh_anime_genres()
+                if genres_n:
+                    print(f"anime genres refreshed · {genres_n}", file=sys.stderr)
+            except Exception as exc:  # noqa: BLE001
+                print(f"   !! الأنمي تعذّر: {type(exc).__name__}", file=sys.stderr)
+            # أفلام: أفضل 100 لكل تصنيف (IMDb + Rotten Tomatoes) إلى data/movies-top30.json
+            try:
+                mv_n = refresh_movies_top30()
+                if mv_n:
+                    print(f"movie genres refreshed · {mv_n}", file=sys.stderr)
+            except Exception as exc:  # noqa: BLE001
+                print(f"   !! الأفلام تعذّرت: {type(exc).__name__}", file=sys.stderr)
 
     # v19: كتالوج الأنمي + مزامنة النسخ المدمجة داخل الصفحة
-    try:
-        n_cat = fetch_anime_catalog()
-        if n_cat:
-            print(f"anime catalog · {n_cat}", file=sys.stderr)
-    except Exception as exc:  # noqa: BLE001
-        print(f"   !! كتالوج الأنمي تعذّر: {type(exc).__name__}", file=sys.stderr)
+    if SECTION in ("all", "anime_movies"):
+        try:
+            n_cat = fetch_anime_catalog()
+            if n_cat:
+                print(f"anime catalog · {n_cat}", file=sys.stderr)
+        except Exception as exc:  # noqa: BLE001
+            print(f"   !! كتالوج الأنمي تعذّر: {type(exc).__name__}", file=sys.stderr)
 
     # v27: جدول المباريات (ESPN + يلا كورة) ثم بيانات الزبدة للأفلام والأنمي
-    try:
-        import subprocess
-        subprocess.run([sys.executable, str(HERE / "update_fixtures.py")], check=False, timeout=240)
-    except Exception as exc:                                    # noqa: BLE001
-        print(f"   !! جدول المباريات تعذّر: {type(exc).__name__}: {exc}", file=sys.stderr)
-    try:
-        import b3_meta
-        b3_meta.main()
-    except Exception as exc:                                    # noqa: BLE001
-        print(f"   !! بيانات الزبدة تعذّرت: {type(exc).__name__}: {exc}", file=sys.stderr)
+    if SECTION in ("all", "football"):
+        try:
+            import subprocess
+            subprocess.run([sys.executable, str(HERE / "update_fixtures.py")], check=False, timeout=240)
+        except Exception as exc:                                # noqa: BLE001
+            print(f"   !! جدول المباريات تعذّر: {type(exc).__name__}: {exc}", file=sys.stderr)
+    if SECTION in ("all", "anime_movies", "apps_games"):
+        try:
+            import b3_meta
+            b3_meta.main()
+        except Exception as exc:                                # noqa: BLE001
+            print(f"   !! بيانات الزبدة تعذّرت: {type(exc).__name__}: {exc}", file=sys.stderr)
 
     # v38: ترجمة إنجليزية بالذكاء الاصطناعي للعناوين والنقاط المتجددة.
     # تعمل فقط لو وُجد GEMINI_API_KEY أو GROQ_API_KEY أو OPENAI_API_KEY في البيئة،
@@ -1265,7 +1310,7 @@ def main() -> int:
         print(f"   !! ترجمة en بالذكاء الاصطناعي تعذّرت: {type(exc).__name__}: {exc}", file=sys.stderr)
 
     total = sum(len(v) for v in results.values())
-    print(f"{'updated' if changed else 'no content change'} · {len(results)}/{len(keys)} feeds · "
+    print(f"[{SECTION}] {'updated' if changed else 'no content change'} · {len(results)}/{len(keys)} feeds · "
           f"{total} items fetched · CURATED_AT={now.isoformat()}")
     for key in sorted(results):
         print(f"   · {key:8s} {len(curated.get(key, [])):>2} curated / {len(snapshot.get(key, [])):>2} snapshot")

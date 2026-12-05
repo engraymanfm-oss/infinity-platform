@@ -13,15 +13,31 @@ TMDB (شباك التذاكر + فين أشاهد فيلمًا) يُنفذ من 
 الخروج: 0 حتى لو فشل مصدر واحد (يتجاوز بتحذير).
 """
 from __future__ import annotations
-import json, sys, urllib.request
+import json, os, re, sys, urllib.request
 from datetime import datetime, timedelta, timezone
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
 RIYADH = timezone(timedelta(hours=3))
 N = 15
+N_GAMES = 5              # عدد ألعاب أندرويد الجديدة في الدورة الواحدة
+GAMES_REG = ROOT / 'scripts' / 'games-added.json'   # ألعاب أضافها السكربت (سجل مستقل عن الكتالوج)
 ANILIST_MAX_PAGE = 40   # أقصى صفحة نتقدّم إليها (40×50 = 2000 عمل) قبل العودة إلى الأولى
 UA = {'User-Agent': 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) InfinityPlatform/1.0'}
+
+# v40 · التحديث اليدوي لكل قسم: --section / UPDATE_SECTION يحدد ما يُنمّى في التشغيل
+SECTIONS = ("all", "movies", "anime", "apps", "games")
+
+
+def chosen_section() -> str:
+    val = (os.environ.get("UPDATE_SECTION") or "").strip().lower()
+    argv = sys.argv[1:]
+    for i, a in enumerate(argv):
+        if a == "--section" and i + 1 < len(argv):
+            val = argv[i + 1].strip().lower()
+        elif a.startswith("--section="):
+            val = a.split("=", 1)[1].strip().lower()
+    return val if val in SECTIONS else "all"
 
 def fetch(u, data=None, hdrs=None):
     h = dict(UA)
@@ -120,6 +136,7 @@ def grow_anime_mal():
 
 def grow_apps():
     out = []
+    # تطبيقات iOS من خلاصات Apple السعودية
     for rss in ('topfreeapplications', 'topgrossingapplications'):
         try:
             entries = json.loads(fetch(f'https://itunes.apple.com/sa/rss/{rss}/limit=25/json'))['feed']['entry']
@@ -130,14 +147,133 @@ def grow_apps():
                         'pl': 'iOS', 'pr': 'مجاني', 'l': e['id']['label'], 'src': 'Apple RSS SA'})
     return out[:N]
 
-def grow_apps_into(path, new_items):
+
+def grow_ios_games():
+    """ألعاب iOS المجانية الأعلى في متجر Apple السعودية (تصنيف الألعاب 6014) — بلا مفاتيح."""
+    try:
+        entries = json.loads(fetch('https://itunes.apple.com/sa/rss/topfreeapplications/limit=25/genre=6014/json'))['feed']['entry']
+    except Exception as e:
+        print(f"   !! apple/games: {e}", file=sys.stderr); return []
+    return [{'n': e['im:name']['label'], 'cat': 'ألعاب Apple Store السعودية',
+             'pl': 'iOS', 'pr': 'مجاني', 'l': e['id']['label'], 'src': 'Apple RSS SA · Games'} for e in entries][:N]
+
+
+def _installs_ar(txt: str) -> str:
+    """'+100,000,000' → '100 مليون+' بصيغة عربية مقروءة."""
+    digits = re.sub(r'[^0-9]', '', txt or '')
+    if not digits: return ''
+    n = int(digits)
+    for cap, word in ((1000000000, 'مليار'), (1000000, 'مليون'), (1000, 'ألف')):
+        if n >= cap:
+            return f"{round(n / cap)} {word}+"
+    return f"{n:}+"
+
+
+def _existing_games():
+    """كل حزم الألعاب الموجودة في الكتالوج أو في الصفحة — لتفادي التكرار."""
+    seen = set()
+    idx = ROOT / 'index.html'
+    for src in (ROOT / 'data' / 'android-games.json', GAMES_REG):
+        try:
+            for it in json.loads(src.read_text(encoding='utf-8')):
+                if it.get('pkg'): seen.add(it['pkg'])
+        except Exception:
+            pass
+    try:
+        html = idx.read_text(encoding='utf-8')
+        seen.update(re.findall(r'"pkg"\s*:\s*"([^"]+)"', html))
+    except Exception:
+        pass
+    return seen
+
+
+def grow_games():
+    """ألعاب أندرويد جديدة من متجر Google Play السعودي — بيانات حقيقية (المطوّر · التقييم · التنزيلات).
+
+    يستخدم google_play_scraper إن كان مثبتًا في الوركفلو؛ بلا الحزمة يتخطى بهدوء ويُعلم في السجل.
+    """
+    try:
+        from google_play_scraper import search
+    except Exception:
+        print("   !! google-play-scraper غير مثبت — لا إضافة ألعاب أندرويد هذه الدورة", file=sys.stderr)
+        return []
+    seen = _existing_games()
+    queries = ('لعبة ألغاز', 'لعبة سباق', 'لعبة مغامرات', 'لعبة استراتيجية', 'لعبة أكشن', 'لعبة رياضة')
+    out = []
+    for q in queries:
+        if len(out) >= N_GAMES: break
+        try:
+            hits = search(q, n_hits=30, lang='ar', country='sa')
+        except Exception as e:
+            print(f"   !! play/{q}: {type(e).__name__}: {e}", file=sys.stderr); continue
+        for h in hits:
+            if len(out) >= N_GAMES: break
+            pkg = h.get('appId'); score = h.get('score')
+            inst = _installs_ar(h.get('installs') or '')
+            if not pkg or pkg in seen or not score or score < 4.0: continue
+            if not inst or not re.match(r'^(\d+ ?(ألف|مليون|مليار)\+)$', inst): continue
+            dev = h.get('developer') or ''
+            genre = h.get('genre') or ''
+            price = 'مجاني · مشتريات داخلية' if h.get('free') else 'مدفوع · شراء مرة واحدة'
+            out.append({
+                'n': h.get('title') or '', 'pkg': pkg, 'i': h.get('icon') or '', 'dev': dev,
+                'price': price,
+                'note': f"{genre} · {score:.1f}★ · {inst} تنزيل",
+                'l': f"https://play.google.com/store/apps/details?id={pkg}",
+                'ad': now(), 'src': 'Google Play SA',
+                'b3': [f"{dev} · {genre} على Google Play، تقييمها {score:.1f} من 5.",
+                       f"{inst} تنزيل · {price} · متجر السعودية."]
+            })
+            seen.add(pkg)
+    return out
+
+
+def save_games(new_items):
+    """يضيف الألعاب الجديدة إلى سجلها وإلى data/android-games.json وإلى كتلة ANDROID_GAMES في الصفحة."""
+    if not new_items: return 0
+    reg = []
+    if GAMES_REG.exists():
+        try: reg = json.loads(GAMES_REG.read_text(encoding='utf-8'))
+        except Exception: reg = []
+    have = {it.get('pkg') for it in reg}
+    fresh = [it for it in new_items if it.get('pkg') not in have]
+    if not fresh: return 0
+    reg = fresh + reg
+    reg = reg[:150]          # سقف يمنع تضخّم الكتلة في الصفحة
+    GAMES_REG.write_text(json.dumps(reg, ensure_ascii=False, indent=0), encoding='utf-8')
+    # الكتالوج المنفصل
+    cat_path = ROOT / 'data' / 'android-games.json'
+    try:
+        cat = json.loads(cat_path.read_text(encoding='utf-8'))
+        if isinstance(cat, list):
+            cat = fresh + cat
+            cat_path.write_text(json.dumps(cat, ensure_ascii=False, separators=(',', ':')), encoding='utf-8')
+    except Exception as e:
+        print(f"   !! android-games.json: {type(e).__name__}: {e}", file=sys.stderr)
+    # الصفحة: كتلة موسومة بعد push الموجود فلا تتراكم النسخ
+    idx = ROOT / 'index.html'
+    html = idx.read_text(encoding='utf-8')
+    html = re.sub(r'\n?/\* GAMES-ADDED.*?/\* /GAMES-ADDED \*/\n?', '\n', html, flags=re.S)
+    anchor = re.search(r'^.*ANDROID_GAMES\.push\.apply\(ANDROID_GAMES,.*$', html, re.M)
+    if not anchor:
+        print("   !! كتلة ANDROID_GAMES غير موجودة — لم تُحقن الألعاب في الصفحة", file=sys.stderr)
+        return len(fresh)
+    block = ('\n/* GAMES-ADDED · يكتبها scripts/auto_grow.py تلقائيًا — لا تُحرَّر يدويًا */\n'
+             'ANDROID_GAMES.push.apply(ANDROID_GAMES,' + json.dumps(reg, ensure_ascii=False, separators=(',', ':')) + ');\n'
+             '/* /GAMES-ADDED */')
+    pos = anchor.end()
+    html = html[:pos] + block + html[pos:]
+    idx.write_text(html, encoding='utf-8')
+    return len(fresh)
+
+def grow_apps_into(path, new_items, sub: str = 'apps'):
     if not new_items: return 0
     d = load(path)
     plat = next((p for p in d['platforms'] if p['id'] == 'ios'), None)
     if not plat: return 0
-    sub = next((s for s in plat['subs'] if s['id'] == 'apps'), None)
-    if sub is None: return 0
-    items = sub.setdefault('items', [])
+    bucket = next((s for s in plat['subs'] if s['id'] == sub), None)
+    if bucket is None: return 0
+    items = bucket.setdefault('items', [])
     seen = {it.get('n') for it in items}
     added = 0
     for it in new_items:
@@ -179,25 +315,41 @@ def grow_anime_cycle(path, key: str, label: str) -> int:
     return added
 
 
+SECTION = chosen_section()
+
+
 def main():
     total = {}
-    for name, path, key, label, grow in (
-        ('أفلام', 'data/movies-top30.json', 'أحدث الأفلام', 'إضافات تلقائية — IMDb عبر Cinemeta', grow_movies),
-    ):
+    want = lambda s: SECTION in ("all", s)          # noqa: E731
+    if want("movies"):
+        for name, path, key, label, grow in (
+            ('أفلام', 'data/movies-top30.json', 'أحدث الأفلام', 'إضافات تلقائية — IMDb عبر Cinemeta', grow_movies),
+        ):
+            try:
+                total[name] = grow_genre(ROOT / path, key, grow(), label)
+            except Exception as e:
+                print(f"!! {name}: {type(e).__name__}: {e}", file=sys.stderr); total[name] = 0
+    if want("anime"):
         try:
-            total[name] = grow_genre(ROOT / path, key, grow(), label)
+            total['أنمي'] = grow_anime_cycle(ROOT / 'data/anime-top30.json', 'أحدث الأنمي',
+                                           'إضافات تلقائية — AniList وMyAnimeList')
         except Exception as e:
-            print(f"!! {name}: {type(e).__name__}: {e}", file=sys.stderr); total[name] = 0
-    try:
-        total['أنمي'] = grow_anime_cycle(ROOT / 'data/anime-top30.json', 'أحدث الأنمي',
-                                       'إضافات تلقائية — AniList وMyAnimeList')
-    except Exception as e:
-        print(f"!! أنمي: {type(e).__name__}: {e}", file=sys.stderr); total['أنمي'] = 0
-    try:
-        total['تطبيقات'] = grow_apps_into(ROOT / 'data/apps-platforms.json', grow_apps())
-    except Exception as e:
-        print(f"!! تطبيقات: {type(e).__name__}: {e}", file=sys.stderr); total['تطبيقات'] = 0
-    print('· نمو الكتالوجات:', ' · '.join(f'{k}: +{v}' for k, v in total.items()),
+            print(f"!! أنمي: {type(e).__name__}: {e}", file=sys.stderr); total['أنمي'] = 0
+    if want("apps"):
+        try:
+            total['تطبيقات'] = grow_apps_into(ROOT / 'data/apps-platforms.json', grow_apps())
+        except Exception as e:
+            print(f"!! تطبيقات: {type(e).__name__}: {e}", file=sys.stderr); total['تطبيقات'] = 0
+        try:
+            total['ألعاب iOS'] = grow_apps_into(ROOT / 'data/apps-platforms.json', grow_ios_games(), sub='games')
+        except Exception as e:
+            print(f"!! ألعاب iOS: {type(e).__name__}: {e}", file=sys.stderr); total['ألعاب iOS'] = 0
+    if want("games"):
+        try:
+            total['ألعاب أندرويد'] = save_games(grow_games())
+        except Exception as e:
+            print(f"!! ألعاب أندرويد: {type(e).__name__}: {e}", file=sys.stderr); total['ألعاب أندرويد'] = 0
+    print(f'· [{SECTION}] نمو الكتالوجات:', ' · '.join(f'{k}: +{v}' for k, v in total.items()),
           f'— {datetime.now(RIYADH).strftime("%Y-%m-%d %H:%M")}')
 
 if __name__ == '__main__':

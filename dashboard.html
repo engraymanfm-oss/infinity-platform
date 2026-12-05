@@ -330,6 +330,41 @@ button{font:inherit;color:inherit}
 .act.err .st{background:var(--bad)}
 .actnote{font-size:11px;color:var(--faint);padding:10px 18px 0}
 
+/* ============ التحديث اليدوي للأقسام ============ */
+.sections{margin-bottom:14px;padding-bottom:16px}
+.secgrp{padding:12px 18px 0}
+.secgrp+.secgrp{margin-top:8px;padding-top:14px;border-top:1px solid var(--line)}
+.sec-head{display:flex;align-items:center;gap:8px;margin-bottom:9px;flex-wrap:wrap}
+.sec-head .slogo{width:20px;height:20px;border-radius:6px;object-fit:contain;flex:none}
+.sec-head b{font-size:12.5px;font-weight:700;color:var(--num)}
+.sec-head .secwf{font-size:10px;color:var(--faint);font-family:ui-monospace,Menlo,Consolas,monospace;direction:ltr}
+.sec-head .seclast{margin-inline-start:auto;font-size:10.5px;color:var(--faint);display:flex;align-items:center;gap:6px}
+.sec-head .seclast i{width:6px;height:6px;border-radius:50%;background:var(--faint);flex:none}
+.sec-head .seclast i.ok{background:var(--ok)}.sec-head .seclast i.bad{background:var(--bad)}.sec-head .seclast i.run{background:var(--warn)}
+.sec-head .seclast a{color:var(--sky);text-decoration:none}
+.sec-head .seclast a:hover{color:var(--num)}
+.secgrid{display:grid;grid-template-columns:repeat(4,1fr);gap:9px}
+.sbtn{position:relative;display:flex;align-items:center;gap:10px;text-align:start;padding:11px 13px;
+  border-radius:11px;border:1px solid var(--line2);background:var(--panel-2);cursor:pointer;
+  color:var(--fg);font-family:inherit;transition:.22s;overflow:hidden;min-width:0}
+.sbtn:hover{border-color:var(--goldLine);transform:translateY(-1px)}
+.sbtn:disabled{cursor:progress;transform:none}
+.sbtn .em{font-size:16px;line-height:1;flex:none;filter:grayscale(.15)}
+.sbtn .lb{display:flex;flex-direction:column;gap:1px;min-width:0;flex:1}
+.sbtn .lb b{font-size:12px;font-weight:600;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.sbtn .lb i{font-size:9px;font-style:normal;color:var(--faint);letter-spacing:.3px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.sbtn .stt{font-size:10px;color:var(--faint);flex:none;white-space:nowrap}
+.sbtn[data-state="busy"]{border-color:var(--warn);background:rgba(229,180,91,.10)}
+.sbtn[data-state="busy"] .stt{color:var(--warn)}
+.sbtn[data-state="busy"] .em{animation:secpulse 1s ease-in-out infinite}
+.sbtn[data-state="done"]{border-color:rgba(76,195,138,.55);background:rgba(76,195,138,.10)}
+.sbtn[data-state="done"] .stt{color:var(--ok)}
+.sbtn[data-state="err"]{border-color:rgba(229,101,83,.55);background:rgba(229,101,83,.10)}
+.sbtn[data-state="err"] .stt{color:var(--bad)}
+@keyframes secpulse{0%,100%{opacity:1;transform:scale(1)}50%{opacity:.55;transform:scale(.9)}}
+@media(max-width:980px){.secgrid{grid-template-columns:repeat(3,1fr)}}
+@media(max-width:640px){.secgrid{grid-template-columns:1fr 1fr}.sbtn .stt{display:none}}
+
 /* ============ الأخطاء ============ */
 .errors{margin-bottom:14px;padding-bottom:14px}
 .errtop{display:flex;align-items:flex-start;justify-content:space-between;gap:14px;flex-wrap:wrap;padding:15px 18px 0}
@@ -756,6 +791,15 @@ button{font:inherit;color:inherit}
     <div class="actnote" id="actNote"></div>
   </section>
 
+  <section class="panel sections" aria-label="التحديث اليدوي للأقسام">
+    <div class="phead">
+      <h2>التحديث اليدوي للأقسام</h2>
+      <span class="hint" id="secHint">كل زر يشغّل قسمه على GitHub Actions ويحدّث ما يخصّه</span>
+    </div>
+    <div id="secGroups"></div>
+    <div class="actnote" id="secNote"></div>
+  </section>
+
   <section class="panel perf">
     <div class="phead">
       <h2>تسريع المنصة وإدارة الكاش</h2>
@@ -1135,6 +1179,7 @@ function apply(fromCache) {
   renderArea();
   renderDonut();
   renderActions();
+  renderSections();
   renderErrors();
   renderFeed();
   renderPerf();
@@ -1652,6 +1697,164 @@ function runAction(btn) {
   if (k === "supabase") return probeSupabase(btn);
 }
 
+/* ===================== التحديث اليدوي للأقسام ===================== */
+/* كل زر يقابل workflow_dispatch.inputs.section في المستودع المذكور،
+   ويعرض حالته على الزر نفسه: ⏳ جاري الإرسال ← ✅ بدأ التشغيل (+رابط المتابعة في رأس المجموعة). */
+const SECTION_GROUPS = [
+  {
+    repo: "infinity-platform", wf: "update-news.yml",
+    items: [
+      { sec: "all",          em: "🌐", ar: "تحديث الكل",                 en: "Full cycle" },
+      { sec: "news",         em: "📰", ar: "الأخبار",                     en: "News" },
+      { sec: "ai",           em: "🤖", ar: "حرب الذكاء الاصطناعي",         en: "AI war" },
+      { sec: "apps_games",   em: "🎮", ar: "التطبيقات والألعاب التراكمية", en: "Apps & Games" },
+      { sec: "boxoffice",    em: "🎟️", ar: "شباك التذاكر",                en: "Box office" },
+      { sec: "anime_movies", em: "🎬", ar: "الأنمي والأفلام التراكمية",   en: "Anime & Movies" },
+      { sec: "football",     em: "⚽", ar: "الكورة والمباريات اليومية",    en: "Football" },
+      { sec: "devices",      em: "📱", ar: "الأجهزة والمقارنات",           en: "Devices" }
+    ],
+    extra: [
+      { file: "preflight.yml", em: "✅", ar: "فحص Preflight", en: "Preflight" },
+      { file: "build-apk.yml", em: "📦", ar: "بناء APK",      en: "Build APK" }
+    ]
+  },
+  {
+    repo: "infinity-perfume-lab", wf: "update-perfumes.yml",
+    items: [
+      { sec: "library", em: "🧪", ar: "تحديث مكتبة العطور", en: "Perfume library" },
+      { sec: "notes",   em: "🌿", ar: "النوتات والمكونات",   en: "Notes & accords" },
+      { sec: "verify",  em: "🔍", ar: "فحص المنصة",          en: "Verify site" }
+    ],
+    extra: [
+      { file: "build-apk.yml", em: "📦", ar: "بناء APK", en: "Build APK" }
+    ]
+  },
+  {
+    repo: "family-tree", wf: "maintain-tree.yml",
+    items: [
+      { sec: "refresh",    em: "🌳", ar: "تحديث المنصة",         en: "Refresh & Pages" },
+      { sec: "tests",      em: "🧪", ar: "فحوصات الشجرة",        en: "Tree tests" },
+      { sec: "sync_check", em: "☁️", ar: "فحص مزامنة Supabase", en: "Supabase sync" }
+    ],
+    extra: [
+      { link: "https://github.com/engraymanfm-oss/family-tree/releases/latest", em: "📦", ar: "تحميل APK", en: "Latest APK" }
+    ]
+  }
+];
+
+function sectionBtn(g, a) {
+  const inner = '<span class="em">' + a.em + '</span>' +
+    '<span class="lb"><b>' + esc(a.ar) + '</b><i>' + esc(a.en) + '</i></span>' +
+    '<span class="stt"></span>';
+  if (a.link) return '<a class="sbtn" href="' + esc(a.link) + '" target="_blank" rel="noopener">' + inner + '</a>';
+  const file = a.file || g.wf;
+  return '<button class="sbtn" data-repo="' + esc(g.repo) + '" data-file="' + esc(file) + '" data-section="' + esc(a.sec || "") + '">' + inner + '</button>';
+}
+
+function lastRunLine(repo) {
+  const d = DATA[repo] || {};
+  const run = (d.runs || [])[0];
+  if (!run) return "";
+  const ok = run.conclusion === "success";
+  const bad = run.conclusion && run.conclusion !== "success" && run.status === "completed";
+  const live = run.status !== "completed";
+  const cls = live ? "run" : ok ? "ok" : bad ? "bad" : "";
+  const label = live ? "جارٍ الآن" : ok ? "آخر تشغيل نجح" : esc(run.conclusion || "متوقف");
+  return '<i class="' + cls + '"></i><span>' + label + " · " + esc(run.name || "") + '</span>' +
+    '<a href="' + esc(run.html_url || "#") + '" target="_blank" rel="noopener">متابعة ↗</a>';
+}
+
+function renderSections() {
+  const wrap = $("#secGroups");
+  if (!wrap) return;
+  const groups = state.sel === "all" ? SECTION_GROUPS : SECTION_GROUPS.filter(g => g.repo === state.sel);
+  wrap.innerHTML = groups.map(g => {
+    const r = REPOS.find(x => x.id === g.repo) || { ar: g.repo };
+    return '<div class="secgrp" data-repo="' + esc(g.repo) + '">' +
+      '<div class="sec-head">' + repoLogoImg(g.repo, "slogo") +
+        '<b>' + esc(r.ar) + '</b>' +
+        '<span class="secwf">' + esc(g.wf) + '</span>' +
+        '<span class="seclast" data-last="' + esc(g.repo) + '">' + lastRunLine(g.repo) + '</span>' +
+      '</div>' +
+      '<div class="secgrid">' +
+        g.items.map(a => sectionBtn(g, a)).join("") +
+        (g.extra || []).map(a => sectionBtn(g, a)).join("") +
+      '</div>' +
+    '</div>';
+  }).join("");
+  $$("#secGroups .sbtn[data-file]").forEach(b => b.onclick = () => runSection(b));
+  const hasPat = !!localStorage.getItem(PAT_KEY);
+  const n = groups.reduce((a, g) => a + g.items.length + (g.extra || []).length, 0);
+  $("#secNote").textContent = n + " زرًا · " + (state.sel === "all" ? "المنصات الثلاث" : groups[0].repo) +
+    (hasPat ? " · التوكن مربوط، التشغيل مباشر" : " · اربط توكن GitHub (صلاحية Actions: write) لتعمل الأزرار مباشرة");
+}
+
+const sleepMs = ms => new Promise(r => setTimeout(r, ms));
+
+async function runSection(btn) {
+  const repo = btn.dataset.repo, file = btn.dataset.file, sec = btn.dataset.section;
+  const st = btn.querySelector(".stt");
+  const name = btn.querySelector(".lb b").textContent;
+  if (!localStorage.getItem(PAT_KEY)) {
+    btn.dataset.state = "err";
+    if (st) st.textContent = "اربط التوكن";
+    toast("اربط توكن GitHub أولًا — أزرار الأقسام تشغّل Actions مباشرة", true);
+    openToken(file, repo);
+    return;
+  }
+  if (btn.disabled) return;
+  btn.disabled = true;
+  btn.dataset.state = "busy";
+  if (st) st.textContent = "⏳ جاري الإرسال";
+  try {
+    const body = sec ? { ref: "main", inputs: { section: sec } } : { ref: "main" };
+    const res = await fetch("https://api.github.com/repos/" + OWNER + "/" + repo + "/actions/workflows/" + file + "/dispatches", {
+      method: "POST",
+      headers: { ...authHeaders(), "Content-Type": "application/json" },
+      body: JSON.stringify(body)
+    });
+    if (res.status !== 204) {
+      let msg = "HTTP " + res.status;
+      try { const b = await res.json(); if (b && b.message) msg = b.message; } catch (e) {}
+      throw new Error(msg);
+    }
+    btn.dataset.state = "done";
+    if (st) st.textContent = "✅ بدأ التشغيل";
+    toast("✓ " + name + " — بدأ التشغيل في " + repo);
+    followRun(btn, repo, file);
+    setTimeout(() => refreshRepoRuns(repo), 6000);
+  } catch (e) {
+    btn.dataset.state = "err";
+    if (st) st.textContent = "⚠️ لم يبدأ";
+    toast(dispatchHint(e.message), true);
+  } finally {
+    btn.disabled = false;
+  }
+}
+
+/* بعد 204 لا يعيد GitHub رقم الدورة: نلتقط أحدث دورة أُنشئت لهذا الوركفلو ونضع رابطها في رأس المجموعة */
+async function followRun(btn, repo, file) {
+  const since = Date.now() - 8000;
+  let run = null;
+  for (let i = 0; i < 10 && !run; i++) {
+    await sleepMs(3000);
+    try {
+      const r = await api("/repos/" + OWNER + "/" + repo + "/actions/workflows/" + file + "/runs?per_page=1");
+      const rr = r.data && r.data.workflow_runs && r.data.workflow_runs[0];
+      if (rr && new Date(rr.created_at).getTime() >= since) run = rr;
+    } catch (e) { /* الحد أو الشبكة — نكمل المحاولة */ }
+  }
+  const box = document.querySelector('#secGroups .seclast[data-last="' + repo + '"]');
+  if (box && run) {
+    const live = run.status !== "completed";
+    box.innerHTML = '<i class="' + (live ? "run" : run.conclusion === "success" ? "ok" : "bad") + '"></i>' +
+      '<span>' + esc(run.name || file) + ' · ' + (live ? "جارٍ الآن" : esc(run.conclusion || "")) + '</span>' +
+      '<a href="' + esc(run.html_url) + '" target="_blank" rel="noopener">متابعة ↗</a>';
+  } else if (box) {
+    box.innerHTML = '<a href="https://github.com/' + OWNER + '/' + repo + '/actions/workflows/' + file + '" target="_blank" rel="noopener">صفحة التشغيل ↗</a>';
+  }
+}
+
 async function probeSite(repoId, btn) {
   const r = REPOS.find(x => x.id === repoId);
   if (!r) return;
@@ -1746,8 +1949,10 @@ async function dispatchFlow(file, btn) {
 }
 function dispatchHint(msg) {
   const m = String(msg || "");
+  if (/unexpected inputs|inputs.*not defined|422/i.test(m)) return "هذا الوركفلو على GitHub لا يقبل مدخل section بعد — يحتاج رفع ملف الوركفلو المحدّث إلى main";
+  if (/workflows permission|Workflows permission/i.test(m)) return "صلاحية Workflows غير ممنوحة لتطبيق GitHub — لا يمكن تحديث ملفات الوركفلو";
   if (/scope|not accessible|permission|403/i.test(m)) return "التوكن لا يملك صلاحية Actions: write على المستودع";
-  if (/404/i.test(m)) return "التوكن لا يرى المستودع أو ملف الـWorkflow";
+  if (/404/i.test(m)) return "الوركفلو غير موجود في المستودع أو التوكن لا يراه";
   return "تعذر التشغيل: " + m;
 }
 async function pollSoon() { return refreshRepoRuns("infinity-platform"); }
