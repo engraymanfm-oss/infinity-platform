@@ -1807,7 +1807,8 @@ async function runSection(btn) {
   btn.dataset.state = "busy";
   if (st) st.textContent = "⏳ جاري الإرسال";
   try {
-    const body = sec ? { ref: "main", inputs: { section: sec } } : { ref: "main" };
+    // الدورة الكاملة تُرسل بلا مدخلات (وهو الافتراضي all) فتعمل أيضًا مع نسخة الوركفلو الحالية
+    const body = (sec && sec !== "all") ? { ref: "main", inputs: { section: sec } } : { ref: "main" };
     const res = await fetch("https://api.github.com/repos/" + OWNER + "/" + repo + "/actions/workflows/" + file + "/dispatches", {
       method: "POST",
       headers: { ...authHeaders(), "Content-Type": "application/json" },
