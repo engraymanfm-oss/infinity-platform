@@ -6764,7 +6764,7 @@ const GEMINI_LS='inf_gemini_key';
    كل الإعدادات تبقى في localStorage على جهاز المستخدم فقط.
    ============================================================ */
 const AI_PROVIDERS=[
-  {id:'gemini',n:'Google Gemini',kind:'gemini',base:'https://generativelanguage.googleapis.com/v1beta',model:'gemini-2.5-flash',key:'https://aistudio.google.com/apikey',free:'مفتاح مجاني بلا بطاقة',note:'Native API · يقرأ الموديلات المتاحة لمفتاحك تلقائيًا.'},
+  {id:'gemini',n:'Google Gemini',kind:'gemini',base:'https://generativelanguage.googleapis.com/v1beta',model:'gemini-3.5-flash',key:'https://aistudio.google.com/apikey',free:'مفتاح مجاني بلا بطاقة',note:'Native API · يقرأ الموديلات المتاحة لمفتاحك تلقائيًا.'},
   {id:'groq',n:'Groq',kind:'openai',base:'https://api.groq.com/openai/v1',model:'openai/gpt-oss-120b',key:'https://console.groq.com/keys',free:'طبقة مجانية بلا بطاقة',note:'استدلال فائق السرعة (LPU).'},
   {id:'openrouter',n:'OpenRouter',kind:'openai',base:'https://openrouter.ai/api/v1',model:'google/gemma-4-31b-it:free',key:'https://openrouter.ai/keys',free:'موديلات :free مجانية',note:'بوابة واحدة لعشرات الموديلات — أبقِ لاحقة :free.'},
   {id:'cohere',n:'Cohere',kind:'cohere',base:'https://api.cohere.com/v2',model:'command-a-03-2025',key:'https://dashboard.cohere.com/api-keys',free:'مفتاح Trial · 1000 طلب شهريًا',note:'Native /v2/chat — مناسب للعربية.'},
@@ -6945,7 +6945,7 @@ function platformContext(){
   return parts.join('\n');
 }
 
-const GEMINI_MODELS=['gemini-2.5-flash','gemini-2.0-flash','gemini-2.5-flash-lite','gemini-1.5-flash'];
+const GEMINI_MODELS=['gemini-3.5-flash','gemini-flash-latest','gemini-3.5-flash-lite','gemini-3.1-flash-lite'];/* احتياط بلا شبكة — الأول هو العامل حاليًا مع المفاتيح المجانية */
 let GEMINI_LIVE_MODELS=null;
 /* v18: نسأل Google نفسها عن الموديلات المتاحة لهذا المفتاح — لا نخمّن اسم موديل */
 async function geminiModels(key){
@@ -6959,7 +6959,21 @@ async function geminiModels(key){
     const list=(d.models||[]).filter(m=>((m.supportedGenerationMethods||[]).indexOf('generateContent')>=0))
       .map(m=>String(m.name||'').replace('models/',''))
       .filter(n=>/^gemini/.test(n));
-    const score=n=>(/2\.5-flash(?!-lite)/.test(n)?0:(/2\.0-flash(?!-lite)/.test(n)?1:(/flash-lite/.test(n)?2:(/2\.5-pro/.test(n)?3:(/flash/.test(n)?4:5)))));
+    /* ترتيب الموديلات: Flash العادي الأحدث أولًا، والمتقاعد آخرًا (Google تقاعد 2.x للمفاتيح الجديدة) */
+    const score=n=>{
+      const s=String(n);
+      if(/tts|image|audio|omni|transcribe|lyria|robotics|computer-use|antigravity|deep-research|embed/i.test(s)) return 99;
+      let v;
+      if(/^gemini-flash-latest$/.test(s)) v=0;
+      else{
+        const m=s.match(/^gemini-(\d+(?:\.\d+)?)-/);
+        v=m?20-(parseFloat(m[1])*2):(/^gemini-\d/.test(s)?40:60);
+      }
+      if(/-lite/.test(s)) v+=5;
+      if(/preview|exp/.test(s)) v+=8;
+      if(/-pro/.test(s)) v+=15;
+      return v;
+    };
     list.sort((a,b)=>score(a)-score(b)||a.length-b.length);
     if(list.length){ GEMINI_LIVE_MODELS={key,list}; return list; }
   }catch(e){ GEMINI_LIVE_MODELS={key,list:[]}; }
@@ -6978,6 +6992,8 @@ function aiErrAr(e, P){
   const m = String((e && e.message) || e || '');
   if(typeof navigator!=='undefined' && navigator.onLine===false) return 'لا يوجد اتصال بالإنترنت';
   if(/API key not valid|API_KEY_INVALID|invalid api key|invalid_api_key|Incorrect API key|unauthor|401/i.test(m)) return 'مفتاح '+nm+' غير صالح أو منتهي — تأكّد منه أو خذ مفتاحًا جديدًا';
+  if(/no longer available to new users|is no longer available/i.test(m)) return 'الموديل «'+String((P&&P.model)||'')+'» تقاعد عند '+nm+' وما تعطيه Google للمفاتيح الجديدة — اختر موديلًا أحدث مثل gemini-3.5-flash من القائمة أو اضغط «اختبار» ليُختار تلقائيًا';
+  if(/exceeded your current quota/i.test(m) && /limit: 0|free_tier|billing/i.test(m)) return 'هذا الموديل غير مشمول بالخطة المجانية لمفتاح '+nm+' — اختر موديل Flash العادي (مثل gemini-3.5-flash)';
   if(/429|quota|RESOURCE_EXHAUSTED|rate limit|too many request/i.test(m)) return 'تجاوز حدّ الاستخدام المجاني عند '+nm+' الآن — أعد المحاولة بعد دقيقة، أو جرّب مزوّدًا آخر';
   if(/403|PERMISSION_DENIED|forbidden/i.test(m)) return 'المفتاح ما عنده صلاحية على هذا الموديل عند '+nm;
   if(/404|not found|not supported|not available/i.test(m)) return 'الموديل «'+String((P&&P.model)||'')+'» غير متاح لحسابك عند '+nm;
@@ -7013,9 +7029,9 @@ async function geminiNative(q, c, sys, hist){
   let models=[c.model].filter(Boolean);
   try{
     const live=await geminiModels(key);
-    models=[...new Set(models.concat(live.length?live:[]))].slice(0,5);
+    models=[...new Set(models.concat(live.length?live:GEMINI_MODELS))].slice(0,6);
   }catch(e){}
-  if(!models.length) models=['gemini-2.5-flash'];
+  if(!models.length) models=GEMINI_MODELS.slice(0,2);
   let lastErr=null, grounding=true;
   for(const model of models){
     for(let attempt=0;attempt<2;attempt++){
@@ -7028,7 +7044,10 @@ async function geminiNative(q, c, sys, hist){
         if(!r.ok){
           const msg=(d&&d.error&&d.error.message)||('HTTP '+r.status);
           lastErr=new Error(msg+' ['+r.status+']');
-          if(body.tools && /tool|google_search|grounding|unsupported|invalid/i.test(msg)){ grounding=false; continue; }
+          /* البحث من Google (Grounding) خارج الطبقة المجانية عند أكثر المفاتيح، فيرجع 429
+             «تجاوزت حصتك» على مفتاح لم يُستخدم أصلًا. أول 429 نطفئ البحث ونعيد نفس
+             الموديل بلا أدوات، قبل أن نبدّل الموديل أو نُبلّغ عن حصة. */
+          if(body.tools && (r.status===429 || /tool|google_search|grounding|unsupported|invalid/i.test(msg))){ grounding=false; attempt--; continue; }
           if(r.status===429 && attempt===0){ await new Promise(z=>setTimeout(z,1400)); continue; }
           break;
         }
