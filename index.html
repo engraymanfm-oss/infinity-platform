@@ -13150,7 +13150,7 @@ addEventListener('load',()=>{ try{ favSweep(); favBoard(); }catch(e){} });
   var ROW='settings:assistant';
   var P='inf';
   var LS_PW=P+'_sync_pw', LS_ON=P+'_sync_on', LS_AT=P+'_sync_at';
-  var SUFFIXES=['ai_cfg','voice_cfg'];
+  var SUFFIXES=['ai_cfg','voice_cfg','tr_ai_v1'];
 
   function b64(buf){ var b=new Uint8Array(buf), s=''; for(var i=0;i<b.length;i++) s+=String.fromCharCode(b[i]); return btoa(s); }
   function unb64(str){ var s=atob(str), b=new Uint8Array(s.length); for(var i=0;i<s.length;i++) b[i]=s.charCodeAt(i); return b; }
@@ -13190,6 +13190,14 @@ addEventListener('load',()=>{ try{ favSweep(); favBoard(); }catch(e){} });
       if(SUFFIXES.indexOf(s)<0) return;
       try{ if(obj.settings[s]){ localStorage.setItem(P+'_'+s, obj.settings[s]); n++; } }catch(e){}
     });
+    /* الترجمة الذكية: '1' تشغيل · '0' إيقاف — تُطبَّق فورًا على الوحدة الحيّة */
+    try{
+      var tr = localStorage.getItem(P+'_tr_ai_v1');
+      if(tr === '0' || tr === '1'){
+        var cb = document.getElementById('trAI'); if(cb) cb.checked = (tr === '1');
+        if(window.__infI18N && window.__infI18N.aiToggle) window.__infI18N.aiToggle(tr === '1');
+      }
+    }catch(e){}
     return n;
   }
   function sbFetch(path, opts){
