@@ -6023,6 +6023,7 @@ refresh(false);
     toast(c.auto? 'المساعد بيقرأ ردوده بصوت '+vLabel(c) : 'وقفنا القراءة التلقائية');
   };
   window.__dashVoiceUI=fillVoiceUI;
+  window.__dashSpeak=speak;   /* للنطق من خارج المحادثة (اختبار/تكامل) */
   fillVoiceUI();
   paintAuto();
 
