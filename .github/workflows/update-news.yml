@@ -115,16 +115,6 @@ jobs:
       - name: الكورة والمباريات اليومية
         if: env.SECTION == 'football'
         run: python3 scripts/update_news.py --section football
-      - name: تشغيل برشلونة الحية
-        if: env.SECTION == 'all' || env.SECTION == 'football'
-        run: |
-          curl -sS -o /dev/null -w "barca-live dispatch: %{http_code}\n" -X POST \
-            -H "Authorization: Bearer ${{ secrets.GITHUB_TOKEN }}" \
-            -H "Accept: application/vnd.github+json" \
-            -H "X-GitHub-Api-Version: 2022-11-28" \
-            https://api.github.com/repos/${{ github.repository }}/actions/workflows/barca-live.yml/dispatches \
-            -d '{"ref":"main"}'
-
       # ── الحفظ ──────────────────────────────────────────────────────────────
       - name: Commit and push if changed
         run: |
@@ -138,6 +128,16 @@ jobs:
             git pull --rebase --autostash -q origin main
             git push || { sleep 20; git rebase --abort 2>/dev/null || true; git pull --rebase --autostash -q origin main && git push; } || { sleep 45; git rebase --abort 2>/dev/null || true; git pull --rebase --autostash -q origin main && git push; }
           fi
+      - name: تشغيل برشلونة الحية
+        if: env.SECTION == 'all' || env.SECTION == 'football'
+        run: |
+          curl -sS -o /dev/null -w "barca-live dispatch: %{http_code}\n" -X POST \
+            -H "Authorization: Bearer ${{ secrets.GITHUB_TOKEN }}" \
+            -H "Accept: application/vnd.github+json" \
+            -H "X-GitHub-Api-Version: 2022-11-28" \
+            https://api.github.com/repos/${{ github.repository }}/actions/workflows/barca-live.yml/dispatches \
+            -d '{"ref":"main"}'
+
       - name: مؤشر النجاح
         if: success()
         run: |
