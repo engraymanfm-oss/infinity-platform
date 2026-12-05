@@ -6388,12 +6388,12 @@ refresh(false);
         var accs=(typeof SSO_ACCS!=='undefined'&&SSO_ACCS)? SSO_ACCS : [];
         L.push('حسابات infinity-sso-accounts: '+(accs.length===1? 'حساب واحد': accs.length+' '+(accs.length<=10? 'حسابات':'حسابًا')));
         accs.forEach(function(a){
-          L.push('  • '+(a.name||'—')+(a.isOwner? ' (المالك)':'')+(a.provider==='google'? ' · دخول قوقل':'')+(a.passHash? '':' · بلا كلمة مرور')+(a.lastLogin? ' · آخر دخول '+fmtDate(a.lastLogin):' · لم يدخل بعد'));
+          L.push('   '+(a.name||'—')+(a.isOwner? ' (المالك)':'')+(a.provider==='google'? ' · دخول قوقل':'')+(a.passHash? '':' · بلا كلمة مرور')+(a.lastLogin? ' · آخر دخول '+fmtDate(a.lastLogin):' · لم يدخل بعد'));
         });
         var rows=(typeof CLOUD_ROWS!=='undefined'&&CLOUD_ROWS)? CLOUD_ROWS : [];
         L.push('سطور family_workspaces: '+(rows.length===1? 'سطر واحد': rows.length+' '+(rows.length<=10? 'سطور':'سطرًا')));
         rows.slice(0,8).forEach(function(r){
-          L.push('  • #'+r.id+' '+r.workspace_key+' · '+fmtSize(r.payload||{})+' · '+fmtDate(r.created_at));
+          L.push('   #'+r.id+' '+r.workspace_key+' · '+fmtSize(r.payload||{})+' · '+fmtDate(r.created_at));
         });
         if(rows.length>8) L.push('  … وفي '+(rows.length-8)+' سطرًا آخر');
         try{
