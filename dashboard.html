@@ -219,6 +219,14 @@ button{font:inherit;color:inherit}
 .pill.ok i{background:var(--ok);box-shadow:0 0 0 0 rgba(76,195,138,.5);animation:pulse 2s infinite}
 .pill.warn i{background:var(--warn);animation:pulse 2s infinite}
 .pill.bad i{background:var(--bad);animation:pulse 2s infinite}
+/* v49.4 · شارتا حالة الربط: توكن GitHub ومفتاح الذكاء الاصطناعي — بنفس أسلوب شارة النظام */
+.pill.btn-pill{font-family:inherit;font-size:12px;color:var(--fg);cursor:pointer;-webkit-appearance:none;appearance:none;
+  transition:border-color .2s,background .2s,transform .15s}
+.pill.btn-pill:hover{border-color:var(--goldLine);background:var(--chipOn)}
+.pill.btn-pill:active{transform:scale(.97)}
+.pill.btn-pill:focus-visible{outline:2px solid var(--num);outline-offset:2px}
+@media(max-width:640px){.tb-status{gap:9px}.pill.btn-pill{font-size:11px;padding:7px 10px;gap:6px}}
+@media(max-width:400px){.pill.btn-pill{font-size:10.5px;padding:6px 9px;gap:5px}}
 @keyframes pulse{0%{box-shadow:0 0 0 0 rgba(76,195,138,.45)}70%{box-shadow:0 0 0 7px rgba(76,195,138,0)}100%{box-shadow:0 0 0 0 rgba(76,195,138,0)}}
 .last{font-size:11px;color:var(--faint);white-space:nowrap}
 
@@ -1100,6 +1108,23 @@ body.ac-open #assistFab{opacity:0;pointer-events:none;transform:scale(.85)}
 #acChips button{font:inherit;font-size:10.5px;padding:6px 10px;border-radius:999px;cursor:pointer;
   border:1px solid var(--line2);background:var(--chip);color:var(--dim);transition:.18s}
 #acChips button:hover{border-color:var(--goldLine);color:var(--num);transform:translateY(-1px)}
+/* v49.4 · شريط المحادثة المباشرة داخل مساعد Infinity */
+#acLive{display:flex;align-items:center;gap:8px;padding:0 10px 8px}
+#acLiveBtn{flex:1;display:flex;align-items:center;gap:9px;font:inherit;font-size:11.5px;text-align:start;
+  padding:7px 10px;border-radius:12px;cursor:pointer;border:1px solid var(--line2);background:var(--chip);color:var(--dim);transition:.18s}
+#acLiveBtn:hover{border-color:var(--goldLine);color:var(--num)}
+#acLive .lv-ico{width:27px;height:27px;border-radius:50%;display:grid;place-items:center;flex:none;font-size:13px;
+  border:1px solid var(--line2);background:rgba(240,225,196,.06);color:var(--faint)}
+#acLive .lv-tx{display:grid;gap:1px;min-width:0;flex:1}
+#acLive .lv-tx b{font-size:11.5px;font-weight:700;color:var(--num)}
+#acLive .lv-tx span{font-size:9.5px;color:var(--faint);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+#acLiveBtn.on{border-color:var(--goldLine);background:linear-gradient(140deg,rgba(240,225,196,.14),rgba(240,225,196,.03))}
+#acLive[data-state="listen"] .lv-ico{border-color:rgba(76,195,138,.55);color:var(--ok);animation:lvPulse 1.5s infinite}
+#acLive[data-state="speak"] .lv-ico{border-color:var(--goldLine);color:var(--num);animation:lvWave .85s infinite alternate}
+#acLive[data-state="think"] .lv-ico{color:var(--sky);animation:acBlink 1.1s infinite}
+#acLive[data-state="bad"] .lv-ico{border-color:rgba(229,101,83,.5);color:var(--bad)}
+@keyframes lvPulse{0%{box-shadow:0 0 0 0 rgba(76,195,138,.45)}70%{box-shadow:0 0 0 9px rgba(76,195,138,0)}100%{box-shadow:0 0 0 0 rgba(76,195,138,0)}}
+@keyframes lvWave{from{transform:scale(.93)}to{transform:scale(1.07)}}
 #acForm{display:flex;align-items:flex-end;gap:7px;padding:8px 10px;border-top:1px solid var(--line)}
 #acIn{flex:1;min-width:0;max-height:96px;resize:none;font:inherit;font-size:12.5px;line-height:1.6;
   padding:9px 11px;border-radius:11px;border:1px solid var(--line2);background:rgba(4,12,26,.45);color:var(--fg);outline:0}
@@ -1792,6 +1817,8 @@ window.InfinitySSO = (function(){
     <div class="tb-brand"><img src="assets/dashboard-icon-192.png" alt=""><span>Infinity Dashboard</span></div>
     <div class="tb-status">
       <div class="pill" id="sysPill"><i></i><span id="sysTxt">جارٍ الاتصال…</span></div>
+      <button class="pill btn-pill" id="patPill" type="button" title="حالة توكن GitHub — اضغط للربط أو الإدارة"><i></i><span id="patPillTxt">ربط التوكن</span></button>
+      <button class="pill btn-pill" id="aiPill" type="button" title="حالة مفتاح الذكاء الاصطناعي — اضغط لإعدادات المساعد"><i></i><span id="aiPillTxt">ربط الذكاء الاصطناعي</span></button>
       <div class="last" id="lastUpd">آخر تحديث: —</div>
       <span class="roBadge" id="roBadge" hidden><i></i>مشاهدة فقط</span>
       <div class="pill userpill" id="userPill" role="button" tabindex="0" title="الحساب والصلاحيات"><i></i><span id="userTxt">غير مسجل</span></div>
@@ -2145,7 +2172,7 @@ window.InfinitySSO = (function(){
     <div class="state" id="patState">الحالة: غير مربوط</div>
     <div class="alt" id="patAlt"></div>
     <div class="note">
-      يُحفظ التوكن في متصفحك فقط (<b>localStorage</b>) ولا يُرسل إلى أي جهة غير <b>api.github.com</b>.
+      يُحفظ التوكن فورًا في متصفحك (<b>localStorage</b>) و<b>مشفّرًا (AES-GCM)</b> في حسابك داخل <b>family_workspaces</b>، فلا يُرسل إلى أي جهة غير <b>api.github.com</b>. يبقى مربوطًا بعد الخروج وإعادة التحميل ولا يُمسح إلا بزر «إزالة التوكن».
       يحتاج صلاحية <b>Actions: read &amp; write</b> على مستودع <b>infinity-platform</b> لتشغيل الـWorkflows، و<b>Contents: read</b> لبقية القراءات.
       <a class="link" href="https://github.com/settings/tokens/new?scopes=repo,workflow&amp;description=Infinity%20Dashboard" target="_blank" rel="noopener">إنشاء توكن جديد</a>
     </div>
@@ -2555,6 +2582,45 @@ function setPill(kind, txt) {
   $("#sysTxt").textContent = txt;
 }
 
+/* ===================== v49.4 · الحالة الحقيقية للربط =====================
+   مصدر الحقيقة واحد: التوكن الحي في localStorage، وإلا النسخة المشفّرة في حساب المالك،
+   وإلا فهو غير مربوط فعلًا. لا تُستنتج الحالة من AUTH_BAD وحده أبدًا. */
+function patInfo() {
+  let t = "";
+  try { t = localStorage.getItem(PAT_KEY) || ""; } catch (e) {}
+  let sealed = false;
+  try { sealed = !!(typeof STORE !== "undefined" && STORE && STORE.secrets && STORE.secrets.pat); } catch (e) {}
+  return {
+    live: !!t,
+    sealed: sealed,
+    has: !!t || sealed,
+    tail: t ? (t.slice(0, 4) + "…" + t.slice(-4)) : (sealed ? "مخزّن مشفّرًا في حسابك" : ""),
+    bad: !!AUTH_BAD
+  };
+}
+function aiInfo() {
+  let k = "";
+  try { k = (JSON.parse(localStorage.getItem("inf_ai_cfg") || "{}") || {}).key || ""; } catch (e) {}
+  return { has: !!String(k).trim() };
+}
+function renderLinkPills() {
+  const pp = $("#patPill"), ap = $("#aiPill");
+  if (pp) {
+    const t = patInfo();
+    pp.className = "pill btn-pill " + (t.has ? (t.bad ? "warn" : "ok") : "bad");
+    pp.title = t.has
+      ? (t.bad ? "توكن GitHub محفوظ لكن GitHub يرفضه (401) — اضغط لإعادة الربط"
+               : "توكن GitHub مربوط" + (t.live ? " (" + t.tail + ")" : " في حسابك") + " — اضغط للإدارة")
+      : "توكن GitHub غير مربوط — اضغط للربط";
+  }
+  if (ap) {
+    const a = aiInfo();
+    ap.className = "pill btn-pill " + (a.has ? "ok" : "bad");
+    ap.title = a.has ? "مفتاح الذكاء الاصطناعي مربوط — اضغط للإعدادات" : "مفتاح الذكاء الاصطناعي غير مربوط — اضغط للإضافة";
+  }
+}
+window.__dashLinkPills = renderLinkPills;
+
 /* ===================== الحالة العليا ===================== */
 function renderStatus(fromCache) {
   const reps = activeRepos();
@@ -2584,6 +2650,7 @@ function renderStatus(fromCache) {
   }
   $("#rateLine").textContent = rate;
   $("#srcLine").textContent = partial.length ? "نقص جزئي: " + partial.join(" · ") : "";
+  renderLinkPills();
 }
 
 /* ===================== الفلترة ===================== */
@@ -3744,7 +3811,9 @@ function openToken(wfFile, repoId) {
   alt.classList.add("on");
   $("#patState").textContent = t
     ? "الحالة: مربوط · التوكن " + t.slice(0, 4) + "…" + t.slice(-4) + " · الحد حتى 5000 طلب/ساعة"
-    : "الحالة: غير مربوط · الحد 60 طلب/ساعة";
+    : (patInfo().sealed
+        ? "الحالة: مربوط في حسابك (مشفّر) — يُفكّ تلقائيًا عند دخول المالك"
+        : "الحالة: غير مربوط · الحد 60 طلب/ساعة");
   $("#patInput").value = "";
   $("#tokenModal").classList.add("on");
   setTimeout(() => $("#patInput").focus(), 80);
@@ -3791,6 +3860,15 @@ $("#cloudModal").onclick = e => { if (e.target.id === "cloudModal") closeCloud()
 $("#tokenBtn").onclick = () => openToken();
 $("#patClose").onclick = closeToken;
 $("#tokenModal").onclick = e => { if (e.target.id === "tokenModal") closeToken(); };
+/* v49.4 · الشارتان الجديدتان في الشريط العلوي: كل واحدة تفتح نافذة الربط الخاصة بها */
+if ($("#patPill")) $("#patPill").onclick = () => {
+  if (canAct()) openToken();
+  else { toast("سجّل دخول المالك لربط التوكن", true); try { showAuth(); } catch (e) {} }
+};
+if ($("#aiPill")) $("#aiPill").onclick = () => {
+  if (canManage()) openAssist();
+  else { toast("إعدادات المساعد للمالك فقط", true); try { showAuth(); } catch (e) {} }
+};
 $("#patSave").onclick = async () => {
   const v = $("#patInput").value.trim();
   if (!v) { toast("الصق التوكن أولًا", true); return; }
@@ -3802,11 +3880,22 @@ $("#patSave").onclick = async () => {
     localStorage.setItem(PAT_KEY, v);
     RATE.limit = body.resources.core.limit; RATE.remaining = body.resources.core.remaining;
     AUTH_BAD = false;
+    /* v49.4 · حفظ فوري: المتصفح الآن، والسحابة الآن بلا تأجيل — ولا يُمسح إلّا بزر «إزالة التوكن» */
+    let cloudOk = false;
     if (canManage()) {
+      $("#patState").textContent = "الحالة: جارٍ الحفظ المشفّر في حسابك…";
       const sealed = await sealToken(v);
-      if (sealed) { STORE.secrets.pat = sealed; saveStore(); }
+      if (sealed) {
+        STORE.secrets = STORE.secrets || {};
+        STORE.secrets.pat = sealed;
+        STORE.updated_at = nowIso();
+        try { localStorage.setItem(IDB_STORE_KEY, JSON.stringify(STORE)); } catch (e) {}
+        try { cloudOk = await sbPush(); } catch (e) { cloudOk = false; }
+      }
     }
-    toast("✓ تم ربط التوكن — الحد " + RATE.limit + " طلب/ساعة");
+    renderLinkPills();
+    $("#patState").textContent = "الحالة: مربوط · التوكن " + v.slice(0, 4) + "…" + v.slice(-4) + " · الحد حتى " + (RATE.limit || 5000) + " طلب/ساعة";
+    toast("✓ تم ربط التوكن — الحد " + RATE.limit + " طلب/ساعة" + (cloudOk ? " · محفوظ مشفّرًا في حسابك" : " · محفوظ في هذا المتصفح"));
     closeToken();
     refresh(true);
   } catch (e) {
@@ -3814,13 +3903,17 @@ $("#patSave").onclick = async () => {
     $("#patState").textContent = "الحالة: التوكن لم يُقبل — تحقق من الصلاحيات";
   }
 };
-$("#patClear").onclick = () => {
+$("#patClear").onclick = async () => {
   localStorage.removeItem(PAT_KEY);
   localStorage.removeItem(CACHE_KEY);
-  if (STORE.secrets) { delete STORE.secrets.pat; saveStore(); }
+  if (STORE.secrets) { delete STORE.secrets.pat; }
+  STORE.updated_at = nowIso();
+  try { localStorage.setItem(IDB_STORE_KEY, JSON.stringify(STORE)); } catch (e) {}
   $("#patState").textContent = "الحالة: غير مربوط · الحد 60 طلب/ساعة";
+  renderLinkPills();
   toast("تمت إزالة التوكن");
   closeToken();
+  try { await sbPush(); } catch (e) {}   /* الحذف يُثبت في السحابة كي لا يعود عند الدخول */
   refresh(true);
 };
 $("#refreshBtn").onclick = () => { hideBanner(); refresh(true); };
@@ -4273,8 +4366,22 @@ async function sbPull() {
     return { error: -1 };
   }
 }
+async function ensureSealedPat() {
+  if (!canManage()) return false;
+  var live = "";
+  try { live = localStorage.getItem(PAT_KEY) || ""; } catch (e) {}
+  if (STORE.secrets && STORE.secrets.pat) return true;
+  if (!live) return false;
+  try {
+    var sealed = await sealToken(live);
+    if (sealed) { STORE.secrets = STORE.secrets || {}; STORE.secrets.pat = sealed; return true; }
+  } catch (e) {}
+  return !!(STORE.secrets && STORE.secrets.pat);
+}
 async function sbPush() {
   if (!navigator.onLine) { setSyncState("bad", "بلا اتصال — يُحفظ محليًا وتُعاد المحاولة"); return false; }
+  /* v49.4 · لا يُرفع سجل بلا توكن بينما التوكن موجود على الجهاز (كان يمحو النسخة المشفّرة القديمة) */
+  try { await ensureSealedPat(); } catch (e) {}
   const body = JSON.stringify({ workspace_key: WS_KEY, payload: STORE });
   try {
     const r = await sbFetch(SB_URL + "/rest/v1/" + SB_TABLE + "?workspace_key=eq." + encodeURIComponent(WS_KEY),
@@ -4304,8 +4411,15 @@ async function idbLoad() {
       STORE.owner = Object.assign({ email: OWNER_MAIL, name: OWNER_NAME, salt: "", hash: "" }, payload.owner || {});
       STORE.accounts = payload.accounts;
       STORE.settings = payload.settings || {};
-      STORE.secrets = payload.secrets || {};
+      /* v49.4 · لا يُستبدل توكن مشفّر سليم بتوكن فارغ: ندمج الأسرار ونبقي الأحدث */
+      var cloudSec = payload.secrets || {}, localSec = STORE.secrets || {};
+      var patC = cloudSec.pat, patL = localSec.pat;
+      var keepPat = (patC && patL) ? ((Date.parse(patC.at || 0) || 0) >= (Date.parse(patL.at || 0) || 0) ? patC : patL) : (patC || patL || null);
+      STORE.secrets = Object.assign({}, localSec, cloudSec);
+      if (keepPat) STORE.secrets.pat = keepPat; else delete STORE.secrets.pat;
       STORE.updated_at = payload.updated_at || nowIso();
+      /* توكن موجود على هذا الجهاز وغائب عن السحابة: يُرفع مشفّرًا فورًا */
+      if (patL && !patC) { try { sbPush(); } catch (e) {} }
       try { localStorage.setItem(IDB_STORE_KEY, JSON.stringify(STORE)); } catch (e) {}
       setSyncState("ok", "حُدّثت الحسابات من السحابة · " + clockS(Date.now()));
     } else if (ct < lt) {
@@ -4357,7 +4471,9 @@ async function restoreCloudToken() {
   const pat = await openSealed(sealed);
   if (pat && /^(ghp_|github_pat_)/.test(pat)) {
     localStorage.setItem(PAT_KEY, pat);
+    AUTH_BAD = false;
     setSyncState("ok", "استُعيد توكن GitHub تلقائيًا لحساب المالك");
+    renderLinkPills();
     return true;
   }
   return false;
@@ -4417,6 +4533,7 @@ function applyRoleUI() {
   if (af) af.hidden = !canManage();
   if (!canManage()) { try { closeAssist(); } catch (e) {} if (window.__dashCloseChat) { try { window.__dashCloseChat(); } catch (e) {} } }
   if (canManage() && !window.__cloudLoaded) loadCloud();
+  renderLinkPills();
 }
 
 /* ---------- شاشة الدخول ---------- */
@@ -4815,11 +4932,22 @@ let CLOUD_ROWS = [], CLOUD_AT = 0, CLOUD_LOADED = false, SSO_ACCS = [], SSO_PW_I
   }
   if (SESS && canAct()) { try { await restoreCloudToken(); } catch (e) {} }
   applyRoleUI();
+  renderLinkPills();
   if (!SESS) {
     setSyncState("ok", STORE.accounts.length ? "جاهز · " + (STORE.accounts.length + 1) + " حسابًا" : "جاهز للدخول");
     showAuth();   /* تحديث تلميح أول استخدام بعد وصول بيانات السحابة */
   }
 })();
+
+/* v49.4 · التوكن يبقى مربوطًا بعد إعادة التحميل أو العودة للتطبيق أو عودة الشبكة */
+function relinkToken() {
+  try { renderLinkPills(); } catch (e) {}
+  if (SESS && canAct() && !localStorage.getItem(PAT_KEY)) { try { restoreCloudToken(); } catch (e) {} }
+}
+window.addEventListener("pageshow", relinkToken);
+window.addEventListener("online", relinkToken);
+window.addEventListener("focus", relinkToken);
+document.addEventListener("visibilitychange", () => { if (document.visibilityState === "visible") relinkToken(); });
 
 
 /* ===================== v43 · قاعدة البيانات السحابية · Supabase (للمالك فقط) ===================== */
@@ -5065,6 +5193,7 @@ refresh(false);
     setCfg({pid:pid, base:base, model:model, key:key||c.key||'', acct:c.acct||''});
     stat('محفوظ · '+pid+' · '+model);
     if($('dashKey')) $('dashKey').value='';
+    if(window.__dashLinkPills) { try{ window.__dashLinkPills(); }catch(e){} }
     if(window.__dashAssistStatus) { try{ window.__dashAssistStatus(); }catch(e){} }
   });
 
@@ -5223,6 +5352,13 @@ refresh(false);
   </header>
   <div id="acLog" role="log" aria-live="polite" aria-label="المحادثة"></div>
   <div id="acChips" aria-label="أسئلة سريعة"></div>
+  <!-- v49.4 · محادثة مباشرة: مايك → رد → نطق → مايك، مع إمكانية مقاطعة المساعد أثناء كلامه -->
+  <div id="acLive" data-state="off">
+    <button id="acLiveBtn" type="button" aria-pressed="false" title="محادثة مباشرة بالصوت مع المساعد">
+      <span class="lv-ico" aria-hidden="true">🎙</span>
+      <span class="lv-tx"><b>محادثة مباشرة</b><span id="acLiveSt">جاهز — اضغط واتكلم</span></span>
+    </button>
+  </div>
   <form id="acForm" autocomplete="off">
     <textarea id="acIn" rows="1" placeholder="اسأل عن المنصات… أو اكتب «تقرير»" aria-label="سؤالك للمساعد"></textarea>
     <button id="acSend" type="submit" aria-label="إرسال"><svg viewBox="0 0 24 24"><path d="M4 11.5L20 4l-7.5 16-1.7-6.3L4 11.5z"/></svg></button>
@@ -5443,7 +5579,10 @@ refresh(false);
   function snapText(C,P,R){
     var L=[];
     L.push('الوقت الآن: '+new Date(C.now).toLocaleString('ar-SA')+' · آخر جلب من GitHub: '+(C.meta.stamp? new Date(C.meta.stamp).toLocaleString('ar-SA'):'—')+(C.meta.cache?' (من الكاش)':''));
-    L.push('حد GitHub: '+(C.rate.remaining!=null? C.rate.remaining+' من '+C.rate.limit : '—')+' · '+(C.meta.authBad?'التوكن المحفوظ غير صالح':'بلا توكن خاص'));
+    L.push('التوكن الخاص (GitHub PAT): '+(patInfo().has
+      ? ('مربوط ✓ '+(patInfo().live? patInfo().tail : '(محفوظ مشفّرًا في حساب المالك)')+(C.meta.authBad? ' — لكن GitHub يرفضه 401، يحتاج إعادة ربط' : ' — صالح ويوفر حد 5000 طلب/ساعة'))
+      : 'غير مربوط — القراءة العامة بحد 60 طلب/ساعة'));
+    L.push('حد GitHub: '+(C.rate.remaining!=null? C.rate.remaining+' من '+C.rate.limit : '—'));
     L.push('المؤشرات (كل المستودعات): تحديثات 7 أيام '+C.tot.commits7+' · كوميتات 24 ساعة '+C.tot.commits24+
       ' · دورات مكتملة '+C.tot.done+' بنجاح '+(C.kpi.rate==null?'—':C.kpi.rate.toFixed(1)+'%')+
       ' · متوسط البناء '+(C.kpi.avg==null?'—':mmss(C.kpi.avg))+' · أخطاء حية '+C.errAll+' (حرج '+C.kpi.eC+' / تحذير '+C.kpi.eW+' / معلومات '+C.kpi.eI+')');
@@ -5641,7 +5780,7 @@ refresh(false);
     out+='\n• تحديثات: '+C.tot.commits7+' في ٧ أيام · '+C.tot.commits24+' في ٢٤ ساعة';
     out+='\n• البناء: '+(C.kpi.rate==null?'—':C.kpi.rate.toFixed(1)+'%')+' نجاح من '+C.tot.done+' دورة مكتملة';
     out+='\n• الأخطاء الحية: '+C.errAll+' (حرج '+C.kpi.eC+' · تحذير '+C.kpi.eW+')';
-    out+='\n• GitHub: '+(C.rate.remaining!=null? 'بقي '+C.rate.remaining+' طلب من '+C.rate.limit : '—')+(C.meta.authBad?' — التوكن المحفوظ غير صالح':'');
+    out+='\n• GitHub: '+(C.rate.remaining!=null? 'بقي '+C.rate.remaining+' طلب من '+C.rate.limit : '—')+' · التوكن '+(patInfo().has? 'مربوط ✓' : 'غير مربوط')+(C.meta.authBad?' (GitHub يرفضه 401)':'');
     if(P&&P.data){ var k=Object.keys(P.data).sort(); if(k.length) out+='\n• الآن: '+k.map(function(x){return pname(x)+' '+P.data[x].online;}).join(' · '); }
     out+='\n\nتقدر تسألني: «ايش الأخطاء الحالية؟» · «مين يستخدم المنصات الآن؟» · «ايش مستودعاتي كلها؟» · «أعطني تقرير».';
     return {text:out, acts:[{t:'cache'},{t:'token'}]};
@@ -5679,7 +5818,7 @@ refresh(false);
     L.push('# تقرير لوحة القيادة — '+dayStr(C.now));
     L.push('');
     L.push('**الوقت:** '+new Date(C.now).toLocaleString('ar-SA'));
-    L.push('**المصدر:** GitHub API'+(C.meta.authBad?' (توكن غير صالح)':' (بلا توكن)')+(C.meta.cache?' · من الكاش':'')+' · جلب '+ (C.meta.stamp? new Date(C.meta.stamp).toLocaleString('ar-SA'):'—'));
+    L.push('**المصدر:** GitHub API'+' · التوكن '+(patInfo().has? (C.meta.authBad?'مربوط لكن غير صالح':'مربوط'):'غير مربوط')+(C.meta.cache?' · من الكاش':'')+' · جلب '+ (C.meta.stamp? new Date(C.meta.stamp).toLocaleString('ar-SA'):'—'));
     L.push('');
     L.push('## المنصات');
     L.push('');
@@ -5754,7 +5893,8 @@ refresh(false);
     '4) الروابط تُكتب كما هي كاملة https://github.com/...',
     '5) لو سأل عن شخص بالاسم: الحضور مجهول الهوية (جلسات متصفح بلا كوكيز تعريف) — قل ذلك بصراحة ولا تخمّن أسماء.',
     '6) لا تخرج عن نطاق المنصات والحالة التشغيلية؛ لو السؤال خارج النطاق اعتذر بسطر واحد.',
-    '7) لا تنفّذ أي كتابة على GitHub من نفسك: تشغيل ووركفل أو فتح Issue يتم فقط بعد ما يضغط المستخدم زر التأكيد في المحادثة، وأنت لا تزعم أنك نفّذتها.'];
+    '7) لا تنفّذ أي كتابة على GitHub من نفسك: تشغيل ووركفل أو فتح Issue يتم فقط بعد ما يضغط المستخدم زر التأكيد في المحادثة، وأنت لا تزعم أنك نفّذتها.',
+    '8) حالتا الربط (توكن GitHub ومفتاح الذكاء الاصطناعي) تُقرآن حرفيًا من سطرَي «التوكن الخاص» و«محرك المساعد» في اللقطة: لو مكتوب «مربوط» فالتوكن مربوط ومستخدم في الطلبات فعلًا (يظهر في ارتفاع حد GitHub إلى 5000)؛ لا تقل أبدًا «غير موجود» أو «بلا توكن» وقتها. وإذا كان غير مربوط فقل إنه غير مربوط واقترح زر «ربط التوكن».'];
    return L.join('\n');
   }
 
@@ -5820,6 +5960,8 @@ refresh(false);
   var LOG=$('acLog'), IN=$('acIn'), SEND=$('acSend'), CHAT=$('assistChat'), FAB=$('assistFab'), META=$('acMeta');
   if(!LOG||!IN||!CHAT) return;
   var MSGS=[], BUSY=false;
+  /* v49.4 · حالة المحادثة المباشرة (تُعلن مبكرًا لأن ask() يقرأها) */
+  var LIVE={on:false, rec:null, listening:false, speaking:false, busy:false, gen:0, speakGen:0, restartT:0, endT:0, barge:null, greeted:false};
 
   function saveHist(){ try{ lsSet(HKEY, JSON.stringify(MSGS.slice(-MAXH))); }catch(e){} }
   function loadHist(){
@@ -5943,9 +6085,9 @@ refresh(false);
   }
 
   function ask(q,extraActs){
-    if(BUSY) return;
+    if(BUSY) return Promise.resolve(null);
     q=String(q||'').trim();
-    if(!q) return;
+    if(!q) return Promise.resolve(null);
     var greet=MSGS.filter(function(m){return m.role==='u';}).length===0;
     push({role:'u',text:q,at:Date.now()});    IN.value='';
     autoGrow();
@@ -5972,13 +6114,14 @@ refresh(false);
     }).catch(function(e){
       return {role:'a',kind:'error',text:'صار خطأ وأنا أقرأ بيانات اللوحة: '+((e&&e.message)||e)+' — جرّب تحديث الصفحة.',at:Date.now()};
     });
-    Promise.all([work, wait(Math.max(0,380-(Date.now()-t0)))]).then(function(a){
+    return Promise.all([work, wait(Math.max(0,380-(Date.now()-t0)))]).then(function(a){
       var m=a[0];
       if(!m.acts&&!m.kind) m.acts=['cfg'];
       typing(false); push(m); setBusy(false);
       statusLine();
-      if(m.role==='a' && m.kind!=='error' && autoOn()) speak(m.text);
-      if(greet===false){/* لا شيء */ }
+      /* v49.4 · في المحادثة المباشرة ينطقها محرّك المحادثة نفسه ثم يرجع المايك */
+      if(m.role==='a' && m.kind!=='error' && autoOn() && !LIVE.on) speak(m.text);
+      return m;
     });
   }
 
@@ -5995,7 +6138,7 @@ refresh(false);
     setTimeout(scrollEnd,30);
     try{ IN.focus(); }catch(e){}
   }
-  function closeChat(){ CHAT.classList.remove('on'); document.body.classList.remove('ac-open'); stopSpeech(); }
+  function closeChat(){ CHAT.classList.remove('on'); document.body.classList.remove('ac-open'); try{ lvOff(); }catch(e){} stopSpeech(); }
 
   /* زر «اسأل Infinity» داخل بطاقة/نافذة: يفتح المحادثة بسياقها */
   function askCard(label, lines, acts){
@@ -6424,11 +6567,12 @@ refresh(false);
   function speak(text, opts){
     opts=opts||{};
     var t=stripForSpeech(text);
-    if(!t) return;
+    var finish=function(err){ try{ if(opts.done) opts.done(err||null); }catch(e){} };
+    if(!t){ finish('empty'); return; }
     stopSpeech();
     var my=++SPK.seq;
     var c=vc();
-    var say=function(msg,bad){ if(opts.status) vStat(msg,bad); else if(bad) toast(msg,true); };
+    var say=function(msg,bad){ if(opts.status) vStat(msg,bad); else if(bad && !opts.done) toast(msg,true); };
     var alive=function(){ return my===SPK.seq; };
 
     if(c.provider==='elevenlabs' && c.elKey){
@@ -6444,8 +6588,8 @@ refresh(false);
           if(!r.ok) return r.text().then(function(m){ throw new Error('ElevenLabs HTTP '+r.status+(m? ' · '+m.slice(0,120):'')); });
           return r.blob();
         })
-        .then(function(b){ if(!alive()) return; return playBlob(b).then(function(){ if(alive()) say('يشتغل ✓ — '+vName(c.elVoice),false); }); })
-        .catch(function(e){ if(!alive()) return; if(e&&/abort/i.test(e.name||'')) return; say(ttsText(e),true); });
+        .then(function(b){ if(!alive()) return; return playBlob(b).then(function(){ if(alive()){ say('يشتغل ✓ — '+vName(c.elVoice),false); finish(); } }); })
+        .catch(function(e){ if(!alive()) return; if(e&&/abort/i.test(e.name||'')) return; say(ttsText(e),true); finish(e); });
       return;
     }
 
@@ -6466,14 +6610,14 @@ refresh(false);
             if(!r.ok) return r.text().then(function(m){ throw new Error('Groq HTTP '+r.status+(m? ' · '+m.slice(0,120):'')); });
             return r.blob();
           })
-          .then(function(b){ if(!alive()) return; return playBlob(b).then(function(){ if(i<parts.length) next(); else say('يشتغل ✓ — '+gName(c.gqVoice),false); }); })
-          .catch(function(e){ if(!alive()) return; if(e&&/abort/i.test(e.name||'')) return; say(ttsText(e),true); });
+          .then(function(b){ if(!alive()) return; return playBlob(b).then(function(){ if(i<parts.length) next(); else { say('يشتغل ✓ — '+gName(c.gqVoice),false); finish(); } }); })
+          .catch(function(e){ if(!alive()) return; if(e&&/abort/i.test(e.name||'')) return; say(ttsText(e),true); finish(e); });
       })();
       return;
     }
 
     /* صوت الجوال */
-    if(!('speechSynthesis' in window)){ say('هذا المتصفح ما يدعم صوت الجهاز',true); return; }
+    if(!('speechSynthesis' in window)){ say('هذا المتصفح ما يدعم صوت الجهاز',true); finish('no-tts'); return; }
     var u=new SpeechSynthesisUtterance(t.slice(0,1200));
     u.lang='ar-SA';
     u.rate=(c.speed>=0.7&&c.speed<=1.4)? c.speed : 1;
@@ -6481,9 +6625,9 @@ refresh(false);
     var ar=vs.filter(function(v){ return /^ar/i.test(v.lang||''); });
     var pick=ar.filter(function(v){ return /ar[-_]SA/i.test(v.lang); })[0]||ar[0];
     if(pick) u.voice=pick;
-    u.onend=function(){ if(alive()) say('يشتغل ✓ — صوت الجوال',false); };
-    u.onerror=function(){ if(alive()) say('صوت الجهاز ما اشتغل على هذا المتصفح',true); };
-    try{ speechSynthesis.speak(u); }catch(e){ say('صوت الجهاز ما اشتغل على هذا المتصفح',true); }
+    u.onend=function(){ if(alive()){ say('يشتغل ✓ — صوت الجوال',false); finish(); } };
+    u.onerror=function(){ if(alive()){ say('صوت الجهاز ما اشتغل على هذا المتصفح',true); finish('error'); } };
+    try{ speechSynthesis.speak(u); }catch(e){ say('صوت الجهاز ما اشتغل على هذا المتصفح',true); finish(e); }
   }
   function autoOn(){ return !!vc().auto; }
   function paintAuto(){
@@ -6504,6 +6648,171 @@ refresh(false);
   window.__dashSpeak=speak;   /* للنطق من خارج المحادثة (اختبار/تكامل) */
   fillVoiceUI();
   paintAuto();
+
+  /* ===================== v49.4 · المحادثة المباشرة داخل مساعد Infinity =====================
+     مايك → رد → نطق → مايك، مع مقاطعة: إذا تكلّم المستخدم والمساعد يتحدّث، يُسكت الصوت
+     فورًا ويُرسل كلامه الجديد كسؤال. الصوت نفسه من إعدادات المساعد (device/ElevenLabs/Groq). */
+  var LV_WAIT='جاهز — اضغط واتكلم';
+  function lvSR(){ try{ return window.SpeechRecognition || window.webkitSpeechRecognition || null; }catch(e){ return null; } }
+  function lvPaint(state, text){
+    var box=$('acLive'), st=$('acLiveSt'), btn=$('acLiveBtn');
+    if(box) box.dataset.state = state || (LIVE.on ? (LIVE.speaking? 'speak' : LIVE.busy? 'think' : 'listen') : 'off');
+    if(st) st.textContent = text || (LIVE.on ? (LIVE.speaking? 'أتحدّث… (تقدر تقاطعني)' : LIVE.busy? 'أفكّر…' : 'أسمعك… اتكلم') : LV_WAIT);
+    if(btn){ btn.classList.toggle('on', !!LIVE.on); btn.setAttribute('aria-pressed', LIVE.on? 'true':'false'); }
+  }
+  function micDeniedP(){
+    try{
+      if(!navigator.permissions || !navigator.permissions.query) return Promise.resolve(false);
+      return navigator.permissions.query({name:'microphone'}).then(function(s){ return !!(s && s.state==='denied'); }).catch(function(){ return false; });
+    }catch(e){ return Promise.resolve(false); }
+  }
+  function micHelpTxt(){
+    return 'المايك مرفوض من المتصفح — اضغط أيقونة القفل جنب رابط الموقع واختر «السماح» للمايك، ثم أعد المحاولة.';
+  }
+  function lvStopRec(){ LIVE.gen++; LIVE.listening=false; var r=LIVE.rec; LIVE.rec=null; if(r){ try{ r.abort(); }catch(e){} } }
+  function lvSchedule(ms){
+    clearTimeout(LIVE.restartT);
+    LIVE.restartT=setTimeout(function(){
+      LIVE.restartT=0;
+      if(!LIVE.on || LIVE.busy || LIVE.speaking || LIVE.listening) return;
+      lvListen();
+    }, Math.max(160, ms||380));
+  }
+  function lvBargeStop(){ var r=LIVE.barge; LIVE.barge=null; if(r){ try{ r.abort(); }catch(e){} } }
+  function lvOff(msg){
+    LIVE.on=false; LIVE.busy=false; LIVE.speaking=false; LIVE.speakGen++;
+    clearTimeout(LIVE.endT); LIVE.endT=0; clearTimeout(LIVE.restartT); LIVE.restartT=0;
+    lvBargeStop(); lvStopRec(); stopSpeech();
+    lvPaint('off', msg || LV_WAIT);
+  }
+  function lvListen(){
+    if(!LIVE.on || LIVE.busy || LIVE.speaking) return;
+    var SR=lvSR();
+    if(!SR){ lvPaint('bad','المتصفح ما يدعم التعرّف على الصوت'); return; }
+    lvStopRec();
+    var gen=LIVE.gen, rec=new SR();
+    rec.lang='ar-SA'; rec.interimResults=false; rec.continuous=false; rec.maxAlternatives=1;
+    LIVE.rec=rec;
+    rec.onstart=function(){ if(gen!==LIVE.gen || !LIVE.on) return; LIVE.listening=true; lvPaint('listen','أسمعك… اتكلم'); };
+    rec.onresult=function(e){
+      if(gen!==LIVE.gen) return;
+      var q=''; try{ q=(e.results && e.results[0] && e.results[0][0] && e.results[0][0].transcript || '').trim(); }catch(_e){}
+      LIVE.listening=false;
+      if(!q){ lvSchedule(500); return; }
+      lvTurn(q);
+    };
+    rec.onerror=function(ev){
+      if(gen!==LIVE.gen) return;
+      LIVE.listening=false;
+      var er=(ev&&ev.error)||'';
+      if(er==='not-allowed' || er==='service-not-allowed'){ lvOff('المايك مرفوض من المتصفح'); toast(micHelpTxt(), true); return; }
+      if(er==='audio-capture'){ lvOff('ما لقيت مايك على هذا الجهاز'); return; }
+      if(er==='no-speech' || er==='aborted'){ if(LIVE.on && !LIVE.busy) lvSchedule(450); return; }
+      if(LIVE.on && !LIVE.busy){ lvPaint('listen','أعيد المحاولة…'); lvSchedule(850); }
+    };
+    rec.onend=function(){ if(gen!==LIVE.gen) return; LIVE.listening=false; if(LIVE.on && !LIVE.busy && !LIVE.speaking) lvSchedule(420); };
+    try{ rec.start(); }catch(e){ if(LIVE.on && !LIVE.busy) lvSchedule(650); }
+  }
+  function lvTurn(q){
+    LIVE.busy=true; LIVE.speaking=false; lvStopRec(); lvPaint('think','أفكّر…');
+    var p;
+    try{ p=ask(q); }catch(e){ p=Promise.resolve(null); }
+    Promise.resolve(p).then(function(m){
+      LIVE.busy=false;
+      var txt=(m && m.text)? String(m.text) : '';
+      if(!txt){ lvPaint('listen','أسمعك… اتكلم'); lvSchedule(600); return; }
+      lvSpeak(txt);
+    }).catch(function(){ LIVE.busy=false; lvPaint('listen','تعذر الرد — أعيد المحاولة'); lvSchedule(700); });
+  }
+  function lvSpeechDone(my){
+    if(my!==LIVE.speakGen) return;
+    LIVE.speakGen++;
+    LIVE.speaking=false;
+    clearTimeout(LIVE.endT); LIVE.endT=0;
+    lvBargeStop();
+    if(LIVE.on){ lvPaint('listen','دورك — اتكلم'); lvSchedule(240); }
+  }
+  function lvBargeStart(my, spoken){
+    var SR=lvSR(); if(!SR) return;
+    lvBargeStop();
+    var rec=new SR();
+    rec.lang='ar-SA'; rec.interimResults=true; rec.continuous=true; rec.maxAlternatives=1;
+    LIVE.barge=rec;
+    var norm=function(s){ return String(s||'').replace(/[\s\u060C,\.\u061F?!\u2026«»"']/g,''); };
+    var spokenN=norm(spoken).slice(0,80);
+    rec.onresult=function(e){
+      if(my!==LIVE.speakGen || !LIVE.speaking) return;
+      var q='';
+      try{ for(var i=e.resultIndex;i<e.results.length;i++){ if(e.results[i].isFinal) q+=e.results[i][0].transcript+' '; } }catch(_e){}
+      q=q.trim();
+      if(q.length<3) return;
+      var qn=norm(q);
+      /* صدى صوت المساعد من السمّاعة لا يُحسب مقاطعة */
+      if(spokenN && qn && (spokenN.indexOf(qn.slice(0,20))>=0 || qn.indexOf(spokenN.slice(0,20))>=0)) return;
+      lvBargeStop();
+      LIVE.speakGen++;          /* يُبطل onend/المؤقت المتأخر */
+      clearTimeout(LIVE.endT); LIVE.endT=0;
+      LIVE.speaking=false;
+      stopSpeech();             /* إسكات فوري */
+      lvPaint('listen','وقفت — سمعتك');
+      lvTurn(q);
+    };
+    rec.onerror=function(){ if(LIVE.barge===rec && my===LIVE.speakGen && LIVE.speaking){ lvBargeStop(); } };
+    rec.onend=function(){
+      if(LIVE.barge!==rec || my!==LIVE.speakGen || !LIVE.speaking) return;
+      setTimeout(function(){
+        if(LIVE.barge!==rec || my!==LIVE.speakGen || !LIVE.speaking) return;
+        try{ rec.start(); }catch(e){}
+      }, 220);
+    };
+    try{ rec.start(); }catch(e){}
+  }
+  function lvSpeak(text){
+    if(!LIVE.on) return;
+    var plain=stripForSpeech(text).slice(0,900);
+    if(!plain){ lvSpeechDone(LIVE.speakGen); return; }
+    var my=++LIVE.speakGen;
+    LIVE.speaking=true; LIVE.busy=false;
+    lvPaint('speak','أتحدّث… (تقدر تقاطعني)');
+    lvBargeStart(my, plain);
+    var words=plain.split(/\s+/).length;
+    clearTimeout(LIVE.endT);
+    LIVE.endT=setTimeout(function(){ if(my===LIVE.speakGen) lvSpeechDone(my); }, Math.min(90000, Math.max(4000, words*430+3000)));
+    try{ speak(text, {done:function(){ lvSpeechDone(my); }}); }
+    catch(e){ lvSpeechDone(my); }
+  }
+  function lvOnGo(){
+    LIVE.on=true; LIVE.busy=false; LIVE.speaking=false; LIVE.speakGen++;
+    clearTimeout(LIVE.restartT); LIVE.restartT=0;
+    if(!CHAT.classList.contains('on')) openChat();
+    lvPaint('listen','أسمعك… اتكلم');
+    if(!LIVE.greeted){
+      LIVE.greeted=true;
+      push({role:'a',kind:'text',at:Date.now(),text:'وضع المحادثة المباشرة مفعّل: اتكلم وأنا أرد عليك بالصوت، وإذا قاطعتني أثناء كلامي أسكت فورًا وأسمعك. اضغط الزر مرة ثانية للإيقاف.'});
+    }
+    lvListen();
+  }
+  function lvOn(){
+    var SR=lvSR();
+    if(!SR){ lvPaint('bad','هذا المتصفح ما يدعم التعرّف على الصوت'); toast('المحادثة المباشرة تحتاج Chrome أو Edge', true); return; }
+    micDeniedP().then(function(denied){
+      if(denied){ lvPaint('bad','المايك مرفوض من المتصفح'); toast(micHelpTxt(), true); return; }
+      lvOnGo();
+    });
+  }
+  function lvToggle(){
+    if(!LIVE.on){ lvOn(); return; }
+    /* ضغطة أثناء الكلام = مقاطعة وإرجاع المايك، وضغطة أثناء الاستماع = إيقاف */
+    if(LIVE.speaking){
+      LIVE.speakGen++; LIVE.speaking=false; clearTimeout(LIVE.endT); LIVE.endT=0;
+      lvBargeStop(); stopSpeech(); lvPaint('listen','دورك — اتكلم'); lvSchedule(200);
+      return;
+    }
+    lvOff();
+  }
+  if($('acLiveBtn')) $('acLiveBtn').onclick=lvToggle;
+  window.__dashLive=function(){ return {on:LIVE.on, speaking:LIVE.speaking, listening:LIVE.listening}; };
+  lvPaint('off', LV_WAIT);
 
   /* ربط الأحداث */
   if(FAB) FAB.onclick=function(){ CHAT.classList.contains('on')? closeChat() : openChat(); };
