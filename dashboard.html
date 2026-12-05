@@ -884,12 +884,30 @@ button{font:inherit;color:inherit}
 /* قاعدة المالك الصارمة: غير المالك لا يرى أدوات الإدارة ولا التشغيل */
 html[data-ro="1"] #tokenBtn,html[data-ro="1"] #accBtn,html[data-ro="1"] #refreshBtn,
 html[data-ro="1"] .actions,html[data-ro="1"] .sections,html[data-ro="1"] .perf,
-html[data-ro="1"] #cloudPanel,html[data-ro="1"] #assistBtn,html[data-ro="1"] #assistFab,
+html[data-ro="1"] #cloudBtn,html[data-ro="1"] #cloudModal,html[data-ro="1"] #cloudPanel,
+html[data-ro="1"] #assistBtn,html[data-ro="1"] #assistFab,
 html[data-ro="1"] #assistChat,html[data-ro="1"] .askinf{display:none!important}
 .roBadge{display:inline-flex;align-items:center;gap:5px;padding:4px 9px;border-radius:999px;
   font-size:10px;letter-spacing:.02em;color:#F0E1C4;background:rgba(240,225,196,.10);
   border:1px solid rgba(240,225,196,.32);white-space:nowrap}
 .roBadge i{width:5px;height:5px;border-radius:50%;background:#F0E1C4}
+/* v49 · نافذة Supabase + أزرار «اسأل Infinity» داخل البطاقات */
+#cloudModal .card{max-width:940px}
+#cloudModal .ibody{max-height:min(74vh,760px);overflow:auto;overscroll-behavior:contain;margin-top:8px;
+  padding-inline-end:4px;scrollbar-gutter:stable}
+#cloudModal .ibody::-webkit-scrollbar{width:8px}
+#cloudModal .ibody::-webkit-scrollbar-thumb{background:rgba(127,178,229,.25);border-radius:8px}
+#cloudModal .phead{display:none}
+.infask{font-weight:700;border-color:var(--goldLine)!important;background:rgba(240,225,196,.07);color:var(--num)}
+.infask:hover{background:rgba(240,225,196,.14)!important;border-color:var(--gold)!important}
+#sheetFoot .infask{margin-inline-end:auto}
+.pask{position:absolute;inset-inline-end:11px;bottom:7px;z-index:2;display:inline-flex;align-items:center;gap:4px;
+  font:inherit;font-size:9.5px;font-weight:700;padding:3px 8px;border-radius:999px;cursor:pointer;
+  border:1px solid var(--line2);background:rgba(4,12,26,.55);color:var(--dim);transition:.2s}
+.pask:hover{border-color:var(--goldLine);color:var(--num);background:rgba(240,225,196,.10)}
+[data-theme="light"] .pask{background:rgba(255,255,255,.82)}
+.pitem{padding-bottom:34px}
+@media(max-width:640px){.pask{font-size:9px;padding:2px 7px}}
 .cloudBar{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin:4px 0 12px}
 .cloudBar .pill{margin:0}
 .cloudGrid{display:grid;grid-template-columns:1fr 1fr;gap:14px}
@@ -1903,6 +1921,10 @@ window.InfinitySSO = (function(){
         <svg viewBox="0 0 24 24"><circle cx="7.5" cy="15.5" r="3.5"/><path d="M10 13l9-9M16.5 6.5l2 2M14 9l2 2"/></svg>
         <span>ربط التوكن</span>
       </button>
+      <button class="btn" id="cloudBtn" title="قاعدة البيانات السحابية · Supabase" aria-label="قاعدة البيانات السحابية · Supabase" aria-haspopup="dialog" aria-controls="cloudModal" hidden>
+        <svg viewBox="0 0 24 24"><ellipse cx="12" cy="6" rx="7.5" ry="3"/><path d="M4.5 6v6c0 1.7 3.4 3 7.5 3s7.5-1.3 7.5-3V6"/><path d="M4.5 12v6c0 1.7 3.4 3 7.5 3s7.5-1.3 7.5-3v-6"/></svg>
+        <span>Supabase</span>
+      </button>
       <button class="btn primary" id="refreshBtn">
         <svg viewBox="0 0 24 24"><path d="M20 11a8 8 0 1 0-2.3 6.3"/><path d="M20 5v6h-6"/></svg>
         <span>تحديث</span>
@@ -1955,29 +1977,7 @@ window.InfinitySSO = (function(){
   </section>
 
 
-<!-- v43 · قاعدة البيانات السحابية · Supabase — للمالك وحده -->
-<section class="panel cloud" id="cloudPanel" hidden>
-  <div class="phead">
-    <h2>قاعدة البيانات السحابية · Supabase</h2>
-    <span class="phead-r"><span class="hint" id="cloudFetched">آخر جلب: —</span><button class="askinf" type="button" data-ask="cloud">اسأل Infinity</button></span>
-  </div>
-  <div class="cloudBar">
-    <button class="btn primary" id="cloudRefresh" type="button">🔄 تحديث من Supabase</button>
-    <a class="btn ghost" id="cloudOpen" href="https://supabase.com/dashboard/project/gyufbddujnllmmahysdz/editor" target="_blank" rel="noopener">فتح في Supabase ↗</a>
-    <div class="pill" id="cloudPill"><i></i><span id="cloudState">لم يُجلب بعد</span></div>
-  </div>
-  <div class="cloudGrid">
-    <div class="block">
-      <div class="bt">المستخدمون · <span id="ssoCount">0</span> — من <b>infinity-sso-accounts</b></div>
-      <div class="ssoList" id="ssoUsers"></div>
-    </div>
-    <div class="block">
-      <div class="bt">سطور <b>family_workspaces</b> · <span id="wsCount">0</span></div>
-      <div class="wsList" id="wsRows"></div>
-    </div>
-  </div>
-  <div class="cloudNote">كل سطر يُعرض أولًا بأول من الجدول نفسه (<b>ORDER BY id</b>). تعديل أي سطر يكتبه فورًا على Supabase، وحذف مستخدم أو تغيير كلمة مروره يسري على المنصات الأربع مباشرة.</div>
-</section>
+
 
   <section class="panel sections" aria-label="التحديث اليدوي للأقسام">
     <div class="phead">
@@ -2096,6 +2096,40 @@ window.InfinitySSO = (function(){
     </div>
     <div class="note">تُشفَّر البصمة <b>sha256:&lt;salt&gt;:&lt;hex&gt;</b> وتُحفظ فورًا في <b>infinity-sso-accounts</b>، فتعمل في المنصات الأربع.</div>
     <div class="acts"><button class="btn ghost" id="ssoPwCancel" type="button">إلغاء</button></div>
+  </div>
+</div>
+
+<!-- v49 · قاعدة البيانات السحابية · Supabase — نافذة من الشريط العلوي (كانت قسمًا طويلًا في الصفحة) -->
+<div class="modal" id="cloudModal" role="dialog" aria-modal="true" aria-labelledby="cloudTitle">
+  <div class="card wide">
+    <div class="sheet-head">
+      <h3 id="cloudTitle">
+        <svg viewBox="0 0 24 24"><ellipse cx="12" cy="6" rx="7.5" ry="3"/><path d="M4.5 6v6c0 1.7 3.4 3 7.5 3s7.5-1.3 7.5-3V6"/><path d="M4.5 12v6c0 1.7 3.4 3 7.5 3s7.5-1.3 7.5-3v-6"/></svg>
+        قاعدة البيانات السحابية · Supabase
+      </h3>
+      <button class="xbtn" id="cloudClose" aria-label="إغلاق">
+        <svg viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18"/></svg>
+      </button>
+    </div>
+    <p class="sub">الحسابات الموحّدة (InfinitySSO) ومساحات العمل المشتركة — آخر جلب <b id="cloudFetched">—</b></p>
+    <div class="ibody" id="cloudPanel">
+<div class="cloudBar">
+    <button class="btn primary" id="cloudRefresh" type="button">🔄 تحديث من Supabase</button>
+    <a class="btn ghost" id="cloudOpen" href="https://supabase.com/dashboard/project/gyufbddujnllmmahysdz/editor" target="_blank" rel="noopener">فتح في Supabase ↗</a>
+    <div class="pill" id="cloudPill"><i></i><span id="cloudState">لم يُجلب بعد</span></div>
+  </div>
+  <div class="cloudGrid">
+    <div class="block">
+      <div class="bt">المستخدمون · <span id="ssoCount">0</span> — من <b>infinity-sso-accounts</b></div>
+      <div class="ssoList" id="ssoUsers"></div>
+    </div>
+    <div class="block">
+      <div class="bt">سطور <b>family_workspaces</b> · <span id="wsCount">0</span></div>
+      <div class="wsList" id="wsRows"></div>
+    </div>
+  </div>
+  <div class="cloudNote">كل سطر يُعرض أولًا بأول من الجدول نفسه (<b>ORDER BY id</b>). تعديل أي سطر يكتبه فورًا على Supabase، وحذف مستخدم أو تغيير كلمة مروره يسري على المنصات الأربع مباشرة.</div>
+    </div>
   </div>
 </div>
 
@@ -2620,6 +2654,7 @@ function renderPlatformCard() {
       '<div class="pmeta"><b>' + esc(PLATFORM_NAMES[r.id].en) + '</b><em>' + esc(PLATFORM_NAMES[r.id].ar) + '</em>' +
         '<span class="pstate ' + st.cls + '"><i></i>' + esc(st.txt) + (h != null ? " · صحة " + h + "%" : "") + '</span></div>' +
       '<a class="popen" href="' + esc(r.site) + '" target="_blank" rel="noopener" title="فتح الموقع الحي" aria-label="فتح الموقع الحي"><svg viewBox="0 0 24 24"><path d="M14 4h6v6"/><path d="M20 4l-8.5 8.5"/><path d="M19 14v5a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1V6a1 1 0 0 1 1-1h5"/></svg></a>' +
+      '<button class="pask" type="button" data-askcard="plat:' + esc(r.id) + '" title="اسأل Infinity عن هذه المنصة">🤖 اسأل</button>' +
       '<span class="ph"><i style="width:' + (h || 0) + '%"></i></span>' +
     "</div>";
   }).join("");
@@ -2630,7 +2665,7 @@ function renderPlatformCard() {
       state.hidden = {};
       apply(FROM_CACHE);
     };
-    el.onclick = ev => { if (ev.target.closest(".popen")) return; sel(); };
+    el.onclick = ev => { if (ev.target.closest(".popen,.pask")) return; sel(); };
     el.onkeydown = ev => { if (ev.key === "Enter" || ev.key === " ") { ev.preventDefault(); sel(); } };
   });
   const allBtn = $("#pcAll");
@@ -3739,6 +3774,22 @@ $("#assistBtn").onclick = () => openAssist();
 $("#assistClose").onclick = closeAssist;
 if ($("#assistClose2")) $("#assistClose2").onclick = closeAssist;
 $("#assistModal").onclick = e => { if (e.target.id === "assistModal") closeAssist(); };
+/* v49 · نافذة قاعدة البيانات السحابية · Supabase — زر في الشريط العلوي، وللمالك فقط */
+function openCloud() {
+  if (typeof canManage === "function" && !canManage()) { toast("قاعدة البيانات السحابية للمالك فقط", true); return; }
+  const m = $("#cloudModal");
+  if (!m) return;
+  m.classList.add("on");
+  if (!window.__cloudLoaded) loadCloud();
+  setTimeout(() => { const b = $("#cloudRefresh"); if (b) try { b.focus(); } catch (e) {} }, 80);
+}
+function closeCloud() {
+  const m = $("#cloudModal");
+  if (m) m.classList.remove("on");
+}
+$("#cloudBtn").onclick = openCloud;
+$("#cloudClose").onclick = closeCloud;
+$("#cloudModal").onclick = e => { if (e.target.id === "cloudModal") closeCloud(); };
 $("#tokenBtn").onclick = () => openToken();
 $("#patClose").onclick = closeToken;
 $("#tokenModal").onclick = e => { if (e.target.id === "tokenModal") closeToken(); };
@@ -3827,7 +3878,7 @@ function openKpi(kind) {
       "</div>" +
       "<h4>التوزيع حسب المنصة</h4><table class=\"dtable\"><thead><tr><th>المستودع</th><th>7 أيام</th><th>14 يومًا</th><th>آخر كوميت</th></tr></thead><tbody>" + rows + "</tbody></table>" +
       "<h4>أحدث الكوميتات</h4><table class=\"dtable\"><thead><tr><th>المستودع</th><th>الرسالة</th><th>الوقت</th></tr></thead><tbody>" + (latest || '<tr><td colspan="3">لا كوميتات</td></tr>') + "</tbody></table>",
-      '<button class="btn" id="closeSheetBtn2">إغلاق</button>');
+      '<button class="btn infask" type="button" data-askcard="kpi:commits">🤖 اسأل Infinity</button><button class="btn" id="closeSheetBtn2">إغلاق</button>');
   } else if (kind === "build") {
     const done = s.done.slice().sort((a, b) => new Date(b.updated_at || b.created_at) - new Date(a.updated_at || a.created_at)).slice(0, 30);
     const rows = done.map(r => '<tr><td>' + esc(r._repo) + "</td><td>" + esc(r.name || "—") + "</td><td>" + runCell(r) + "</td><td>" + dateShort(new Date(r.updated_at || r.created_at).getTime()) + " " + clock(new Date(r.updated_at || r.created_at).getTime()) + "</td><td>" + runDur(r) + '</td><td><a class="rlink" href="' + esc(r.html_url || "#") + '" target="_blank" rel="noopener">فتح</a></td></tr>').join("");
@@ -3844,7 +3895,7 @@ function openKpi(kind) {
       "</div>" +
       (s.rate24 != null && s.rate48 != null ? '<div class="block"><div class="bt">التغير الفعلي</div><div class="bc">آخر 24 ساعة: ' + s.rate24.toFixed(1) + '% · الـ24 ساعة السابقة: ' + s.rate48.toFixed(1) + '% · الفرق: ' + (s.rate24 - s.rate48).toFixed(1) + " نقطة</div></div>" : "") +
       "<h4>الدورات المكتملة (الأحدث أولاً)</h4><table class=\"dtable\"><thead><tr><th>المستودع</th><th>الدورة</th><th>الحالة</th><th>الوقت</th><th>المدة</th><th></th></tr></thead><tbody>" + rows + "</tbody></table>",
-      '<button class="btn" id="closeSheetBtn2">إغلاق</button>');
+      '<button class="btn infask" type="button" data-askcard="kpi:build">🤖 اسأل Infinity</button><button class="btn" id="closeSheetBtn2">إغلاق</button>');
   } else if (kind === "dur") {
     const runs = s.done.filter(r => r.run_started_at && r.updated_at).map(r => ({ r, sec: (new Date(r.updated_at) - new Date(r.run_started_at)) / 1000 })).filter(x => x.sec > 0).sort((a, b) => a.sec - b.sec);
     const fast = runs[0], slow = runs[runs.length - 1];
@@ -3858,7 +3909,7 @@ function openKpi(kind) {
       "</div>" +
       (fast ? '<div class="block"><div class="bt">أسرع دورة</div><div class="bc">' + esc(fast.r._repo) + " · " + esc(fast.r.name || "—") + " · " + mmss(fast.sec) + "</div></div>" : "") +
       "<h4>مدة كل دورة (الأحدث أولاً)</h4><table class=\"dtable\"><thead><tr><th>المستودع</th><th>الدورة</th><th>المدة</th><th>الوقت</th><th></th></tr></thead><tbody>" + (rows || '<tr><td colspan="5">لا دورات مكتملة بعد</td></tr>') + "</tbody></table>",
-      '<button class="btn" id="closeSheetBtn2">إغلاق</button>');
+      '<button class="btn infask" type="button" data-askcard="kpi:dur">🤖 اسأل Infinity</button><button class="btn" id="closeSheetBtn2">إغلاق</button>');
   }
   const cb = $("#closeSheetBtn2");
   if (cb) cb.onclick = closeSheet;
@@ -3922,7 +3973,8 @@ function openError(idx, list) {
     '<div class="block fix"><div class="bt">الحل المقترح</div><div class="bc">' + esc(solutionOf(e)) + "</div>" +
       (e.kind === "desc" ? '<input class="fixinput" id="descInput" value="' + esc(descFor(e.repo)) + '" placeholder="وصف قصير للمستودع">' : "") + "</div>" +
     '<div id="jobBox"></div>';
-  const foot = (fix ? '<button class="btn gold" id="fixBtn">' + BOLT + " " + esc(fix.label) + " <span style=\"font-size:10px;opacity:.65;font-weight:400\">(" + esc(fix.hint) + ")</span></button>" : "") +
+  const foot = '<button class="btn infask" type="button" data-askcard="err:' + idx + ':' + (Array.isArray(list) ? "h" : "l") + '">🤖 اسأل Infinity</button>' +
+    (fix ? '<button class="btn gold" id="fixBtn">' + BOLT + " " + esc(fix.label) + " <span style=\"font-size:10px;opacity:.65;font-weight:400\">(" + esc(fix.hint) + ")</span></button>" : "") +
     '<button class="btn" id="copyErr">نسخ للـAI</button>' +
     (e.link ? '<a class="btn" href="' + esc(e.link) + '" target="_blank" rel="noopener">فتح في GitHub ↗</a>' : "") +
     '<button class="btn" id="closeSheetBtn2">إغلاق</button>';
@@ -4359,7 +4411,8 @@ function applyRoleUI() {
   document.documentElement.dataset.role = SESS ? SESS.role : "none";
   $$("#actGrid .act[data-kind]").forEach(b => { b.disabled = !canAct(); });
   $$("#secGroups .sbtn[data-file]").forEach(b => { b.disabled = !canAct(); });
-  const cp = $("#cloudPanel"); if (cp) cp.hidden = !canManage();
+  const cb = $("#cloudBtn"); if (cb) cb.hidden = !canManage();
+  if (!canManage()) { try { closeCloud(); } catch (e) {} }
   /* v46 · المساعد الشخصي (إعداداته ونافذته وزرّه العائم) للمالك وحده */
   const ab = $("#assistBtn"), af = $("#assistFab");
   if (ab) ab.hidden = !canManage();
@@ -4625,10 +4678,9 @@ window.__onNativeGoogleToken = async function (idToken) {
 /* ---------- إدارة الحسابات والصلاحيات (المالك) ---------- */
 function openAccounts() {
   if (!canManage()) { toast("إدارة الحسابات والصلاحيات للمالك فقط", true); return; }
-  /* الإدارة صارت في قسم «قاعدة البيانات السحابية · Supabase» */
-  const cp = $("#cloudPanel");
-  if (cp) { cp.hidden = false; try { cp.scrollIntoView({ behavior: "smooth", block: "start" }); } catch (e) {} }
-  loadCloud();
+  /* الإدارة صارت في نافذة «قاعدة البيانات السحابية · Supabase» */
+  closeAccounts();
+  openCloud();
 }
 function closeAccounts() { $("#accModal").classList.remove("on"); }
 $("#accClose").onclick = closeAccounts;
@@ -4737,6 +4789,10 @@ $("#ownerPwSave").onclick = async () => {
   toast("✓ عُيّنت كلمة مرور المالك وتُزامن سحابيًا");
 };
 
+/* حالة سحابة Supabase — تُعرَّف قبل initAuth() لأن applyRoleUI() تنادي loadCloud() عند دخول المالك
+   (وإلا ظهر: Cannot access 'CLOUD_LOADED' before initialization) */
+let CLOUD_ROWS = [], CLOUD_AT = 0, CLOUD_LOADED = false, SSO_ACCS = [], SSO_PW_ID = "", JSON_ROW = null;
+
 /* ---------- تشغيل الدخول والمزامنة عند فتح اللوحة ---------- */
 (async function initAuth() {
   loadStore();
@@ -4768,8 +4824,7 @@ $("#ownerPwSave").onclick = async () => {
 })();
 
 
-/* ===================== v43 · قسم قاعدة البيانات السحابية · Supabase (للمالك فقط) ===================== */
-let CLOUD_ROWS = [], CLOUD_AT = 0, CLOUD_LOADED = false, SSO_ACCS = [], SSO_PW_ID = "", JSON_ROW = null;
+/* ===================== v43 · قاعدة البيانات السحابية · Supabase (للمالك فقط) ===================== */
 function cloudPill(kind, txt) {
   const p = $("#cloudPill");
   if (p) p.className = "pill" + (kind === "bad" ? " bad" : kind === "run" ? " warn" : " ok");
@@ -4789,7 +4844,6 @@ function fmtDate(iso) {
 async function loadCloud() {
   const panel = $("#cloudPanel");
   if (!panel || !canManage()) return;
-  panel.hidden = false;
   CLOUD_LOADED = true; window.__cloudLoaded = true;
   cloudPill("run", "جارٍ الجلب من Supabase…");
   const btn = $("#cloudRefresh"); if (btn) { btn.disabled = true; btn.textContent = "⏳ جارٍ التحديث…"; }
@@ -5221,6 +5275,7 @@ refresh(false);
     'ايش الأخطاء الحالية؟',
     'مين يستخدم المنصات الآن؟',
     'لخّص آخر ٢٤ ساعة',
+    'ايش مستودعاتي كلها؟',
     'أعطني تقرير'
   ];
 
@@ -5244,6 +5299,36 @@ refresh(false);
   function lsDel(k){ try{ localStorage.removeItem(k); }catch(e){} }
   function aiCfg(){ try{ return JSON.parse(ls('inf_ai_cfg')||'{}')||{}; }catch(e){ return {}; } }
   function provOf(id){ return PROV.filter(function(p){ return p.id===id; })[0]||PROV[0]; }
+  var OWNER='engraymanfm-oss', PATKEY='igc-pat';
+  function ghHeaders(){
+    var h={'Accept':'application/vnd.github+json'};
+    try{ var t=localStorage.getItem(PATKEY); if(t) h.Authorization='Bearer '+t; }catch(e){}
+    return h;
+  }
+  /* كل مستودعات الحساب — تُقرأ حيًّا من GitHub فأي منصة جديدة تدخل تلقائيًا */
+  var ARCHE_KEY='dash_allrepos_v1', ARCHE_TTL=10*60000, AR_CACHE=null, AR_AT=0, AR_ERR='';
+  function allRepos(force){
+    if(!force && AR_CACHE && Date.now()-AR_AT<ARCHE_TTL) return Promise.resolve(AR_CACHE);
+    if(!force){
+      try{
+        var c=JSON.parse(sessionStorage.getItem(ARCHE_KEY)||'null');
+        if(c&&c.at&&Date.now()-c.at<ARCHE_TTL&&Array.isArray(c.list)){ AR_CACHE=c.list; AR_AT=c.at; return Promise.resolve(AR_CACHE); }
+      }catch(e){}
+    }
+    return fetch('https://api.github.com/users/'+OWNER+'/repos?per_page=100&sort=pushed',{headers:ghHeaders(),cache:'no-store'})
+      .then(function(r){ if(!r.ok) throw new Error('HTTP '+r.status); return r.json(); })
+      .then(function(list){
+        AR_CACHE=(list||[]).filter(function(x){ return x&&!x.fork; }).map(function(x){
+          return {name:x.name,desc:x.description||'',pushed:x.pushed_at?new Date(x.pushed_at).getTime():0,
+            issues:x.open_issues_count||0,url:x.html_url,site:x.homepage||'',priv:x.private===true,arch:x.archived===true};
+        }).sort(function(a,b){ return b.pushed-a.pushed; });
+        AR_AT=Date.now(); AR_ERR='';
+        try{ sessionStorage.setItem(ARCHE_KEY,JSON.stringify({at:AR_AT,list:AR_CACHE})); }catch(e){}
+        return AR_CACHE;
+      })
+      .catch(function(e){ AR_ERR=(e&&e.message)||'network'; return AR_CACHE||[]; });
+  }
+  function knownRepo(name){ return (typeof REPOS!=='undefined')&&REPOS.filter(function(r){ return r.id===name; })[0]||null; }
 
   /* ---------- الحضور (قراءة فقط من Supabase) ---------- */
   var PRES={t:0,data:null,err:null};
@@ -5355,7 +5440,7 @@ refresh(false);
 
   function repoAr(id){ return (typeof REPOS!=='undefined'&&REPOS.filter(function(r){return r.id===id;})[0]||{}).ar||id; }
 
-  function snapText(C,P){
+  function snapText(C,P,R){
     var L=[];
     L.push('الوقت الآن: '+new Date(C.now).toLocaleString('ar-SA')+' · آخر جلب من GitHub: '+(C.meta.stamp? new Date(C.meta.stamp).toLocaleString('ar-SA'):'—')+(C.meta.cache?' (من الكاش)':''));
     L.push('حد GitHub: '+(C.rate.remaining!=null? C.rate.remaining+' من '+C.rate.limit : '—')+' · '+(C.meta.authBad?'التوكن المحفوظ غير صالح':'بلا توكن خاص'));
@@ -5393,8 +5478,19 @@ refresh(false);
       keys.forEach(function(k){ var a=P.data[k]; L.push('• '+pname(k)+': '+a.online+' أونلاين · '+a.today+' جلسة اليوم · آخر ظهور '+(a.last?ago(a.last):'—')); });
       L.push('(العدّ جلسات متصفح مجهولة بلا أسماء؛ الأسماء تُعرف فقط لمن يسجل دخول.)');
     }
+    if(R&&R.length){
+      L.push('');
+      L.push('[كل مستودعات الحساب من GitHub — '+R.length+']');
+      R.forEach(function(x){
+        L.push('• '+x.name+(x.priv?' (خاص)':'')+(x.arch?' (مؤرشف)':'')+' — '+(x.desc?cut(x.desc,90):'بلا وصف')+
+          ' · آخر دفع '+(x.pushed?ago(x.pushed):'—')+' · إشارات مفتوحة '+x.issues+(x.site? ' · '+x.site:'')+' · '+x.url);
+      });
+    } else if(AR_ERR){
+      L.push('');
+      L.push('[كل مستودعات الحساب] تعذّر الجلب الآن ('+AR_ERR+') — المعروف ثلاثة فقط.');
+    }
     var s=L.join('\n');
-    if(s.length>6000) s=s.slice(0,5900)+'\n… (باقي اللقطة مقصوصة)';
+    if(s.length>9000) s=s.slice(0,8900)+'\n… (باقي اللقطة مقصوصة)';
     return s;
   }
 
@@ -5520,6 +5616,19 @@ refresh(false);
     return {text:out};
   }
 
+  function ansRepos(R){
+    if(!R||!R.length) return {text:'ما قدرت أقرأ قائمة مستودعات الحساب الآن'+(AR_ERR? ' ('+AR_ERR+')':'')+' — اضغط «تحديث» أو تأكد من اتصال GitHub.'};
+    var out='**مستودعات حسابك على GitHub: '+R.length+'**\n';
+    R.forEach(function(x){
+      out+='\n• **'+x.name+'**'+(x.priv?' (خاص)':'')+(x.arch?' · مؤرشف':'')+'\n'+(x.desc? cut(x.desc,110)+'\n':'')+
+        '  آخر دفع '+(x.pushed?ago(x.pushed):'—')+' · إشارات مفتوحة '+x.issues;
+      if(x.site) out+='\n  '+x.site;
+    });
+    if(R.filter(function(x){ return !knownRepo(x.name); }).length)
+      out+='\n\n_القائمة تُقرأ حيًّا من GitHub — أي مستودع جديد يدخلها تلقائيًا، واللوحة تراقب الثلاثة المعروفة بالتفصيل._';
+    return {text:out.trim()};
+  }
+
   function ansOverview(C,P){
     var out='**صورة سريعة**\n';
     out+='\n• تحديثات: '+C.tot.commits7+' في ٧ أيام · '+C.tot.commits24+' في ٢٤ ساعة';
@@ -5613,7 +5722,7 @@ refresh(false);
     return L.join('\n');
   }
 
-  function rules(q,C,P){
+  function rules(q,C,P,R){
     var s=String(q||'').toLowerCase();
     if(/\[بيانات البطاقة/.test(q)) return ansBlock(q,C);
     if(/تقرير|report/.test(s)) return {kind:'report',text:buildReport(C,P),acts:['copy','dl']};
@@ -5623,6 +5732,7 @@ refresh(false);
     if(/كوميت|تحديث|commit|تحديثات/.test(s)) return ansCommits(C);
     if(/بناء|ووركفل|workflow|actions|دورة|دورات|ci/.test(s)) return ansRuns(C);
     if(/موقع|سرعة|لايف|live|صفحة|صفحات/.test(s)) return ansLive(C);
+    if(/مستودع|مستودعات|ريبو|repos?|repository/.test(s)) return ansRepos(R);
     return ansOverview(C,P);
   }
 
@@ -5750,6 +5860,10 @@ refresh(false);
           else if(a.t==='issueGo'){ ob.textContent='تأكيد فتح Issue'; ob.className='pri'; ob.onclick=function(){ doIssue(a); }; }
           else if(a.t==='cancel'){ ob.textContent='إلغاء'; ob.onclick=function(){ push({role:'a',at:Date.now(),text:'تم الإلغاء — ما غيّرت شي.'}); }; }
           else if(a.t==='fix'){ ob.textContent='انسخ تقرير الإصلاح'; ob.onclick=function(){ copyText(a.text).then(function(ok){ toast(ok?'تم نسخ تقرير الإصلاح — سلّمه لمساعدك Pickle':'ما قدرنا ننسخ', !ok); }); }; }
+          else if(a.t==='rerun'){ ob.textContent=a.label||'🔄 إعادة تشغيل الدورة'; ob.className='pri'; ob.onclick=function(){ doRerun(a); }; }
+          else if(a.t==='cache'){ ob.textContent='🧹 امسح الكاش وأعد الجلب'; ob.onclick=function(){ if(typeof clearCacheAndRefresh==='function') clearCacheAndRefresh(); }; }
+          else if(a.t==='token'){ ob.textContent='🔑 ربط التوكن'; ob.onclick=function(){ if(typeof openToken==='function') openToken(); }; }
+          else if(a.t==='cloud'){ ob.textContent='🗄️ نافذة Supabase'; ob.onclick=function(){ if(typeof openCloud==='function') openCloud(); }; }
           else return;
           box.appendChild(ob);
           return;
@@ -5821,7 +5935,7 @@ refresh(false);
     }
   }
 
-  function ask(q){
+  function ask(q,extraActs){
     if(BUSY) return;
     q=String(q||'').trim();
     if(!q) return;
@@ -5830,19 +5944,23 @@ refresh(false);
     autoGrow();
     setBusy(true); typing(true);
     var t0=Date.now();
-    var ctxP=Promise.all([Promise.resolve(collect()), presence()]).then(function(a){ return {C:a[0],P:a[1],text:snapText(a[0],a[1])}; });
+    var ctxP=Promise.all([Promise.resolve(collect()), presence(), allRepos()]).then(function(a){
+      var C=a[0],P=a[1],R=a[2]||[];
+      return {C:C,P:P,R:R,text:snapText(C,P,R)};
+    });
     var wait=function(ms){ return new Promise(function(r){ setTimeout(r,ms); }); };
     var work=ctxP.then(function(ctx){
       var c=aiCfg();
       if(c.key){
-        return callAI(q,ctx).then(function(txt){ return {role:'a',text:txt,at:Date.now()}; })
+        return callAI(q,ctx).then(function(txt){ return {role:'a',text:txt,at:Date.now(),acts:extraActs&&extraActs.length? extraActs.slice():undefined}; })
           .catch(function(e){ return {role:'a',kind:'error',text:aiErrText(e),at:Date.now(),acts:['cfg']}; });
       }
-      var r=rules(q,ctx.C,ctx.P);
+      var r=rules(q,ctx.C,ctx.P,ctx.R);
       var m={role:'a',text:r.text,at:Date.now()};
       if(r.kind) m.kind=r.kind;
       if(r.acts) m.acts=r.acts;
       if(!r.acts) m.acts=['cfg'];
+      if(extraActs&&extraActs.length) m.acts=(m.acts||[]).concat(extraActs);
       return m;
     }).catch(function(e){
       return {role:'a',kind:'error',text:'صار خطأ وأنا أقرأ بيانات اللوحة: '+((e&&e.message)||e)+' — جرّب تحديث الصفحة.',at:Date.now()};
@@ -5872,6 +5990,15 @@ refresh(false);
   }
   function closeChat(){ CHAT.classList.remove('on'); document.body.classList.remove('ac-open'); stopSpeech(); }
 
+  /* زر «اسأل Infinity» داخل بطاقة/نافذة: يفتح المحادثة بسياقها */
+  function askCard(label, lines, acts){
+    if(typeof canManage==='function' && !canManage()){ toast('مساعد Infinity للمالك فقط',true); return; }
+    if(!CHAT.classList.contains('on')) openChat();
+    var q='اشرح لي «'+label+'» — وش تقول الأرقام؟ ولو فيه مشكلة أو انخفاض اشرح السبب والخطوة التالية.\n\n[بيانات البطاقة · '+label+']\n'+lines.join('\n');
+    ask(q, acts||[]);
+  }
+  window.__dashAskCard=askCard;
+
   function greet(){
     if(MSGS.length) return;
     MSGS.push({role:'a',at:Date.now(),kind:'text',
@@ -5883,6 +6010,25 @@ refresh(false);
 
   /* ---------- G) إجراءات كتابة بيد المستخدم فقط (تأكيد داخل المحادثة) ---------- */
   function hasPat(){ try{ return !!localStorage.getItem('igc-pat'); }catch(e){ return false; } }
+  function doRerun(a){
+    var acts=[{t:'open',url:'https://github.com/'+OWNER+'/'+a.repo+'/actions',label:'افتح Actions'}];
+    if(!hasPat()){
+      push({role:'a',at:Date.now(),text:'إعادة تشغيل دورة فاشلة تحتاج توكن GitHub مربوط من زر «ربط التوكن».',acts:acts});
+      return;
+    }
+    fetch('https://api.github.com/repos/'+OWNER+'/'+a.repo+'/actions/runs/'+a.id+'/rerun-failed-jobs',{
+      method:'POST', headers:{'Authorization':'Bearer '+localStorage.getItem('igc-pat'),'Accept':'application/vnd.github+json','Content-Type':'application/json'}
+    }).then(function(r){
+      if(r.status===201||r.status===204){
+        push({role:'a',at:Date.now(),text:'✓ أعدت تشغيل الدورة `'+a.id+'` في '+a.repo+' — ستظهر النتيجة في اللوحة خلال دقائق.',acts:acts});
+        if(typeof refreshRepoRuns==='function') setTimeout(function(){ refreshRepoRuns(a.repo); },5000);
+      } else {
+        return r.text().then(function(t){ var m='HTTP '+r.status; try{ var b=JSON.parse(t); if(b&&b.message) m=b.message; }catch(e){} throw new Error(m); });
+      }
+    }).catch(function(e){
+      push({role:'a',at:Date.now(),kind:'error',text:'تعذّرت إعادة التشغيل: '+((e&&e.message)||e),acts:acts});
+    });
+  }
   function ghErr(r){
     return r.text().then(function(t){
       var m='HTTP '+r.status;
@@ -6381,6 +6527,109 @@ refresh(false);
   greet();
   renderAll();
   statusLine();
+})();
+</script>
+
+<script>
+/* v49 · أزرار «🤖 اسأل Infinity» داخل بطاقات KPI ومنصاتها وأخطائها:
+   تبني سياق البطاقة من بيانات اللوحة الحية لحظة الضغط، وتفتح مساعد Infinity عليه. */
+(function(){
+  "use strict";
+  function nf(n){ return Number(n||0).toLocaleString("en-US"); }
+  function mmss(x){ var t=Math.max(0,Math.round(x)); return String(Math.floor(t/60)).padStart(2,"0")+":"+String(t%60).padStart(2,"0"); }
+  function dateAr(ts){ var d=new Date(ts); return d.getDate()+" "+MONTHS[d.getMonth()]+" "+d.getFullYear(); }
+  function repoAr(id){ var r=(typeof REPOS!=="undefined")&&REPOS.filter(function(x){return x.id===id;})[0]; return r? r.ar : id; }
+
+  function kpiSpec(kind){
+    var s=stats();
+    if(kind==="commits"){
+      var d=s.prev7? ((s.last7-s.prev7)/s.prev7*100):null;
+      var L=["تحديثات آخر ٧ أيام: "+nf(s.last7)+" · الأسبوع السابق: "+nf(s.prev7)+(d==null?" (جديد)":" · التغير "+d.toFixed(1)+"%"),
+        "إجمالي ١٤ يومًا: "+nf(s.commits.length)+" كوميت عبر "+s.reps.length+" مستودع"];
+      s.perRepo.forEach(function(x){ L.push(repoAr(x.r.id)+": "+nf(x.n)+" كوميت في ١٤ يومًا"); });
+      var last=s.commits.slice(0,3);
+      if(last.length) L.push("أحدث كوميت: "+String(last[0].msg||"").split("\n")[0].slice(0,80)+" — "+repoAr(last[0].repo)+" — "+dateAr(last[0].t));
+      return {label:"إجمالي التحديثات",lines:L,acts:[]};
+    }
+    if(kind==="build"){
+      var okN=s.done.filter(function(r){return r.conclusion==="success";}).length;
+      var failN=s.done.filter(function(r){return r.conclusion==="failure"||r.conclusion==="timed_out";}).length;
+      var L2=["نسبة النجاح: "+(s.rate==null?"—":s.rate.toFixed(1)+"%")+" من "+nf(s.done.length)+" دورة مكتملة",
+        "دورات ناجحة "+nf(okN)+" · فشل "+nf(failN),
+        "آخر ٢٤ ساعة: "+(s.rate24==null?"—":s.rate24.toFixed(1)+"%")+" · الـ٢٤ السابقة: "+(s.rate48==null?"—":s.rate48.toFixed(1)+"%")];
+      var rf=s.done.filter(function(r){return r.conclusion!=="success";})
+        .sort(function(a,b){return new Date(b.updated_at||b.created_at)-new Date(a.updated_at||a.created_at);}).slice(0,2);
+      var acts=[];
+      rf.forEach(function(r){
+        L2.push("دورة غير ناجحة: "+(r._repo||"—")+" · "+(r.name||"—")+" · "+r.conclusion+" · "+dateAr(new Date(r.updated_at||r.created_at).getTime()));
+        if(r.id) acts.push({t:"rerun",repo:r._repo,id:r.id,label:"🔄 إعادة تشغيل "+(r.name||"دورة")});
+      });
+      return {label:"معدل نجاح البناء",lines:L2,acts:acts};
+    }
+    var runs=s.done.filter(function(r){return r.run_started_at&&r.updated_at;}).map(function(r){return {r:r,sec:(new Date(r.updated_at)-new Date(r.run_started_at))/1000};}).filter(function(x){return x.sec>0;});
+    runs.sort(function(a,b){return a.sec-b.sec;});
+    var L3=["متوسط وقت البناء: "+(s.avg==null?"—":mmss(s.avg))+" من "+nf(runs.length)+" دورة مقيسة"];
+    if(runs.length){ L3.push("أسرع دورة: "+mmss(runs[0].sec)+" · "+(runs[0].r._repo||"")); var sl=runs[runs.length-1]; L3.push("أبطأ دورة: "+mmss(sl.sec)+" · "+(sl.r._repo||"")); }
+    return {label:"متوسط وقت البناء",lines:L3,acts:[]};
+  }
+
+  function platSpec(id){
+    var r=(typeof REPOS!=="undefined")&&REPOS.filter(function(x){return x.id===id;})[0];
+    if(!r) return null;
+    var d=(typeof DATA!=="undefined"&&DATA[id])||{}, runs=d.runs||[];
+    var done=runs.filter(function(x){return x.conclusion;});
+    var ok=done.filter(function(x){return x.conclusion==="success";}).length;
+    var fail=done.filter(function(x){return x.conclusion!=="success"&&x.conclusion!=="skipped";}).length;
+    var newest={};
+    runs.forEach(function(run){ if(!run.conclusion||run.conclusion==="skipped") return; var k=run.path||run.name||("run-"+run.id); if(!newest[k]) newest[k]=run; });
+    var liveFails=Object.keys(newest).map(function(k){return newest[k];}).filter(function(run){return /failure|timed_out|cancelled|action_required/.test(run.conclusion||"");});
+    var L=["المستودع: "+id+" · "+r.ar+" · "+(r.site||""),
+      "الكوميتات في ١٤ يومًا: "+((d.commits||[]).length),
+      (d.info? ("آخر دفع: "+dateAr(new Date(d.info.pushed_at).getTime())+" · إشارات مفتوحة "+(d.info.open_issues_count||0)) : "بيانات GitHub غير متاحة"+(d.error?(" ("+d.error+")"):"")),
+      "دورات Actions مكتملة: "+done.length+" · نجاح "+ok+" · فشل "+fail,
+      "الموقع الحي: "+((typeof LIVE!=="undefined"&&LIVE[id])? (LIVE[id].ok? ("يعمل HTTP "+LIVE[id].status) : ("لا يستجيب"+(LIVE[id].status?(" HTTP "+LIVE[id].status):""))) : "لم يُفحص")];
+    var acts=[];
+    liveFails.slice(0,2).forEach(function(run){
+      L.push("دورة فاشلة حية: "+(run.name||run.path)+" · "+run.conclusion);
+      acts.push({t:"rerun",repo:id,id:run.id,label:"🔄 إعادة تشغيل "+(run.name||"دورة")});
+    });
+    return {label:"منصة "+r.ar,lines:L,acts:acts};
+  }
+
+  function errSpec(idx,fromHist){
+    var list=fromHist? (typeof HIST!=="undefined"?HIST:[]) : (typeof CUR!=="undefined"?CUR:[]);
+    var e=list[idx];
+    if(!e) return null;
+    var L=["المستودع: "+repoAr(e.repo)+" · الملف: "+(e.file||"—"),
+      "الخطورة: "+(e.sev==="critical"?"حرج":e.sev==="warning"?"تحذير":"معلومات")+" · رمز "+e.code+" · "+dateAr(e.time),
+      "الرسالة: "+(e.msg||"")];
+    if(e.detail) L.push("التفاصيل: "+e.detail);
+    L.push("السبب المحتمل: "+(typeof causeOf==="function"?causeOf(e):"—"));
+    L.push("الحل المقترح: "+(typeof solutionOf==="function"?solutionOf(e):"—"));
+    if(fromHist) L.push("الحالة: "+(e.resolved? "سابق وتم حله — الدورة الأحدث نجحت" : "سابق غير محلول"));
+    var acts=[];
+    if(e.runId) acts.push({t:"rerun",repo:e.repo,id:e.runId,label:"🔄 إعادة تشغيل الدورة"});
+    if(e.link) acts.push({t:"open",url:e.link,label:"افتح في GitHub ↗"});
+    acts.push({t:"cloud",label:"🗄️ نافذة Supabase"});
+    return {label:"خطأ "+e.code+" في "+repoAr(e.repo),lines:L,acts:acts};
+  }
+
+  document.addEventListener("click",function(ev){
+    var b=ev.target.closest && ev.target.closest("[data-askcard]");
+    if(!b) return;
+    ev.preventDefault(); ev.stopPropagation();
+    var key=b.getAttribute("data-askcard"), spec=null;
+    try{
+      if(key.indexOf("kpi:")===0) spec=kpiSpec(key.slice(4));
+      else if(key.indexOf("plat:")===0) spec=platSpec(key.slice(5));
+      else if(key.indexOf("err:")===0){ var q=key.split(":"); spec=errSpec(+q[1],q[2]==="h"); }
+    }catch(e){ spec=null; }
+    if(!spec){ toast("ما قدرت أجهّز سياق البطاقة — حدّث اللوحة وجرّب",true); return; }
+    try{ if(typeof closeSheet==="function") closeSheet(); }catch(e){}
+    try{ if(typeof closeCloud==="function") closeCloud(); }catch(e){}
+    if(typeof window.__dashAskCard==="function") window.__dashAskCard(spec.label,spec.lines,spec.acts||[]);
+    else toast("مساعد Infinity لسه يحمّل — جرّب بعد لحظة",true);
+  },true);
 })();
 </script>
 
