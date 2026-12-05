@@ -227,6 +227,7 @@ button{font:inherit;color:inherit}
 .pill.btn-pill:focus-visible{outline:2px solid var(--num);outline-offset:2px}
 @media(max-width:640px){.tb-status{gap:9px}.pill.btn-pill{font-size:11px;padding:7px 10px;gap:6px}}
 @media(max-width:430px){.tb-status{gap:6px}.tb-links{gap:6px}.pill{font-size:11px;padding:7px 10px}.pill.btn-pill{font-size:10px;padding:6px 8px;gap:5px}}
+@media(max-width:360px){.tb-status{width:100%}.tb-links{flex-wrap:wrap;width:100%}}
 @keyframes pulse{0%{box-shadow:0 0 0 0 rgba(76,195,138,.45)}70%{box-shadow:0 0 0 7px rgba(76,195,138,0)}100%{box-shadow:0 0 0 0 rgba(76,195,138,0)}}
 .last{font-size:11px;color:var(--faint);white-space:nowrap}
 
@@ -234,7 +235,7 @@ button{font:inherit;color:inherit}
 .topbar{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:6px 2px 0;flex-wrap:wrap}
 .tb-brand{display:flex;align-items:center;gap:8px;font-size:12px;color:var(--dim);letter-spacing:.4px}
 .tb-brand img{width:24px;height:24px;border-radius:50%;border:1px solid var(--line2)}
-.tb-status{display:flex;align-items:center;gap:12px;flex-wrap:wrap}
+.tb-status{display:flex;align-items:center;gap:12px;flex-wrap:wrap;min-width:0;max-width:100%}
 .tb-links{display:inline-flex;align-items:center;gap:9px;flex-wrap:nowrap}
 
 .hero{display:flex;flex-direction:column;align-items:center;text-align:center;padding:22px 0 20px}
