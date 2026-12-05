@@ -1388,12 +1388,8 @@ body{overflow-x:hidden}
 .infSet .infX{margin-inline-start:auto;background:rgba(5,5,6,.5);border:1px solid rgba(127,178,229,.4);color:var(--gold);
   border-radius:10px;width:32px;height:32px;font-family:inherit;font-size:.8rem;cursor:pointer;line-height:1}
 .infSet .infX:hover{border-color:var(--gold);background:rgba(8,59,113,.6)}
-.infSet .infTabs{display:flex;gap:6px;overflow-x:auto;padding:10px 14px;border-bottom:1px solid rgba(127,178,229,.12);flex:0 0 auto;scrollbar-width:none}
-.infSet .infTabs::-webkit-scrollbar{display:none}
-.infSet .infTabs button{white-space:nowrap;background:rgba(5,5,6,.4);border:1px solid rgba(56,117,176,.4);color:var(--stone);
-  border-radius:99px;padding:6px 13px;font-family:inherit;font-size:.72rem;cursor:pointer}
-.infSet .infTabs button.on{background:linear-gradient(135deg,rgba(56,117,176,.85),rgba(11,60,122,.85));border-color:rgba(240,225,196,.6);color:#fff}
-.infSet .aiSet{display:block;flex:1 1 auto;max-height:none;overflow:auto;padding:4px 16px 26px;scroll-behavior:smooth}
+/* v49.5 — بلا شريط تبويبات: كل أقسام الإعدادات ظاهرة ومكدّسة تحت بعضها */
+.infSet .aiSet{display:block;flex:1 1 auto;max-height:none;overflow:auto;padding:14px 16px 30px;scroll-behavior:smooth}
 .infSet .infSec{padding-top:14px;margin-top:12px;border-top:1px solid rgba(127,178,229,.14)}
 .infSet .infSec:first-child{border-top:0;margin-top:0;padding-top:6px}
 .infSet .infSec h3{color:var(--gold);font-size:1rem;display:flex;align-items:center;gap:8px;margin:0 0 6px;font-family:'STC Forward','Amiri',serif}
@@ -2589,6 +2585,21 @@ html[dir=ltr] .step:not(:last-child)::after{content:'▶';left:auto;right:-14px}
 #palWrap .palGear:hover{background:rgba(56,117,176,.26);border-color:rgba(240,225,196,.45)}
 #palWrap .palCloseBtn{background:rgba(3,17,36,.5)}
 #palWrap .micBtn{width:28px;height:28px;font-size:.78rem;background:rgba(56,117,176,.16);border:1px solid rgba(127,178,229,.3)}
+/* ===== v49.5 · رأس المساعد: زر الإعدادات ⚙ وزر الإغلاق ✕ مفصولان بمسافة واضحة بلا تراكب ===== */
+#palWrap .palTop{display:flex;align-items:center;flex-wrap:nowrap;gap:8px;min-width:0;width:100%}
+#palWrap .palIco,#palWrap .palTabs{flex:0 0 auto}
+#palWrap .palWho{flex:1 1 auto;min-width:0;overflow:hidden}
+#palWrap .palActs{display:flex;align-items:center;flex:0 0 auto;gap:8px;margin-inline-start:6px}
+#palWrap .palActs>button{flex:0 0 auto;min-width:28px}
+#palWrap .palActs .palCloseBtn{margin-inline-start:4px}
+@media (max-width:560px){
+  #palWrap .palTop{flex-wrap:wrap;row-gap:8px}
+  #palWrap .palWho{flex:1 1 64px}
+  #palWrap .palTabs{order:5;flex:1 0 100%;justify-content:center;margin-inline-start:0}
+  #palWrap .palActs{gap:9px;margin-inline-start:auto}
+  #palWrap .palActs>button{min-width:30px}
+  #palWrap .palActs .palCloseBtn{margin-inline-start:5px}
+}
 
 /* شريط الحالة والمحادثة المباشرة */
 #palWrap .palVoice{padding:8px 13px;gap:9px;flex-wrap:nowrap;border-bottom:1px solid rgba(127,178,229,.1);background:rgba(3,17,36,.32)}
@@ -7696,27 +7707,19 @@ function infSetEnsure(){
   el.innerHTML = '<div class="infVeil" id="infSetVeil"></div>'
     + '<div class="infCard">'
     + '<header class="infHead"><span class="infBadge" aria-hidden="true">⚙</span>'
-    + '<div class="infWho"><b>إعدادات Infinity</b><small id="infSetSub">المساعد · المحادثة المباشرة · الصوت</small></div>'
+    + '<div class="infWho"><b>إعدادات Infinity</b><small id="infSetSub">الذكاء · المحادثة المباشرة · الصوت · المزامنة</small></div>'
     + '<button class="infX" id="infSetX" type="button" aria-label="إغلاق الإعدادات">✕</button></header>'
-    + '<div class="infTabs" id="infTabs">'
-    + '<button type="button" data-k="api" class="on">الذكاء والـAPI</button>'
-    + '<button type="button" data-k="live">المحادثة المباشرة</button>'
-    + '<button type="button" data-k="voice">الصوت</button>'
-    + '</div>'
     + '<div class="aiSet" id="aiSet"></div>'
     + '</div>';
   document.body.appendChild(el);
   el.querySelector('#infSetVeil').addEventListener('click', closeSettings);
   el.querySelector('#infSetX').addEventListener('click', closeSettings);
-  el.querySelector('#infTabs').addEventListener('click', e => {
-    const b = e.target.closest('button'); if(b) infSetGo(b.dataset.k);
-  });
   return el;
 }
 function infSetGo(k, quiet){
-  const map = {api:'api', live:'live', voice:'voice', tr:'tr'};
+  /* v49.5: شريط التبويبات أُزيل — كل الأقسام ظاهرة تحت بعضها، وهذه الدالة تبقى للانتقال والتمرير فقط */
+  const map = {api:'api', live:'live', voice:'voice', tr:'tr', sync:'sync'};
   const key = map[k] || 'api';
-  document.querySelectorAll('#infTabs button').forEach(b => b.classList.toggle('on', b.dataset.k === key));
   const sec = document.getElementById('infSec-' + key);
   if(sec && !quiet) sec.scrollIntoView({block:'start', behavior:'smooth'});
   if(key === 'tr') paintTrStat();
@@ -13254,6 +13257,7 @@ addEventListener('load',()=>{ try{ favSweep(); favBoard(); }catch(e){} });
         });
         tabs.appendChild(b);
       }
+      /* v49.5 — لا شريط تبويبات؛ يبقى قسم المزامنة ظاهرًا في آخر النافذة تحت بقية الأقسام */
       return host;
     }
     var body=document.querySelector('.aiHubBody'); if(!body) return null;
@@ -13267,7 +13271,7 @@ addEventListener('load',()=>{ try{ favSweep(); favBoard(); }catch(e){} });
     host.dataset.syncBuilt='1';
     var pw=''; try{ pw=localStorage.getItem(LS_PW)||''; }catch(e){}
     host.innerHTML =
-      '<h3>🔗 إعدادات المساعد الشخصي</h3>'
+      '<h3>'+(P==='inf' ? '🔗 المزامنة إلى منصاتي' : '🔗 إعدادات المساعد الشخصي')+'</h3>'
       + '<p>'+ (P==='inf'
           ? 'باسوورد واحد يكفي: إعدادات المساعد (المزوّد والمفتاح والموديل، الصوت، الترجمة، المحادثة المباشرة) تُشفَّر وتُرفع، وأي منصة ثانية بنفس الباسوورد تاخذ النسخة.'
           : 'اكتب باسوورد مزامنة Infinity مرة وحدة، تنزل الإعدادات المشفّرة وتُطبَّق هنا، وما تحتاج تعيد أي إعداد.')
