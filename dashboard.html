@@ -5308,12 +5308,17 @@ refresh(false);
     if(!C.errors.length){
       return {text:'**ما فيه أخطاء حية الآن ✅**\nأحدث دورة لكل ووركفل ناجحة، والمواقع تستجيب.\n'+(liveLine(C)?'_'+liveLine(C)+'_':'')};
     }
-    var out='**عندك '+C.errAll+' خطأ حي**'+(C.errAll>C.errors.length? ' (أعرض أهم '+C.errors.length+')':'')+':\n';
+    var hard=C.kpi.eC+C.kpi.eW;
+    var out=hard? ('**عندك '+C.errAll+' خطأ حي**'+(C.errAll>C.errors.length? ' (أعرض أهم '+C.errors.length+')':'')+':\n')
+                : ('**ما فيه خطأ حرج أو تحذير** — عندك '+C.errAll+' ملاحظة معلومات فقط:\n');
     C.errors.forEach(function(e,i){
       out+='\n'+(i+1)+'. **'+(e.sev==='critical'?'حرج':e.sev==='warning'?'تحذير':'معلومات')+'** — '+repoAr(e.repo)+' · '+ago(e.time)+'\n'+cut(e.msg,150)+'\n';
       if(e.link) out+='فتح: '+e.link+'\n';
     });
-    out+='\nإصلاح الكود وفتح/دمج PR ينفّذه مساعدك Pickle — خذ رابط الدورة الفاشلة فوق وهو يكمّل.';
+    if(C.errors.some(function(e){ return e.link && /\/actions\/runs\//.test(e.link); }))
+      out+='\nإصلاح الكود وفتح/دمج PR ينفّذه مساعدك Pickle — خذ رابط الدورة الفاشلة فوق وهو يكمّل.';
+    else
+      out+='\nما فيها دورة فاشلة تحتاج إعادة تشغيل — هذي ملاحظات بسيطة (وصف مستودع/حد الطلبات) تنحل من GitHub مباشرة.';
     return {text:out.trim()};
   }
 
@@ -5406,7 +5411,8 @@ refresh(false);
     if(C.meta.authBad) R.push('التوكن المحفوظ غير صالح (401) — أزل التوكن وأعد ربطه.');
     if(P&&P.data&&!Object.keys(P.data).length) R.push('ما وصلت نبضة حضور — تأكد أن الصفحات الثلاث محدّثة وتفتح مرة واحدة.');
     if(C.kpi.eC) R.push('فيه '+C.kpi.eC+' خطأ حرج حي — ابدأ به قبل أي شيء.');
-    if(!R.length) R.push('كل شيء مستقر: لا أخطاء حية، والمواقع تستجيب، والبناء ناجح.');
+    if(!R.length) R.push(C.errAll? ('ما فيه إجراء عاجل: لا أخطاء حرجة أو تحذيرات، والمواقع تستجيب. باقي '+C.errAll+' ملاحظة معلومات (وصف مستودع فارغ/حد الطلبات) — تنحل من إعدادات GitHub نفسها.')
+                                    : 'كل شيء مستقر: لا أخطاء حية، والمواقع تستجيب، وأحدث دورة لكل ووركفل ناجحة.');
     return R;
   }
 
