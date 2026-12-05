@@ -1038,6 +1038,8 @@ html[data-ro="1"] #assistChat{display:none!important}
 .acm a{color:var(--sky);text-decoration:underline;text-underline-offset:2px;word-break:break-all}
 .acm code{font-family:ui-monospace,Menlo,Consolas,monospace;font-size:11px;direction:ltr;display:inline-block;
   background:rgba(4,12,26,.5);border:1px solid var(--line);border-radius:5px;padding:0 5px}
+.acm .achd{display:block;margin:5px 0 2px;color:var(--num);font-size:12.5px;font-weight:700}
+.acm .achd:first-child{margin-top:0}
 .acm b{font-weight:700;color:var(--num)}
 .acm .row{display:flex;justify-content:space-between;gap:10px;padding:3px 0;border-bottom:1px dashed var(--line)}
 .acm .row:last-of-type{border-bottom:0}
@@ -5554,12 +5556,15 @@ refresh(false);
 
   function fmt(t){
     var h=esc(t);
+    h=h.replace(/^#{1,4}\s*(.+)$/gm,'<b class="achd">$1</b>');
+    h=h.replace(/^---$/gm,'');
+    h=h.replace(/^-\s+/gm,'• ');
     h=h.replace(/\*\*([^*]+)\*\*/g,'<b>$1</b>');
     h=h.replace(/`([^`]+)`/g,'<code>$1</code>');
     h=h.replace(/_([^_\n]+)_/g,'<i>$1</i>');
     h=h.replace(/\[([^\]]+)\]\((https?:\/\/[^)\s]+)\)/g,'<a href="$2" target="_blank" rel="noopener">$1</a>');
     h=h.replace(/(^|[\s(])(https?:\/\/[^\s<)"]+)/g,function(m,p1,u){ return p1+'<a href="'+u+'" target="_blank" rel="noopener">'+u+'</a>'; });
-    return h.replace(/\n/g,'<br>');
+    return h.replace(/\n{3,}/g,'\n\n').replace(/\n/g,'<br>');
   }
 
   function scrollEnd(){ try{ LOG.scrollTop=LOG.scrollHeight; }catch(e){} }
