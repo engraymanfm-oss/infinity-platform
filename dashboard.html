@@ -3416,7 +3416,8 @@ $("#copyAll").onclick = async () => {
   if (!list.length) {
     txt = "تقرير حالة — The ∞ Engineer\nالتاريخ: " + dateAr(Date.now()) + " " + clockS(Date.now()) +
       "\nالمستودعات: " + activeRepos().map(r => OWNER + "/" + r.id).join(" · ") +
-      "\nالنتيجة: لا أخطاء مرصودة — دورات CI ناجحة، لا إشارات مفتوحة، والمواقع الحية تستجيب.";
+      "\nالنتيجة: لا أخطاء حية — أحدث دورة لكل Workflow ناجحة، لا إشارات مفتوحة، والمواقع الحية تستجيب." +
+      (HIST.length ? "\nسجل سابق: " + HIST.length + " دورة فاشلة/ملغاة لحقتها دورة ناجحة (History)." : "");
   } else {
     txt = "تقرير أخطاء — The ∞ Engineer\nالتاريخ: " + dateAr(Date.now()) + " " + clockS(Date.now()) +
       "\nالمستودعات: " + activeRepos().map(r => OWNER + "/" + r.id).join(" · ") +
