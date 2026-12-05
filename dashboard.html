@@ -998,14 +998,22 @@ html[data-ro="1"] #assistChat{display:none!important}
 #assistBody .chk{display:flex;align-items:center;gap:8px;font-size:12.5px;margin:5px 0;color:var(--num);cursor:pointer}
 #assistBody .chk input{width:15px;height:15px;padding:0;flex:none;accent-color:var(--gold)}
 #assistBody .note{font-size:11px;color:var(--faint);margin-top:8px;line-height:1.75}
+#assistBody .spd{display:flex;justify-content:space-between;align-items:center;font-size:11px;color:var(--dim);margin-bottom:6px}
+#assistBody .spd b{color:var(--num);font-variant-numeric:tabular-nums}
+#assistBody .fld input[type=range]{padding:0;border:0;background:transparent;accent-color:var(--gold);height:20px}
+#assistBody .fld input[type=range]:focus{box-shadow:none}
+#assistBody #dashElBox,#assistBody #dashGqBox{margin-top:2px}
+#assistBody #dashVoiceStat{min-height:16px}
+.btn-logo{width:18px;height:18px;object-fit:contain;flex:none}
+#amTitle .am-logo{width:26px;height:26px;object-fit:contain;flex:none}
 @media(max-width:560px){#assistBtn{padding:9px 13px;flex:0 0 auto}#assistBtn .lbl-lg{display:none}#assistBtn .lbl-sm{display:inline}#assistBtn span{white-space:nowrap}}
 
 /* ============ v46 · مساعد لوحة القيادة: الزر العائم والنافذة ============ */
 #assistFab{position:fixed;left:max(14px,env(safe-area-inset-left));bottom:max(16px,calc(env(safe-area-inset-bottom) + 12px));
-  z-index:58;width:54px;height:54px;border-radius:50%;border:1px solid var(--goldLine);cursor:pointer;padding:0;
+  z-index:58;width:56px;height:56px;border-radius:16px;border:1px solid var(--goldLine);cursor:pointer;padding:0;
   display:grid;place-items:center;background:linear-gradient(150deg,rgba(11,34,68,.96),rgba(4,12,26,.98));
   box-shadow:0 14px 34px rgba(0,0,0,.45),0 0 0 1px rgba(240,225,196,.10) inset;transition:.22s}
-#assistFab img{width:40px;height:40px;border-radius:50%;object-fit:cover;pointer-events:none}
+#assistFab img{width:44px;height:44px;object-fit:contain;border-radius:0;border:0;pointer-events:none}
 #assistFab:hover{transform:translateY(-2px);border-color:var(--gold)}
 #assistFab:focus-visible{outline:2px solid var(--gold);outline-offset:3px}
 body.ac-open #assistFab{opacity:0;pointer-events:none;transform:scale(.85)}
@@ -1025,7 +1033,7 @@ body.ac-open #assistFab{opacity:0;pointer-events:none;transform:scale(.85)}
 @keyframes acIn{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
 #acHead{display:flex;align-items:center;gap:9px;padding:11px 12px;border-bottom:1px solid var(--line);
   background:linear-gradient(140deg,rgba(240,225,196,.10),rgba(240,225,196,.02))}
-#acHead .ac-logo{width:28px;height:28px;border-radius:50%;object-fit:cover;border:1px solid var(--line2);background:#0B3C7A;flex:none}
+#acHead .ac-logo{width:34px;height:34px;object-fit:contain;border:0;border-radius:0;background:transparent;flex:none}
 #acHead .ac-tt{min-width:0;flex:1;display:grid;gap:2px}
 #acHead .ac-tt b{font-size:12px;font-weight:700;color:var(--num);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 #acHead .ac-tt span{font-size:9.5px;color:var(--faint);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
@@ -1074,6 +1082,7 @@ body.ac-open #assistFab{opacity:0;pointer-events:none;transform:scale(.85)}
 #acFoot{display:flex;align-items:center;justify-content:space-between;gap:8px;padding:0 12px 8px}
 #acFoot button{font:inherit;font-size:10px;color:var(--faint);background:none;border:0;cursor:pointer;padding:2px 0;text-decoration:underline;text-underline-offset:3px}
 #acFoot button:hover{color:var(--num)}
+#acFoot #acAuto.on{color:var(--gold);font-weight:700;text-decoration:none}
 @media(max-width:640px){
   #assistChat{inset-inline:8px;left:8px;width:auto;max-width:none;bottom:8px;height:calc(100dvh - 16px);border-radius:16px}
   #assistFab{bottom:max(14px,calc(env(safe-area-inset-bottom) + 10px))}
@@ -1860,7 +1869,7 @@ window.InfinitySSO = (function(){
         <svg id="themeIcon" viewBox="0 0 24 24"><path d="M21 12.8A8.5 8.5 0 1 1 11.2 3a6.6 6.6 0 0 0 9.8 9.8z"/></svg>
       </button>
       <button class="btn" id="assistBtn" title="إعدادات المساعد الشخصي" aria-label="إعدادات المساعد الشخصي" aria-haspopup="dialog" aria-controls="assistModal">
-        <svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="3.2"/><path d="M12 3.2v2.2M12 18.6v2.2M3.2 12h2.2M18.6 12h2.2M5.8 5.8l1.6 1.6M16.6 16.6l1.6 1.6M18.2 5.8l-1.6 1.6M7.4 16.6l-1.6 1.6"/></svg>
+        <img class="btn-logo" src="assets/logo-platform.png" alt="">
         <span class="lbl-lg">إعدادات المساعد</span>
         <span class="lbl-sm">المساعد</span>
       </button>
@@ -2092,7 +2101,7 @@ window.InfinitySSO = (function(){
   <div class="card">
     <div class="sheet-head">
       <h3 id="amTitle">
-        <svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="3.2"/><path d="M12 3.2v2.2M12 18.6v2.2M3.2 12h2.2M18.6 12h2.2M5.8 5.8l1.6 1.6M16.6 16.6l1.6 1.6M18.2 5.8l-1.6 1.6M7.4 16.6l-1.6 1.6"/></svg>
+        <img class="am-logo" src="assets/logo-platform.png" alt="">
         إعدادات المساعد الشخصي
       </h3>
       <button class="xbtn" id="assistClose" aria-label="إغلاق">
@@ -2115,15 +2124,33 @@ window.InfinitySSO = (function(){
       </div>
 
       <div class="block">
-        <div class="bt">الصوت (TTS)</div>
+        <div class="bt">الصوت (TTS) — نفس أصوات المنصات</div>
         <div class="fld"><select id="dashVoice" aria-label="مزوّد الصوت">
-          <option value="native">صوت الجهاز</option>
-          <option value="eleven">ElevenLabs</option>
-          <option value="groq">Groq Orpheus</option>
+          <option value="device">صوت الجوال (افتراضي)</option>
+          <option value="elevenlabs">ElevenLabs (صوت عربي احترافي)</option>
+          <option value="groq">Groq Orpheus (صوت سعودي)</option>
         </select></div>
-        <div class="fld"><input id="dashEl" type="password" dir="ltr" placeholder="ElevenLabs API Key" spellcheck="false" autocomplete="off"></div>
-        <div class="fld"><input id="dashGq" type="password" dir="ltr" placeholder="Groq API Key" spellcheck="false" autocomplete="off"></div>
-        <div class="acts"><button class="btn primary" id="dashVoiceSave" type="button">حفظ الصوت</button></div>
+
+        <div id="dashElBox">
+          <div class="fld"><select id="dashElVoice" aria-label="صوت ElevenLabs"></select></div>
+          <div class="fld"><input id="dashElCustom" type="text" dir="ltr" placeholder="Voice ID مخصص (اختياري)" spellcheck="false" autocomplete="off"></div>
+          <div class="fld"><input id="dashEl" type="password" dir="ltr" placeholder="ElevenLabs API Key" spellcheck="false" autocomplete="off"></div>
+        </div>
+
+        <div id="dashGqBox">
+          <div class="fld"><select id="dashGqVoice" aria-label="صوت Groq"></select></div>
+          <div class="fld"><input id="dashGq" type="password" dir="ltr" placeholder="Groq API Key" spellcheck="false" autocomplete="off"></div>
+        </div>
+
+        <div class="fld">
+          <label class="spd" for="dashSpeed">سرعة القراءة <b id="dashSpeedVal">1.0×</b></label>
+          <input id="dashSpeed" type="range" min="0.7" max="1.4" step="0.05" value="1" aria-label="سرعة القراءة">
+        </div>
+        <div class="acts">
+          <button class="btn primary" id="dashVoiceSave" type="button">حفظ الصوت</button>
+          <button class="btn" id="dashVoiceTest" type="button">اختبار الصوت</button>
+        </div>
+        <div class="note" id="dashVoiceStat">—</div>
       </div>
 
       <div class="block">
@@ -3663,6 +3690,7 @@ function openAssist() {
   if (!m) return;
   m.classList.add("on");
   if (window.__dashRefreshCfg) { try { window.__dashRefreshCfg(); } catch (e) {} }
+  if (window.__dashVoiceUI) { try { window.__dashVoiceUI(); } catch (e) {} }
   setTimeout(() => { const s = $("#dashProv"); if (s) try { s.focus(); } catch (e) {} }, 80);
 }
 function closeAssist() {
@@ -4858,8 +4886,33 @@ refresh(false);
   function ls(k,v){ try{ if(v===undefined) return localStorage.getItem(k); localStorage.setItem(k,v); }catch(e){ return null; } }
   function cfg(){ try{ return JSON.parse(ls('inf_ai_cfg')||'{}')||{}; }catch(e){ return {}; } }
   function setCfg(o){ ls('inf_ai_cfg', JSON.stringify(o)); }
-  function vcfg(){ try{ return JSON.parse(ls('inf_voice_cfg')||'{}')||{}; }catch(e){ return {}; } }
-  function setVcfg(o){ ls('inf_voice_cfg', JSON.stringify(o)); }
+  /* v46 · إعداد الصوت بصيغة المنصات نفسها: provider/elVoice/elModel/elKey/gqVoice/gqKey/auto/speed.
+     القديم {prov, rate} يُرحَّل عند القراءة كي لا يضيع مفتاح محفوظ، وأي شكل غير معروف يرجع لصوت الجوال. */
+  var EL0='EXAVITQu4vr4xnSDxMaL';
+  function vcfg(){
+    var o={}; try{ o=JSON.parse(ls('inf_voice_cfg')||'{}')||{}; }catch(e){ o={}; }
+    if(o.prov && !o.provider) o.provider = (o.prov==='eleven'?'elevenlabs':(o.prov==='groq'?'groq':'device'));
+    if(o.rate!=null && o.speed==null) o.speed = Number(o.rate);
+    var prov=(o.provider==='elevenlabs'||o.provider==='groq')?o.provider:'device';
+    var sp=Number(o.speed);
+    return { provider:prov,
+      elVoice:String(o.elVoice||EL0),
+      elModel:String(o.elModel||'eleven_flash_v2_5'),
+      elKey:String(o.elKey||'').trim(),
+      gqVoice:String(o.gqVoice||'noura'),
+      gqKey:String(o.gqKey||'').trim(),
+      auto:!!o.auto,
+      speed:(sp>=0.7&&sp<=1.4)?sp:1 };
+  }
+  function setVcfg(c){
+    var sp=Number(c&&c.speed);
+    ls('inf_voice_cfg', JSON.stringify({
+      provider:(c.provider==='elevenlabs'||c.provider==='groq')?c.provider:'device',
+      elVoice:String(c.elVoice||EL0), elModel:String(c.elModel||'eleven_flash_v2_5'),
+      elKey:String(c.elKey||''), gqVoice:String(c.gqVoice||'noura'), gqKey:String(c.gqKey||''),
+      auto:!!c.auto, speed:(sp>=0.7&&sp<=1.4)?sp:1 }));
+  }
+  window.__dashVcfg=vcfg; window.__dashSetVcfg=setVcfg;
   function b64(buf){ var b=new Uint8Array(buf), s=''; for(var i=0;i<b.length;i++) s+=String.fromCharCode(b[i]); return btoa(s); }
   function unb64(str){ var s=atob(str), b=new Uint8Array(s.length); for(var i=0;i<s.length;i++) b[i]=s.charCodeAt(i); return b; }
   function keyFrom(pw, salt){
@@ -4912,10 +4965,6 @@ refresh(false);
       var q = PROV.filter(function(x){ return x.id===sel.value; })[0]; if(!q) return;
       $('dashBase').value = q.base; $('dashModel').value = q.model;
     });
-    var v=vcfg();
-    if($('dashVoice')) $('dashVoice').value = v.prov || 'native';
-    if($('dashEl')) $('dashEl').value = v.elKey || '';
-    if($('dashGq')) $('dashGq').value = v.gqKey || '';
     var pw = ls(PWLS); if(pw && $('dashSyncPw')) $('dashSyncPw').value = pw;
     syncStat(lastSync());
     if(c.key) stat('محفوظ · '+(c.pid||'gemini')+' · '+(c.model||''));
@@ -4937,11 +4986,6 @@ refresh(false);
     if(c.key) stat('محفوظ · '+(c.pid||'gemini')+' · '+(c.model||''));
     else stat('بلا مفتاح — المساعد يجاوب من بيانات اللوحة');
   };
-
-  $('dashVoiceSave') && $('dashVoiceSave').addEventListener('click', function(){
-    setVcfg({prov:$('dashVoice').value, elKey:$('dashEl').value.trim(), gqKey:$('dashGq').value.trim(), rate:(vcfg().rate||1)});
-    stat('حُفظ إعداد الصوت');
-  });
 
   $('dashTest') && $('dashTest').addEventListener('click', function(){
     var c=cfg(); if(!c.key){ stat('احفظ مفتاحًا أولًا'); return; }
@@ -5096,6 +5140,7 @@ refresh(false);
   </form>
   <footer id="acFoot">
     <button id="acClear" type="button">مسح المحادثة</button>
+    <button id="acAuto" type="button" aria-pressed="false">🔊 اقرأ الردود تلقائيًا</button>
     <button id="acCfg" type="button">إعدادات المساعد</button>
   </footer>
 </section>
@@ -5592,8 +5637,15 @@ refresh(false);
     var d=document.createElement('div');
     d.className='acm '+(m.role==='u'?'u':'a')+(m.kind==='error'?' bad':'');
     d.innerHTML=fmt(m.text)+(m.at? '<span class="ac-t">'+clock(m.at)+'</span>':'');
+    var box=document.createElement('div'); box.className='ac-acts';
+    if(m.role==='a'){
+      var spk=document.createElement('button');
+      spk.type='button'; spk.title='اسمع الرد بصوت المساعد'; spk.setAttribute('aria-label','اسمع الرد');
+      spk.textContent='🔊';
+      spk.onclick=function(){ speak(m.text); };
+      box.appendChild(spk);
+    }
     if(m.acts&&m.acts.length){
-      var box=document.createElement('div'); box.className='ac-acts';
       m.acts.forEach(function(a){
         if(a==='copy'){
           var b=document.createElement('button'); b.type='button'; b.textContent='نسخ';
@@ -5609,8 +5661,8 @@ refresh(false);
           box.appendChild(b3);
         }
       });
-      if(box.children.length) d.appendChild(box);
     }
+    if(box.children.length) d.appendChild(box);
     return d;
   }
 
@@ -5693,6 +5745,7 @@ refresh(false);
       if(!m.acts&&!m.kind) m.acts=['cfg'];
       typing(false); push(m); setBusy(false);
       statusLine();
+      if(m.role==='a' && m.kind!=='error' && autoOn()) speak(m.text);
       if(greet===false){/* لا شيء */ }
     });
   }
@@ -5710,7 +5763,7 @@ refresh(false);
     setTimeout(scrollEnd,30);
     try{ IN.focus(); }catch(e){}
   }
-  function closeChat(){ CHAT.classList.remove('on'); document.body.classList.remove('ac-open'); }
+  function closeChat(){ CHAT.classList.remove('on'); document.body.classList.remove('ac-open'); stopSpeech(); }
 
   function greet(){
     if(MSGS.length) return;
@@ -5718,6 +5771,260 @@ refresh(false);
       text:'هلا أيمن 👋 أنا **مساعد لوحة القيادة** — أقرأ المنصات الثلاث من اللوحة نفسها: التحديثات، الدورات، الأخطاء، واللي يستخدمها الآن.\nاسألني أو اضغط خيارًا تحت. الإصلاح الفعلي وفتح PR يتولاه مساعدك Pickle.'});
     saveHist();
   }
+
+
+  /* ---------- الصوت: نفس أصوات المنصات + النطق داخل المحادثة ---------- */
+  var EL_VOICES=[
+    {id:'EXAVITQu4vr4xnSDxMaL',n:'سارة — متاح مجانًا (عربي فصيح)'},
+    {id:'FGY2WhTYpPnrIDTdsKH5',n:'لورا — متاح مجانًا'},
+    {id:'Xb7hH8MSUJpSbSDYk0k2',n:'أليس — متاح مجانًا'},
+    {id:'cgSgspJ2msm6clMCkdW9',n:'جيسيكا — متاح مجانًا'},
+    {id:'XgwA88S7GusfDYlhZ3jt',n:'لينا — سعودي (يتطلب باقة Creator+)'},
+    {id:'4vnBc21AifKbktKYIRdd',n:'صفاء — سعودي (يتطلب باقة Creator+)'}
+  ];
+  var GQ_VOICES=[
+    {id:'noura',n:'نورة — سعودي'},{id:'lulwa',n:'لولوة — سعودي'},{id:'aisha',n:'عائشة — سعودي'},
+    {id:'abdullah',n:'عبدالله — سعودي'},{id:'fahad',n:'فهد — سعودي'},{id:'sultan',n:'سلطان — سعودي'}
+  ];
+  var VOICE_SAMPLE='أهلًا بك، أنا مساعد لوحة القيادة. هذا اختبار للصوت السعودي، وأتمنى أن تكون القراءة واضحة وطبيعية.';
+
+  function vc(){ try{ return (window.__dashVcfg? window.__dashVcfg():{})||{}; }catch(e){ return {}; } }
+  function vSave(c){ try{ if(window.__dashSetVcfg) window.__dashSetVcfg(c); }catch(e){} }
+  function vName(id){
+    var x=EL_VOICES.filter(function(v){ return v.id===id; })[0];
+    return x? x.n : (id||'—');
+  }
+  function gName(id){
+    var x=GQ_VOICES.filter(function(v){ return v.id===id; })[0];
+    return x? x.n : (id||'—');
+  }
+  function vLabel(c){
+    c=c||vc();
+    if(c.provider==='elevenlabs') return 'ElevenLabs · '+vName(c.elVoice);
+    if(c.provider==='groq') return 'Groq Orpheus · '+gName(c.gqVoice);
+    return 'صوت الجوال';
+  }
+  function gqKeyOf(c){
+    c=c||vc();
+    var k=String(c.gqKey||'').trim();
+    if(k) return k;
+    try{ var a=aiCfg(); if(a.pid==='groq'&&a.key) return String(a.key); }catch(e){}
+    return '';
+  }
+  function vStat(msg, bad){
+    var e=$('dashVoiceStat');
+    if(e){ e.textContent=msg; e.style.color=bad? 'var(--bad)' : 'var(--faint)'; }
+    else if(bad) toast(msg,true);
+  }
+  function toggleVoiceBoxes(){
+    var p=$('dashVoice')? $('dashVoice').value : 'device';
+    if($('dashElBox')) $('dashElBox').style.display = (p==='elevenlabs')? '' : 'none';
+    if($('dashGqBox')) $('dashGqBox').style.display = (p==='groq')? '' : 'none';
+  }
+  function speedLabel(v){
+    var n=Number(v); if(!(n>=0.7&&n<=1.4)) n=1;
+    return n.toFixed(2).replace(/0$/,'')+'×';
+  }
+  function fillVoiceUI(){
+    if(!$('dashVoice')) return;
+    var c=vc();
+    $('dashVoice').value = c.provider||'device';
+    var elV=$('dashElVoice');
+    if(elV){
+      elV.innerHTML=EL_VOICES.map(function(v){ return '<option value="'+esc(v.id)+'">'+esc(v.n)+'</option>'; }).join('')
+        + '<option value="__custom">Voice ID مخصص…</option>';
+      var known=EL_VOICES.some(function(v){ return v.id===c.elVoice; });
+      elV.value=known? c.elVoice : '__custom';
+    }
+    if($('dashElCustom')) $('dashElCustom').value = EL_VOICES.some(function(v){ return v.id===c.elVoice; })? '' : (c.elVoice||'');
+    var gqV=$('dashGqVoice');
+    if(gqV){
+      gqV.innerHTML=GQ_VOICES.map(function(v){ return '<option value="'+esc(v.id)+'">'+esc(v.n)+'</option>'; }).join('');
+      gqV.value=c.gqVoice||'noura';
+    }
+    if($('dashEl')) $('dashEl').value=c.elKey||'';
+    if($('dashGq')) $('dashGq').value=c.gqKey||'';
+    if($('dashSpeed')) $('dashSpeed').value=c.speed||1;
+    if($('dashSpeedVal')) $('dashSpeedVal').textContent=speedLabel(c.speed||1);
+    toggleVoiceBoxes();
+    if($('dashVoiceStat')){
+      var ready=(c.provider==='elevenlabs'&&c.elKey)||(c.provider==='groq'&&gqKeyOf(c))||c.provider==='device';
+      $('dashVoiceStat').textContent = ready? ('الحالي: '+vLabel(c)+(c.provider==='device'?' (يقرأ بصوت الجهاز)':''))
+        : ('الحالي: '+vLabel(c)+' — بلا مفتاح، النطق يستخدم صوت الجوال حتى تحفظ المفتاح');
+    }
+  }
+  function collectVoice(){
+    var old=vc();
+    var p=$('dashVoice')? $('dashVoice').value : 'device';
+    var elv=$('dashElVoice')? $('dashElVoice').value : '';
+    var custom=$('dashElCustom')? $('dashElCustom').value.trim() : '';
+    var elVoice = (elv==='__custom')? (custom||old.elVoice||EL_VOICES[0].id) : (elv||EL_VOICES[0].id);
+    var sp=Number($('dashSpeed')? $('dashSpeed').value : 1);
+    return { provider:p, elVoice:elVoice, elModel:'eleven_flash_v2_5',
+      elKey:$('dashEl')? $('dashEl').value.trim() : (old.elKey||''),
+      gqVoice:$('dashGqVoice')? $('dashGqVoice').value : 'noura',
+      gqKey:$('dashGq')? $('dashGq').value.trim() : (old.gqKey||''),
+      auto:!!old.auto, speed:(sp>=0.7&&sp<=1.4)?sp:1 };
+  }
+  if($('dashVoice')) $('dashVoice').addEventListener('change', toggleVoiceBoxes);
+  if($('dashSpeed')) $('dashSpeed').addEventListener('input', function(){
+    if($('dashSpeedVal')) $('dashSpeedVal').textContent=speedLabel($('dashSpeed').value);
+  });
+  if($('dashVoiceSave')) $('dashVoiceSave').addEventListener('click', function(){
+    var c=collectVoice();
+    vSave(c);
+    var note=(c.provider==='elevenlabs'&&!c.elKey)? ' — بلا مفتاح ElevenLabs، النطق يستخدم صوت الجوال'
+            : (c.provider==='groq'&&!gqKeyOf(c))? ' — بلا مفتاح Groq، النطق يستخدم صوت الجوال' : '';
+    vStat('حُفظ ✓ — '+vLabel(c)+note);
+    toast('حُفظ إعداد الصوت');
+  });
+  if($('dashVoiceTest')) $('dashVoiceTest').addEventListener('click', function(){
+    var c=collectVoice();
+    vSave(c);
+    fillVoiceUI();
+    speak(VOICE_SAMPLE,{status:'#dashVoiceStat'});
+  });
+
+  /* ---------- محرّك النطق ---------- */
+  var SPK={seq:0, audio:null, abort:null};
+  function stripForSpeech(t){
+    return String(t||'')
+      .replace(/```[\s\S]*?```/g,' ')
+      .replace(/\[([^\]]+)\]\((https?:\/\/[^)\s]+)\)/g,'$1')
+      .replace(/https?:\/\/[^\s)]+/g,' ')
+      .replace(/\*\*([^*]+)\*\*/g,'$1')
+      .replace(/`([^`]+)`/g,'$1')
+      .replace(/_([^_\n]+)_/g,'$1')
+      .replace(/^\s*#{1,4}\s*/gm,'')
+      .replace(/^\s*[-•*]\s*/gm,' ')
+      .replace(/[\u2600-\u27BF\uFE0F\u200D]|[\uD800-\uDBFF][\uDC00-\uDFFF]/g,' ')
+      .replace(/[|<>#]/g,' ')
+      .replace(/\s+/g,' ').trim();
+  }
+  function stopSpeech(){
+    SPK.seq++;
+    if(SPK.abort){ try{ SPK.abort.abort(); }catch(e){} SPK.abort=null; }
+    if(SPK.audio){ try{ SPK.audio.pause(); }catch(e){} SPK.audio=null; }
+    try{ if(window.speechSynthesis) speechSynthesis.cancel(); }catch(e){}
+  }
+  function playBlob(b){
+    return new Promise(function(res,rej){
+      var u=URL.createObjectURL(b);
+      var a=new Audio(u);
+      SPK.audio=a;
+      var done=function(err){
+        try{ URL.revokeObjectURL(u); }catch(e){}
+        if(SPK.audio===a) SPK.audio=null;
+        err? rej(err) : res();
+      };
+      a.onended=function(){ done(null); };
+      a.onerror=function(){ done(new Error('تعذّر تشغيل الصوت')); };
+      var p=a.play();
+      if(p&&p.catch) p.catch(function(e){ done(e); });
+    });
+  }
+  function ttsText(e){
+    var m=String((e&&e.message)||e||'');
+    if(/HTTP 401/.test(m)) return 'مفتاح الصوت مرفوض (401) — راجع الإعدادات.';
+    if(/HTTP 403/.test(m)) return 'المفتاح ما عنده صلاحية على هذا الصوت (403).';
+    if(/HTTP 404/.test(m)) return 'الصوت أو الموديل غير موجود (404) — اختر صوتًا من القائمة.';
+    if(/HTTP 429/.test(m)) return 'وصلنا حد مزوّد الصوت (429) — جرّب بعد دقيقة.';
+    if(/HTTP 400/.test(m)) return 'طلب الصوت مرفوض (400): '+m.slice(0,110);
+    if(/Failed to fetch|NetworkError|Load failed/i.test(m)) return 'تعذّر الوصول لمزوّد الصوت من المتصفح (CORS أو الشبكة).';
+    return 'تعذّر النطق: '+m.slice(0,120);
+  }
+  function chunks190(t){
+    var words=String(t||'').split(/\s+/).filter(Boolean), out=[], cur='';
+    words.forEach(function(w){
+      if(!cur){ cur=w; return; }
+      if((cur+' '+w).length<=190){ cur+=' '+w; }
+      else { out.push(cur); cur=w; }
+    });
+    if(cur) out.push(cur);
+    return out;
+  }
+  function speak(text, opts){
+    opts=opts||{};
+    var t=stripForSpeech(text);
+    if(!t) return;
+    stopSpeech();
+    var my=++SPK.seq;
+    var c=vc();
+    var say=function(msg,bad){ if(opts.status) vStat(msg,bad); else if(bad) toast(msg,true); };
+    var alive=function(){ return my===SPK.seq; };
+
+    if(c.provider==='elevenlabs' && c.elKey){
+      var ctrl=null; try{ ctrl=new AbortController(); }catch(e){}
+      SPK.abort=ctrl;
+      say('... جاري توليد الصوت',false);
+      fetch('https://api.elevenlabs.io/v1/text-to-speech/'+encodeURIComponent(c.elVoice||EL_VOICES[0].id)+'?output_format=mp3_44100_128',
+        {method:'POST', signal:ctrl?ctrl.signal:undefined,
+         headers:{'xi-api-key':c.elKey,'Content-Type':'application/json','Accept':'audio/mpeg'},
+         body:JSON.stringify({text:t.slice(0,2500), model_id:c.elModel||'eleven_flash_v2_5',
+           voice_settings:{stability:0.45, similarity_boost:0.8, style:0.28, use_speaker_boost:true, speed:Number(c.speed||1)}})})
+        .then(function(r){
+          if(!r.ok) return r.text().then(function(m){ throw new Error('ElevenLabs HTTP '+r.status+(m? ' · '+m.slice(0,120):'')); });
+          return r.blob();
+        })
+        .then(function(b){ if(!alive()) return; return playBlob(b).then(function(){ if(alive()) say('يشتغل ✓ — '+vName(c.elVoice),false); }); })
+        .catch(function(e){ if(!alive()) return; if(e&&/abort/i.test(e.name||'')) return; say(ttsText(e),true); });
+      return;
+    }
+
+    var gk=gqKeyOf(c);
+    if(c.provider==='groq' && gk){
+      var parts=chunks190(t), i=0;
+      var ctrl2=null; try{ ctrl2=new AbortController(); }catch(e){}
+      SPK.abort=ctrl2;
+      say('... جاري توليد الصوت',false);
+      (function next(){
+        if(!alive()||i>=parts.length) return;
+        var part=parts[i++];
+        fetch('https://api.groq.com/openai/v1/audio/speech',
+          {method:'POST', signal:ctrl2?ctrl2.signal:undefined,
+           headers:{'Authorization':'Bearer '+gk,'Content-Type':'application/json'},
+           body:JSON.stringify({model:'canopylabs/orpheus-arabic-saudi', voice:c.gqVoice||'noura', input:part, response_format:'wav'})})
+          .then(function(r){
+            if(!r.ok) return r.text().then(function(m){ throw new Error('Groq HTTP '+r.status+(m? ' · '+m.slice(0,120):'')); });
+            return r.blob();
+          })
+          .then(function(b){ if(!alive()) return; return playBlob(b).then(function(){ if(i<parts.length) next(); else say('يشتغل ✓ — '+gName(c.gqVoice),false); }); })
+          .catch(function(e){ if(!alive()) return; if(e&&/abort/i.test(e.name||'')) return; say(ttsText(e),true); });
+      })();
+      return;
+    }
+
+    /* صوت الجوال */
+    if(!('speechSynthesis' in window)){ say('هذا المتصفح ما يدعم صوت الجهاز',true); return; }
+    var u=new SpeechSynthesisUtterance(t.slice(0,1200));
+    u.lang='ar-SA';
+    u.rate=(c.speed>=0.7&&c.speed<=1.4)? c.speed : 1;
+    var vs=[]; try{ vs=speechSynthesis.getVoices()||[]; }catch(e){}
+    var ar=vs.filter(function(v){ return /^ar/i.test(v.lang||''); });
+    var pick=ar.filter(function(v){ return /ar[-_]SA/i.test(v.lang); })[0]||ar[0];
+    if(pick) u.voice=pick;
+    u.onend=function(){ if(alive()) say('يشتغل ✓ — صوت الجوال',false); };
+    u.onerror=function(){ if(alive()) say('صوت الجهاز ما اشتغل على هذا المتصفح',true); };
+    try{ speechSynthesis.speak(u); }catch(e){ say('صوت الجهاز ما اشتغل على هذا المتصفح',true); }
+  }
+  function autoOn(){ return !!vc().auto; }
+  function paintAuto(){
+    var b=$('acAuto');
+    if(!b) return;
+    b.classList.toggle('on', autoOn());
+    b.setAttribute('aria-pressed', autoOn()? 'true':'false');
+  }
+  if($('acAuto')) $('acAuto').onclick=function(){
+    var c=vc();
+    c.auto=!c.auto;
+    vSave(c);
+    paintAuto();
+    if(!c.auto) stopSpeech();
+    toast(c.auto? 'المساعد بيقرأ ردوده بصوت '+vLabel(c) : 'وقفنا القراءة التلقائية');
+  };
+  window.__dashVoiceUI=fillVoiceUI;
+  fillVoiceUI();
+  paintAuto();
 
   /* ربط الأحداث */
   if(FAB) FAB.onclick=function(){ CHAT.classList.contains('on')? closeChat() : openChat(); };
