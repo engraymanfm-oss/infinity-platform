@@ -2824,7 +2824,7 @@ function collectErrors() {
       groups.get(key).push(run);
     }
     for (const arr of groups.values()) {
-      arr.sort((a, b) => runTS(b) - runTS(a));
+      arr.sort((a, b) => runCreated(b) - runCreated(a));
       const newest = arr[0];
       const newestOk = newest.conclusion === "success";
       arr.forEach((run, i) => {
@@ -2862,6 +2862,9 @@ function collectErrors() {
 }
 
 function runTS(r) { return new Date(r.updated_at || r.run_started_at || r.created_at).getTime(); }
+/* ترتيب «أحدث دورة» يكون بوقت إنشائها لا بانتهائها: إعادة تشغيل قديمة تنتهي متأخرة
+   لا تُقلب حالة الوركفلو إذا كانت أحدث دورة أُنشئت بعده قد نجحت. */
+function runCreated(r) { return new Date(r.created_at || r.run_started_at || r.updated_at).getTime(); }
 
 function errSearch(list) {
   if (!state.q) return list;
