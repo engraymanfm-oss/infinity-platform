@@ -1,5 +1,80 @@
 [
 {
+"n": "Legendale: مغامرات المزرعة",
+"pkg": "com.theguligames.landsofadventure",
+"i": "https://play-lh.googleusercontent.com/yHVaK3Ekj5d5DGV6vn2Z-cVOr4HDDoFc6_vDtPTNcna9R0Re28y9zkCT4-lfxcPkFRJwX1tx5Pj1t3TKnr3oIg",
+"dev": "Guli Games Ltd",
+"price": "مجاني · مشتريات داخلية",
+"note": "المغامرات · 4.6★ · 1 مليون+ تنزيل",
+"l": "https://play.google.com/store/apps/details?id=com.theguligames.landsofadventure",
+"ad": "2026-12-05",
+"src": "Google Play SA",
+"b3": [
+"Guli Games Ltd · المغامرات على Google Play، تقييمها 4.6 من 5.",
+"1 مليون+ تنزيل · مجاني · مشتريات داخلية · متجر السعودية."
+]
+},
+{
+"n": "Total Battle: ألعاب إستراتيجية",
+"pkg": "com.totalbattle",
+"i": "https://play-lh.googleusercontent.com/c-N_3kuTJoaXs9R7lC8wjav43ZFM0fp5nXm4kc8cCIXUWDrqQeNKAp0EQLrey2AlWZpYzkpNeKoZKjeWryqrf10",
+"dev": "Scorewarrior",
+"price": "مجاني · مشتريات داخلية",
+"note": "استراتيجية · 4.4★ · 50 مليون+ تنزيل",
+"l": "https://play.google.com/store/apps/details?id=com.totalbattle",
+"ad": "2026-12-05",
+"src": "Google Play SA",
+"b3": [
+"Scorewarrior · استراتيجية على Google Play، تقييمها 4.4 من 5.",
+"50 مليون+ تنزيل · مجاني · مشتريات داخلية · متجر السعودية."
+]
+},
+{
+"n": "المواجهة 2",
+"pkg": "com.axlebolt.standoff2",
+"i": "https://play-lh.googleusercontent.com/ZkqAnO0IfcLGSln-tZfFXSrnUPs9aOrjBokhHB6BIEv6_UCfdQISbGnQztK80ceCZ915U3Pkj-ZeLH9xTVUzFw",
+"dev": "AXLEBOLT LTD",
+"price": "مجاني · مشتريات داخلية",
+"note": "الحركة · 4.6★ · 100 مليون+ تنزيل",
+"l": "https://play.google.com/store/apps/details?id=com.axlebolt.standoff2",
+"ad": "2026-12-05",
+"src": "Google Play SA",
+"b3": [
+"AXLEBOLT LTD · الحركة على Google Play، تقييمها 4.6 من 5.",
+"100 مليون+ تنزيل · مجاني · مشتريات داخلية · متجر السعودية."
+]
+},
+{
+"n": "دوري كرة القدم 2027",
+"pkg": "com.football.soccer.league",
+"i": "https://play-lh.googleusercontent.com/-bgNnBTqsnfiS8Wze8retQQhw0RFFZyakLJiIXnKPIjGjIFjuJoGjR2PsiVUtOaHXGLVjbYg6VHw5SlK8MWOMQ",
+"dev": "MOBILE SOCCER",
+"price": "مجاني · مشتريات داخلية",
+"note": "رياضة · 4.5★ · 100 مليون+ تنزيل",
+"l": "https://play.google.com/store/apps/details?id=com.football.soccer.league",
+"ad": "2026-12-05",
+"src": "Google Play SA",
+"b3": [
+"MOBILE SOCCER · رياضة على Google Play، تقييمها 4.5 من 5.",
+"100 مليون+ تنزيل · مجاني · مشتريات داخلية · متجر السعودية."
+]
+},
+{
+"n": "الأشياء المخفية - Find It Out",
+"pkg": "find.out.hidden.objects.seek.puzzle.games.free",
+"i": "https://play-lh.googleusercontent.com/OsVfSsY_I1ejiUQ49lBF7oPO9C7g3mbvIku1PV5NpzhiUe_PUnniIYcXbs5HMmQotscVhucm84fQk6-GjHXogA",
+"dev": "Guru Puzzle Game",
+"price": "مجاني · مشتريات داخلية",
+"note": "ألغاز · 4.9★ · 10 مليون+ تنزيل",
+"l": "https://play.google.com/store/apps/details?id=find.out.hidden.objects.seek.puzzle.games.free",
+"ad": "2026-12-05",
+"src": "Google Play SA",
+"b3": [
+"Guru Puzzle Game · ألغاز على Google Play، تقييمها 4.9 من 5.",
+"10 مليون+ تنزيل · مجاني · مشتريات داخلية · متجر السعودية."
+]
+},
+{
 "n": "صراع الممالك: العاب استراتيجية",
 "pkg": "azurgames.idle.war",
 "i": "https://play-lh.googleusercontent.com/WwZKzsn-XUx-MUx7BjPwAUF6st_WgeXX1CVfxZgQGXc5w0wnua-chOLnlueV-Rp1rTSpAA2LBgevcMzHnbwIkw",
