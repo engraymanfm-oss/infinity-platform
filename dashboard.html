@@ -226,7 +226,7 @@ button{font:inherit;color:inherit}
 .pill.btn-pill:active{transform:scale(.97)}
 .pill.btn-pill:focus-visible{outline:2px solid var(--num);outline-offset:2px}
 @media(max-width:640px){.tb-status{gap:9px}.pill.btn-pill{font-size:11px;padding:7px 10px;gap:6px}}
-@media(max-width:430px){.tb-status{gap:6px}.pill{font-size:11px;padding:7px 10px}.pill.btn-pill{font-size:10px;padding:6px 8px;gap:5px}}
+@media(max-width:430px){.tb-status{gap:6px}.tb-links{gap:6px}.pill{font-size:11px;padding:7px 10px}.pill.btn-pill{font-size:10px;padding:6px 8px;gap:5px}}
 @keyframes pulse{0%{box-shadow:0 0 0 0 rgba(76,195,138,.45)}70%{box-shadow:0 0 0 7px rgba(76,195,138,0)}100%{box-shadow:0 0 0 0 rgba(76,195,138,0)}}
 .last{font-size:11px;color:var(--faint);white-space:nowrap}
 
@@ -235,6 +235,7 @@ button{font:inherit;color:inherit}
 .tb-brand{display:flex;align-items:center;gap:8px;font-size:12px;color:var(--dim);letter-spacing:.4px}
 .tb-brand img{width:24px;height:24px;border-radius:50%;border:1px solid var(--line2)}
 .tb-status{display:flex;align-items:center;gap:12px;flex-wrap:wrap}
+.tb-links{display:inline-flex;align-items:center;gap:9px;flex-wrap:nowrap}
 
 .hero{display:flex;flex-direction:column;align-items:center;text-align:center;padding:22px 0 20px}
 .hero-mark{position:relative;width:236px;height:236px;display:grid;place-items:center;margin-bottom:12px}
@@ -1817,8 +1818,10 @@ window.InfinitySSO = (function(){
     <div class="tb-brand"><img src="assets/dashboard-icon-192.png" alt=""><span>Infinity Dashboard</span></div>
     <div class="tb-status">
       <div class="pill" id="sysPill"><i></i><span id="sysTxt">جارٍ الاتصال…</span></div>
-      <button class="pill btn-pill" id="patPill" type="button" title="حالة توكن GitHub — اضغط للربط أو الإدارة"><i></i><span id="patPillTxt">ربط التوكن</span></button>
-      <button class="pill btn-pill" id="aiPill" type="button" title="حالة مفتاح الذكاء الاصطناعي — اضغط لإعدادات المساعد"><i></i><span id="aiPillTxt">ربط الذكاء الاصطناعي</span></button>
+      <span class="tb-links">
+        <button class="pill btn-pill" id="patPill" type="button" title="حالة توكن GitHub — اضغط للربط أو الإدارة"><i></i><span id="patPillTxt">ربط التوكن</span></button>
+        <button class="pill btn-pill" id="aiPill" type="button" title="حالة مفتاح الذكاء الاصطناعي — اضغط لإعدادات المساعد"><i></i><span id="aiPillTxt">ربط الذكاء الاصطناعي</span></button>
+      </span>
       <div class="last" id="lastUpd">آخر تحديث: —</div>
       <span class="roBadge" id="roBadge" hidden><i></i>مشاهدة فقط</span>
       <div class="pill userpill" id="userPill" role="button" tabindex="0" title="الحساب والصلاحيات"><i></i><span id="userTxt">غير مسجل</span></div>
