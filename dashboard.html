@@ -1111,23 +1111,31 @@ body.ac-open #assistFab{opacity:0;pointer-events:none;transform:scale(.85)}
 #acChips button{font:inherit;font-size:10.5px;padding:6px 10px;border-radius:999px;cursor:pointer;
   border:1px solid var(--line2);background:var(--chip);color:var(--dim);transition:.18s}
 #acChips button:hover{border-color:var(--goldLine);color:var(--num);transform:translateY(-1px)}
-/* v49.4 · شريط المحادثة المباشرة داخل مساعد Infinity */
-#acLive{display:flex;align-items:center;gap:8px;padding:0 10px 8px}
-#acLiveBtn{flex:1;display:flex;align-items:center;gap:9px;font:inherit;font-size:11.5px;text-align:start;
-  padding:7px 10px;border-radius:12px;cursor:pointer;border:1px solid var(--line2);background:var(--chip);color:var(--dim);transition:.18s}
+/* v1.3 · شريط المحادثة المباشرة: أعلى نافذة المساعد تحت الرأس وتحت #acLog مباشرة (تصميم Infinity Platform) */
+#acLive{display:flex;align-items:center;gap:9px;flex-wrap:nowrap;padding:8px 12px;
+  border-bottom:1px solid var(--line);background:rgba(3,17,36,.32)}
+[data-theme="light"] #acLive{background:rgba(11,60,122,.05)}
+#acLiveBtn{display:inline-flex;align-items:center;gap:7px;flex:0 0 auto;font:inherit;font-size:10.5px;
+  padding:6px 12px;border-radius:99px;cursor:pointer;border:1px solid var(--line2);
+  background:rgba(56,117,176,.16);color:var(--sky);transition:background .18s,border-color .18s,color .18s}
+#acLiveBtn b{font-weight:700;font-size:10.5px;white-space:nowrap}
+#acLive .lv-wave{display:inline-flex;align-items:center;gap:2px;width:15px;height:12px;flex:0 0 auto}
+#acLive .lv-wave s{flex:1 1 auto;height:100%;border-radius:2px;background:currentColor;opacity:.6;
+  transform:scaleY(.35);transform-origin:50% 50%}
 #acLiveBtn:hover{border-color:var(--goldLine);color:var(--num)}
-#acLive .lv-ico{width:27px;height:27px;border-radius:50%;display:grid;place-items:center;flex:none;font-size:13px;
-  border:1px solid var(--line2);background:rgba(240,225,196,.06);color:var(--faint)}
-#acLive .lv-tx{display:grid;gap:1px;min-width:0;flex:1}
-#acLive .lv-tx b{font-size:11.5px;font-weight:700;color:var(--num)}
-#acLive .lv-tx span{font-size:9.5px;color:var(--faint);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-#acLiveBtn.on{border-color:var(--goldLine);background:linear-gradient(140deg,rgba(240,225,196,.14),rgba(240,225,196,.03))}
-#acLive[data-state="listen"] .lv-ico{border-color:rgba(76,195,138,.55);color:var(--ok);animation:lvPulse 1.5s infinite}
-#acLive[data-state="speak"] .lv-ico{border-color:var(--goldLine);color:var(--num);animation:lvWave .85s infinite alternate}
-#acLive[data-state="think"] .lv-ico{color:var(--sky);animation:acBlink 1.1s infinite}
-#acLive[data-state="bad"] .lv-ico{border-color:rgba(229,101,83,.5);color:var(--bad)}
-@keyframes lvPulse{0%{box-shadow:0 0 0 0 rgba(76,195,138,.45)}70%{box-shadow:0 0 0 9px rgba(76,195,138,0)}100%{box-shadow:0 0 0 0 rgba(76,195,138,0)}}
-@keyframes lvWave{from{transform:scale(.93)}to{transform:scale(1.07)}}
+#acLiveBtn.on{background:linear-gradient(135deg,#F0E1C4,#DED6C2);border-color:var(--gold);color:#07233D}
+#acLiveBtn.on .lv-wave s{animation:lvBar .95s ease-in-out infinite}
+#acLiveBtn.on .lv-wave s:nth-child(2){animation-delay:.14s}
+#acLiveBtn.on .lv-wave s:nth-child(3){animation-delay:.28s}
+#acLiveBtn.on .lv-wave s:nth-child(4){animation-delay:.42s}
+#acLive .lv-st{flex:1 1 auto;min-width:0;font-size:10px;color:var(--faint);
+  white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+#acLive[data-state="listen"] .lv-st{color:var(--ok)}
+#acLive[data-state="speak"] .lv-st{color:var(--gold)}
+#acLive[data-state="think"] .lv-st{color:var(--sky)}
+#acLive[data-state="bad"] .lv-st{color:var(--bad)}
+#acLive[data-state="bad"] .lv-st{white-space:normal;line-height:1.5;font-size:9.5px}
+@keyframes lvBar{0%,100%{transform:scaleY(.3)}50%{transform:scaleY(1)}}
 #acForm{display:flex;align-items:flex-end;gap:7px;padding:8px 10px;border-top:1px solid var(--line)}
 #acIn{flex:1;min-width:0;max-height:96px;resize:none;font:inherit;font-size:12.5px;line-height:1.6;
   padding:9px 11px;border-radius:11px;border:1px solid var(--line2);background:rgba(4,12,26,.45);color:var(--fg);outline:0}
@@ -2244,6 +2252,8 @@ window.InfinitySSO = (function(){
           <label class="spd" for="dashSpeed">سرعة القراءة <b id="dashSpeedVal">1.0×</b></label>
           <input id="dashSpeed" type="range" min="0.7" max="1.4" step="0.05" value="1" aria-label="سرعة القراءة">
         </div>
+        <label class="chk"><input type="checkbox" id="dashEnDigits" checked> قراءة ونطق الأرقام بالإنجليزية دائمًا (0-9)</label>
+        <div class="note">مفعّل افتراضيًا: يحوّل أي رقم عربي ٠١٢٣٤٥٦٧٨٩ في رد المساعد إلى 0 1 2 3 4 5 6 7 8 9 قبل العرض وقبل النطق، ويُزامن مع بقية الإعدادات.</div>
         <div class="acts">
           <button class="btn primary" id="dashVoiceSave" type="button">حفظ الصوت</button>
           <button class="btn" id="dashVoiceTest" type="button">اختبار الصوت</button>
@@ -5124,6 +5134,8 @@ refresh(false);
       gqVoice:String(o.gqVoice||'noura'),
       gqKey:String(o.gqKey||'').trim(),
       auto:!!o.auto,
+      /* v1.3 · قراءة ونطق الأرقام بالإنجليزية دائمًا — مفعّل افتراضيًا لأي إعداد قديم بلا المفتاح */
+      enDigits:(o.enDigits!==false),
       speed:(sp>=0.7&&sp<=1.4)?sp:1 };
   }
   function setVcfg(c){
@@ -5132,7 +5144,7 @@ refresh(false);
       provider:(c.provider==='elevenlabs'||c.provider==='groq')?c.provider:'device',
       elVoice:String(c.elVoice||EL0), elModel:String(c.elModel||'eleven_flash_v2_5'),
       elKey:String(c.elKey||''), gqVoice:String(c.gqVoice||'noura'), gqKey:String(c.gqKey||''),
-      auto:!!c.auto, speed:(sp>=0.7&&sp<=1.4)?sp:1 }));
+      auto:!!c.auto, enDigits:(!(c&&c.enDigits===false)), speed:(sp>=0.7&&sp<=1.4)?sp:1 }));
   }
   window.__dashVcfg=vcfg; window.__dashSetVcfg=setVcfg;
   function b64(buf){ var b=new Uint8Array(buf), s=''; for(var i=0;i<b.length;i++) s+=String.fromCharCode(b[i]); return btoa(s); }
@@ -5247,7 +5259,8 @@ refresh(false);
     var t=targets(); if(!t.length){ syncStat('اختر منصة واحدة على الأقل'); return; }
     var payload={};
     var obj={src:'dash', savedAt:new Date().toISOString(), targets:t,
-      settings:{ai_cfg:ls('inf_ai_cfg')||'', voice_cfg:ls('inf_voice_cfg')||'', tr_ai_v1:(ls('inf_tr_ai_v1')==null? '1' : ls('inf_tr_ai_v1'))}};
+      settings:{ai_cfg:ls('inf_ai_cfg')||'', voice_cfg:ls('inf_voice_cfg')||'', tr_ai_v1:(ls('inf_tr_ai_v1')==null? '1' : ls('inf_tr_ai_v1')),
+        en_digits:(vcfg().enDigits? '1':'0')}};
     syncStat('... جاري الرفع');
     seal(obj, pw).then(function(p){
       payload=p;
@@ -5281,6 +5294,8 @@ refresh(false);
         if(s.ai_cfg){ ls('inf_ai_cfg', s.ai_cfg); n++; }
         if(s.voice_cfg){ ls('inf_voice_cfg', s.voice_cfg); n++; }
         if(s.tr_ai_v1!=null){ ls('inf_tr_ai_v1', String(s.tr_ai_v1)); n++; }
+        /* v1.3 · مفتاح الأرقام الإنجليزية كان يُرفع منفردًا مع الحزمة: يُطبَّق لو ما وصل داخل voice_cfg */
+        if(s.en_digits!=null){ var _v=vcfg(); _v.enDigits=(String(s.en_digits)!=='0'); setVcfg(_v); }
         ls(PWLS, pw); ls(ATLS, new Date().toISOString());
         syncStat('تم الجلب ✓ — '+n+' إعداد · '+lastSync());
         setTimeout(function(){ location.reload(); }, 800);
@@ -5355,15 +5370,16 @@ refresh(false);
     <div class="ac-tt"><b>مساعد Infinity</b><span id="acMeta">…</span></div>
     <button class="xbtn" id="acClose" type="button" aria-label="إغلاق المساعد"><svg viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18"/></svg></button>
   </header>
+  <!-- v1.3 · محادثة مباشرة: مايك → رد → نطق → مايك، مع إمكانية مقاطعة المساعد أثناء كلامه -->
+  <div id="acLive" data-state="off">
+    <button id="acLiveBtn" type="button" aria-pressed="false" title="محادثة مباشرة: اتكلم وأنا أرد عليك بالصوت ثم أرجّع لك المايك">
+      <i class="lv-wave" aria-hidden="true"><s></s><s></s><s></s><s></s></i>
+      <b>محادثة مباشرة</b>
+    </button>
+    <span class="lv-st" id="acLiveSt">جاهز — اضغط واتكلم</span>
+  </div>
   <div id="acLog" role="log" aria-live="polite" aria-label="المحادثة"></div>
   <div id="acChips" aria-label="أسئلة سريعة"></div>
-  <!-- v49.4 · محادثة مباشرة: مايك → رد → نطق → مايك، مع إمكانية مقاطعة المساعد أثناء كلامه -->
-  <div id="acLive" data-state="off">
-    <button id="acLiveBtn" type="button" aria-pressed="false" title="محادثة مباشرة بالصوت مع المساعد">
-      <span class="lv-ico" aria-hidden="true">🎙</span>
-      <span class="lv-tx"><b>محادثة مباشرة</b><span id="acLiveSt">جاهز — اضغط واتكلم</span></span>
-    </button>
-  </div>
   <form id="acForm" autocomplete="off">
     <textarea id="acIn" rows="1" placeholder="اسأل عن المنصات… أو اكتب «تقرير»" aria-label="سؤالك للمساعد"></textarea>
     <button id="acSend" type="submit" aria-label="إرسال"><svg viewBox="0 0 24 24"><path d="M4 11.5L20 4l-7.5 16-1.7-6.3L4 11.5z"/></svg></button>
@@ -5412,7 +5428,7 @@ refresh(false);
   var CHIPS=[
     'ايش الأخطاء الحالية؟',
     'مين يستخدم المنصات الآن؟',
-    'لخّص آخر ٢٤ ساعة',
+    'لخّص آخر 24 ساعة',
     'ايش مستودعاتي كلها؟',
     'أعطني تقرير'
   ];
@@ -5899,7 +5915,8 @@ refresh(false);
     '5) لو سأل عن شخص بالاسم: الحضور مجهول الهوية (جلسات متصفح بلا كوكيز تعريف) — قل ذلك بصراحة ولا تخمّن أسماء.',
     '6) لا تخرج عن نطاق المنصات والحالة التشغيلية؛ لو السؤال خارج النطاق اعتذر بسطر واحد.',
     '7) لا تنفّذ أي كتابة على GitHub من نفسك: تشغيل ووركفل أو فتح Issue يتم فقط بعد ما يضغط المستخدم زر التأكيد في المحادثة، وأنت لا تزعم أنك نفّذتها.',
-    '8) حالتا الربط (توكن GitHub ومفتاح الذكاء الاصطناعي) تُقرآن حرفيًا من سطرَي «التوكن الخاص» و«محرك المساعد» في اللقطة: لو مكتوب «مربوط» فالتوكن مربوط ومستخدم في الطلبات فعلًا (يظهر في ارتفاع حد GitHub إلى 5000)؛ لا تقل أبدًا «غير موجود» أو «بلا توكن» وقتها. وإذا كان غير مربوط فقل إنه غير مربوط واقترح زر «ربط التوكن».'];
+    '8) حالتا الربط (توكن GitHub ومفتاح الذكاء الاصطناعي) تُقرآن حرفيًا من سطرَي «التوكن الخاص» و«محرك المساعد» في اللقطة: لو مكتوب «مربوط» فالتوكن مربوط ومستخدم في الطلبات فعلًا (يظهر في ارتفاع حد GitHub إلى 5000)؛ لا تقل أبدًا «غير موجود» أو «بلا توكن» وقتها. وإذا كان غير مربوط فقل إنه غير مربوط واقترح زر «ربط التوكن».',
+    '9) الأرقام تُكتب دائمًا بالأرقام الإنجليزية 0 1 2 3 4 5 6 7 8 9 حتى داخل النص العربي — ممنوع استخدام ٠١٢٣٤٥٦٧٨٩ أو ۰۱۲۳۴۵۶۷۸۹ إطلاقًا، في أي رد أو وقت أو نسبة أو مبلغ.']; 
    return L.join('\n');
   }
 
@@ -6060,6 +6077,8 @@ refresh(false);
   }
 
   function push(m,quiet){
+    /* v1.3 · كل رد مساعد يتحول لأرقام إنجليزية قبل الحفظ والعرض (0-9) */
+    if(m && m.role==='a' && typeof m.text==='string') m.text=toEnDigits(m.text);
     MSGS.push(m);
     if(MSGS.length>MAXH) MSGS=MSGS.slice(-MAXH);
     saveHist();
@@ -6413,6 +6432,17 @@ refresh(false);
 
   function vc(){ try{ return (window.__dashVcfg? window.__dashVcfg():{})||{}; }catch(e){ return {}; } }
   function vSave(c){ try{ if(window.__dashSetVcfg) window.__dashSetVcfg(c); }catch(e){} }
+  /* v1.3 · الأرقام الإنجليزية دائمًا (0-9) — الافتراضي مفعل، ويتحكم فيه خيار «قراءة ونطق الأرقام بالإنجليزية دائمًا» */
+  function enDigitsOn(){ var c=vc(); return c.enDigits!==false; }
+  var AR_DIGITS={'٠':'0','١':'1','٢':'2','٣':'3','٤':'4','٥':'5','٦':'6','٧':'7','٨':'8','٩':'9',
+    '۰':'0','۱':'1','۲':'2','۳':'3','۴':'4','۵':'5','۶':'6','۷':'7','۸':'8','۹':'9'};
+  function toEnDigits(s){
+    var t=String(s==null? '':s);
+    if(!enDigitsOn()) return t;
+    return t.replace(/[\u0660-\u0669\u06F0-\u06F9]/g, function(d){ return AR_DIGITS[d]||d; });
+  }
+  window.__dashToEnDigits=toEnDigits;
+  window.__dashEnDigitsOn=enDigitsOn;
   function vName(id){
     var x=EL_VOICES.filter(function(v){ return v.id===id; })[0];
     return x? x.n : (id||'—');
@@ -6469,6 +6499,7 @@ refresh(false);
     if($('dashGq')) $('dashGq').value=c.gqKey||'';
     if($('dashSpeed')) $('dashSpeed').value=c.speed||1;
     if($('dashSpeedVal')) $('dashSpeedVal').textContent=speedLabel(c.speed||1);
+    if($('dashEnDigits')) $('dashEnDigits').checked=(c.enDigits!==false);
     toggleVoiceBoxes();
     if($('dashVoiceStat')){
       var ready=(c.provider==='elevenlabs'&&c.elKey)||(c.provider==='groq'&&gqKeyOf(c))||c.provider==='device';
@@ -6487,7 +6518,8 @@ refresh(false);
       elKey:$('dashEl')? $('dashEl').value.trim() : (old.elKey||''),
       gqVoice:$('dashGqVoice')? $('dashGqVoice').value : 'noura',
       gqKey:$('dashGq')? $('dashGq').value.trim() : (old.gqKey||''),
-      auto:!!old.auto, speed:(sp>=0.7&&sp<=1.4)?sp:1 };
+      auto:!!old.auto, enDigits:$('dashEnDigits')? !!$('dashEnDigits').checked : (old.enDigits!==false),
+      speed:(sp>=0.7&&sp<=1.4)?sp:1 };
   }
   if($('dashVoice')) $('dashVoice').addEventListener('change', function(){
     toggleVoiceBoxes();
@@ -6495,6 +6527,13 @@ refresh(false);
   });
   if($('dashSpeed')) $('dashSpeed').addEventListener('input', function(){
     if($('dashSpeedVal')) $('dashSpeedVal').textContent=speedLabel($('dashSpeed').value);
+  });
+  /* v1.3 · خيار الأرقام الإنجليزية: يُحفظ فورًا ويُطبَّق على الردّ التالي بلا انتظار زر الحفظ */
+  if($('dashEnDigits')) $('dashEnDigits').addEventListener('change', function(){
+    var c=collectVoice();
+    vSave(c);
+    fillVoiceUI();
+    toast(c.enDigits? 'الأرقام ستُقرأ وتُنطق بالإنجليزية (0-9)' : 'وقفنا تحويل الأرقام — المساعد يكتبها كما تأتي');
   });
   if($('dashVoiceSave')) $('dashVoiceSave').addEventListener('click', function(){
     var c=collectVoice();
@@ -6571,7 +6610,7 @@ refresh(false);
   }
   function speak(text, opts){
     opts=opts||{};
-    var t=stripForSpeech(text);
+    var t=stripForSpeech(toEnDigits(text));
     var finish=function(err){ try{ if(opts.done) opts.done(err||null); }catch(e){} };
     if(!t){ finish('empty'); return; }
     stopSpeech();
@@ -6659,6 +6698,24 @@ refresh(false);
      فورًا ويُرسل كلامه الجديد كسؤال. الصوت نفسه من إعدادات المساعد (device/ElevenLabs/Groq). */
   var LV_WAIT='جاهز — اضغط واتكلم';
   function lvSR(){ try{ return window.SpeechRecognition || window.webkitSpeechRecognition || null; }catch(e){ return null; } }
+  /* v1.3 · جسر أندرويد الأصلي: داخل تطبيق Infinity Dashboard يتولى SpeechRecognizer (ar-SA) المايك،
+     لأن WebView على أندرويد لا يوفر webkitSpeechRecognition ويحتاج إذنًا أصليًا لـgetUserMedia. */
+  function andBridge(){ try{ var b=window.AndroidSTT; return (b && typeof b.startListening==='function')? b : null; }catch(e){ return null; } }
+  function isAppShell(){ try{ return /InfinityDashboardApp|;\s*wv\)/i.test(navigator.userAgent||''); }catch(e){ return false; } }
+  /* طلب إذن المايك صريحًا: يفتح نافذة الإذن في المتصفح ويخبرنا بالسبب الحقيقي لو رُفض */
+  function micProbe(){
+    try{ if(!navigator.mediaDevices || !navigator.mediaDevices.getUserMedia) return Promise.resolve('unsupported'); }
+    catch(e){ return Promise.resolve('unsupported'); }
+    return navigator.mediaDevices.getUserMedia({audio:true}).then(function(st){
+      try{ st.getTracks().forEach(function(t){ t.stop(); }); }catch(e){}
+      return 'granted';
+    }).catch(function(e){
+      var n=String((e&&e.name)||'');
+      if(/NotAllowed|Permission|Security/i.test(n)) return 'denied';
+      if(/NotFound|Devices/i.test(n)) return 'nodevice';
+      return 'error';
+    });
+  }
   function lvPaint(state, text){
     var box=$('acLive'), st=$('acLiveSt'), btn=$('acLiveBtn');
     if(box) box.dataset.state = state || (LIVE.on ? (LIVE.speaking? 'speak' : LIVE.busy? 'think' : 'listen') : 'off');
@@ -6672,6 +6729,7 @@ refresh(false);
     }catch(e){ return Promise.resolve(false); }
   }
   function micHelpTxt(){
+    if(isAppShell()) return 'المايك مرفوض — افتح «إعدادات التطبيق» ثم «الأذونات» وفعّل «الميكروفون»، وبعدها أعد المحاولة.';
     return 'المايك مرفوض من المتصفح — اضغط أيقونة القفل جنب رابط الموقع واختر «السماح» للمايك، ثم أعد المحاولة.';
   }
   function lvStopRec(){ LIVE.gen++; LIVE.listening=false; var r=LIVE.rec; LIVE.rec=null; if(r){ try{ r.abort(); }catch(e){} } }
@@ -6692,8 +6750,9 @@ refresh(false);
   }
   function lvListen(){
     if(!LIVE.on || LIVE.busy || LIVE.speaking) return;
+    if(andBridge()){ lvListenNative(); return; }
     var SR=lvSR();
-    if(!SR){ lvPaint('bad','المتصفح ما يدعم التعرّف على الصوت'); return; }
+    if(!SR){ lvPaint('bad','هذا المتصفح ما يدعم التعرّف على الصوت'); return; }
     lvStopRec();
     var gen=LIVE.gen, rec=new SR();
     rec.lang='ar-SA'; rec.interimResults=false; rec.continuous=false; rec.maxAlternatives=1;
@@ -6710,7 +6769,7 @@ refresh(false);
       if(gen!==LIVE.gen) return;
       LIVE.listening=false;
       var er=(ev&&ev.error)||'';
-      if(er==='not-allowed' || er==='service-not-allowed'){ lvOff('المايك مرفوض من المتصفح'); toast(micHelpTxt(), true); return; }
+      if(er==='not-allowed' || er==='service-not-allowed'){ lvOff('المايك مرفوض'); toast(micHelpTxt(), true); return; }
       if(er==='audio-capture'){ lvOff('ما لقيت مايك على هذا الجهاز'); return; }
       if(er==='no-speech' || er==='aborted'){ if(LIVE.on && !LIVE.busy) lvSchedule(450); return; }
       if(LIVE.on && !LIVE.busy){ lvPaint('listen','أعيد المحاولة…'); lvSchedule(850); }
@@ -6718,6 +6777,48 @@ refresh(false);
     rec.onend=function(){ if(gen!==LIVE.gen) return; LIVE.listening=false; if(LIVE.on && !LIVE.busy && !LIVE.speaking) lvSchedule(420); };
     try{ rec.start(); }catch(e){ if(LIVE.on && !LIVE.busy) lvSchedule(650); }
   }
+  /* ---------- v1.3 · مسار المايك الأصلي داخل تطبيق الأندرويد ---------- */
+  var NAT={waiting:false,timer:0};
+  function natClear(){ NAT.waiting=false; if(NAT.timer){ clearTimeout(NAT.timer); NAT.timer=0; } }
+  function lvListenNative(){
+    if(!LIVE.on || LIVE.busy || LIVE.speaking) return;
+    var b=andBridge();
+    if(!b){ lvPaint('bad','جسر المايك غير متاح — حدّث التطبيق لـv1.3'); return; }
+    natClear();
+    lvPaint('listen','أسمعك… اتكلم');
+    NAT.waiting=true;
+    NAT.timer=setTimeout(function(){
+      if(!NAT.waiting) return;
+      natClear();
+      if(LIVE.on && !LIVE.busy) lvSchedule(500);
+    }, 14000);
+    try{ b.startListening(); }catch(e){ natClear(); lvSchedule(800); }
+  }
+  /* نداءات الجسر من MainActivity (SpeechRecognizer) — أسماء ثابتة يتوقعها جافا */
+  window.__onAndroidSTTResult=function(txt){
+    natClear();
+    if(!LIVE.on) return;
+    var q=String(txt||'').trim();
+    if(!q){ lvSchedule(450); return; }
+    lvTurn(q);
+  };
+  window.__onAndroidSTTError=function(code){
+    natClear();
+    var er=String(code||'');
+    if(er==='not-allowed'){ lvOff('المايك مرفوض'); toast(micHelpTxt(), true); return; }
+    if(er==='audio-capture'){ lvOff('ما لقيت مايك على هذا الجهاز'); return; }
+    if(!LIVE.on || LIVE.busy) return;
+    lvPaint('listen', er==='no-speech'? 'ما سمعت — اتكلم' : 'أعيد المحاولة…');
+    lvSchedule(er==='no-speech'? 450 : 900);
+  };
+  window.__onAndroidSTTEnd=function(){
+    natClear();
+    if(LIVE.on && !LIVE.busy && !LIVE.speaking) lvSchedule(420);
+  };
+  window.__onAndroidSTTPermission=function(ok){
+    if(ok){ toast('إذن المايك ممنوح ✓'); lvOn(); }
+    else { lvPaint('bad','المايك مرفوض'); toast(micHelpTxt(), true); }
+  };
   function lvTurn(q){
     LIVE.busy=true; LIVE.speaking=false; lvStopRec(); lvPaint('think','أفكّر…');
     var p;
@@ -6774,7 +6875,7 @@ refresh(false);
   }
   function lvSpeak(text){
     if(!LIVE.on) return;
-    var plain=stripForSpeech(text).slice(0,900);
+    var plain=stripForSpeech(toEnDigits(text)).slice(0,900);
     if(!plain){ lvSpeechDone(LIVE.speakGen); return; }
     var my=++LIVE.speakGen;
     LIVE.speaking=true; LIVE.busy=false;
@@ -6798,10 +6899,26 @@ refresh(false);
     lvListen();
   }
   function lvOn(){
+    /* داخل التطبيق: الجسر الأصلي + إذن أندرويد وقت التشغيل (RECORD_AUDIO) */
+    if(andBridge()){
+      var b=andBridge(), granted=false;
+      try{ granted = b.hasPermission? !!b.hasPermission() : false; }catch(e){ granted=false; }
+      if(granted){ lvOnGo(); return; }
+      lvPaint('listen','نطلب إذن المايك…');
+      try{ b.requestPermission(); }catch(e){ toast(micHelpTxt(), true); }
+      return;
+    }
     var SR=lvSR();
-    if(!SR){ lvPaint('bad','هذا المتصفح ما يدعم التعرّف على الصوت'); toast('المحادثة المباشرة تحتاج Chrome أو Edge', true); return; }
-    micDeniedP().then(function(denied){
-      if(denied){ lvPaint('bad','المايك مرفوض من المتصفح'); toast(micHelpTxt(), true); return; }
+    /* المتصفح: طلب إذن المايك صريحًا قبل تشغيل التعرّف، فيظهر السبب الحقيقي لو رُفض */
+    micProbe().then(function(st){
+      if(st==='denied'){ lvPaint('bad','المايك مرفوض'); toast(micHelpTxt(), true); return; }
+      if(st==='nodevice'){ lvPaint('bad','ما لقيت مايك على هذا الجهاز'); toast('اربط مايك أو اكتب سؤالك في المحادثة', true); return; }
+      if(!SR){
+        lvPaint('bad', isAppShell()? 'التعرّف الصوتي يحتاج تطبيق v1.3' : 'هذا المتصفح ما يدعم التعرّف على الصوت');
+        toast(isAppShell()? 'حدّث تطبيق Infinity Dashboard لـv1.3 وتعمل المحادثة المباشرة'
+                          : 'المايك متاح، لكن هذا المتصفح ما يدعم التعرّف الصوتي — جرّب Chrome أو Edge', true);
+        return;
+      }
       lvOnGo();
     });
   }
