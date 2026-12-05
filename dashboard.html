@@ -1015,9 +1015,10 @@ html[data-ro="1"] #assistChat{display:none!important}
 
 #assistChat{position:fixed;left:max(16px,env(safe-area-inset-left));bottom:max(84px,calc(env(safe-area-inset-bottom) + 80px));
   z-index:57;width:380px;max-width:calc(100vw - 32px);height:min(560px,72vh);display:none;flex-direction:column;
-  border:1px solid var(--line2);border-radius:18px;background:var(--panel);box-shadow:0 28px 70px rgba(0,0,0,.55);
+  border:1px solid var(--line2);border-radius:18px;background:#050D1B;box-shadow:0 28px 70px rgba(0,0,0,.55);
   overflow:hidden;animation:acIn .22s ease both}
-[data-theme="light"] #assistChat{background:linear-gradient(158deg,#fff,#FAF8F1)}
+[data-theme="dark"] #assistChat{background:linear-gradient(158deg,#0B2244,#040A14)}
+[data-theme="light"] #assistChat{background:linear-gradient(158deg,#FFFFFF,#F7F5EF)}
 #assistChat.on{display:flex}
 @keyframes acIn{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
 #acHead{display:flex;align-items:center;gap:9px;padding:11px 12px;border-bottom:1px solid var(--line);
@@ -5219,12 +5220,19 @@ refresh(false);
         return {name:run.name||run.path||'—',branch:run.head_branch||'—',conclusion:run.conclusion||run.status||'—',
           t:new Date(run.created_at||run.updated_at||0).getTime(),id:run.id,url:run.html_url||'https://github.com/'+OWNER+'/'+r.id+'/actions/runs/'+run.id};
       });
-      p.fails=runs.filter(function(run){
-        return /failure|timed_out|cancelled|action_required/.test(run.conclusion||'')&&now-new Date(run.created_at||0).getTime()<=14*86400000;
-      }).slice(0,3).map(function(run){
-        return {name:run.name||run.path||'—',conclusion:run.conclusion,t:new Date(run.created_at||run.updated_at||0).getTime(),
-          url:run.html_url||'https://github.com/'+OWNER+'/'+r.id+'/actions/runs/'+run.id,id:run.id};
+      /* فاشلة «حية» فقط: أحدث دورة مكتملة لكل ووركفل — نفس منطق collectErrors (القديمة السابقة تبقى في السجل) */
+      var newestByWf={};
+      runs.forEach(function(run){
+        if(!run.conclusion||run.conclusion==='skipped') return;
+        var k=run.path||run.name||('run-'+run.id);
+        if(!newestByWf[k]) newestByWf[k]=run;
       });
+      p.fails=Object.keys(newestByWf).map(function(k){ return newestByWf[k]; })
+        .filter(function(run){ return /failure|timed_out|cancelled|action_required/.test(run.conclusion||''); })
+        .slice(0,3).map(function(run){
+          return {name:run.name||run.path||'—',conclusion:run.conclusion,t:new Date(run.created_at||run.updated_at||0).getTime(),
+            url:run.html_url||'https://github.com/'+OWNER+'/'+r.id+'/actions/runs/'+run.id,id:run.id};
+        });
       C.platforms.push(p);
     });
     C.errors=cur.slice(0,8).map(function(e){
@@ -5263,7 +5271,7 @@ refresh(false);
         if(p.last) L.push('  آخر كوميت: '+p.last.sha+' «'+cut(p.last.msg,90)+'» — '+p.last.author+' — '+ago(p.last.t));
         L.push('  دورات 24 ساعة: '+p.runs24+' (نجاح '+p.ok24+' / فشل '+p.fail24+')');
         L.push('  أحدث دورات: '+(p.latest.length? p.latest.map(function(r){return r.name+' ['+r.conclusion+'] '+ago(r.t);}).join(' · ') : '—'));
-        if(p.fails.length) L.push('  حديثة فاشلة: '+p.fails.map(function(r){return r.name+' ['+r.conclusion+'] '+ago(r.t)+' '+r.url;}).join(' · '));
+        if(p.fails.length) L.push('  فاشلة حية (أحدث دورة لكل ووركفل): '+p.fails.map(function(r){return r.name+' ['+r.conclusion+'] '+ago(r.t)+' '+r.url;}).join(' · '));
       }
       L.push('  الموقع الحي: '+(p.live? (p.live.ok? 'يعمل HTTP '+p.live.status+' ('+p.live.ms+'ms)':'لا يستجيب'+(p.live.status? ' HTTP '+p.live.status:''))+' — '+ago(p.live.at) : 'لم يُفحص'));
     });
@@ -5334,10 +5342,12 @@ refresh(false);
       var k=Object.keys(P.data).sort();
       if(k.length) out+='\n• الآن: '+k.map(function(x){return (PNAMES[x]||x)+' '+(P.data[x].online)+' أونلاين';}).join(' · ');
     }
-    var fails=C.platforms.filter(function(p){return p.fail24;});
+    var fails=C.platforms.filter(function(p){return p.fails&&p.fails.length;});
     if(fails.length){
-      out+='\n\n**يحتاج نظرة:** ';
-      out+=fails.map(function(p){ return p.ar+(p.fails[0]? ' — '+p.fails[0].name+' ('+ago(p.fails[0].t)+')':'')+' '+((p.fails[0]&&p.fails[0].url)||''); }).join('\n');
+      out+='\n\n**يحتاج نظرة:**\n';
+      out+=fails.map(function(p){ return '• '+p.ar+' — '+p.fails[0].name+' ('+ago(p.fails[0].t)+')\n'+p.fails[0].url; }).join('\n');
+    } else if(C.tot.fail24){
+      out+='\n\nفيه '+C.tot.fail24+' دورة فاشلة في ٢٤ ساعة، لكن أحدث دورة لكل ووركفل ناجحة — يعني تم حلها.';
     } else out+='\n\nما فيه فشل في آخر ٢٤ ساعة.';
     return {text:out};
   }
@@ -5357,7 +5367,7 @@ refresh(false);
     var out='**دورات Actions** — '+C.tot.runs24+' في ٢٤ ساعة · نجاح '+(C.kpi.rate==null?'—':C.kpi.rate.toFixed(1)+'%')+' من '+C.tot.done+' دورة\n';
     C.platforms.forEach(function(p){
       out+='\n• **'+p.ar+'**: '+(p.latest.length? p.latest.map(function(r){return r.name+' ['+r.conclusion+'] '+ago(r.t);}).join(' · '):'لا دورات مسجّلة');
-      if(p.fails.length) out+='\n  فاشلة: '+p.fails.map(function(r){return r.name+' '+r.url;}).join(' · ');
+      if(p.fails.length) out+='\n  فاشلة حية: '+p.fails.map(function(r){return r.name+' '+r.url;}).join(' · ');
     });
     return {text:out};
   }
@@ -5426,7 +5436,7 @@ refresh(false);
       L.push('- كوميتات ١٤ يوم: '+p.commits14+' · آخر ٢٤ ساعة: '+p.commits24);
       L.push('- آخر دفع: '+(p.pushed? ago(p.pushed):'—')+' · آخر كوميت: '+(p.last? '`'+p.last.sha+'` «'+cut(p.last.msg,80)+'» — '+ago(p.last.t):'—'));
       L.push('- دورات ٢٤ ساعة: '+p.runs24+' (نجاح '+p.ok24+' · فشل '+p.fail24+')');
-      if(p.fails.length) L.push('- فاشلة حديثة: '+p.fails.map(function(r){return r.name+' ['+r.conclusion+'] '+r.url;}).join(' · '));
+      if(p.fails.length) L.push('- فاشلة حية: '+p.fails.map(function(r){return r.name+' ['+r.conclusion+'] '+r.url;}).join(' · '));
       L.push('- الموقع الحي: '+(p.live? (p.live.ok? 'يعمل HTTP '+p.live.status:'لا يستجيب'+(p.live.status? ' HTTP '+p.live.status:'')): 'لم يُفحص'));
       L.push('');
     });
