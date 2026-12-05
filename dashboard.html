@@ -43,6 +43,7 @@
 @keyframes spFloat{0%,100%{transform:translateY(0);opacity:.22}50%{transform:translateY(-14px);opacity:.85}}
 #splash .spIn{position:relative;display:flex;flex-direction:column;align-items:center;gap:10px;text-align:center;padding:0 20px}
 /* الشعار: ∞ داخل إطار الرادار + الأعمدة الأربعة، مثل هيرو اللوحة */
+#splash .spImg{width:min(38vw,190px);height:auto;border-radius:50%;position:relative;z-index:2;filter:drop-shadow(0 0 26px rgba(240,225,196,.28))}
 #splash .spMark{position:relative;width:min(58vw,262px);aspect-ratio:1;display:grid;place-items:center}
 #splash .spInf{width:100%;height:100%;display:block;overflow:visible;
   filter:drop-shadow(0 0 18px rgba(127,178,229,.30));
@@ -981,84 +982,7 @@ html[data-ro="1"] #cloudPanel{display:none!important}
   <div class="spIn">
     <div class="spMark">
       <span class="spRing r1" aria-hidden="true"></span><span class="spRing r3" aria-hidden="true"></span>
-      <svg class="spInf" viewBox="0 0 240 240" aria-hidden="true">
-        <defs>
-          <linearGradient id="spInfGrad" x1="0" y1="0" x2="1" y2="1">
-            <stop offset="0" stop-color="#7FB2E5"/>
-            <stop offset=".45" stop-color="#F0E1C4"/>
-            <stop offset="1" stop-color="#7FB2E5"/>
-            <animateTransform attributeName="gradientTransform" type="rotate" values="0 .5 .5;360 .5 .5" dur="10s" repeatCount="indefinite"/>
-          </linearGradient>
-          <linearGradient id="spBarGrad" x1="0" y1="131" x2="0" y2="79" gradientUnits="userSpaceOnUse">
-            <stop offset="0" stop-color="#7FB2E5"/>
-            <stop offset=".34" stop-color="#CFB27C"/>
-            <stop offset=".62" stop-color="#E5B45B"/>
-            <stop offset=".85" stop-color="#F3D394"/>
-            <stop offset=".95" stop-color="#FFF6E2"/>
-            <stop offset="1" stop-color="#FFFFFF"/>
-          </linearGradient>
-          <linearGradient id="spBarFade" x1="0" y1="124" x2="0" y2="131" gradientUnits="userSpaceOnUse">
-            <stop offset="0" stop-color="#FFFFFF"/>
-            <stop offset=".5" stop-color="#FFFFFF" stop-opacity=".55"/>
-            <stop offset="1" stop-color="#000000"/>
-          </linearGradient>
-          <mask id="spBarsMask" maskUnits="userSpaceOnUse" x="130" y="62" width="60" height="78">
-            <rect x="130" y="62" width="60" height="78" fill="url(#spBarFade)"/>
-          </mask>
-          <filter id="spBarGlow" x="-85%" y="-85%" width="270%" height="270%">
-            <feGaussianBlur in="SourceGraphic" stdDeviation="3.0" result="wide"/>
-            <feComponentTransfer in="wide" result="wide2"><feFuncA type="linear" slope=".30"/></feComponentTransfer>
-            <feGaussianBlur in="SourceGraphic" stdDeviation=".9" result="tight"/>
-            <feMerge>
-              <feMergeNode in="wide2"/>
-              <feMergeNode in="tight"/>
-              <feMergeNode in="SourceGraphic"/>
-            </feMerge>
-          </filter>
-          <radialGradient id="spGlowCore" cx=".5" cy=".5" r=".5">
-            <stop offset="0" stop-color="#7FB2E5" stop-opacity=".22"/>
-            <stop offset=".55" stop-color="#F0E1C4" stop-opacity=".10"/>
-            <stop offset="1" stop-color="#F0E1C4" stop-opacity="0"/>
-          </radialGradient>
-          <filter id="spSoftGlow" x="-45%" y="-45%" width="190%" height="190%">
-            <feGaussianBlur stdDeviation="3" result="b"/>
-            <feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge>
-          </filter>
-        </defs>
-
-        <circle cx="120" cy="120" r="112" fill="url(#spGlowCore)"/>
-
-        <g class="spRadar">
-          <circle cx="120" cy="120" r="113" fill="none" stroke="#F0E1C4" stroke-width="5" stroke-dasharray="0.8 4.3" opacity=".70"/>
-          <circle cx="120" cy="120" r="113" fill="none" stroke="#F0E1C4" stroke-width="9" stroke-dasharray="0.9 19" opacity=".46"/>
-          <circle cx="120" cy="120" r="103" fill="none" stroke="#F0E1C4" stroke-width=".7" opacity=".30"/>
-          <circle cx="120" cy="120" r="95" fill="none" stroke="#7FB2E5" stroke-width=".8" stroke-dasharray="1.4 5" opacity=".35"/>
-          <path d="M120 7.5 A112.5 112.5 0 0 1 201 41" fill="none" stroke="#F0E1C4" stroke-width="2.2" stroke-linecap="round" opacity=".95" filter="url(#spSoftGlow)"/>
-          <path d="M39 199 A112.5 112.5 0 0 1 7.5 120" fill="none" stroke="#E9C98B" stroke-width="1.6" stroke-linecap="round" opacity=".75" filter="url(#spSoftGlow)"/>
-          <path d="M203 160 A112.5 112.5 0 0 1 160 203" fill="none" stroke="#7FB2E5" stroke-width="1.4" stroke-linecap="round" opacity=".6"/>
-          <circle cx="201" cy="41" r="2.6" fill="#F0E1C4"/>
-          <circle cx="7.5" cy="120" r="2" fill="#E9C98B"/>
-          <circle cx="120" cy="7.5" r="1.6" fill="#FFF6E2"/>
-        </g>
-
-        <g class="spInfG">
-          <path class="spDraw" pathLength="1" d="M58 120 C58 95 88 95 120 120 C152 145 182 145 182 120 C182 95 152 95 120 120 C88 145 58 145 58 120"
-                fill="none" stroke="#F0E1C4" stroke-opacity=".16" stroke-width="17" stroke-linecap="round"/>
-          <path class="spDraw" pathLength="1" style="animation-delay:.22s" d="M58 120 C58 95 88 95 120 120 C152 145 182 145 182 120 C182 95 152 95 120 120 C88 145 58 145 58 120"
-                fill="none" stroke="url(#spInfGrad)" stroke-width="14" stroke-linecap="round" filter="url(#spSoftGlow)"/>
-          <path class="spFlow spFa" pathLength="100" d="M58 120 C58 95 88 95 120 120 C152 145 182 145 182 120 C182 95 152 95 120 120 C88 145 58 145 58 120"
-                fill="none" stroke="#F0E1C4" stroke-width="4.4" stroke-linecap="round" stroke-dasharray="13 87"/>
-          <path class="spFlow spFb" pathLength="100" d="M58 120 C58 95 88 95 120 120 C152 145 182 145 182 120 C182 95 152 95 120 120 C88 145 58 145 58 120"
-                fill="none" stroke="#7FB2E5" stroke-width="4.4" stroke-linecap="round" stroke-dasharray="10 90"/>
-        </g>
-
-        <g class="spBars" filter="url(#spBarGlow)" mask="url(#spBarsMask)">
-          <rect x="142" y="118" width="7.2" height="13" rx="1.4" fill="url(#spBarGrad)" opacity=".92"/>
-          <rect x="153.8" y="110" width="7.2" height="21" rx="1.4" fill="url(#spBarGrad)" opacity=".96"/>
-          <rect x="165.6" y="102" width="7.2" height="29" rx="1.4" fill="url(#spBarGrad)"/>
-          <rect x="177.4" y="81"  width="7.2" height="50" rx="1.4" fill="url(#spBarGrad)"/>
-        </g>
-      </svg>
+      <img class="spImg" src="assets/logo-platform.png" alt="شعار Infinity" width="150" height="150" decoding="async">
     </div>
     <div class="spName">Infinity <b>Dashboard</b></div>
     <div class="spBrand">The ∞ Engineer</div>
@@ -1857,7 +1781,55 @@ window.InfinitySSO = (function(){
     <div class="perfres" id="perfres"></div>
   </section>
 
-  <section class="panel errors">
+  <!-- v44 · المساعد الشخصي: إعدادات موحّدة + مزامنة إلى منصات مختارة -->
+<section class="panel" id="assistPanel" aria-label="المساعد الشخصي والمزامنة">
+  <div class="sec-head">
+    <img class="slogo" src="assets/logo-platform.png" alt="">
+    <h2>المساعد الشخصي · الإعدادات والمزامنة</h2>
+    <span class="sec-tag">Master</span>
+  </div>
+
+  <div class="block">
+    <div class="bt">الذكاء الحي (API) — المصدر الرئيسي</div>
+    <div class="fld"><select id="dashProv" aria-label="المزوّد"></select></div>
+    <div class="fld"><input id="dashBase" type="text" dir="ltr" placeholder="Base URL" spellcheck="false"></div>
+    <div class="fld"><input id="dashModel" type="text" dir="ltr" placeholder="model" spellcheck="false"></div>
+    <div class="fld"><input id="dashKey" type="password" dir="ltr" placeholder="API Key" spellcheck="false" autocomplete="off"></div>
+    <div class="acts">
+      <button class="btn primary" id="dashSave" type="button">حفظ الإعداد</button>
+      <button class="btn" id="dashTest" type="button">اختبر الاتصال</button>
+    </div>
+    <div class="note" id="dashStatus">بلا مفتاح — المساعد يجاوب من بيانات اللوحة</div>
+  </div>
+
+  <div class="block">
+    <div class="bt">الصوت (TTS)</div>
+    <div class="fld"><select id="dashVoice" aria-label="مزوّد الصوت">
+      <option value="native">صوت الجهاز</option>
+      <option value="eleven">ElevenLabs</option>
+      <option value="groq">Groq Orpheus</option>
+    </select></div>
+    <div class="fld"><input id="dashEl" type="password" dir="ltr" placeholder="ElevenLabs API Key" spellcheck="false" autocomplete="off"></div>
+    <div class="fld"><input id="dashGq" type="password" dir="ltr" placeholder="Groq API Key" spellcheck="false" autocomplete="off"></div>
+    <div class="acts"><button class="btn primary" id="dashVoiceSave" type="button">حفظ الصوت</button></div>
+  </div>
+
+  <div class="block">
+    <div class="bt">المزامنة إلى منصاتي</div>
+    <div class="note">الباسوورد يولّد مفتاحًا ويُشفَّر كل شي قبل الرفع — السحابة ما تشوف المفاتيح. اختر المنصات اللي تبي تستقبل الإعدادات.</div>
+    <label class="chk"><input type="checkbox" id="tgtInf" checked> Infinity Platform</label>
+    <label class="chk"><input type="checkbox" id="tgtAroma" checked> مختبر العطور (Aroma Lab)</label>
+    <div class="fld"><input id="dashSyncPw" type="password" dir="ltr" placeholder="باسوورد المزامنة (8 أحرف على الأقل)" autocomplete="off"></div>
+    <div class="acts">
+      <button class="btn primary" id="dashSyncPush" type="button">رفع ومزامنة</button>
+      <button class="btn" id="dashSyncPull" type="button">جلب من السحابة</button>
+      <button class="btn ghost" id="dashSyncForget" type="button">نسيان الباسوورد</button>
+    </div>
+    <div class="note" id="dashSyncStat">لم تتم مزامنة بعد</div>
+  </div>
+</section>
+
+<section class="panel errors">
     <div class="errtop">
       <div class="errtitle">
         <h2>كشف الأخطاء</h2>
@@ -4620,5 +4592,183 @@ if (document.documentElement.dataset.lite === "1" && HERO_SVG && HERO_SVG.pauseA
 renderPerf();
 refresh(false);
 </script>
+<script>
+/* v44 · المساعد الشخصي في اللوحة: يكتب نفس مفاتيح المنصات (inf_ai_cfg / inf_voice_cfg)
+   ويرفعها مشفّرة إلى family_workspaces/الـsettings مع قائمة المنصات الهدف. */
+(function(){
+  var SB='https://gyufbddujnllmmahysdz.supabase.co', SBK='sb_publishable_8s14niKbonh-czes1Ey4tQ_Cbyg4x5d';
+  var ROW='settings:assistant', PWLS='dash_sync_pw', ATLS='dash_sync_at';
+  var PROV=[
+    {id:'gemini',n:'Google Gemini',kind:'gemini',base:'https://generativelanguage.googleapis.com/v1beta',model:'gemini-3.5-flash'},
+    {id:'groq',n:'Groq',kind:'openai',base:'https://api.groq.com/openai/v1',model:'openai/gpt-oss-120b'},
+    {id:'openrouter',n:'OpenRouter',kind:'openai',base:'https://openrouter.ai/api/v1',model:'google/gemma-4-31b-it:free'},
+    {id:'cerebras',n:'Cerebras',kind:'openai',base:'https://api.cerebras.ai/v1',model:'llama-3.3-70b'},
+    {id:'mistral',n:'Mistral',kind:'openai',base:'https://api.mistral.ai/v1',model:'mistral-small-latest'},
+    {id:'nvidia',n:'NVIDIA NIM (محجوب عن المتصفح)',kind:'openai',base:'https://integrate.api.nvidia.com/v1',model:'nvidia/nemotron-3-ultra-550b-a55b'},
+    {id:'llm7',n:'LLM7.io (بلا مفتاح)',kind:'openai',base:'https://api.llm7.io/v1',model:'gpt-oss:20b'}
+  ];
+  function $(id){ return document.getElementById(id); }
+  function ls(k,v){ try{ if(v===undefined) return localStorage.getItem(k); localStorage.setItem(k,v); }catch(e){ return null; } }
+  function cfg(){ try{ return JSON.parse(ls('inf_ai_cfg')||'{}')||{}; }catch(e){ return {}; } }
+  function setCfg(o){ ls('inf_ai_cfg', JSON.stringify(o)); }
+  function vcfg(){ try{ return JSON.parse(ls('inf_voice_cfg')||'{}')||{}; }catch(e){ return {}; } }
+  function setVcfg(o){ ls('inf_voice_cfg', JSON.stringify(o)); }
+  function b64(buf){ var b=new Uint8Array(buf), s=''; for(var i=0;i<b.length;i++) s+=String.fromCharCode(b[i]); return btoa(s); }
+  function unb64(str){ var s=atob(str), b=new Uint8Array(s.length); for(var i=0;i<s.length;i++) b[i]=s.charCodeAt(i); return b; }
+  function keyFrom(pw, salt){
+    return crypto.subtle.importKey('raw', new TextEncoder().encode(pw), {name:'PBKDF2'}, false, ['deriveKey']).then(function(k){
+      return crypto.subtle.deriveKey({name:'PBKDF2', salt:unb64(salt), iterations:250000, hash:'SHA-256'}, k, {name:'AES-GCM', length:256}, false, ['encrypt','decrypt']);
+    });
+  }
+  function seal(obj, pw){
+    var salt=b64(crypto.getRandomValues(new Uint8Array(16))), iv=crypto.getRandomValues(new Uint8Array(12));
+    return keyFrom(pw, salt).then(function(k){
+      return crypto.subtle.encrypt({name:'AES-GCM', iv:iv}, k, new TextEncoder().encode(JSON.stringify(obj)));
+    }).then(function(ct){
+      return {v:1, enc:'1', savedAt:new Date().toISOString(), kdf:{alg:'PBKDF2-SHA256', it:250000, salt:salt}, iv:b64(iv), ct:b64(ct)};
+    });
+  }
+  function openBox(p, pw){
+    if(!p||p.enc!=='1'||!p.kdf||!p.ct) return Promise.reject(new Error('النسخة السحابية غير مشفّرة'));
+    return keyFrom(pw, p.kdf.salt).then(function(k){
+      return crypto.subtle.decrypt({name:'AES-GCM', iv:unb64(p.iv)}, k, unb64(p.ct));
+    }).then(function(b){ return JSON.parse(new TextDecoder().decode(b)); });
+  }
+  function sb(path, opt){
+    opt = opt||{};
+    var h = {'apikey':SBK, 'Authorization':'Bearer '+SBK, 'Content-Type':'application/json'};
+    if(opt.headers) for(var k in opt.headers) h[k]=opt.headers[k];
+    opt.headers = h;
+    return fetch(SB+'/rest/v1/family_workspaces'+path, opt);
+  }
+  function targets(){
+    var t=[];
+    if($('tgtInf') && $('tgtInf').checked) t.push('inf');
+    if($('tgtAroma') && $('tgtAroma').checked) t.push('aroma');
+    return t;
+  }
+  function stat(msg, bad){ var e=$('dashStatus'); if(e){ e.textContent=msg; } if(bad) console.warn('[dash]', msg); }
+  function syncStat(msg){ var e=$('dashSyncStat'); if(e) e.textContent=msg; }
+  function lastSync(){ var t=ls(ATLS); return t? ('آخر مزامنة: '+new Date(t).toLocaleString('ar-SA')) : 'لم تتم مزامنة بعد'; }
+
+  /* تعبئة الواجهة */
+  var sel=$('dashProv');
+  if(sel){
+    sel.innerHTML = PROV.map(function(p){ return '<option value="'+p.id+'">'+p.n+'</option>'; }).join('');
+    var c=cfg(), cur=c.pid||'gemini';
+    sel.value = cur;
+    var P = PROV.filter(function(x){ return x.id===cur; })[0] || PROV[0];
+    $('dashBase').value = c.base || P.base;
+    $('dashModel').value = c.model || P.model;
+    sel.addEventListener('change', function(){
+      var q = PROV.filter(function(x){ return x.id===sel.value; })[0]; if(!q) return;
+      $('dashBase').value = q.base; $('dashModel').value = q.model;
+    });
+    var v=vcfg();
+    if($('dashVoice')) $('dashVoice').value = v.prov || 'native';
+    if($('dashEl')) $('dashEl').value = v.elKey || '';
+    if($('dashGq')) $('dashGq').value = v.gqKey || '';
+    var pw = ls(PWLS); if(pw && $('dashSyncPw')) $('dashSyncPw').value = pw;
+    syncStat(lastSync());
+    if(c.key) stat('محفوظ · '+(c.pid||'gemini')+' · '+(c.model||''));
+  }
+
+  $('dashSave') && $('dashSave').addEventListener('click', function(){
+    var pid=$('dashProv').value, base=$('dashBase').value.trim(), model=$('dashModel').value.trim(), key=$('dashKey').value.trim();
+    var c=cfg(); if(!key && !c.key){ stat('الصق المفتاح أولًا'); return; }
+    setCfg({pid:pid, base:base, model:model, key:key||c.key||'', acct:c.acct||''});
+    stat('محفوظ · '+pid+' · '+model);
+  });
+
+  $('dashVoiceSave') && $('dashVoiceSave').addEventListener('click', function(){
+    setVcfg({prov:$('dashVoice').value, elKey:$('dashEl').value.trim(), gqKey:$('dashGq').value.trim(), rate:(vcfg().rate||1)});
+    stat('حُفظ إعداد الصوت');
+  });
+
+  $('dashTest') && $('dashTest').addEventListener('click', function(){
+    var c=cfg(); if(!c.key){ stat('احفظ مفتاحًا أولًا'); return; }
+    var P = PROV.filter(function(x){ return x.id===c.pid; })[0] || PROV[0];
+    stat('... جاري الاختبار');
+    var done = function(txt, bad){ stat(txt, bad); };
+    if(P.kind==='gemini'){
+      var url=(c.base||P.base).replace(/\/+$/,'')+'/models/'+(c.model||P.model)+':generateContent?key='+encodeURIComponent(c.key);
+      var go = function(withTools){
+        var body={contents:[{parts:[{text:'قول: تم'}]}], generationConfig:{maxOutputTokens:40}};
+        if(withTools) body.tools=[{googleSearch:{}}];
+        return fetch(url,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(body)}).then(function(r){
+          return r.json().catch(function(){return {};}).then(function(d){
+            if(r.ok) return done('الاتصال يعمل ✓ — '+(c.model||P.model));
+            var msg=(d&&d.error&&d.error.message)||('HTTP '+r.status);
+            if(withTools && (r.status===429 || /tool|grounding/i.test(msg))) return go(false);   /* البحث خارج الطبقة المجانية */
+            done('فشل: '+String(msg).slice(0,90), true);
+          });
+        });
+      };
+      go(true).catch(function(e){ done('تعذّر الوصول: '+e.message, true); });
+    } else {
+      fetch((c.base||P.base).replace(/\/+$/,'')+'/chat/completions',{method:'POST',
+        headers:{'Content-Type':'application/json','Authorization':'Bearer '+c.key},
+        body:JSON.stringify({model:c.model||P.model, messages:[{role:'user',content:'قول تم'}], max_tokens:40})
+      }).then(function(r){ return r.json().catch(function(){return {};}).then(function(d){
+        if(r.ok) return done('الاتصال يعمل ✓ — '+(c.model||P.model));
+        done('فشل: '+String((d&&d.error&&(d.error.message||d.error))||('HTTP '+r.status)).slice(0,90), true);
+      }); }).catch(function(e){ done('تعذّر الوصول (CORS؟): '+e.message, true); });
+    }
+  });
+
+  $('dashSyncPush') && $('dashSyncPush').addEventListener('click', function(){
+    var pw=$('dashSyncPw').value.trim();
+    if(pw.length<8){ syncStat('الباسوورد لازم 8 أحرف على الأقل'); return; }
+    var t=targets(); if(!t.length){ syncStat('اختر منصة واحدة على الأقل'); return; }
+    var payload={};
+    var obj={src:'dash', savedAt:new Date().toISOString(), targets:t,
+      settings:{ai_cfg:ls('inf_ai_cfg')||'', voice_cfg:ls('inf_voice_cfg')||''}};
+    syncStat('... جاري الرفع');
+    seal(obj, pw).then(function(p){
+      payload=p;
+      return sb('?workspace_key=eq.'+encodeURIComponent(ROW), {method:'PATCH', headers:{'Prefer':'return=representation'}, body:JSON.stringify({payload:payload})});
+    }).then(function(r){
+      if(!r.ok) throw new Error('فشل الرفع ('+r.status+')');
+      return r.json();
+    }).then(function(rows){
+      if(rows && rows.length) return true;
+      return sb('', {method:'POST', headers:{'Prefer':'return=minimal'}, body:JSON.stringify({workspace_key:ROW, payload:payload})}).then(function(r){
+        if(!r.ok) throw new Error('فشل الإنشاء ('+r.status+')'); return true;
+      });
+    }).then(function(){
+      ls(PWLS, pw); ls(ATLS, new Date().toISOString());
+      syncStat('تم الرفع ✓ — المنصات: '+t.join(' · ')+' — '+lastSync());
+    }).catch(function(e){ syncStat('ما قدرنا نرفع: '+e.message); });
+  });
+
+  $('dashSyncPull') && $('dashSyncPull').addEventListener('click', function(){
+    var pw=$('dashSyncPw').value.trim();
+    if(pw.length<8){ syncStat('الباسوورد لازم 8 أحرف على الأقل'); return; }
+    syncStat('... جاري الجلب');
+    sb('?workspace_key=eq.'+encodeURIComponent(ROW)+'&select=payload&order=created_at.desc&limit=1')
+      .then(function(r){ if(!r.ok) throw new Error('فشل الجلب ('+r.status+')'); return r.json(); })
+      .then(function(rows){
+        if(!rows || !rows.length || !rows[0].payload) throw new Error('لا توجد نسخة محفوظة بعد');
+        return openBox(rows[0].payload, pw);
+      })
+      .then(function(obj){
+        var s=(obj&&obj.settings)||{}, n=0;
+        if(s.ai_cfg){ ls('inf_ai_cfg', s.ai_cfg); n++; }
+        if(s.voice_cfg){ ls('inf_voice_cfg', s.voice_cfg); n++; }
+        ls(PWLS, pw); ls(ATLS, new Date().toISOString());
+        syncStat('تم الجلب ✓ — '+n+' إعداد · '+lastSync());
+        setTimeout(function(){ location.reload(); }, 800);
+      })
+      .catch(function(e){ syncStat(/operation failed|decrypt|tag/i.test(e.message)? 'الباسوورد غير صحيح' : ('ما قدرنا نجلب: '+e.message)); });
+  });
+
+  $('dashSyncForget') && $('dashSyncForget').addEventListener('click', function(){
+    try{ localStorage.removeItem(PWLS); }catch(e){}
+    if($('dashSyncPw')) $('dashSyncPw').value='';
+    syncStat('انمسح الباسوورد من هذا الجهاز — النسخة المشفّرة باقية');
+  });
+})();
+</script>
+
 </body>
 </html>
