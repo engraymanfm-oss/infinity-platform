@@ -5636,7 +5636,7 @@ refresh(false);
     });
     if(R.filter(function(x){ return !knownRepo(x.name); }).length)
       out+='\n\n_القائمة تُقرأ حيًّا من GitHub — أي مستودع جديد يدخلها تلقائيًا، واللوحة تراقب الثلاثة المعروفة بالتفصيل._';
-    return {text:out.trim()};
+    return {text:out.trim(), acts:[{t:'open',url:'https://github.com/'+OWNER+'?tab=repositories',label:'افتح المستودعات في GitHub'}]};
   }
 
   function ansOverview(C,P){
@@ -6012,7 +6012,7 @@ refresh(false);
   function greet(){
     if(MSGS.length) return;
     MSGS.push({role:'a',at:Date.now(),kind:'text',
-      text:'هلا أيمن 👋 أنا **مساعد Infinity** — أقرأ كل منصاتك من اللوحة نفسها: التحديثات، الدورات، الأخطاء، واللي يستخدمها الآن.\nاسألني أو اضغط خيارًا تحت. إصلاح الكود وفتح/دمج PR يتولاه مساعدك Pickle.'});
+      text:'هلا 👋 أنا **مساعد Infinity** — أقرأ منصاتك الثلاث وكل مستودعات حسابك من GitHub: التحديثات، الدورات، الأخطاء الحية والسجل، سجلات Supabase، واللي يستخدمها الآن.\nاسألني، أو افتح أي بطاقة واضغط «🤖 اسأل Infinity» وأنا أشرحها وأقترح الحل. إصلاح الكود وفتح/دمج PR يتولاه مساعدك Pickle.'});
     saveHist();
   }
 
