@@ -50,6 +50,10 @@ jobs:
       SECTION: ${{ github.event.inputs.section || 'all' }}
     steps:
       - uses: actions/checkout@v4
+      - name: مزامنة مع أحدث main قبل البناء
+        run: |
+          git fetch origin main
+          git reset --hard origin/main
       - uses: actions/setup-python@v5
         with:
           python-version: '3.11'
@@ -125,8 +129,17 @@ jobs:
             echo "لا تغييرات — لا كوميت"
           else
             git commit -m "news($SECTION): تحديث يدوي للقسم [skip ci]"
-            git pull --rebase --autostash -q origin main
-            git push || { sleep 20; git rebase --abort 2>/dev/null || true; git pull --rebase --autostash -q origin main && git push; } || { sleep 45; git rebase --abort 2>/dev/null || true; git pull --rebase --autostash -q origin main && git push; }
+            # -X theirs: عند التعارض مع كوميتات barca-live المتزامنة، تُعتمد بياناتنا المولّدة حديثًا
+            for i in 1 2 3; do
+              git rebase --quit 2>/dev/null || true
+              if git pull --rebase --autostash -X theirs -q origin main && git push; then
+                echo "تم الرفع من المحاولة $i"
+                exit 0
+              fi
+              echo "محاولة $i فشلت — إعادة بعد انتظار"
+              sleep 20
+            done
+            exit 1
           fi
       - name: تشغيل برشلونة الحية
         if: env.SECTION == 'all' || env.SECTION == 'football'
@@ -142,9 +155,11 @@ jobs:
         if: success()
         run: |
           python3 scripts/cycle_status.py ok "اكتمل القسم $SECTION بنجاح"
-          git add -A && (git commit -m "status: نجح القسم $SECTION [skip ci]" || true) && git pull --rebase --autostash -q origin main && git push
+          git add -A && (git commit -m "status: نجح القسم $SECTION [skip ci]" || true) && git rebase --quit 2>/dev/null || true
+          git pull --rebase --autostash -X theirs -q origin main && git push || true
       - name: مؤشر الفشل
         if: failure()
         run: |
           python3 scripts/cycle_status.py failed "فشل القسم $SECTION — راجع السجل"
-          git add -A && (git commit -m "status: فشل القسم $SECTION [skip ci]" || true) && (git pull --rebase --autostash -q origin main && git push || true)
+          git add -A && (git commit -m "status: فشل القسم $SECTION [skip ci]" || true) && (git rebase --quit 2>/dev/null || true)
+          git pull --rebase --autostash -X theirs -q origin main && git push || true
