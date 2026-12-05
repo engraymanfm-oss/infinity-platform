@@ -1751,9 +1751,9 @@ function sectionBtn(g, a) {
   return '<button class="sbtn" data-repo="' + esc(g.repo) + '" data-file="' + esc(file) + '" data-section="' + esc(a.sec || "") + '">' + inner + '</button>';
 }
 
-function lastRunLine(repo) {
+function lastRunLine(repo, wf) {
   const d = DATA[repo] || {};
-  const run = (d.runs || [])[0];
+  const run = (d.runs || []).find(x => !wf || String(x.path || "").endsWith("/" + wf));
   if (!run) return "";
   const ok = run.conclusion === "success";
   const bad = run.conclusion && run.conclusion !== "success" && run.status === "completed";
@@ -1774,7 +1774,7 @@ function renderSections() {
       '<div class="sec-head">' + repoLogoImg(g.repo, "slogo") +
         '<b>' + esc(r.ar) + '</b>' +
         '<span class="secwf">' + esc(g.wf) + '</span>' +
-        '<span class="seclast" data-last="' + esc(g.repo) + '">' + lastRunLine(g.repo) + '</span>' +
+        '<span class="seclast" data-last="' + esc(g.repo) + '">' + lastRunLine(g.repo, g.wf) + '</span>' +
       '</div>' +
       '<div class="secgrid">' +
         g.items.map(a => sectionBtn(g, a)).join("") +
