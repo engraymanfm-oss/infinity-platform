@@ -5481,6 +5481,13 @@ refresh(false);
       keys.forEach(function(k){ var a=P.data[k]; L.push('• '+pname(k)+': '+a.online+' أونلاين · '+a.today+' جلسة اليوم · آخر ظهور '+(a.last?ago(a.last):'—')); });
       L.push('(العدّ جلسات متصفح مجهولة بلا أسماء؛ الأسماء تُعرف فقط لمن يسجل دخول.)');
     }
+    L.push('');
+    L.push('[لوحة القيادة — هذه الصفحة]');
+    L.push('• الملف: dashboard.html داخل infinity-platform · آخر جلب من GitHub: '+(C.meta.stamp? new Date(C.meta.stamp).toLocaleString('ar-SA'):'—')+(C.meta.cache?' (كاش)':''));
+    L.push('• محرك المساعد: '+(aiCfg().key? ('مفتاح حي · '+provOf(aiCfg().pid||'gemini').n) : 'بلا مفتاح — تحليل محلي من بيانات اللوحة'));
+    var cst=document.getElementById('cloudState'), ss=document.getElementById('ssoCount'), wss=document.getElementById('wsCount');
+    L.push('• Supabase: '+(cst?cst.textContent:'لم يُجلب')+' · مستخدمون '+((ss&&ss.textContent)||'—')+' · سطور '+((wss&&wss.textContent)||'—'));
+    var sy=ls('dash_sync_at'); L.push('• آخر مزامنة إعدادات: '+(sy? new Date(sy).toLocaleString('ar-SA'):'لم تتم بعد'));
     if(R&&R.length){
       L.push('');
       L.push('[كل مستودعات الحساب من GitHub — '+R.length+']');
@@ -5639,8 +5646,8 @@ refresh(false);
     out+='\n• الأخطاء الحية: '+C.errAll+' (حرج '+C.kpi.eC+' · تحذير '+C.kpi.eW+')';
     out+='\n• GitHub: '+(C.rate.remaining!=null? 'بقي '+C.rate.remaining+' طلب من '+C.rate.limit : '—')+(C.meta.authBad?' — التوكن المحفوظ غير صالح':'');
     if(P&&P.data){ var k=Object.keys(P.data).sort(); if(k.length) out+='\n• الآن: '+k.map(function(x){return pname(x)+' '+P.data[x].online;}).join(' · '); }
-    out+='\n\nتقدر تسألني: «ايش الأخطاء الحالية؟» · «مين يستخدم المنصات الآن؟» · «لخّص آخر ٢٤ ساعة» · «أعطني تقرير».';
-    return {text:out};
+    out+='\n\nتقدر تسألني: «ايش الأخطاء الحالية؟» · «مين يستخدم المنصات الآن؟» · «ايش مستودعاتي كلها؟» · «أعطني تقرير».';
+    return {text:out, acts:[{t:'cache'},{t:'token'}]};
   }
 
   function recs(C,P){
