@@ -2790,7 +2790,7 @@ html[dir="rtl"] #palWrap .palSend:active{transform:scaleX(-1) scale(.94)}
 .ifAcct{position:relative}
 .ifAcct .ifaAcctT{font-size:11px}
 .ifAcct.on{box-shadow:0 0 0 1px rgba(240,225,196,.5) inset}
-#ifAcctMenu{position:fixed;z-index:9999;display:none;min-width:212px;padding:12px;border-radius:18px;
+#ifAcctMenu{position:fixed;z-index:9999;display:none;min-width:212px;max-width:calc(100vw - 24px);box-sizing:border-box;padding:12px;border-radius:18px;
   background:linear-gradient(180deg,rgba(9,28,54,.99),rgba(3,8,18,.99));
   border:1px solid rgba(127,178,229,.3);box-shadow:0 24px 60px rgba(0,0,0,.6);color:#EAF3FC;
   font-family:'STC Forward','IBM Plex Sans Arabic',system-ui,sans-serif;text-align:start}
@@ -13669,10 +13669,21 @@ window.InfinitySSO = (function(){
     paint();
     var m = $('#ifAcctMenu'), btn = $('#ifAcctBtn'); if (!m || !btn) return;
     m.classList.add('on');
+    /* القائمة تبقى داخل الشاشة دائمًا: عرض محدود ثم موضع أفقي محسوب فعليًا
+       (left/right فيزيائية لا منطقية، لأن RTL كان يقلب التثبيت فتخرج من الحافة) */
+    var pad = 12, vw = window.innerWidth, vh = window.innerHeight;
+    m.style.maxWidth = Math.max(180, vw - pad * 2) + 'px';
+    m.style.left = '0px'; m.style.right = 'auto'; m.style.top = '0px';
     var r = btn.getBoundingClientRect();
-    m.style.top = (r.bottom + 8) + 'px';
-    m.style.insetInlineStart = 'auto';
-    m.style.insetInlineEnd = Math.max(10, (window.innerWidth - r.right)) + 'px';
+    var box = m.getBoundingClientRect();
+    var w = Math.min(box.width || 212, vw - pad * 2);
+    var h = box.height || 0;
+    var left = Math.min(Math.max(pad, r.right - w), Math.max(pad, vw - pad - w));
+    var top = r.bottom + 8;
+    if (h && top + h > vh - pad) top = Math.max(pad, r.top - 8 - h);
+    m.style.left = Math.round(left) + 'px';
+    m.style.right = 'auto';
+    m.style.top = Math.round(top) + 'px';
     btn.classList.add('on');
   }
   function closeMenu(){
