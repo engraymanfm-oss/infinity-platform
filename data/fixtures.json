@@ -1,6 +1,6 @@
 {
  "fixtures": {
-  "updated": "05/12 20:06 بتوقيت الرياض",
+  "updated": "06/12 00:05 بتوقيت الرياض",
   "src": "ESPN + يلا كورة (https://www.yallakora.com/matches-center)",
   "leagues": [
    {
@@ -8,22 +8,12 @@
     "round": "5–9 ديسمبر",
     "fx": [
      [
-      "2026-12-05T18:15",
-      "Rayo Vallecano",
-      "Levante",
-      2,
-      1,
-      "مباشر · 90'+2'"
-     ],
-     [
-      "2026-12-05T20:30",
-      "Villarreal",
-      "Real Sociedad"
-     ],
-     [
       "2026-12-05T23:00",
       "Barcelona",
-      "Celta Vigo"
+      "Celta Vigo",
+      1,
+      0,
+      "مباشر · 45'+4'"
      ],
      [
       "2026-12-06T16:00",
@@ -62,22 +52,12 @@
     "round": "5–6 ديسمبر",
     "fx": [
      [
-      "2026-12-05T19:35",
-      "Manchester United",
-      "Coventry City",
-      2,
-      0,
-      "مباشر · 29'"
-     ],
-     [
-      "2026-12-05T20:30",
-      "Nottingham Forest",
-      "Brighton & Hove Albion"
-     ],
-     [
       "2026-12-05T23:00",
       "Brentford",
-      "Manchester City"
+      "Manchester City",
+      0,
+      1,
+      "مباشر · 47'"
      ],
      [
       "2026-12-06T17:00",
@@ -98,12 +78,27 @@
    },
    {
     "n": "الدوري السعودي (روشن)",
-    "round": "7 ديسمبر",
+    "round": "7–10 ديسمبر",
     "fx": [
      [
       "2026-12-07T16:40",
       "Abha",
       "Al Kholood"
+     ],
+     [
+      "2026-12-10T15:30",
+      "Abha",
+      "Al Riyadh"
+     ],
+     [
+      "2026-12-10T17:45",
+      "Al Faisaly",
+      "Al Khaleej"
+     ],
+     [
+      "2026-12-10T20:30",
+      "Al Diriyah",
+      "Al Fayha"
      ]
     ]
    }
@@ -113,6 +108,20 @@
     "n": "الدوري الإسباني",
     "round": "2–30 نوفمبر",
     "fx": [
+     [
+      "2026-12-05T20:30",
+      "Villarreal",
+      "Real Sociedad",
+      3,
+      1
+     ],
+     [
+      "2026-12-05T18:15",
+      "Rayo Vallecano",
+      "Levante",
+      2,
+      1
+     ],
      [
       "2026-12-05T16:00",
       "Racing Santander",
@@ -175,34 +184,6 @@
       "Osasuna",
       1,
       1
-     ],
-     [
-      "2026-11-28T23:00",
-      "Real Madrid",
-      "Alavés",
-      1,
-      2
-     ],
-     [
-      "2026-11-28T20:30",
-      "Elche",
-      "Atlético Madrid",
-      2,
-      3
-     ],
-     [
-      "2026-11-28T18:15",
-      "Málaga",
-      "Athletic Club",
-      3,
-      4
-     ],
-     [
-      "2026-11-28T16:00",
-      "Real Betis",
-      "Rayo Vallecano",
-      0,
-      1
      ]
     ]
    },
@@ -210,6 +191,20 @@
     "n": "الدوري الإنجليزي",
     "round": "1–29 نوفمبر",
     "fx": [
+     [
+      "2026-12-05T20:30",
+      "Nottingham Forest",
+      "Brighton & Hove Albion",
+      0,
+      0
+     ],
+     [
+      "2026-12-05T19:35",
+      "Manchester United",
+      "Coventry City",
+      3,
+      1
+     ],
      [
       "2026-12-05T18:00",
       "Leeds United",
@@ -293,26 +288,12 @@
       "Nottingham Forest",
       1,
       1
-     ],
-     [
-      "2026-12-02T22:30",
-      "Chelsea",
-      "Crystal Palace",
-      2,
-      1
-     ],
-     [
-      "2026-12-01T23:00",
-      "Coventry City",
-      "Ipswich Town",
-      2,
-      0
      ]
     ]
    },
    {
     "n": "الدوري السعودي (روشن)",
-    "round": "3–28 نوفمبر",
+    "round": "3–5 ديسمبر",
     "fx": [
      [
       "2026-12-05T17:40",
@@ -376,40 +357,11 @@
       "Al Ettifaq",
       1,
       0
-     ],
-     [
-      "2026-11-28T20:30",
-      "Al Ahli",
-      "Al Taawoun",
-      3,
-      1
-     ],
-     [
-      "2026-11-28T17:20",
-      "Al Ettifaq",
-      "Al Hilal",
-      1,
-      3
-     ],
-     [
-      "2026-11-28T15:15",
-      "Al Hazem",
-      "Al Nassr",
-      0,
-      1
      ]
     ]
    }
   ],
   "logos": {
-   "Real Betis": "https://a.espncdn.com/i/teamlogos/soccer/500/244.png",
-   "Rayo Vallecano": "https://a.espncdn.com/i/teamlogos/soccer/500/101.png",
-   "Málaga": "https://a.espncdn.com/i/teamlogos/soccer/500/99.png",
-   "Athletic Club": "https://a.espncdn.com/i/teamlogos/soccer/500/93.png",
-   "Elche": "https://a.espncdn.com/i/teamlogos/soccer/500/3751.png",
-   "Atlético Madrid": "https://a.espncdn.com/i/teamlogos/soccer/500/1068.png",
-   "Real Madrid": "https://a.espncdn.com/i/teamlogos/soccer/500/86.png",
-   "Alavés": "https://a.espncdn.com/i/teamlogos/soccer/500/96.png",
    "Valencia": "https://a.espncdn.com/i/teamlogos/soccer/500/94.png",
    "Osasuna": "https://a.espncdn.com/i/teamlogos/soccer/500/97.png",
    "Deportivo": "https://a.espncdn.com/i/teamlogos/soccer/500/90.png",
@@ -420,14 +372,16 @@
    "Sevilla": "https://a.espncdn.com/i/teamlogos/soccer/500/243.png",
    "Espanyol": "https://a.espncdn.com/i/teamlogos/soccer/500/88.png",
    "Getafe": "https://a.espncdn.com/i/teamlogos/soccer/500/2922.png",
+   "Real Madrid": "https://a.espncdn.com/i/teamlogos/soccer/500/86.png",
+   "Atlético Madrid": "https://a.espncdn.com/i/teamlogos/soccer/500/1068.png",
+   "Alavés": "https://a.espncdn.com/i/teamlogos/soccer/500/96.png",
    "Racing Santander": "https://a.espncdn.com/i/teamlogos/soccer/500/87.png",
+   "Rayo Vallecano": "https://a.espncdn.com/i/teamlogos/soccer/500/101.png",
    "Levante": "https://a.espncdn.com/i/teamlogos/soccer/500/1538.png",
-   "Leeds United": "https://a.espncdn.com/i/teamlogos/soccer/500/357.png",
-   "Coventry City": "https://a.espncdn.com/i/teamlogos/soccer/500/388.png",
-   "Manchester United": "https://a.espncdn.com/i/teamlogos/soccer/500/360.png",
-   "Brentford": "https://a.espncdn.com/i/teamlogos/soccer/500/337.png",
-   "Ipswich Town": "https://a.espncdn.com/i/teamlogos/soccer/500/373.png",
-   "Aston Villa": "https://a.espncdn.com/i/teamlogos/soccer/500/362.png",
+   "Elche": "https://a.espncdn.com/i/teamlogos/soccer/500/3751.png",
+   "Athletic Club": "https://a.espncdn.com/i/teamlogos/soccer/500/93.png",
+   "Real Betis": "https://a.espncdn.com/i/teamlogos/soccer/500/244.png",
+   "Málaga": "https://a.espncdn.com/i/teamlogos/soccer/500/99.png",
    "Everton": "https://a.espncdn.com/i/teamlogos/soccer/500/368.png",
    "Liverpool": "https://a.espncdn.com/i/teamlogos/soccer/500/364.png",
    "Brighton & Hove Albion": "https://a.espncdn.com/i/teamlogos/soccer/500/331.png",
@@ -440,31 +394,37 @@
    "Tottenham Hotspur": "https://a.espncdn.com/i/teamlogos/soccer/500/367.png",
    "Arsenal": "https://a.espncdn.com/i/teamlogos/soccer/500/359.png",
    "Manchester City": "https://a.espncdn.com/i/teamlogos/soccer/500/382.png",
+   "Coventry City": "https://a.espncdn.com/i/teamlogos/soccer/500/388.png",
+   "Ipswich Town": "https://a.espncdn.com/i/teamlogos/soccer/500/373.png",
    "Chelsea": "https://a.espncdn.com/i/teamlogos/soccer/500/363.png",
    "Nottingham Forest": "https://a.espncdn.com/i/teamlogos/soccer/500/393.png",
-   "Al Hazem": "https://a.espncdn.com/i/teamlogos/soccer/500/21964.png",
-   "Al Nassr": "https://a.espncdn.com/i/teamlogos/soccer/500/817.png",
-   "Al Ettifaq": "https://a.espncdn.com/i/teamlogos/soccer/500/8363.png",
-   "Al Hilal": "https://a.espncdn.com/i/teamlogos/soccer/500/929.png",
-   "Al Ahli": "https://a.espncdn.com/i/teamlogos/soccer/500/8346.png",
-   "Al Taawoun": "https://a.espncdn.com/i/teamlogos/soccer/500/18459.png",
+   "Leeds United": "https://a.espncdn.com/i/teamlogos/soccer/500/357.png",
+   "Aston Villa": "https://a.espncdn.com/i/teamlogos/soccer/500/362.png",
+   "Brentford": "https://a.espncdn.com/i/teamlogos/soccer/500/337.png",
+   "Manchester United": "https://a.espncdn.com/i/teamlogos/soccer/500/360.png",
    "Al Shabab": "https://a.espncdn.com/i/teamlogos/soccer/500/793.png",
+   "Al Ettifaq": "https://a.espncdn.com/i/teamlogos/soccer/500/8363.png",
+   "Al Taawoun": "https://a.espncdn.com/i/teamlogos/soccer/500/18459.png",
    "Abha": "https://a.espncdn.com/i/teamlogos/soccer/500/21833.png",
+   "Al Hilal": "https://a.espncdn.com/i/teamlogos/soccer/500/929.png",
    "Al Diriyah": "https://a.espncdn.com/i/teamlogos/soccer/500/131746.png",
    "Neom SC": "https://a.espncdn.com/i/teamlogos/soccer/500/130899.png",
    "Al Kholood": "https://a.espncdn.com/i/teamlogos/soccer/500/22028.png",
    "Al Khaleej": "https://a.espncdn.com/i/teamlogos/soccer/500/21829.png",
    "Al Ittihad": "https://a.espncdn.com/i/teamlogos/soccer/500/2276.png",
+   "Al Ahli": "https://a.espncdn.com/i/teamlogos/soccer/500/8346.png",
    "Al Faisaly": "https://a.espncdn.com/i/teamlogos/soccer/500/21446.png",
+   "Al Nassr": "https://a.espncdn.com/i/teamlogos/soccer/500/817.png",
    "Al Qadsiah": "https://a.espncdn.com/i/teamlogos/soccer/500/22022.png",
    "Al Fayha": "https://a.espncdn.com/i/teamlogos/soccer/500/21827.png",
    "Al Fateh": "https://a.espncdn.com/i/teamlogos/soccer/500/13033.png",
-   "Al Riyadh": "https://a.espncdn.com/i/teamlogos/soccer/500/21965.png"
+   "Al Riyadh": "https://a.espncdn.com/i/teamlogos/soccer/500/21965.png",
+   "Al Hazem": "https://a.espncdn.com/i/teamlogos/soccer/500/21964.png"
   },
   "note": "المصادر: ESPN للقادمة والمباشرة والنتائج، ويلا كورة لمركز المباريات بالعربي. المواعيد بتوقيت الرياض."
  },
  "yalla": {
-  "updated": "05/12 20:07 بتوقيت الرياض",
+  "updated": "06/12 00:05 بتوقيت الرياض",
   "src": "https://www.yallakora.com/matches-center",
   "leagues": [
    {
@@ -487,9 +447,9 @@
       "hi": "https://mediayk.gemini.media/img/yallakora/iosteams/120/2018/7/24/Africain2018_7_24_12_32.jpg",
       "ai": "https://mediayk.gemini.media/img/yallakora/iosteams/120/2018/8/18/YoungAfricans2018_8_18_23_31.jpg",
       "t": "19:00",
-      "s": "0-0",
-      "st": "live",
-      "ch": "beIN SPORTS 2 الجولة الثانية الشوط الأول",
+      "s": "1-0",
+      "st": "finished",
+      "ch": "beIN SPORTS 2 الجولة الثانية انتهت",
       "u": "https://www.yallakora.com/african-champions-league/3050/match/114138/%d8%a7%d9%84%d8%a7%d9%81%d8%b1%d9%8a%d9%82%d9%8a-%d8%a7%d9%84%d8%aa%d9%88%d9%86%d8%b3%d9%8a-%d9%8a%d8%a7%d9%86%d8%ac-%d8%a7%d9%81%d8%b1%d9%8a%d9%83%d8%a7%d9%86%d8%b2-%d8%af%d9%88%d8%b1%d9%8a-%d8%a3%d8%a8%d8%b7%d8%a7%d9%84-%d8%a3%d9%81%d8%b1%d9%8a%d9%82%d9%8a%d8%a7#MC_MatcheDetails"
      },
      {
@@ -498,9 +458,9 @@
       "hi": "https://mediayk.gemini.media/img/yallakora/iosteams/120/2021/9/23/MAS2021_9_23_16_16.jpg",
       "ai": "https://mediayk.gemini.media/img/yallakora/iosteams/120/2018/8/18/Alhilal2018_8_18_22_11.jpg",
       "t": "22:00",
-      "s": "",
-      "st": "soon",
-      "ch": "beIN SPORTS 2 الجولة الثانية لم تبدأ",
+      "s": "2-2",
+      "st": "finished",
+      "ch": "beIN SPORTS 2 الجولة الثانية انتهت",
       "u": "https://www.yallakora.com/african-champions-league/3050/match/114140/%d8%a7%d9%84%d9%85%d8%ba%d8%b1%d8%a8-%d8%a7%d9%84%d9%81%d8%a7%d8%b3%d9%8a-%d8%a7%d9%84%d9%87%d9%84%d8%a7%d9%84-%d8%a7%d9%84%d8%b3%d9%88%d8%af%d8%a7%d9%86%d9%8a-%d8%af%d9%88%d8%b1%d9%8a-%d8%a3%d8%a8%d8%b7%d8%a7%d9%84-%d8%a3%d9%81%d8%b1%d9%8a%d9%82%d9%8a%d8%a7#MC_MatcheDetails"
      }
     ]
@@ -536,9 +496,9 @@
       "hi": "https://mediayk.gemini.media/img/yallakora/iosteams/120/2018/7/24/PrimeiroDeAgosto2018_7_24_12_22.jpg",
       "ai": "https://mediayk.gemini.media/img/yallakora/iosteams/120/2018/7/24/RajaCasablanca2018_7_24_12_33.jpg",
       "t": "19:00",
-      "s": "1-1",
-      "st": "live",
-      "ch": "beIN SPORTS 9 الجولة الثانية الشوط الأول",
+      "s": "2-1",
+      "st": "finished",
+      "ch": "beIN SPORTS 9 الجولة الثانية انتهت",
       "u": "https://www.yallakora.com/african-confederation-cup/3051/match/114182/%d8%a8%d8%b1%d9%8a%d9%85%d9%8a%d8%b1%d9%88-%d8%af%d9%8a-%d8%a7%d9%88%d8%ac%d9%88%d8%b3%d8%aa%d9%88-%d8%a7%d9%84%d8%b1%d8%ac%d8%a7%d8%a1-%d8%a7%d9%84%d8%a8%d9%8a%d8%b6%d8%a7%d9%88%d9%8a-%d8%a7%d9%84%d9%83%d9%88%d9%86%d9%81%d9%8a%d8%af%d8%b1%d8%a7%d9%84%d9%8a%d8%a9-%d8%a7%d9%84%d8%a3%d9%81%d8%b1%d9%8a%d9%82%d9%8a%d8%a9#MC_MatcheDetails"
      },
      {
@@ -547,9 +507,9 @@
       "hi": "https://mediayk.gemini.media/img/yallakora/iosteams/120/2018/7/25/AhliTrablos2018_7_25_15_30.jpg",
       "ai": "https://mediayk.gemini.media/img/yallakora/iosteams/120/2018/7/24/AlgaishElmalaky2018_7_24_17_49.jpg",
       "t": "22:00",
-      "s": "",
-      "st": "soon",
-      "ch": "beIN SPORTS 9 الجولة الثانية لم تبدأ",
+      "s": "2-0",
+      "st": "live",
+      "ch": "beIN SPORTS 9 الجولة الثانية الشوط الثاني",
       "u": "https://www.yallakora.com/african-confederation-cup/3051/match/114186/%d8%a3%d9%87%d9%84%d9%8a-%d8%b7%d8%b1%d8%a7%d8%a8%d9%84%d8%b3-%d8%a7%d9%84%d8%ac%d9%8a%d8%b4-%d8%a7%d9%84%d9%85%d9%84%d9%83%d9%8a-%d8%a7%d9%84%d9%83%d9%88%d9%86%d9%81%d9%8a%d8%af%d8%b1%d8%a7%d9%84%d9%8a%d8%a9-%d8%a7%d9%84%d8%a3%d9%81%d8%b1%d9%8a%d9%82%d9%8a%d8%a9#MC_MatcheDetails"
      }
     ]
@@ -607,9 +567,9 @@
       "hi": "https://mediayk.gemini.media/img/yallakora/iosteams/120/2018/7/29/ManchesterUnited2018_7_29_15_29.jpg",
       "ai": "https://mediayk.gemini.media/img/yallakora/teamlogo/476px-Coventry_City4517-1-2014-21-55-44.png",
       "t": "19:35",
-      "s": "2-0",
-      "st": "live",
-      "ch": "beIN SPORTS 1 الأسبوع الرابع عشر الشوط الأول",
+      "s": "3-1",
+      "st": "finished",
+      "ch": "beIN SPORTS 1 الأسبوع الرابع عشر انتهت",
       "u": "https://www.yallakora.com/epl/3033/match/115053/%d9%85%d8%a7%d9%86%d8%b4%d8%b3%d8%aa%d8%b1-%d9%8a%d9%88%d9%86%d8%a7%d9%8a%d8%aa%d8%af-%d9%83%d9%88%d9%81%d9%86%d8%aa%d8%b1%d9%8a-%d8%b3%d9%8a%d8%aa%d9%8a-%d8%a7%d9%84%d8%af%d9%88%d8%b1%d9%8a-%d8%a7%d9%84%d8%a5%d9%86%d8%ac%d9%84%d9%8a%d8%b2%d9%8a#MC_MatcheDetails"
      },
      {
@@ -618,9 +578,9 @@
       "hi": "https://mediayk.gemini.media/img/yallakora/iosteams/120/2018/9/24/NottinghamForest2018_9_24_13_1.jpg",
       "ai": "https://mediayk.gemini.media/img/yallakora/iosteams/120/2018/7/29/Brighton2018_7_29_15_31.jpg",
       "t": "20:30",
-      "s": "",
-      "st": "soon",
-      "ch": "beIN SPORTS 1 الأسبوع الرابع عشر لم تبدأ",
+      "s": "0-0",
+      "st": "finished",
+      "ch": "beIN SPORTS 1 الأسبوع الرابع عشر انتهت",
       "u": "https://www.yallakora.com/epl/3033/match/115054/%d9%86%d9%88%d8%aa%d9%8a%d9%86%d8%ac%d9%87%d8%a7%d9%85-%d9%81%d9%88%d8%b1%d8%b3%d8%aa-%d8%a8%d8%b1%d8%a7%d9%8a%d8%aa%d9%88%d9%86-%d8%a7%d9%84%d8%af%d9%88%d8%b1%d9%8a-%d8%a7%d9%84%d8%a5%d9%86%d8%ac%d9%84%d9%8a%d8%b2%d9%8a#MC_MatcheDetails"
      },
      {
@@ -629,9 +589,9 @@
       "hi": "https://mediayk.gemini.media/img/yallakora/iosteams/120/2018/9/24/Brentford2018_9_24_13_3.jpg",
       "ai": "https://mediayk.gemini.media/img/yallakora/iosteams/120/2018/7/29/ManchesterCity2018_7_29_15_27.jpg",
       "t": "23:00",
-      "s": "",
-      "st": "soon",
-      "ch": "beIN SPORTS 1 الأسبوع الرابع عشر لم تبدأ",
+      "s": "0-1",
+      "st": "live",
+      "ch": "beIN SPORTS 1 الأسبوع الرابع عشر الشوط الثاني",
       "u": "https://www.yallakora.com/epl/3033/match/115055/%d8%a8%d8%b1%d9%8a%d9%86%d8%aa%d9%81%d9%88%d8%b1%d8%af-%d9%85%d8%a7%d9%86%d8%b4%d8%b3%d8%aa%d8%b1-%d8%b3%d9%8a%d8%aa%d9%8a-%d8%a7%d9%84%d8%af%d9%88%d8%b1%d9%8a-%d8%a7%d9%84%d8%a5%d9%86%d8%ac%d9%84%d9%8a%d8%b2%d9%8a#MC_MatcheDetails"
      }
     ]
@@ -657,8 +617,8 @@
       "ai": "https://mediayk.gemini.media/img/yallakora/iosteams/120/2018/7/29/Levante2018_7_29_14_48.jpg",
       "t": "18:15",
       "s": "2-1",
-      "st": "live",
-      "ch": "بى ان سبورت اكسترا 1 الأسبوع الخامس عشر الشوط الثاني",
+      "st": "finished",
+      "ch": "بى ان سبورت اكسترا 1 الأسبوع الخامس عشر انتهت",
       "u": "https://www.yallakora.com/la-liga/3034/match/114583/%d8%b1%d8%a7%d9%8a%d9%88-%d9%81%d8%a7%d9%8a%d9%8a%d9%83%d8%a7%d9%86%d9%88-%d9%84%d9%8a%d9%81%d8%a7%d9%86%d8%aa%d9%8a--%d8%a7%d9%84%d8%af%d9%88%d8%b1%d9%8a-%d8%a7%d9%84%d8%a5%d8%b3%d8%a8%d8%a7%d9%86%d9%8a#MC_MatcheDetails"
      },
      {
@@ -667,9 +627,9 @@
       "hi": "https://mediayk.gemini.media/img/yallakora/iosteams/120/2018/7/29/Villareal2018_7_29_14_53.jpg",
       "ai": "https://mediayk.gemini.media/img/yallakora/iosteams/120/2018/7/29/RealSociedad2018_7_29_14_56.jpg",
       "t": "20:30",
-      "s": "",
-      "st": "soon",
-      "ch": "beIN SPORTS 3 الأسبوع الخامس عشر لم تبدأ",
+      "s": "3-1",
+      "st": "finished",
+      "ch": "beIN SPORTS 3 الأسبوع الخامس عشر انتهت",
       "u": "https://www.yallakora.com/la-liga/3034/match/114584/%d9%81%d9%8a%d8%a7%d8%b1%d9%8a%d8%a7%d9%84-%d8%b1%d9%8a%d8%a7%d9%84-%d8%b3%d9%88%d8%b3%d9%8a%d8%af%d8%a7%d8%af-%d8%a7%d9%84%d8%af%d9%88%d8%b1%d9%8a-%d8%a7%d9%84%d8%a5%d8%b3%d8%a8%d8%a7%d9%86%d9%8a#MC_MatcheDetails"
      },
      {
@@ -678,9 +638,9 @@
       "hi": "https://mediayk.gemini.media/img/yallakora/iosteams/120/2018/7/29/Barcelona2018_7_29_14_44.jpg",
       "ai": "https://mediayk.gemini.media/img/yallakora/iosteams/120/2021/7/8/CeltaVigo2021_7_8_18_14.jpg",
       "t": "23:00",
-      "s": "",
-      "st": "soon",
-      "ch": "beIN SPORTS 3 الأسبوع الخامس عشر لم تبدأ",
+      "s": "1-0",
+      "st": "live",
+      "ch": "beIN SPORTS 3 الأسبوع الخامس عشر الشوط الأول",
       "u": "https://www.yallakora.com/la-liga/3034/match/114585/%d8%a8%d8%b1%d8%b4%d9%84%d9%88%d9%86%d8%a9--%d8%b3%d9%8a%d9%84%d8%aa%d8%a7-%d9%81%d9%8a%d8%ac%d9%88-%d8%a7%d9%84%d8%af%d9%88%d8%b1%d9%8a-%d8%a7%d9%84%d8%a5%d8%b3%d8%a8%d8%a7%d9%86%d9%8a#MC_MatcheDetails"
      }
     ]
@@ -716,9 +676,9 @@
       "hi": "https://mediayk.gemini.media/img/yallakora/iosteams/120/2021/7/14/IstanbulBasaksehir2021_7_14_17_28.jpg",
       "ai": "https://mediayk.gemini.media/img/yallakora/iosteams/120/2018/8/12/Fenerbahce2018_8_12_13_1.jpg",
       "t": "19:00",
-      "s": "2-0",
-      "st": "live",
-      "ch": "beIN SPORTS 4 الأسبوع الرابع عشر الشوط الأول",
+      "s": "2-2",
+      "st": "finished",
+      "ch": "beIN SPORTS 4 الأسبوع الرابع عشر انتهت",
       "u": "https://www.yallakora.com/turkish-super-lig/3039/match/114790/%d8%a5%d8%b3%d8%b7%d9%86%d8%a8%d9%88%d9%84-%d8%a8%d8%a7%d8%b4%d8%a7%d9%83%d8%b4%d9%87%d9%8a%d8%b1-%d9%81%d9%86%d8%b1%d8%a8%d8%ae%d8%b4%d8%a9-%d8%a7%d9%84%d8%af%d9%88%d8%b1%d9%8a-%d8%a7%d9%84%d8%aa%d8%b1%d9%83%d9%8a#MC_MatcheDetails"
      }
     ]
@@ -732,9 +692,9 @@
       "hi": "https://mediayk.gemini.media/img/yallakora/iosteams/120/2021/9/5/Lille2021_9_5_15_50.jpg",
       "ai": "https://mediayk.gemini.media/img/yallakora/teamlogo/Auxerre21-10-2010-13-40-47.png",
       "t": "19:15",
-      "s": "0-1",
-      "st": "live",
-      "ch": "beIN SPORTS 8 الأسبوع الثالث عشر الشوط الأول",
+      "s": "1-1",
+      "st": "finished",
+      "ch": "beIN SPORTS 8 الأسبوع الثالث عشر انتهت",
       "u": "https://www.yallakora.com/ligue1/3037/match/113737/%d9%84%d9%8a%d9%84-%d8%a7%d9%88%d9%83%d8%b3%d9%8a%d8%b1-%d8%a7%d9%84%d8%af%d9%88%d8%b1%d9%8a-%d8%a7%d9%84%d9%81%d8%b1%d9%86%d8%b3%d9%8a#MC_MatcheDetails"
      },
      {
@@ -743,9 +703,9 @@
       "hi": "https://mediayk.gemini.media/img/yallakora/iosteams/120/2018/9/10/Lens2018_9_10_13_11.jpg",
       "ai": "https://mediayk.gemini.media/img/yallakora/iosteams/120/2026/8/2/12026_8_2_19_12.webp",
       "t": "22:45",
-      "s": "",
-      "st": "soon",
-      "ch": "beIN SPORTS 8 الأسبوع الثالث عشر لم تبدأ",
+      "s": "0-1",
+      "st": "live",
+      "ch": "beIN SPORTS 8 الأسبوع الثالث عشر الشوط الثاني",
       "u": "https://www.yallakora.com/ligue1/3037/match/113738/%d9%84%d8%a7%d9%86%d8%b3-%d9%84%d9%88%d9%87%d8%a7%d9%81%d8%b1-%d8%a7%d9%84%d8%af%d9%88%d8%b1%d9%8a-%d8%a7%d9%84%d9%81%d8%b1%d9%86%d8%b3%d9%8a#MC_MatcheDetails"
      },
      {
@@ -754,9 +714,9 @@
       "hi": "https://mediayk.gemini.media/img/yallakora/iosteams/120/2018/7/29/Monaco2018_7_29_17_13.jpg",
       "ai": "https://mediayk.gemini.media/img/yallakora/iosteams/120/2021/9/5/Angers2021_9_5_15_15.jpg",
       "t": "22:45",
-      "s": "",
-      "st": "soon",
-      "ch": "beIN SPORTS 6 الأسبوع الثالث عشر لم تبدأ",
+      "s": "1-1",
+      "st": "live",
+      "ch": "beIN SPORTS 6 الأسبوع الثالث عشر الشوط الثاني",
       "u": "https://www.yallakora.com/ligue1/3037/match/113739/%d9%85%d9%88%d9%86%d8%a7%d9%83%d9%88-%d8%a3%d9%86%d8%ac%d9%8a%d9%87-%d8%a7%d9%84%d8%af%d9%88%d8%b1%d9%8a-%d8%a7%d9%84%d9%81%d8%b1%d9%86%d8%b3%d9%8a#MC_MatcheDetails"
      },
      {
@@ -765,9 +725,9 @@
       "hi": "https://mediayk.gemini.media/img/yallakora/iosteams/120/2018/7/29/Strasburg2018_7_29_17_17.jpg",
       "ai": "https://mediayk.gemini.media/img/yallakora/iosteams/120/2015/3/23/Lorient2015_3_23_18_7.jpg",
       "t": "22:45",
-      "s": "",
-      "st": "soon",
-      "ch": "beIN SPORTS 5 الأسبوع الثالث عشر لم تبدأ",
+      "s": "0-2",
+      "st": "live",
+      "ch": "beIN SPORTS 5 الأسبوع الثالث عشر الشوط الثاني",
       "u": "https://www.yallakora.com/ligue1/3037/match/113742/%d8%b3%d8%aa%d8%b1%d8%a7%d8%b3%d8%a8%d9%88%d8%b1%d8%ac-%d9%84%d9%88%d8%b1%d9%8a%d8%a7%d9%86-%d8%a7%d9%84%d8%af%d9%88%d8%b1%d9%8a-%d8%a7%d9%84%d9%81%d8%b1%d9%86%d8%b3%d9%8a#MC_MatcheDetails"
      },
      {
@@ -776,9 +736,9 @@
       "hi": "https://mediayk.gemini.media/img/yallakora/iosteams/120/2023/1/28/Paris_FC_logo.svg2023_1_28_18_18.jpg",
       "ai": "https://mediayk.gemini.media/img/yallakora/iosteams/120/2026/8/2/4201b154-511d-4128-ab82-9b619ecc60832026_8_2_19_13.webp",
       "t": "22:45",
-      "s": "",
-      "st": "soon",
-      "ch": "beIN SPORTS 4 الأسبوع الثالث عشر لم تبدأ",
+      "s": "0-0",
+      "st": "live",
+      "ch": "beIN SPORTS 4 الأسبوع الثالث عشر الشوط الثاني",
       "u": "https://www.yallakora.com/ligue1/3037/match/113743/%d8%a8%d8%a7%d8%b1%d9%8a%d8%b3-%d8%a5%d9%81-%d8%b3%d9%8a-%d9%84%d9%88-%d9%85%d8%a7%d9%86-%d8%a7%d9%84%d8%af%d9%88%d8%b1%d9%8a-%d8%a7%d9%84%d9%81%d8%b1%d9%86%d8%b3%d9%8a#MC_MatcheDetails"
      }
     ]
@@ -803,9 +763,9 @@
       "hi": "https://mediayk.gemini.media/img/yallakora/iosteams/120/2018/7/29/Frosinone2018_7_29_15_23.jpg",
       "ai": "https://mediayk.gemini.media/img/yallakora/iosteams/120/2021/9/5/InterMilan2021_9_5_16_40.jpg",
       "t": "20:00",
-      "s": "0-1",
-      "st": "live",
-      "ch": "Starz Play App الأسبوع الرابع عشر الشوط الأول",
+      "s": "4-4",
+      "st": "finished",
+      "ch": "Starz Play App الأسبوع الرابع عشر انتهت",
       "u": "https://www.yallakora.com/serie-a/3035/match/114671/%d9%81%d8%b1%d9%88%d8%b2%d9%8a%d9%86%d9%88%d9%86%d9%8a-%d8%a5%d9%86%d8%aa%d8%b1-%d9%85%d9%8a%d9%84%d8%a7%d9%86--%d8%a7%d9%84%d8%af%d9%88%d8%b1%d9%8a-%d8%a7%d9%84%d8%a5%d9%8a%d8%b7%d8%a7%d9%84%d9%8a#MC_MatcheDetails"
      },
      {
@@ -814,9 +774,9 @@
       "hi": "https://mediayk.gemini.media/img/yallakora/iosteams/120/2024/8/25/Napoli12024_8_25_20_48.jpg",
       "ai": "https://mediayk.gemini.media/img/yallakora/iosteams/120/2019/7/14/Lecce2019_7_14_16_55.jpg",
       "t": "22:45",
-      "s": "",
-      "st": "soon",
-      "ch": "Starz Play App الأسبوع الرابع عشر لم تبدأ",
+      "s": "0-0",
+      "st": "live",
+      "ch": "Starz Play App الأسبوع الرابع عشر الشوط الثاني",
       "u": "https://www.yallakora.com/serie-a/3035/match/114672/%d9%86%d8%a7%d8%a8%d9%88%d9%84%d9%8a-%d9%84%d9%8a%d8%aa%d8%b4%d9%8a-%d8%a7%d9%84%d8%af%d9%88%d8%b1%d9%8a-%d8%a7%d9%84%d8%a5%d9%8a%d8%b7%d8%a7%d9%84%d9%8a#MC_MatcheDetails"
      }
     ]
@@ -885,9 +845,9 @@
       "hi": "https://mediayk.gemini.media/img/yallakora/iosteams/120/2018/7/29/Frankfurt2018_7_29_16_5.jpg",
       "ai": "https://mediayk.gemini.media/img/yallakora/iosteams/120/2018/7/29/WerderBremen2018_7_29_16_2.jpg",
       "t": "20:30",
-      "s": "",
-      "st": "soon",
-      "ch": "الأسبوع الثاني عشر لم تبدأ",
+      "s": "2-1",
+      "st": "finished",
+      "ch": "الأسبوع الثاني عشر انتهت",
       "u": "https://www.yallakora.com/bundesliga/3036/match/114824/%d8%a2-%d9%81%d8%b1%d8%a7%d9%86%d9%83%d9%81%d9%88%d8%b1%d8%aa--%d9%81%d9%8a%d8%b1%d8%af%d8%b1-%d8%a8%d8%b1%d9%8a%d9%85%d9%86-%d8%a7%d9%84%d8%af%d9%88%d8%b1%d9%8a-%d8%a7%d9%84%d8%a3%d9%84%d9%85%d8%a7%d9%86%d9%8a#MC_MatcheDetails"
      }
     ]
@@ -901,9 +861,9 @@
       "hi": "https://mediayk.gemini.media/img/yallakora/iosteams/120/2026/8/2/22026_8_2_19_3.webp",
       "ai": "https://mediayk.gemini.media/img/yallakora/iosteams/120/2018/8/12/Benfica2018_8_12_13_8.jpg",
       "t": "18:30",
-      "s": "0-3",
-      "st": "live",
-      "ch": "الأسبوع الثالث عشر الشوط الثاني",
+      "s": "0-4",
+      "st": "finished",
+      "ch": "الأسبوع الثالث عشر انتهت",
       "u": "https://www.yallakora.com/primeira-liga/3038/match/114732/%d9%86%d8%a7%d8%b3%d9%8a%d9%88%d9%86%d8%a7%d9%84-%d9%85%d8%a7%d8%af%d9%8a%d8%b1%d8%a7-%d8%a8%d9%86%d9%81%d9%8a%d9%83%d8%a7-%d8%a7%d9%84%d8%af%d9%88%d8%b1%d9%8a-%d8%a7%d9%84%d8%a8%d8%b1%d8%aa%d8%ba%d8%a7%d9%84%d9%8a#MC_MatcheDetails"
      },
      {
@@ -912,9 +872,9 @@
       "hi": "https://mediayk.gemini.media/img/yallakora/iosteams/120/2026/8/2/small_CD_Santa_Clara_Emblema_1x1_v2_d629cef5272026_8_2_19_6.webp",
       "ai": "https://mediayk.gemini.media/img/yallakora/iosteams/120/2018/7/30/Porto2018_7_30_10_21.jpg",
       "t": "21:00",
-      "s": "",
-      "st": "soon",
-      "ch": "الأسبوع الثالث عشر لم تبدأ",
+      "s": "2-2",
+      "st": "finished",
+      "ch": "الأسبوع الثالث عشر انتهت",
       "u": "https://www.yallakora.com/primeira-liga/3038/match/114733/%d8%b3%d8%a7%d9%86%d8%aa%d8%a7-%d9%83%d9%84%d8%a7%d8%b1%d8%a7-%d8%a8%d9%88%d8%b1%d8%aa%d9%88-%d8%a7%d9%84%d8%af%d9%88%d8%b1%d9%8a-%d8%a7%d9%84%d8%a8%d8%b1%d8%aa%d8%ba%d8%a7%d9%84%d9%8a#MC_MatcheDetails"
      },
      {
@@ -923,9 +883,9 @@
       "hi": "https://mediayk.gemini.media/img/yallakora/iosteams/120/2018/7/30/SportingBraga2018_7_30_10_23.jpg",
       "ai": "https://mediayk.gemini.media/img/yallakora/iosteams/120/2015/3/23/Arouca2015_3_23_18_40.jpg",
       "t": "23:30",
-      "s": "",
-      "st": "soon",
-      "ch": "الأسبوع الثالث عشر لم تبدأ",
+      "s": "1-1",
+      "st": "live",
+      "ch": "الأسبوع الثالث عشر الشوط الأول",
       "u": "https://www.yallakora.com/primeira-liga/3038/match/114734/%d8%b3%d8%a8%d9%88%d8%b1%d8%aa%d9%8a%d9%86%d8%ac-%d8%a8%d8%b1%d8%a7%d8%ac%d8%a7-%d8%a3%d8%b1%d9%88%d9%83%d8%a7-%d8%a7%d9%84%d8%af%d9%88%d8%b1%d9%8a-%d8%a7%d9%84%d8%a8%d8%b1%d8%aa%d8%ba%d8%a7%d9%84%d9%8a#MC_MatcheDetails"
      }
     ]
@@ -977,9 +937,9 @@
       "hi": "https://mediayk.gemini.media/img/yallakora/iosteams/120/2018/7/26/Alzafra2018_7_26_11_51.jpg",
       "ai": "https://mediayk.gemini.media/img/yallakora/iosteams/120/2018/7/26/BaniYas2018_7_26_11_52.jpg",
       "t": "18:25",
-      "s": "0-0",
-      "st": "live",
-      "ch": "أبوظبي الرياضية - HD1 الأسبوع العاشر الشوط الثاني",
+      "s": "0-1",
+      "st": "finished",
+      "ch": "أبوظبي الرياضية - HD1 الأسبوع العاشر انتهت",
       "u": "https://www.yallakora.com/uael-league/3042/match/114851/%d8%a7%d9%84%d8%b8%d9%81%d8%b1%d8%a9-%d8%a8%d9%86%d9%8a-%d9%8a%d8%a7%d8%b3-%d8%a7%d9%84%d8%af%d9%88%d8%b1%d9%8a-%d8%a7%d9%84%d8%a5%d9%85%d8%a7%d8%b1%d8%a7%d8%aa%d9%8a#MC_MatcheDetails"
      },
      {
@@ -988,9 +948,9 @@
       "hi": "https://mediayk.gemini.media/img/yallakora/iosteams/120/2026/8/2/logoL_14632647842026_8_2_20_22.webp",
       "ai": "https://mediayk.gemini.media/img/yallakora/iosteams/120/2021/9/8/Khorfakkan2021_9_8_10_22.jpg",
       "t": "18:25",
-      "s": "2-0",
-      "st": "live",
-      "ch": "أبوظبي الرياضية - HD 2 الأسبوع العاشر الشوط الثاني",
+      "s": "2-2",
+      "st": "finished",
+      "ch": "أبوظبي الرياضية - HD 2 الأسبوع العاشر انتهت",
       "u": "https://www.yallakora.com/uael-league/3042/match/114852/%d8%a7%d9%84%d8%b4%d9%80%d9%80%d8%a7%d8%b1%d9%82%d8%a9-%d8%ae%d9%88%d8%b1%d9%81%d9%83%d8%a7%d9%86-%d8%a7%d9%84%d8%af%d9%88%d8%b1%d9%8a-%d8%a7%d9%84%d8%a5%d9%85%d8%a7%d8%b1%d8%a7%d8%aa%d9%8a#MC_MatcheDetails"
      }
     ]
@@ -1016,8 +976,8 @@
       "ai": "https://mediayk.gemini.media/img/yallakora/iosteams/120/2026/8/5/12026_8_5_22_58.webp",
       "t": "18:30",
       "s": "1-2",
-      "st": "live",
-      "ch": "الكأس 6 الأسبوع الثاني عشر الشوط الثاني",
+      "st": "finished",
+      "ch": "الكأس 6 الأسبوع الثاني عشر انتهت",
       "u": "https://www.yallakora.com/qatar-league/3041/match/114882/%d9%86%d8%a7%d8%af%d9%8a-%d9%84%d9%88%d8%b3%d9%8a%d9%84-%d8%a7%d9%84%d8%b1%d9%8a%d8%a7%d9%86-%d8%af%d9%88%d8%b1%d9%8a-%d9%86%d8%ac%d9%88%d9%85-%d9%82%d8%b7%d8%b1#MC_MatcheDetails"
      }
     ]
@@ -1031,9 +991,9 @@
       "hi": "https://mediayk.gemini.media/img/yallakora/iosteams/120/2026/10/31/husa2026_10_31_18_20.webp",
       "ai": "https://mediayk.gemini.media/img/yallakora/iosteams/120/2026/10/31/WST%20tamara12026_10_31_18_23.webp",
       "t": "19:00",
-      "s": "1-0",
-      "st": "live",
-      "ch": "الأسبوع التاسع الشوط الأول",
+      "s": "2-1",
+      "st": "finished",
+      "ch": "الأسبوع التاسع انتهت",
       "u": "https://www.yallakora.com/morrocan-league/3043/match/114932/%d8%ad%d8%b3%d9%86%d9%8a%d8%a9-%d8%a3%d9%83%d8%a7%d8%af%d9%8a%d8%b1-%d9%88%d8%af%d8%a7%d8%af-%d8%aa%d9%85%d8%a7%d8%b1%d8%a9-%d8%a7%d9%84%d8%af%d9%88%d8%b1%d9%8a-%d8%a7%d9%84%d9%85%d8%ba%d8%b1%d8%a8%d9%8a#MC_MatcheDetails"
      }
     ]
