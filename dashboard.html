@@ -1152,6 +1152,8 @@ button{font:inherit;color:inherit}
       <button class="atab" id="tabSignup" role="tab" aria-selected="false" type="button">إنشاء حساب</button>
     </div>
 
+    <p class="authNote" id="authTip" style="display:none;text-align:start;margin-top:10px"></p>
+
     <div id="loginPane">
       <label class="afield"><span>البريد أو اسم الحساب</span>
         <input id="liId" dir="ltr" autocomplete="username" spellcheck="false" inputmode="email" placeholder="engr.ayman.f.m@gmail.com">
@@ -3700,6 +3702,12 @@ function showAuth() {
   s.classList.add("on");
   document.body.style.overflow = "hidden";
   try { setAuthTab("login"); } catch (e) {}
+  const tip = $("#authTip");
+  if (tip) {
+    const first = !STORE.owner.hash && !STORE.accounts.length;
+    tip.textContent = first ? "أول استخدام: ادخل بحساب قوقل ببريد المالك engr.ayman.f.m@gmail.com فتصير مالكًا وتُضبط اللوحة تلقائيًا، أو اضبط كلمة مرور المالك من تبويب «إنشاء حساب» بنفس البريد (للدخول لاحقًا من داخل التطبيق)." : "";
+    tip.style.display = tip.textContent ? "block" : "none";
+  }
   if (!GSI_STARTED) { GSI_STARTED = true; setTimeout(() => { try { initGoogle(); } catch (e) {} }, 250); }
   setTimeout(() => { const f = $("#liId"); if (f) try { f.focus(); } catch (e) {} }, 320);
 }
@@ -4009,7 +4017,10 @@ $("#ownerPwSave").onclick = async () => {
   IDB_READY = true;
   if (SESS && SESS.role === "owner") { try { await restoreCloudToken(); } catch (e) {} }
   applyRoleUI();
-  if (!SESS) setSyncState("ok", STORE.accounts.length ? "جاهز · " + (STORE.accounts.length + 1) + " حسابًا" : "جاهز للدخول");
+  if (!SESS) {
+    setSyncState("ok", STORE.accounts.length ? "جاهز · " + (STORE.accounts.length + 1) + " حسابًا" : "جاهز للدخول");
+    showAuth();   /* تحديث تلميح أول استخدام بعد وصول بيانات السحابة */
+  }
 })();
 
 /* ===================== بدء ===================== */
