@@ -6746,6 +6746,9 @@ refresh(false);
     LIVE.on=false; LIVE.busy=false; LIVE.speaking=false; LIVE.speakGen++;
     clearTimeout(LIVE.endT); LIVE.endT=0; clearTimeout(LIVE.restartT); LIVE.restartT=0;
     lvBargeStop(); lvStopRec(); stopSpeech();
+    if(typeof natClear==='function'){ natClear(); }
+    var b=(typeof andBridge==='function')? andBridge() : null;
+    if(b){ try{ b.stopListening(); }catch(e){} }
     lvPaint('off', msg || LV_WAIT);
   }
   function lvListen(){
