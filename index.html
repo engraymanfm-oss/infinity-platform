@@ -7696,13 +7696,12 @@ function infSetEnsure(){
   el.innerHTML = '<div class="infVeil" id="infSetVeil"></div>'
     + '<div class="infCard">'
     + '<header class="infHead"><span class="infBadge" aria-hidden="true">⚙</span>'
-    + '<div class="infWho"><b>إعدادات Infinity</b><small id="infSetSub">المساعد · المحادثة المباشرة · الصوت · الترجمة</small></div>'
+    + '<div class="infWho"><b>إعدادات Infinity</b><small id="infSetSub">المساعد · المحادثة المباشرة · الصوت</small></div>'
     + '<button class="infX" id="infSetX" type="button" aria-label="إغلاق الإعدادات">✕</button></header>'
     + '<div class="infTabs" id="infTabs">'
     + '<button type="button" data-k="api" class="on">الذكاء والـAPI</button>'
     + '<button type="button" data-k="live">المحادثة المباشرة</button>'
     + '<button type="button" data-k="voice">الصوت</button>'
-    + '<button type="button" data-k="tr">الترجمة الذكية</button>'
     + '</div>'
     + '<div class="aiSet" id="aiSet"></div>'
     + '</div>';
@@ -7835,15 +7834,6 @@ function aiSetBuild(){
     + '<div class="row"><button class="save" id="vSave" type="button">حفظ الصوت</button><button class="ghost" id="vTest" type="button">اختبار الصوت</button></div>'
     + '<span class="st" id="vSt"></span>'
     + '</div>'
-    + '</div>'
-
-    + '<div class="vSec infSec" id="infSec-tr">'
-    + '<h3>🌐 الترجمة بالذكاء الاصطناعي <span class="vTag">E mode</span></h3>'
-    + '<p>في وضع E تُترجم نصوص المنصة المتجددة — عناوين الأخبار والملخصات والنقاط وردود المساعد — بالذكاء الاصطناعي وبإنجليزية طبيعية، بدل ترجمة قوقل الحرفية. تستخدم نفس مفتاح الـAPI أعلاه، والنتيجة تُحفظ في متصفحك فلا يُترجم النص مرتين.</p>'
-    + '<label class="vChk" for="trAI"><input type="checkbox" id="trAI"> ترجمة المحتوى المتجدد بالذكاء الاصطناعي</label>'
-    + '<div class="aiHint" id="trStat">—</div>'
-    + '<div class="row"><button class="ghost" id="trRetry" type="button">إعادة ترجمة الصفحة الآن</button><button class="danger" id="trClear" type="button">مسح كاش الترجمة</button></div>'
-    + '<div class="aiHint">بلا مفتاح تبقى ترجمة قوقل تعمل كخيار أخير فقط، وذاكرتها تُنظّف أول ما تضيف مفتاحًا.</div>'
     + '</div>';
   const $id=id=>document.getElementById(id);
   const fill=()=>{
