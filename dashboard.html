@@ -5694,7 +5694,11 @@ refresh(false);
   var MSGS=[], BUSY=false;
 
   function saveHist(){ try{ lsSet(HKEY, JSON.stringify(MSGS.slice(-MAXH))); }catch(e){} }
-  function loadHist(){ try{ var a=JSON.parse(ls(HKEY)||'[]'); if(Array.isArray(a)) MSGS=a.filter(function(m){return m&&m.role&&m.text;}); }catch(e){ MSGS=[]; } }
+  function loadHist(){
+    try{ var a=JSON.parse(ls(HKEY)||'[]'); if(Array.isArray(a)) MSGS=a.filter(function(m){return m&&m.role&&m.text;}); }catch(e){ MSGS=[]; }
+    /* تحية محفوظة من نسخة أقدم (قبل تسمية «مساعد Infinity») تُستبدل بالتحية الحالية */
+    if(MSGS.length===1 && MSGS[0].role==='a' && !MSGS[0].acts && /أنا مساعد/.test(MSGS[0].text)) MSGS=[];
+  }
 
   function fmt(t){
     var h=esc(t);
