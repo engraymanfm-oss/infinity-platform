@@ -270,5 +270,7 @@
 "المفتاح موجود لكن الترجمة الذكية متوقفة — شغّلها من المربع أعلاه، والآن تُستخدم ترجمة قوقل كخيار أخير.": "The key is saved but smart translation is off — switch it on above; Google Translate is used as a last resort for now.",
 "بلا مفتاح: ترجمة قوقل الحرفية تعمل كخيار أخير فقط. أضف مفتاحًا مجانيًا من قسم «الذكاء والـAPI» لتصير الترجمة إنجليزية طبيعية.": "No key yet: literal Google Translate runs as a last resort only. Add a free key in the AI & API section and translation becomes natural English.",
 "جاهزة — صوت الرد: ": "Ready — reply voice: ",
-"29 أبريل 2026": "April 29, 2026"
+"29 أبريل 2026": "April 29, 2026",
+"شجرة العائلة": "Family Tree",
+"Infinity Family — شجرة العائلة (يفتح في تبويب جديد": "Infinity Family — Family Tree (Opens in a new tab"
 }

@@ -3649,6 +3649,14 @@ function infPerfumeFallback(img){
   }catch(e){}
 }
 window.infPerfumeFallback=infPerfumeFallback;
+/* v39 · شعار Infinity Family داخل نافذة التعريف — بديل SVG أنيق إن انكسر */
+function infFamilyFallback(img){
+  try{
+    img.onerror=null;
+    img.src='data:image/svg+xml;charset=utf-8,'+encodeURIComponent('<svg xmlns="http://www.w3.org/2000/svg" width="96" height="96"><rect width="96" height="96" rx="20" fill="#04203F"/><g fill="none" stroke="#F0E1C4" stroke-width="4.6" stroke-linecap="round"><path d="M48 26v14M30 40h36M30 40v14M66 40v14"/></g><circle cx="48" cy="22" r="6.4" fill="#7FB2E5"/><circle cx="30" cy="62" r="6.4" fill="#F0E1C4"/><circle cx="66" cy="62" r="6.4" fill="#F0E1C4"/><text x="48" y="86" font-size="13" fill="#7FB2E5" text-anchor="middle" font-family="serif">∞</text></svg>');
+  }catch(e){}
+}
+window.infFamilyFallback=infFamilyFallback;
 function firstImg(n, fallback){
   /* v38: لا صورة حقيقية = لا صندوق صورة. لا شعار موقع ولا حرف مولّد مكان صورة الخبر. */
   const real = infRealImg(n);
@@ -11183,6 +11191,12 @@ addEventListener('load',()=>{ try{ favSweep(); favBoard(); }catch(e){} });
           <span class="iaWorkTxt"><b>Infinity Perfume Lab</b><small>مختبر العطور</small></span>
           <span class="iaWorkGo" aria-hidden="true">↗</span>
         </a>
+        <!-- مشروع 2 — Infinity Family (شجرة العائلة) -->
+        <a class="iaWork" href="https://engraymanfm-oss.github.io/family-tree/" target="_blank" rel="noopener noreferrer" aria-label="Infinity Family — شجرة العائلة (يفتح في تبويب جديد)">
+          <img class="iaWorkIc" src="https://engraymanfm-oss.github.io/family-tree/assets/icon-192.png" alt="" width="52" height="52" loading="lazy" decoding="async" onerror="infFamilyFallback(this)">
+          <span class="iaWorkTxt"><b>Infinity Family</b><small>شجرة العائلة</small></span>
+          <span class="iaWorkGo" aria-hidden="true">↗</span>
+        </a>
       </div>
     </div>
     </div>
@@ -12406,7 +12420,7 @@ addEventListener('load',()=>{ try{ favSweep(); favBoard(); }catch(e){} });
 
   /* ---------- v37 · قاموس إنجليزي مسبق: نصوص الواجهة كلها بلا انتظار شبكة ---------- */
   var EN = window.__INF_EN || null, ENSK = window.__INF_EN_SK || null, ENOV = window.__INF_EN_OV || null;
-  var DICT_URL = 'i18n/en-dict.js?v=a473c789ac';
+  var DICT_URL = 'i18n/en-dict.js?v=d4f3ddf61a';
   /* v38: قاموس تولّده دورة البوت بالذكاء الاصطناعي (صغير، يتغيّر مع الأخبار) */
   var AI_DICT_URL = 'i18n/en-ai-dict.js?v=bdfefddf';
   var dictLoad = { busy: false, fails: 0, cbs: [] };
