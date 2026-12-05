@@ -6915,7 +6915,17 @@ refresh(false);
     }
     var SR=lvSR();
     /* المتصفح: طلب إذن المايك صريحًا قبل تشغيل التعرّف، فيظهر السبب الحقيقي لو رُفض */
+    lvPaint('listen','نطلب إذن المايك…');
+    var settled=false;
+    var guard=setTimeout(function(){
+      if(settled) return;
+      settled=true;
+      lvPaint('off', LV_WAIT);
+      toast('ما وصل رد من نافذة إذن المايك — اختر «السماح» ثم أعد المحاولة، أو اكتب سؤالك', true);
+    }, 8000);
     micProbe().then(function(st){
+      if(settled) return;
+      settled=true; clearTimeout(guard);
       if(st==='denied'){ lvPaint('bad','المايك مرفوض'); toast(micHelpTxt(), true); return; }
       if(st==='nodevice'){ lvPaint('bad','ما لقيت مايك على هذا الجهاز'); toast('اربط مايك أو اكتب سؤالك في المحادثة', true); return; }
       if(!SR){
