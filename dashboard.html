@@ -6167,7 +6167,10 @@ refresh(false);
       gqKey:$('dashGq')? $('dashGq').value.trim() : (old.gqKey||''),
       auto:!!old.auto, speed:(sp>=0.7&&sp<=1.4)?sp:1 };
   }
-  if($('dashVoice')) $('dashVoice').addEventListener('change', toggleVoiceBoxes);
+  if($('dashVoice')) $('dashVoice').addEventListener('change', function(){
+    toggleVoiceBoxes();
+    vStat('المحدد: '+vLabel(collectVoice())+' — اضغط «حفظ الصوت» ليتغيّر النطق');
+  });
   if($('dashSpeed')) $('dashSpeed').addEventListener('input', function(){
     if($('dashSpeedVal')) $('dashSpeedVal').textContent=speedLabel($('dashSpeed').value);
   });
