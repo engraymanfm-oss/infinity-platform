@@ -169,54 +169,76 @@ def _installs_ar(txt: str) -> str:
     return f"{n:}+"
 
 
+def _norm_name(s: str) -> str:
+    """اسم للمقارنة: بلا علامات ولا تشكيل ولا مسافات، وبحروف صغيرة."""
+    t = re.sub(r"[\u064B-\u0652]", "", s or "").lower()
+    return re.sub(r"[^0-9a-z\u0600-\u06FF]+", "", t)
+
+
+CLONE_RE = re.compile(r"\b(lite|clone|mod|mods|cheat|cheats|guide|guides|tips|hack|wallpaper|walkthrough)\b", re.I)
+
+
 def _existing_games():
-    """كل حزم الألعاب الموجودة في الكتالوج أو في الصفحة — لتفادي التكرار."""
-    seen = set()
+    """كل حزم وأسماء الألعاب الموجودة في الكتالوج أو في الصفحة — لتفادي التكرار والنسخ المقلّدة."""
+    pkgs, names = set(), set()
     idx = ROOT / 'index.html'
     for src in (ROOT / 'data' / 'android-games.json', GAMES_REG):
         try:
             for it in json.loads(src.read_text(encoding='utf-8')):
-                if it.get('pkg'): seen.add(it['pkg'])
+                if it.get('pkg'): pkgs.add(it['pkg'])
+                if it.get('n'): names.add(_norm_name(it['n']))
         except Exception:
             pass
     try:
         html = idx.read_text(encoding='utf-8')
-        seen.update(re.findall(r'"pkg"\s*:\s*"([^"]+)"', html))
+        pkgs.update(re.findall(r'"pkg"\s*:\s*"([^"]+)"', html))
+        names.update(_norm_name(n) for n in re.findall(r'"n"\s*:\s*"([^"]+)"', html))
     except Exception:
         pass
-    return seen
+    return pkgs, names
 
 
 def grow_games():
     """ألعاب أندرويد جديدة من متجر Google Play السعودي — بيانات حقيقية (المطوّر · التقييم · التنزيلات).
 
-    يستخدم google_play_scraper إن كان مثبتًا في الوركفلو؛ بلا الحزمة يتخطى بهدوء ويُعلم في السجل.
+    التوزيع: لعبة واحدة من كل نوع (ألغاز · سباق · مغامرات · استراتيجية · أكشن · رياضة) بدورة
+    تبدأ من نقطة مختلفة كل مرة، مع استبعاد النسخ المقلّدة (Lite/Mod/Guide…) والأسماء المكرّرة.
+    يستخدم google_play_scraper إن كان مثبتًا في الوركفلو؛ بلا الحزمة يتخطى بهدوء.
     """
     try:
         from google_play_scraper import search
     except Exception:
         print("   !! google-play-scraper غير مثبت — لا إضافة ألعاب أندرويد هذه الدورة", file=sys.stderr)
         return []
-    seen = _existing_games()
+    pkgs, names = _existing_games()
     queries = ('لعبة ألغاز', 'لعبة سباق', 'لعبة مغامرات', 'لعبة استراتيجية', 'لعبة أكشن', 'لعبة رياضة')
+    offset = len(pkgs) % len(queries)
+    ordered = queries[offset:] + queries[:offset]
     out = []
-    for q in queries:
+    for q in ordered:
         if len(out) >= N_GAMES: break
         try:
             hits = search(q, n_hits=30, lang='ar', country='sa')
         except Exception as e:
             print(f"   !! play/{q}: {type(e).__name__}: {e}", file=sys.stderr); continue
         for h in hits:
-            if len(out) >= N_GAMES: break
-            pkg = h.get('appId'); score = h.get('score')
+            pkg = h.get('appId'); title = (h.get('title') or '').strip(); score = h.get('score')
             inst = _installs_ar(h.get('installs') or '')
-            if not pkg or pkg in seen or not score or score < 4.0: continue
-            if not inst or not re.match(r'^(\d+ ?(ألف|مليون|مليار)\+)$', inst): continue
+            if not pkg or pkg in pkgs or not title or not score or score < 4.3:
+                continue
+            if CLONE_RE.search(title):          # نسخة مقلّدة أو دليل أو خدعة
+                continue
+            if _norm_name(title) in names:       # اللعبة نفسها موجودة باسم آخر
+                continue
+            if not inst or not re.match(r'^(\d+ ?(ألف|مليون|مليار)\+)$', inst):
+                continue
+            if 'ألف' in inst:                    # دون مليون تنزيل: ليست جديرة بقائمة المنصة
+                continue
             dev = h.get('developer') or ''
             genre = h.get('genre') or ''
             price = 'مجاني · مشتريات داخلية' if h.get('free') else 'مدفوع · شراء مرة واحدة'
             out.append({
-                'n': h.get('title') or '', 'pkg': pkg, 'i': h.get('icon') or '', 'dev': dev,
+                'n': title, 'pkg': pkg, 'i': h.get('icon') or '', 'dev': dev,
                 'price': price,
                 'note': f"{genre} · {score:.1f}★ · {inst} تنزيل",
                 'l': f"https://play.google.com/store/apps/details?id={pkg}",
@@ -224,7 +246,9 @@ def grow_games():
                 'b3': [f"{dev} · {genre} على Google Play، تقييمها {score:.1f} من 5.",
                        f"{inst} تنزيل · {price} · متجر السعودية."]
             })
-            seen.add(pkg)
+            pkgs.add(pkg)
+            names.add(_norm_name(title))
+            break                                # لعبة واحدة لكل نوع في الدورة
     return out
 
 
