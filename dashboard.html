@@ -1145,7 +1145,7 @@ button{font:inherit;color:inherit}
       <div><b>Infinity Dashboard</b><span>The ∞ Engineer</span></div>
     </div>
     <h2 id="authTitle">أهلاً بعودتك</h2>
-    <p class="authSub" id="authSub">سجّل الدخول بحسابك للوصول إلى لوحة القيادة</p>
+    <p class="authSub" id="authSub">سجّل الدخول بحسابك للوصول إلى لوحة القيادة. حساب المالك مربوط تلقائيًا ببريده عبر قوقل.</p>
 
     <div class="authTabs" role="tablist" aria-label="الدخول أو إنشاء حساب">
       <button class="atab on" id="tabLogin" role="tab" aria-selected="true" type="button">تسجيل الدخول</button>
@@ -3648,6 +3648,8 @@ function enterSession(s) {
   try { localStorage.setItem(IDB_SESS_KEY, JSON.stringify(s)); } catch (e) {}
   hideAuth();
   applyRoleUI();
+  /* أول دخول لصاحب صلاحية: يُنشئ الصف السحابي ويحفظ الإعدادات الحالية تلقائيًا */
+  if (IDB_READY && !s.guest && s.role !== "viewer") { try { saveStore(); } catch (e) {} }
   toast("أهلاً " + (s.name || "بك"));
   if (s.role === "owner") restoreCloudToken();
 }
