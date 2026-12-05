@@ -1709,7 +1709,55 @@ window.InfinitySSO = (function(){
   </div>
   <div class="banner" id="banner"></div>
 
-  <section class="kpis" id="kpis" aria-label="المؤشرات الرئيسية"></section>
+  <section class="panel" id="assistPanel" aria-label="المساعد الشخصي والمزامنة">
+  <div class="sec-head">
+    <img class="slogo" src="assets/logo-platform.png" alt="">
+    <h2>إعدادات المساعد الشخصي</h2>
+    <span class="sec-tag">المصدر الرئيسي</span>
+  </div>
+
+  <div class="block">
+    <div class="bt">الذكاء الحي (API) — المصدر الرئيسي</div>
+    <div class="fld"><select id="dashProv" aria-label="المزوّد"></select></div>
+    <div class="fld"><input id="dashBase" type="text" dir="ltr" placeholder="Base URL" spellcheck="false"></div>
+    <div class="fld"><input id="dashModel" type="text" dir="ltr" placeholder="model" spellcheck="false"></div>
+    <div class="fld"><input id="dashKey" type="password" dir="ltr" placeholder="API Key" spellcheck="false" autocomplete="off"></div>
+    <div class="acts">
+      <button class="btn primary" id="dashSave" type="button">حفظ الإعداد</button>
+      <button class="btn" id="dashTest" type="button">اختبر الاتصال</button>
+    </div>
+    <div class="note" id="dashStatus">بلا مفتاح — المساعد يجاوب من بيانات اللوحة</div>
+  </div>
+
+  <div class="block">
+    <div class="bt">الصوت (TTS)</div>
+    <div class="fld"><select id="dashVoice" aria-label="مزوّد الصوت">
+      <option value="native">صوت الجهاز</option>
+      <option value="eleven">ElevenLabs</option>
+      <option value="groq">Groq Orpheus</option>
+    </select></div>
+    <div class="fld"><input id="dashEl" type="password" dir="ltr" placeholder="ElevenLabs API Key" spellcheck="false" autocomplete="off"></div>
+    <div class="fld"><input id="dashGq" type="password" dir="ltr" placeholder="Groq API Key" spellcheck="false" autocomplete="off"></div>
+    <div class="acts"><button class="btn primary" id="dashVoiceSave" type="button">حفظ الصوت</button></div>
+  </div>
+
+  <div class="block">
+    <div class="bt">المزامنة إلى منصاتي</div>
+    <div class="note">١) حط إعدادات المساعد هنا مرة وحدة · ٢) اختر المنصات · ٣) اكتب باسوورد · ٤) «تأكيد ومزامنة». الإعدادات تُشفَّر قبل الرفع (السحابة ما تشوف المفاتيح)، والمنصة تستقبلها لما تكتب نفس الباسوورد هناك وتضغط «تأكيد ومزامنة».</div>
+    <label class="chk"><input type="checkbox" id="tgtInf" checked> Infinity Platform</label>
+    <label class="chk"><input type="checkbox" id="tgtAroma" checked> مختبر العطور (Aroma Lab)</label>
+    <div class="note" style="margin:2px 0 8px">شجرة العائلة ما فيها مساعد شخصي — تصير منصة ثالثة أول ما نضيفه لها.</div>
+    <div class="fld"><input id="dashSyncPw" type="password" dir="ltr" placeholder="باسوورد المزامنة — نفسه تكتبه في المنصات (8 أحرف)" autocomplete="off"></div>
+    <div class="acts">
+      <button class="btn primary" id="dashSyncPush" type="button">تأكيد ومزامنة</button>
+      <button class="btn" id="dashSyncPull" type="button">جلب من السحابة</button>
+      <button class="btn ghost" id="dashSyncForget" type="button">نسيان الباسوورد</button>
+    </div>
+    <div class="note" id="dashSyncStat">لم تتم مزامنة بعد</div>
+  </div>
+</section>
+
+<section class="kpis" id="kpis" aria-label="المؤشرات الرئيسية"></section>
 
   <section class="charts">
     <div class="panel chart-area">
@@ -1804,52 +1852,7 @@ window.InfinitySSO = (function(){
   <div id="liveBox" class="note">جاري القراءة…</div>
 </section>
 
-<section class="panel" id="assistPanel" aria-label="المساعد الشخصي والمزامنة">
-  <div class="sec-head">
-    <img class="slogo" src="assets/logo-platform.png" alt="">
-    <h2>المساعد الشخصي · الإعدادات والمزامنة</h2>
-    <span class="sec-tag">Master</span>
-  </div>
 
-  <div class="block">
-    <div class="bt">الذكاء الحي (API) — المصدر الرئيسي</div>
-    <div class="fld"><select id="dashProv" aria-label="المزوّد"></select></div>
-    <div class="fld"><input id="dashBase" type="text" dir="ltr" placeholder="Base URL" spellcheck="false"></div>
-    <div class="fld"><input id="dashModel" type="text" dir="ltr" placeholder="model" spellcheck="false"></div>
-    <div class="fld"><input id="dashKey" type="password" dir="ltr" placeholder="API Key" spellcheck="false" autocomplete="off"></div>
-    <div class="acts">
-      <button class="btn primary" id="dashSave" type="button">حفظ الإعداد</button>
-      <button class="btn" id="dashTest" type="button">اختبر الاتصال</button>
-    </div>
-    <div class="note" id="dashStatus">بلا مفتاح — المساعد يجاوب من بيانات اللوحة</div>
-  </div>
-
-  <div class="block">
-    <div class="bt">الصوت (TTS)</div>
-    <div class="fld"><select id="dashVoice" aria-label="مزوّد الصوت">
-      <option value="native">صوت الجهاز</option>
-      <option value="eleven">ElevenLabs</option>
-      <option value="groq">Groq Orpheus</option>
-    </select></div>
-    <div class="fld"><input id="dashEl" type="password" dir="ltr" placeholder="ElevenLabs API Key" spellcheck="false" autocomplete="off"></div>
-    <div class="fld"><input id="dashGq" type="password" dir="ltr" placeholder="Groq API Key" spellcheck="false" autocomplete="off"></div>
-    <div class="acts"><button class="btn primary" id="dashVoiceSave" type="button">حفظ الصوت</button></div>
-  </div>
-
-  <div class="block">
-    <div class="bt">المزامنة إلى منصاتي</div>
-    <div class="note">الباسوورد يولّد مفتاحًا ويُشفَّر كل شي قبل الرفع — السحابة ما تشوف المفاتيح. اختر المنصات اللي تبي تستقبل الإعدادات.</div>
-    <label class="chk"><input type="checkbox" id="tgtInf" checked> Infinity Platform</label>
-    <label class="chk"><input type="checkbox" id="tgtAroma" checked> مختبر العطور (Aroma Lab)</label>
-    <div class="fld"><input id="dashSyncPw" type="password" dir="ltr" placeholder="باسوورد المزامنة (8 أحرف على الأقل)" autocomplete="off"></div>
-    <div class="acts">
-      <button class="btn primary" id="dashSyncPush" type="button">رفع ومزامنة</button>
-      <button class="btn" id="dashSyncPull" type="button">جلب من السحابة</button>
-      <button class="btn ghost" id="dashSyncForget" type="button">نسيان الباسوورد</button>
-    </div>
-    <div class="note" id="dashSyncStat">لم تتم مزامنة بعد</div>
-  </div>
-</section>
 
 <section class="panel errors">
     <div class="errtop">
