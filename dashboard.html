@@ -588,12 +588,16 @@ button{font:inherit;color:inherit}
 .card .alt .rw{color:var(--faint);font-size:10.5px}
 
 /* ============ التنبيه ============ */
-#toast{position:fixed;inset-inline-start:50%;bottom:26px;transform:translate(-50%,26px);z-index:80;
-  display:flex;align-items:center;gap:9px;padding:11px 18px;border-radius:12px;
+/* v42 · التنبيه: عرض ثابت لا ينقص على أي شاشة، والنص الطويل يلتف بدل أن يُقص */
+#toast{position:fixed;bottom:max(16px,env(safe-area-inset-bottom));left:50%;transform:translate(-50%,18px);z-index:9999;
+  display:flex;align-items:flex-start;gap:9px;padding:11px 18px;border-radius:12px;
+  width:min(calc(100vw - 24px),460px);max-width:calc(100vw - 24px);box-sizing:border-box;
+  white-space:normal;word-break:break-word;overflow-wrap:anywhere;line-height:1.65;text-align:start;
   border:1px solid rgba(76,195,138,.42);background:rgba(6,26,20,.96);color:#EAFBF3;font-size:12.5px;
   box-shadow:0 18px 44px rgba(0,0,0,.5);opacity:0;pointer-events:none;transition:.28s}
 #toast.on{opacity:1;transform:translate(-50%,0)}
-#toast svg{width:16px;height:16px;stroke:#4CC38A;fill:none;stroke-width:2.4}
+#toast>span{min-width:0;flex:1}
+#toast svg{width:16px;height:16px;flex:none;margin-top:2px;stroke:#4CC38A;fill:none;stroke-width:2.4}
 #toast.bad{border-color:rgba(229,101,83,.5);background:rgba(32,8,6,.97);color:#FFE7E2}
 #toast.bad svg{stroke:#E56553}
 
@@ -731,6 +735,173 @@ button{font:inherit;color:inherit}
 }
 @media(prefers-reduced-motion:reduce){
   *{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}
+}
+
+[hidden]{display:none!important}
+
+/* ============ v42 · شعار الهيرو قابل للضغط (رسالة المؤسس) ============ */
+.hero-mark{cursor:pointer;border-radius:50%;transition:transform .3s ease,filter .3s ease}
+.hero-mark:hover{transform:scale(1.015)}
+.hero-mark:active{transform:scale(.995)}
+.hero-mark:focus-visible{outline:2px solid var(--goldLine);outline-offset:8px}
+.hero-badge{position:absolute;bottom:-2px;left:50%;transform:translateX(-50%) translateY(4px);z-index:3;
+  font-size:9.5px;letter-spacing:.3px;color:var(--num);background:rgba(4,12,26,.9);
+  border:1px solid var(--goldLine);border-radius:99px;padding:3px 11px;white-space:nowrap;
+  opacity:0;transition:.25s;pointer-events:none;box-shadow:0 6px 18px rgba(0,0,0,.35)}
+.hero-mark:hover .hero-badge,.hero-mark:focus-visible .hero-badge{opacity:1;transform:translateX(-50%) translateY(0)}
+@media(hover:none){.hero-badge{opacity:.9;transform:translateX(-50%) translateY(0)}}
+
+/* ============ نافذة رسالة المؤسس ============ */
+#founderModal .card{max-width:720px;padding:0;overflow:hidden}
+.fnd-hero{position:relative;padding:22px 22px 18px;
+  background:radial-gradient(120% 130% at 88% -20%,rgba(240,225,196,.14),transparent 60%),linear-gradient(158deg,rgba(11,60,122,.55),rgba(4,12,26,.25));
+  border-bottom:1px solid var(--line)}
+.fnd-top{display:flex;align-items:center;gap:12px}
+.fnd-top img{width:54px;height:54px;border-radius:50%;border:1px solid var(--goldLine);box-shadow:0 0 22px rgba(240,225,196,.22);background:#0B3C7A;flex:none}
+.fnd-top b{font-size:15px;display:block;line-height:1.5}
+.fnd-top span{display:block;font-size:9.5px;letter-spacing:3px;color:var(--faint);text-transform:uppercase;margin-top:4px}
+.fnd-body{padding:2px 22px 0;max-height:min(62vh,560px);overflow:auto;scrollbar-gutter:stable}
+.fnd-body::-webkit-scrollbar{width:8px}
+.fnd-body::-webkit-scrollbar-thumb{background:rgba(127,178,229,.25);border-radius:8px}
+.fnd-sec{margin-top:16px}
+.fnd-sec h4{display:flex;align-items:center;gap:8px;font-size:12px;color:var(--num);font-weight:600;letter-spacing:.2px}
+.fnd-sec h4 i{width:6px;height:6px;border-radius:50%;background:var(--gold);box-shadow:0 0 8px rgba(240,225,196,.6);flex:none}
+.fnd-sec p{font-size:12.5px;line-height:1.95;color:var(--dim);margin-top:7px}
+.fnd-plat{display:flex;flex-direction:column;gap:9px;margin-top:9px}
+.fnd-p{display:flex;gap:11px;align-items:flex-start;padding:11px 13px;border-radius:11px;border:1px solid var(--line);background:var(--panel-2)}
+.fnd-p img{width:32px;height:32px;border-radius:50%;border:1px solid var(--line2);flex:none;background:#0B3C7A;object-fit:cover}
+.fnd-p b{font-size:12.5px;display:block}
+.fnd-p span{font-size:11px;line-height:1.85;color:var(--faint);display:block;margin-top:3px}
+.fnd-quote{margin:18px 0 0;padding:14px 16px;border-radius:13px;text-align:center;
+  border:1px solid var(--goldLine);background:linear-gradient(140deg,rgba(240,225,196,.12),rgba(240,225,196,.02));
+  font-size:clamp(13px,2.6vw,16px);color:var(--num);line-height:1.9}
+.fnd-logo{display:flex;flex-direction:column;align-items:center;gap:6px;padding:12px 22px 2px}
+.fnd-logo img{width:66px;height:66px;border-radius:50%;border:1px solid var(--goldLine);box-shadow:0 0 26px rgba(240,225,196,.22);background:#0B3C7A}
+.fnd-logo span{font-size:10px;letter-spacing:3.4px;color:var(--faint);text-transform:uppercase}
+
+/* ============ v42 · شاشة الدخول ============ */
+#authScr{position:fixed;inset:0;z-index:9000;display:none;place-items:center;overflow:auto;padding:22px 14px;
+  background:
+    radial-gradient(120% 80% at 50% -10%,rgba(56,117,176,.42),transparent 62%),
+    radial-gradient(90% 70% at 82% 108%,rgba(240,225,196,.10),transparent 66%),
+    linear-gradient(165deg,#00224B 0%,#050506 55%,#083B71 100%)}
+#authScr.on{display:flex;align-items:center;justify-content:center;animation:fadeIn .3s both}
+.authCard{margin:auto}
+#authScr::after{content:"";position:absolute;inset:0;pointer-events:none;
+  background-image:linear-gradient(rgba(127,178,229,.05) 1px,transparent 1px),linear-gradient(90deg,rgba(127,178,229,.05) 1px,transparent 1px);
+  background-size:54px 54px;-webkit-mask-image:radial-gradient(ellipse at 50% 20%,#000 20%,transparent 74%);mask-image:radial-gradient(ellipse at 50% 20%,#000 20%,transparent 74%)}
+.authCard{position:relative;z-index:1;width:100%;max-width:432px;border-radius:20px;border:1px solid rgba(127,178,229,.28);
+  background:linear-gradient(158deg,rgba(9,24,48,.97),rgba(4,10,22,.99));box-shadow:0 36px 90px rgba(0,0,0,.62);
+  padding:24px 22px 16px;color:#F4F1E8;animation:pop .32s cubic-bezier(.2,.9,.3,1.15) both}
+.authBrand{display:flex;align-items:center;gap:11px}
+.authBrand img{width:46px;height:46px;border-radius:50%;border:1px solid rgba(240,225,196,.42);box-shadow:0 0 20px rgba(240,225,196,.25);background:#0B3C7A;flex:none}
+.authBrand b{font-size:15px;display:block;letter-spacing:.2px}
+.authBrand span{font-size:9px;letter-spacing:2.8px;text-transform:uppercase;color:rgba(240,225,196,.7);display:block;margin-top:3px}
+.authCard h2{font-size:19px;font-weight:700;margin-top:16px;color:#fff;letter-spacing:-.2px}
+.authSub{font-size:11.5px;line-height:1.8;color:rgba(244,241,232,.6);margin-top:5px}
+.authTabs{display:grid;grid-template-columns:1fr 1fr;gap:6px;margin-top:16px;padding:4px;border-radius:12px;border:1px solid rgba(127,178,229,.18);background:rgba(4,12,26,.55)}
+.atab{padding:9px 8px;border:0;border-radius:9px;background:transparent;color:rgba(244,241,232,.62);font-size:12.5px;cursor:pointer;transition:.22s;font-family:inherit}
+.atab.on{background:linear-gradient(140deg,rgba(240,225,196,.18),rgba(240,225,196,.05));color:#F0E1C4;font-weight:700;box-shadow:inset 0 0 0 1px rgba(240,225,196,.25)}
+.afield{display:block;margin-top:12px}
+.afield>span{display:block;font-size:10.5px;color:rgba(244,241,232,.55);margin-bottom:6px}
+.afield input,.accform input,.accform select{width:100%;box-sizing:border-box;padding:11px 13px;border-radius:10px;
+  border:1px solid rgba(127,178,229,.22);background:rgba(4,12,26,.62);color:#F4F1E8;font:inherit;font-size:13px;outline:0;transition:.2s}
+.afield input:focus,.accform input:focus,.accform select:focus{border-color:rgba(240,225,196,.6);box-shadow:0 0 0 3px rgba(240,225,196,.10)}
+.afield input::placeholder,.accform input::placeholder{color:rgba(244,241,232,.28)}
+.arow{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-top:9px;flex-wrap:wrap}
+.acheck{display:inline-flex;align-items:center;gap:6px;font-size:10.5px;color:rgba(244,241,232,.55);cursor:pointer}
+.acheck input{width:13px;height:13px;accent-color:#F0E1C4}
+.alink{background:none;border:0;color:#7FB2E5;font-size:10.5px;cursor:pointer;font-family:inherit;text-decoration:underline;text-underline-offset:3px}
+.abtn{width:100%;margin-top:14px;padding:12px;border-radius:11px;font-size:13px;font-weight:700;cursor:pointer;font-family:inherit;
+  border:1px solid rgba(127,178,229,.3);background:rgba(127,178,229,.10);color:#EAF2FF;transition:.22s;
+  display:flex;align-items:center;justify-content:center;gap:8px}
+.abtn:hover{border-color:rgba(240,225,196,.55)}
+.abtn.gold{border-color:rgba(240,225,196,.58);background:linear-gradient(140deg,rgba(240,225,196,.30),rgba(240,225,196,.09));color:#F6EAD1}
+.abtn:disabled{opacity:.55;cursor:progress}
+.authErr{display:none;margin-top:10px;font-size:11px;line-height:1.7;padding:8px 11px;border-radius:9px;
+  border:1px solid rgba(229,101,83,.45);background:rgba(229,101,83,.12);color:#FFD9D2}
+.authErr.on{display:block}
+.orline{position:relative;text-align:center;margin:16px 0 0;font-size:10px;color:rgba(244,241,232,.4)}
+.orline::before{content:"";position:absolute;top:50%;left:0;right:0;height:1px;background:rgba(127,178,229,.18)}
+.orline span{position:relative;background:#08152b;padding:0 10px}
+#gHost{display:none;justify-content:center;margin-top:12px}
+#gHost>div{max-width:100%}
+.authNote{font-size:10.5px;line-height:1.8;color:rgba(244,241,232,.5);margin-top:8px;text-align:center}
+.aguest{display:block;width:100%;margin-top:14px;padding:10px;border:0;border-top:1px solid rgba(127,178,229,.14);
+  background:none;color:rgba(244,241,232,.62);font-size:11.5px;cursor:pointer;font-family:inherit}
+.aguest:hover{color:#F0E1C4}
+.authFoot{display:flex;align-items:center;justify-content:center;gap:6px;margin-top:8px;font-size:9.5px;color:rgba(244,241,232,.38)}
+.authFoot i{width:6px;height:6px;border-radius:50%;background:rgba(76,195,138,.85);flex:none}
+.authFoot i.bad{background:#E56553}
+.authFoot i.run{background:#E5B45B}
+.userpill{cursor:pointer;max-width:260px}
+.userpill span{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+
+/* ============ إدارة الحسابات والصلاحيات ============ */
+.accform{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:8px}
+.accform input,.accform select{font-size:12px;padding:9px 11px}
+.accform input::placeholder{color:var(--faint)}
+.accform .wide{grid-column:1/-1}
+.accform .full{grid-column:1/-1}
+.accrow{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:9px;align-items:center;padding:10px 12px;border-radius:11px;
+  border:1px solid var(--line);background:var(--chip);margin-top:8px}
+.accrow .nm{font-size:12.5px;display:flex;align-items:center;gap:7px;flex-wrap:wrap;min-width:0}
+.accrow .ml{font-size:10.5px;color:var(--faint);direction:ltr;text-align:start;margin-top:2px;overflow-wrap:anywhere}
+.accrow .pwline{display:flex;gap:6px;margin-top:7px;flex-wrap:wrap}
+.accrow .pwline input{flex:1;min-width:110px;padding:7px 9px;border-radius:8px;border:1px solid var(--line2);
+  background:rgba(4,12,26,.45);color:var(--fg);font:inherit;font-size:11px;outline:0}
+[data-theme="light"] .accrow .pwline input{background:#fff}
+.accrow .tools{display:flex;gap:6px;flex-wrap:wrap;justify-content:flex-end}
+.accrow select{font-size:11px;padding:5px 8px;border-radius:8px;border:1px solid var(--line2);
+  background:rgba(4,12,26,.45);color:var(--fg);font-family:inherit;outline:0}
+[data-theme="light"] .accrow select{background:#fff}
+.accrow .mini{font-size:10.5px;padding:5px 9px;border-radius:8px;border:1px solid var(--line2);background:transparent;
+  color:var(--dim);cursor:pointer;font-family:inherit;transition:.2s}
+.accrow .mini:hover{border-color:var(--goldLine);color:var(--num)}
+.accrow .mini.bad:hover{border-color:rgba(229,101,83,.55);color:#FFB9AE}
+.accrow.off{opacity:.62}
+.pill.badge-s{font-size:9.5px;padding:2px 7px;border-radius:5px}
+
+/* ============ سجل الأخطاء السابقة (History) ============ */
+.hist{margin-top:6px;border-top:1px solid var(--line)}
+.histhead{display:flex;align-items:flex-start;justify-content:space-between;gap:10px;flex-wrap:wrap;padding:13px 18px 7px}
+.histhead h3{font-size:13.5px;font-weight:700;display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.histhead h3 .cnt{font-size:10px;color:var(--faint);border:1px solid var(--line);border-radius:6px;padding:1px 7px;font-weight:500}
+.histhead p{font-size:10.5px;color:var(--faint);margin-top:4px;line-height:1.7}
+.badge.fixed{color:#A9EFC9;border-color:rgba(76,195,138,.45);background:rgba(76,195,138,.14)}
+[data-theme="light"] .badge.fixed{color:#146B48;background:rgba(76,195,138,.16)}
+.badge.past{color:var(--dim);border-color:var(--line2);background:var(--chip)}
+.erow.hrow{opacity:.88;background:rgba(76,195,138,.035)}
+.erow.hrow:hover{opacity:1;background:rgba(76,195,138,.07)}
+.histempty{padding:12px 18px 18px;font-size:11.5px;color:var(--faint)}
+.hist .more-row{padding:10px 18px 12px}
+
+/* ============ متابعة بناء APK ============ */
+#apkBox{position:fixed;inset-inline-end:16px;bottom:max(16px,env(safe-area-inset-bottom));z-index:9001;
+  width:min(calc(100vw - 32px),332px);border-radius:15px;border:1px solid var(--line2);
+  background:linear-gradient(158deg,rgba(9,24,48,.98),rgba(4,10,22,.99));box-shadow:0 24px 60px rgba(0,0,0,.55);
+  padding:14px 15px;display:none;color:#F4F1E8}
+#apkBox.on{display:block;animation:pop .3s cubic-bezier(.2,.9,.3,1.15) both}
+#apkBox .ab-h{display:flex;align-items:center;gap:8px;font-size:12px;font-weight:700;padding-inline-end:22px}
+#apkBox .ab-h svg{width:16px;height:16px;stroke:#F0E1C4;fill:none;stroke-width:1.7;flex:none}
+#apkBox .ab-s{font-size:11px;color:rgba(244,241,232,.64);margin-top:7px;line-height:1.75;overflow-wrap:anywhere}
+#apkBox .ab-p{height:4px;border-radius:4px;background:rgba(127,178,229,.18);overflow:hidden;margin-top:10px}
+#apkBox .ab-p i{display:block;height:100%;width:6%;border-radius:4px;background:linear-gradient(90deg,#7FB2E5,#F0E1C4);transition:width .5s}
+#apkBox.done .ab-p i{background:linear-gradient(90deg,#4CC38A,#A9EFC9)}
+#apkBox .ab-dl{display:none;margin-top:11px;width:100%;box-sizing:border-box;justify-content:center;font-size:12px;text-decoration:none}
+#apkBox.done .ab-dl{display:inline-flex}
+#apkBox .ab-x{position:absolute;top:7px;inset-inline-end:7px;width:24px;height:24px;border-radius:7px;border:1px solid var(--line);
+  background:transparent;color:var(--dim);cursor:pointer;font-size:14px;line-height:1;font-family:inherit}
+#apkBox .ab-x:hover{border-color:var(--goldLine);color:var(--num)}
+@media(max-width:560px){
+  #apkBox{inset-inline:12px;width:auto;bottom:max(12px,env(safe-area-inset-bottom))}
+  .accform{grid-template-columns:1fr}
+  .accrow{grid-template-columns:1fr}
+  .accrow .tools{justify-content:flex-start}
+  .fnd-body{padding-inline:16px}
+  .fnd-hero{padding:18px 16px 14px}
+  .fnd-quote{margin-top:14px;padding:12px}
+  .fnd-logo{padding-inline:16px}
 }
 </style>
 </head>
@@ -964,6 +1135,151 @@ button{font:inherit;color:inherit}
   window.__infDashSplash = { skip: function(){ close(true); }, isDone: function(){ return done; } };
 })();
 </script>
+
+<!-- v42 · شاشة الدخول — تُخفى بعد جلوس الجلسة. حساب المالك مربوط تلقائيًا ببريده،
+     والبيانات (الحسابات والصلاحيات والتوكن) تُحفظ في family_workspaces وتُستعاد عند الدخول. -->
+<div id="authScr" role="dialog" aria-modal="true" aria-labelledby="authTitle">
+  <div class="authCard">
+    <div class="authBrand">
+      <img src="assets/dashboard-icon-192.png" alt="">
+      <div><b>Infinity Dashboard</b><span>The ∞ Engineer</span></div>
+    </div>
+    <h2 id="authTitle">أهلاً بعودتك</h2>
+    <p class="authSub" id="authSub">سجّل الدخول بحسابك للوصول إلى لوحة القيادة</p>
+
+    <div class="authTabs" role="tablist" aria-label="الدخول أو إنشاء حساب">
+      <button class="atab on" id="tabLogin" role="tab" aria-selected="true" type="button">تسجيل الدخول</button>
+      <button class="atab" id="tabSignup" role="tab" aria-selected="false" type="button">إنشاء حساب</button>
+    </div>
+
+    <div id="loginPane">
+      <label class="afield"><span>البريد أو اسم الحساب</span>
+        <input id="liId" dir="ltr" autocomplete="username" spellcheck="false" inputmode="email" placeholder="engr.ayman.f.m@gmail.com">
+      </label>
+      <label class="afield"><span>كلمة المرور</span>
+        <input id="liPw" type="password" autocomplete="current-password" placeholder="••••••••">
+      </label>
+      <div class="arow">
+        <label class="acheck"><input type="checkbox" id="liShow"> إظهار كلمة المرور</label>
+        <button class="alink" id="liForgot" type="button">نسيت كلمة المرور؟</button>
+      </div>
+      <button class="abtn gold" id="liGo" type="button">دخول</button>
+      <div class="authErr" id="liErr" role="alert"></div>
+    </div>
+
+    <div id="signupPane" hidden>
+      <label class="afield"><span>الاسم</span>
+        <input id="suName" autocomplete="name" placeholder="الاسم كما يظهر في اللوحة">
+      </label>
+      <label class="afield"><span>البريد الإلكتروني</span>
+        <input id="suMail" dir="ltr" autocomplete="email" spellcheck="false" inputmode="email" placeholder="name@gmail.com">
+      </label>
+      <label class="afield"><span>كلمة المرور</span>
+        <input id="suPw" type="password" autocomplete="new-password" placeholder="6 أحرف على الأقل">
+      </label>
+      <label class="afield"><span>تأكيد كلمة المرور</span>
+        <input id="suPw2" type="password" autocomplete="new-password" placeholder="••••••••">
+      </label>
+      <button class="abtn gold" id="suGo" type="button">إنشاء الحساب</button>
+      <div class="authErr" id="suErr" role="alert"></div>
+      <p class="authNote">الحساب الجديد يبدأ بصلاحية «مشاهد» (قراءة فقط) حتى يرفعها المالك من إدارة الحسابات. بكلمة المرور تُحفظ بصمة مشفّرة، لا كلمة المرور نفسها.</p>
+    </div>
+
+    <div class="orline"><span>أو</span></div>
+    <div id="gHost"></div>
+    <button class="abtn" id="gFallback" type="button">
+      <svg viewBox="0 0 24 24" style="width:16px;height:16px;fill:currentColor;stroke:none"><path d="M21.6 12.2c0-.7-.06-1.4-.18-2H12v3.8h5.4a4.6 4.6 0 0 1-2 3v2.5h3.2c1.9-1.7 3-4.3 3-7.3z"/><path d="M12 22c2.7 0 4.9-.9 6.6-2.4l-3.2-2.5c-.9.6-2 1-3.4 1-2.6 0-4.8-1.7-5.6-4.1H3.1v2.6A10 10 0 0 0 12 22z"/><path d="M6.4 14a6 6 0 0 1 0-3.9V7.4H3.1a10 10 0 0 0 0 9.1L6.4 14z"/><path d="M12 6c1.5 0 2.8.5 3.8 1.5l2.8-2.8A10 10 0 0 0 3.1 7.4l3.3 2.6C7.2 7.7 9.4 6 12 6z"/></svg>
+      الدخول بحساب قوقل
+    </button>
+    <p class="authNote" id="gNote"></p>
+    <button class="aguest" id="guestGo" type="button">المتابعة كمشاهد · قراءة فقط</button>
+    <div class="authFoot"><i id="syncDot"></i><span id="syncTxt">جارٍ مزامنة الحسابات…</span></div>
+  </div>
+</div>
+
+<!-- v42 · نافذة رسالة المؤسس -->
+<div class="modal" id="founderModal" role="dialog" aria-modal="true" aria-labelledby="fndTitle">
+  <div class="card wide">
+    <div class="fnd-hero">
+      <div class="fnd-top">
+        <img src="assets/dashboard-icon-192.png" alt="Infinity Dashboard">
+        <div><b id="fndTitle">رسالة المؤسس</b><span>Infinity Dashboard · The ∞ Engineer</span></div>
+      </div>
+    </div>
+    <div class="fnd-body">
+      <div class="fnd-sec">
+        <h4><i></i> الفكرة والهدف</h4>
+        <p>Infinity Dashboard مركز قيادة تنفيذي موحّد لإدارة منظومة منصات The ∞ Engineer: يراقب صحتها وأداءها لحظة بلحظة، ويعرض دورات البناء والتحديث والأخطاء الحية، ويشغّل تحديثات المنصات ويبني تطبيقاتها بضغطة زر — من شاشة واحدة.</p>
+      </div>
+      <div class="fnd-sec">
+        <h4><i></i> المنصات الثلاث</h4>
+        <div class="fnd-plat">
+          <div class="fnd-p"><img src="icons/icon-192.png" alt=""><div><b>Infinity Platform</b><span>منصة الأخبار التقنية والرياضية والترفيهية والمقارنات الذكية، المتجددة آليًا ويدويًا.</span></div></div>
+          <div class="fnd-p"><img src="https://engraymanfm-oss.github.io/infinity-perfume-lab/icons/icon-192.png" alt=""><div><b>Infinity Perfume</b><span>مختبر ومكتبة العطور التفاعلية لاستكشاف النوتات والمقارنة وتركيب العطور.</span></div></div>
+          <div class="fnd-p"><img src="https://engraymanfm-oss.github.io/family-tree/assets/icon-192.png" alt=""><div><b>Infinity Family</b><span>منصة شجرة العائلة السعودية التفاعلية لحفظ الأنساب والمناسبات والخصوصية.</span></div></div>
+        </div>
+      </div>
+      <div class="fnd-sec">
+        <h4><i></i> الرؤية</h4>
+        <p>توحيد البيانات، والأتمتة الذكية، والوصول السريع من الجوال وسطح المكتب، بجودة هندسية عالية تحفظ خصوصية العائلة وأمان المنصات.</p>
+      </div>
+      <div class="fnd-quote">Infinity Dashboard... قيادةٌ ذكيةٌ برؤيةٍ لا تنتهي</div>
+    </div>
+    <div class="fnd-logo">
+      <img src="assets/dashboard-icon-192.png" alt="لوجو Infinity Dashboard">
+      <span>Infinity Dashboard</span>
+    </div>
+    <div class="sheet-foot" style="padding:12px 22px 16px;margin-top:0">
+      <button class="btn" id="fndClose">إغلاق</button>
+    </div>
+  </div>
+</div>
+
+<!-- v42 · إدارة الحسابات والصلاحيات (المالك) -->
+<div class="modal" id="accModal" role="dialog" aria-modal="true" aria-labelledby="accTitle">
+  <div class="card wide">
+    <div class="sheet-head">
+      <h3 id="accTitle">إدارة الحسابات والصلاحيات</h3>
+      <button class="xbtn" id="accClose" aria-label="إغلاق"><svg viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18"/></svg></button>
+    </div>
+    <div class="ibody">
+      <div class="dgrid" id="accStats"></div>
+      <div class="block"><div class="bt">حساب المالك الأساسي</div><div class="bc">
+        <b>The ∞ Engineer</b> · <span dir="ltr">engr.ayman.f.m@gmail.com</span> — مربوط تلقائيًا، ومن يدخل بهذا البريد عبر قوقل يصير مالكًا للوحة.
+      </div>
+        <div class="pwline" style="display:flex;gap:6px;margin-top:8px;flex-wrap:wrap">
+          <input class="fixinput" id="ownerPw" type="password" autocomplete="new-password" placeholder="كلمة مرور جديدة للمالك (اختياري)" style="flex:1;min-width:150px">
+          <button class="btn" id="ownerPwSave" type="button">تعيين</button>
+        </div>
+        <div class="note" style="margin-top:6px">تُحفظ البصمة فقط (SHA-256 مع ملح عشوائي)، وتُزامن مع السحابة لتفتح اللوحة من أي جهاز.</div>
+      </div>
+      <h4>إضافة شخص</h4>
+      <div class="accform">
+        <input id="acName" placeholder="الاسم" autocomplete="off">
+        <input id="acMail" dir="ltr" placeholder="البريد الإلكتروني" autocomplete="off" spellcheck="false">
+        <select id="acRole"><option value="viewer">مشاهد</option><option value="admin">مشرف</option><option value="owner">مالك</option></select>
+        <input id="acPw" type="password" placeholder="كلمة المرور" autocomplete="new-password">
+        <button class="btn primary full" id="acAdd" type="button">إضافة الحساب</button>
+      </div>
+      <h4>الحسابات <span id="accCount" style="font-size:10.5px;color:var(--faint)"></span></h4>
+      <div id="accList"></div>
+      <p class="note">الصلاحيات: <b>مالك</b> يدير كل شيء ويضيف الحسابات · <b>مشرف</b> يشغّل التحديثات وبناء التطبيقات ويستخدم التوكن · <b>مشاهد</b> يقرأ اللوحة فقط. كل تغيير يُحفظ تلقائيًا في السحابة.</p>
+    </div>
+    <div class="sheet-foot">
+      <button class="btn" id="accDone">إغلاق</button>
+    </div>
+  </div>
+</div>
+
+<!-- v42 · متابعة بناء APK وتنزيله -->
+<div id="apkBox" role="status" aria-live="polite">
+  <button class="ab-x" id="apkClose" aria-label="إغلاق متابعة البناء">×</button>
+  <div class="ab-h"><svg viewBox="0 0 24 24"><path d="M6 8h12v11a2 2 0 0 1-2 2H8a2 2 0 0 1-2-2V8z"/><path d="M6 12h12M9 8V5.5A1.5 1.5 0 0 1 10.5 4h3A1.5 1.5 0 0 1 15 5.5V8"/></svg><span id="apkTitle">بناء APK</span></div>
+  <div class="ab-s" id="apkSub">جارٍ بدء المتابعة…</div>
+  <div class="ab-p"><i id="apkFill"></i></div>
+  <a class="btn gold ab-dl" id="apkDl" href="#" target="_blank" rel="noopener">⬇️ تنزيل APK الآن</a>
+</div>
+
 <div class="wrap">
 
   <div class="topbar">
@@ -971,11 +1287,19 @@ button{font:inherit;color:inherit}
     <div class="tb-status">
       <div class="pill" id="sysPill"><i></i><span id="sysTxt">جارٍ الاتصال…</span></div>
       <div class="last" id="lastUpd">آخر تحديث: —</div>
+      <div class="pill userpill" id="userPill" role="button" tabindex="0" title="الحساب والصلاحيات"><i></i><span id="userTxt">غير مسجل</span></div>
+      <button class="btn icon" id="accBtn" title="إدارة الحسابات والصلاحيات" aria-label="إدارة الحسابات" hidden>
+        <svg viewBox="0 0 24 24"><circle cx="9" cy="8" r="3.2"/><path d="M3.5 19.5c0-3 2.6-4.8 5.5-4.8s5.5 1.8 5.5 4.8"/><path d="M17 5.5h4M19 3.5v4M17.5 15h3M19 13.5v3"/></svg>
+      </button>
+      <button class="btn icon" id="logoutBtn" title="تسجيل الخروج" aria-label="تسجيل الخروج" hidden>
+        <svg viewBox="0 0 24 24"><path d="M15 4h3.5A1.5 1.5 0 0 1 20 5.5v13A1.5 1.5 0 0 1 18.5 20H15"/><path d="M10 8l-4 4 4 4M6 12h9"/></svg>
+      </button>
     </div>
   </div>
 
   <section class="hero">
-    <div class="hero-mark">
+    <div class="hero-mark" id="heroMark" role="button" tabindex="0" title="رسالة المؤسس — اضغط لقراءتها" aria-label="رسالة المؤسس: اضغط لعرض فكرة اللوحة والمنصات الثلاث">
+      <span class="hero-badge" aria-hidden="true">رسالة المؤسس</span>
       <span class="ring r1"></span><span class="ring r3"></span>
       <svg class="hero-svg" id="heroSvg" viewBox="0 0 240 240" role="img" aria-label="Infinity Dashboard">
         <defs>
@@ -1165,7 +1489,7 @@ button{font:inherit;color:inherit}
     <div class="errtop">
       <div class="errtitle">
         <h2>كشف الأخطاء</h2>
-        <p>رصد وتحليل الأخطاء في الوقت الفعلي</p>
+        <p>الأخطاء الحية النشطة فقط — أحدث دورة لكل Workflow · والسجل المنتهي أسفل القسم</p>
       </div>
       <button class="copyai" id="copyAll">
         <span class="ctx"><b>نسخ رمز/تقرير الخطأ للذكاء الاصطناعي</b><span>Copy Error Code for AI</span></span>
@@ -1178,6 +1502,17 @@ button{font:inherit;color:inherit}
     </div>
     <div class="errrows" id="errList"></div>
     <div class="more-row" id="errMore" style="display:none"></div>
+    <div class="hist" id="errHist" style="display:none">
+      <div class="histhead">
+        <div>
+          <h3><svg viewBox="0 0 24 24" style="width:15px;height:15px;stroke:var(--ok);fill:none;stroke-width:2"><path d="M4 12.5l5 5L20 6.5"/></svg>
+            سجل الأخطاء السابقة (History · تم الحل) <span class="cnt" id="histCount">0</span></h3>
+          <p>دورات قديمة فشلت أو أُلغيت ولحقتها دورة أحدث ناجحة لنفس الـWorkflow — لا تُحسب ضمن الأخطاء الحية.</p>
+        </div>
+      </div>
+      <div id="histRows"></div>
+      <div class="more-row" id="histMore" style="display:none"></div>
+    </div>
   </section>
 
   <section class="panel feed">
@@ -1326,9 +1661,9 @@ async function copyText(txt) {
 }
 
 /* ===================== الحالة ===================== */
-const state = { sel: "all", sev: "all", q: "", showAllErr: false, feedLimit: 20, hidden: {} };
+const state = { sel: "all", sev: "all", q: "", showAllErr: false, showAllHist: false, feedLimit: 20, hidden: {} };
 let DATA = {}, LIVE = {}, STAMP = 0, RATE = { limit: null, remaining: null }, AUTH_BAD = false, RATE_EXHAUSTED = false;
-let CUR = [], LOADING = false, FROM_CACHE = false;
+let CUR = [], HIST = [], LOADING = false, FROM_CACHE = false;
 
 /* ===================== الشبكة ===================== */
 function authHeaders() {
@@ -1522,6 +1857,7 @@ function apply(fromCache) {
   renderErrors();
   renderFeed();
   renderPerf();
+  applyRoleUI();
 }
 
 function activeRepos() { return state.sel === "all" ? REPOS : REPOS.filter(r => r.id === state.sel); }
@@ -1589,7 +1925,9 @@ function renderNoData() {
   $("#sevbar").innerHTML = "";
   $("#errMore").style.display = "none";
   $("#feedHint").textContent = "";
+  $("#errHist").style.display = "none";
   renderActions();
+  applyRoleUI();
 }
 
 const PLATFORM_NAMES = {
@@ -2131,6 +2469,7 @@ function renderSections() {
 const sleepMs = ms => new Promise(r => setTimeout(r, ms));
 
 async function runSection(btn) {
+  if (!guardAct()) return;
   const repo = btn.dataset.repo, file = btn.dataset.file, sec = btn.dataset.section;
   const st = btn.querySelector(".stt");
   const name = btn.querySelector(".lb b").textContent;
@@ -2162,6 +2501,7 @@ async function runSection(btn) {
     if (st) st.textContent = "✅ بدأ التشغيل";
     toast("✓ " + name + " — بدأ التشغيل في " + repo);
     followRun(btn, repo, file);
+    if (file === "build-apk.yml") watchApk(repo, btn, Date.now() - 5000);
     setTimeout(() => refreshRepoRuns(repo), 6000);
   } catch (e) {
     btn.dataset.state = "err";
@@ -2194,6 +2534,126 @@ async function followRun(btn, repo, file) {
     box.innerHTML = '<a href="https://github.com/' + OWNER + '/' + repo + '/actions/workflows/' + file + '" target="_blank" rel="noopener">صفحة التشغيل ↗</a>';
   }
 }
+
+/* ===================== v42 · متابعة بناء APK وتنزيله =====================
+   بعد نجاح الـdispatch (204) نراقب دورة build-apk.yml كل 9 ثوانٍ ونعرض التقدم،
+   وباكتمالها بنجاح نجلب أحدث ملف .apk في الإصدارات ونبدأ تنزيله على الجهاز،
+   مع زر «تنزيل APK الآن» ظاهر إن منع المتصفح التحميل التلقائي. */
+const APK_WATCH = {};
+function apkStatusAr(s) {
+  return s === "queued" ? "في الانتظار" : s === "in_progress" ? "قيد التنفيذ" :
+         s === "requested" ? "طُلب البدء" : s === "waiting" ? "ينتظر runner" : (s || "—");
+}
+async function watchApk(repo, btn, startAt) {
+  const prev = APK_WATCH[repo];
+  if (prev && prev.timer) clearTimeout(prev.timer);
+  const box = $("#apkBox"), sub = $("#apkSub"), title = $("#apkTitle"), fill = $("#apkFill"), dl = $("#apkDl");
+  const nice = (REPOS.find(r => r.id === repo) || {}).ar || repo;
+  if (box) { box.classList.add("on"); box.classList.remove("done"); }
+  if (title) title.textContent = "بناء APK · " + nice;
+  if (fill) fill.style.width = "6%";
+  if (dl) { dl.removeAttribute("href"); dl.style.display = "none"; }
+  const st = btn && btn.querySelector ? btn.querySelector(".stt") : null;
+  const started = startAt || Date.now();
+  let run = null, ticks = 0;
+  const W = { timer: null, run: null };
+  APK_WATCH[repo] = W;
+  const say = t => { if (sub) sub.textContent = t; };
+  const stop = () => { if (W.timer) clearTimeout(W.timer); W.timer = null; };
+  const fail = msg => {
+    stop();
+    if (box) box.classList.remove("on");
+    if (st) st.textContent = "⚠️ تعذر";
+    if (btn && btn.dataset) btn.dataset.state = "err";
+    toast(msg, true);
+  };
+  async function tick() {
+    ticks++;
+    try {
+      if (!run) {
+        const { data } = await api("/repos/" + OWNER + "/" + repo + "/actions/workflows/build-apk.yml/runs?per_page=8");
+        const list = (data && data.workflow_runs) || [];
+        run = list.find(x => new Date(x.created_at).getTime() >= started - 20000) || null;
+        if (!run) say("في انتظار ظهور الدورة على GitHub… (" + ticks + ")");
+      } else {
+        const { data } = await api("/repos/" + OWNER + "/" + repo + "/actions/runs/" + run.id);
+        if (data) run = data;
+      }
+      if (run) {
+        W.run = run;
+        const el = Math.max(0, Math.round((Date.now() - new Date(run.created_at).getTime()) / 1000));
+        const stt = apkStatusAr(run.status);
+        say("الدورة " + (run.run_number ? "#" + run.run_number : "") + " · " + stt + " · " + mmss(el));
+        if (st) st.textContent = "📦 " + stt + " " + mmss(el);
+        if (btn && btn.dataset) btn.dataset.state = "busy";
+        if (fill) fill.style.width = (run.status === "completed" ? 100 : Math.min(92, 10 + ticks * 6)) + "%";
+        if (run.status === "completed") {
+          stop();
+          if (run.conclusion === "success") {
+            say("اكتمل البناء ✅ — جارٍ جلب أحدث ملف APK…");
+            const apk = await latestApkAsset(repo, started);
+            if (!apk) {
+              if (btn && btn.dataset) btn.dataset.state = "done";
+              if (st) st.textContent = "✅ اكتمل · لا ملف";
+              if (box) box.classList.add("done");
+              if (dl) { dl.href = "https://github.com/" + OWNER + "/" + repo + "/releases"; dl.textContent = "فتح صفحة الإصدارات"; dl.style.display = "inline-flex"; }
+              say("اكتمل البناء لكن تعذر قراءة ملف APK الآن — افتح صفحة الإصدارات.");
+              toast("اكتمل البناء بلا رابط APK مقروء — افتح صفحة الإصدارات", true);
+              return;
+            }
+            if (fill) fill.style.width = "100%";
+            if (box) box.classList.add("done");
+            say("جاهز: " + apk.name + " · " + kb(apk.size) + (apk.rel ? " · " + apk.rel : ""));
+            if (dl) { dl.href = apk.url; dl.style.display = "inline-flex"; }
+            if (st) st.textContent = "✅ APK جاهز";
+            if (btn && btn.dataset) btn.dataset.state = "done";
+            toast("✓ اكتمل بناء APK — بدأ تنزيله على جهازك");
+            startApkDownload(apk.url);
+          } else {
+            if (btn && btn.dataset) btn.dataset.state = "err";
+            if (st) st.textContent = "⚠️ فشل البناء";
+            if (box) box.classList.add("done");
+            say("فشلت الدورة (" + (run.conclusion || "—") + ") — افتح سجل الدورة لمعرفة السبب.");
+            if (dl) { dl.href = run.html_url || "#"; dl.textContent = "فتح سجل الدورة"; dl.style.display = "inline-flex"; }
+            toast("فشل بناء APK: " + (run.conclusion || "—"), true);
+          }
+          return;
+        }
+      }
+      if (ticks > 120) { fail("توقفت المتابعة بعد 18 دقيقة — افتح صفحة Actions."); return; }
+      W.timer = setTimeout(tick, 9000);
+    } catch (e) {
+      say("تعذر المتابعة الآن: " + e.message + " — أعيد المحاولة…");
+      if (ticks > 12) { fail("تعذر متابعة البناء: " + e.message); return; }
+      W.timer = setTimeout(tick, 9000);
+    }
+  }
+  tick();
+}
+function startApkDownload(url) {
+  try {
+    const a = document.createElement("a");
+    a.href = url; a.download = ""; a.rel = "noopener";
+    a.style.display = "none";
+    document.body.appendChild(a);
+    a.click();
+    setTimeout(() => { try { a.remove(); } catch (e) {} }, 5000);
+  } catch (e) { /* الزر الظاهر يكفي */ }
+}
+async function latestApkAsset(repo, since) {
+  try {
+    const { data } = await api("/repos/" + OWNER + "/" + repo + "/releases?per_page=20");
+    const all = [];
+    (data || []).forEach(rel => (rel.assets || []).forEach(a => {
+      if (!/\.apk$/i.test(a.name || "")) return;
+      all.push({ name: a.name, size: a.size || 0, url: a.browser_download_url, at: new Date(a.updated_at || 0).getTime(), rel: rel.tag_name || rel.name || "" });
+    }));
+    all.sort((a, b) => b.at - a.at);
+    if (!all.length) return null;
+    return all.find(a => a.at >= (since || 0) - 300000) || all[0];
+  } catch (e) { return null; }
+}
+$("#apkClose").onclick = () => { $("#apkBox").classList.remove("on", "done"); };
 
 async function probeSite(repoId, btn) {
   const r = REPOS.find(x => x.id === repoId);
@@ -2229,6 +2689,7 @@ async function probeSupabase(btn) {
 }
 
 async function rerunLast(repoId, btn) {
+  if (!guardAct()) return;
   const pat = localStorage.getItem(PAT_KEY);
   const d = DATA[repoId] || {};
   const runs = (d.runs || []).filter(x => x.status === "completed");
@@ -2258,6 +2719,7 @@ async function rerunLast(repoId, btn) {
 }
 
 async function dispatchFlow(file, btn) {
+  if (!guardAct()) return;
   const pat = localStorage.getItem(PAT_KEY);
   if (!pat) { openToken(file); return; }
   const wf = WORKFLOWS.find(w => w.file === file);
@@ -2271,6 +2733,7 @@ async function dispatchFlow(file, btn) {
     if (res.status === 204) {
       btn.classList.remove("busy"); btn.classList.add("done");
       toast("✓ تم بدء " + wf.ar + " — ستظهر الدورة الجديدة خلال ثوانٍ");
+      if (file === "build-apk.yml") watchApk("infinity-platform", btn, Date.now() - 5000);
       setTimeout(() => pollSoon(), 5000);
       setTimeout(() => btn.classList.remove("done"), 6000);
     } else {
@@ -2311,6 +2774,7 @@ async function refreshRepoRuns(repoId) {
 /* ===================== الأخطاء ===================== */
 function collectErrors() {
   const now = Date.now(), out = [];
+  HIST = [];
   for (const r of activeRepos()) {
     const d = DATA[r.id];
     if (!d) continue;
@@ -2339,29 +2803,47 @@ function collectErrors() {
         link: "https://github.com/" + OWNER + "/" + r.id + "/commits", time: new Date(d.info.pushed_at).getTime(),
         sortT: new Date(d.info.pushed_at).getTime(), kind: "stale" });
     }
-    for (const run of d.runs) {
-      const t = new Date(run.updated_at || run.created_at).getTime();
-      if (now - t > 7 * DAY) continue;
+    /* v42 · فصل الحي عن السابق: لكل (مستودع + workflow) تُقرأ أحدث دورة مكتملة أولًا.
+       إن كانت هي الفاشلة فهي خطأ حي، وكل فاشلة أقدم منها تُنقل إلى History؛
+       وإن كانت ناجحة فكل الفاشلة الأقدم تُنقل إلى History بشارة «تم الحل» ولا تُحسب حيًّة. */
+    const groups = new Map();
+    for (const run of ((d.runs) || [])) {
       if (run.status !== "completed") {
-        const waitMin = Math.round((now - new Date(run.created_at).getTime()) / 60000);
+        const t0 = new Date(run.created_at || run.updated_at).getTime();
+        const waitMin = Math.round((now - t0) / 60000);
         if (waitMin > 20) {
           out.push({ sev: "warning", repo: r.id, file: run.path || "—", code: "STALL-" + shortId(run.id),
             msg: 'دورة "' + (run.name || "—") + '" معلّقة منذ ' + waitMin + " دقيقة", detail: "الحالة: " + run.status,
-            link: run.html_url, time: t, sortT: t, kind: "stall", runId: run.id, sha: run.head_sha, wf: run.name });
+            link: run.html_url, time: t0, sortT: t0, kind: "stall", runId: run.id, sha: run.head_sha, wf: run.name });
         }
         continue;
       }
-      if (run.conclusion === "failure" || run.conclusion === "timed_out") {
-        out.push({ sev: "critical", repo: r.id, file: run.path || "—", code: "CI-" + shortId(run.id),
-          msg: 'فشلت دورة "' + (run.name || "—") + '" — ' + (run.conclusion === "timed_out" ? "تجاوزت الوقت" : "فشل في البناء"),
-          detail: "الفرع: " + (run.head_branch || "—") + " · الحدث: " + (run.event || "—"),
-          link: run.html_url, time: t, sortT: t, kind: "ci", runId: run.id, sha: run.head_sha, wf: run.name });
-      } else if (run.conclusion === "cancelled" || run.conclusion === "action_required") {
-        out.push({ sev: "warning", repo: r.id, file: run.path || "—", code: "CI-" + shortId(run.id),
-          msg: 'دورة "' + (run.name || "—") + '" ' + (run.conclusion === "cancelled" ? "أُلغيت" : "تنتظر إجراءً"),
-          detail: "الفرع: " + (run.head_branch || "—") + " · الحدث: " + (run.event || "—"),
-          link: run.html_url, time: t, sortT: t, kind: "ci", runId: run.id, sha: run.head_sha, wf: run.name });
-      }
+      if (!run.conclusion || run.conclusion === "skipped") continue;
+      const key = run.path || run.name || ("run-" + run.id);
+      if (!groups.has(key)) groups.set(key, []);
+      groups.get(key).push(run);
+    }
+    for (const arr of groups.values()) {
+      arr.sort((a, b) => runTS(b) - runTS(a));
+      const newest = arr[0];
+      const newestOk = newest.conclusion === "success";
+      arr.forEach((run, i) => {
+        const t = runTS(run);
+        const crit = run.conclusion === "failure" || run.conclusion === "timed_out";
+        const warn = run.conclusion === "cancelled" || run.conclusion === "action_required";
+        if (!crit && !warn) return;
+        const item = {
+          sev: crit ? "critical" : "warning", repo: r.id, file: run.path || "—", code: "CI-" + shortId(run.id),
+          msg: crit ? ('فشلت دورة "' + (run.name || "—") + '" — ' + (run.conclusion === "timed_out" ? "تجاوزت الوقت" : "فشل في البناء"))
+                    : ('دورة "' + (run.name || "—") + '" ' + (run.conclusion === "cancelled" ? "أُلغيت" : "تنتظر إجراءً")),
+          detail: "الفرع: " + (run.head_branch || "—") + " · الحدث: " + (run.event || "—") +
+                  (run.run_number ? " · دورة #" + run.run_number : ""),
+          link: run.html_url, time: t, sortT: t, kind: "ci", runId: run.id, sha: run.head_sha, wf: run.name
+        };
+        if (i === 0) { out.push(item); return; }
+        if (now - t > WINDOW * DAY) return;
+        HIST.push({ ...item, resolved: newestOk, newestName: newest.name || "", newestAt: runTS(newest), newestLink: newest.html_url });
+      });
     }
     for (const is of d.issues) {
       const labels = (is.labels || []).map(l => l.name);
@@ -2378,6 +2860,8 @@ function collectErrors() {
   }
   return out.sort((a, b) => SEV_RANK[a.sev] - SEV_RANK[b.sev] || b.sortT - a.sortT);
 }
+
+function runTS(r) { return new Date(r.updated_at || r.run_started_at || r.created_at).getTime(); }
 
 function errSearch(list) {
   if (!state.q) return list;
@@ -2403,8 +2887,9 @@ function renderErrors() {
   const shown = state.showAllErr ? list : list.slice(0, 12);
 
   if (!list.length) {
-    $("#errList").innerHTML = '<div class="errempty"><div class="big">لا أخطاء مرصودة في النطاق المحدد</div><p>كل دورات CI المفحوصة ناجحة، ولا إشارات مفتوحة، والمواقع الحية تستجيب.</p></div>';
+    $("#errList").innerHTML = '<div class="errempty"><div class="big">لا أخطاء حية في النطاق المحدد</div><p>أحدث دورة لكل Workflow ناجحة، والمواقع الحية تستجيب. الفاشلة الأقدم في السجل بالأسفل.</p></div>';
     $("#errMore").style.display = "none";
+    renderHistory();
     return;
   }
 
@@ -2434,10 +2919,55 @@ function renderErrors() {
 
   if (list.length > 12) {
     $("#errMore").style.display = "flex";
-    $("#errMore").innerHTML = '<button class="more" id="moreBtn">' + (state.showAllErr ? "عرض أقل" : "عرض جميع الأخطاء (" + nf(list.length) + ")") +
+    $("#errMore").innerHTML = '<button class="more" id="moreBtn">' + (state.showAllErr ? "عرض أقل" : "عرض جميع الأخطاء الحية (" + nf(list.length) + ")") +
       '<svg viewBox="0 0 24 24"><path d="M2 12s3.8-6.5 10-6.5S22 12 22 12s-3.8 6.5-10 6.5S2 12 2 12z"/><circle cx="12" cy="12" r="2.6"/></svg></button>';
     $("#moreBtn").onclick = () => { state.showAllErr = !state.showAllErr; renderErrors(); };
   } else $("#errMore").style.display = "none";
+  renderHistory();
+}
+
+/* سجل الأخطاء السابقة: لا يُحسب في عدّاد الأخطاء الحية ولا في بطاقة «الأخطاء المكتشفة» */
+function renderHistory() {
+  const box = $("#errHist");
+  if (!box) return;
+  const list = errSearch(HIST);
+  box.style.display = list.length ? "" : "none";
+  if (!list.length) return;
+  $("#histCount").textContent = nf(list.length);
+  const shown = state.showAllHist ? list : list.slice(0, 6);
+  $("#histRows").innerHTML = shown.map(e => {
+    const idx = HIST.indexOf(e);
+    const badge = e.resolved
+      ? '<span class="badge fixed" title="الدورة الأحدث نجحت: ' + esc(e.newestName || "") + '">تم الحل ✓</span>'
+      : '<span class="badge past">سابقة</span>';
+    return '<div class="erow hrow" data-hi="' + idx + '" title="اضغط لتفاصيل الدورة السابقة">' +
+      '<div class="repo">' + repoLogoImg(e.repo, "flogo") + esc(e.repo) + "</div>" +
+      '<div class="file" title="' + esc(e.file) + '">' + esc(e.file) + "</div>" +
+      '<div class="msg" title="' + esc(e.msg) + '">' + esc(e.msg) + "</div>" +
+      "<code>" + esc(e.code) + "</code>" +
+      '<div class="sevcell">' + badge + "</div>" +
+      '<div class="time">' + clock(e.time) + "<small>" + dateAr(e.time) + "</small></div>" +
+      '<button class="cpy" data-hi="' + idx + '" title="نسخ للـAI" aria-label="نسخ للـAI"><svg viewBox="0 0 24 24"><rect x="9" y="9" width="12" height="12" rx="2.4"/><path d="M15 5.5A2.5 2.5 0 0 0 12.5 3H5.5A2.5 2.5 0 0 0 3 5.5v7A2.5 2.5 0 0 0 5.5 15"/></svg></button>' +
+      "</div>";
+  }).join("");
+  $$("#histRows .cpy").forEach(b => b.onclick = async ev => {
+    ev.stopPropagation();
+    const e = HIST[+b.dataset.hi];
+    const ok = await copyText(errReport(e));
+    if (ok) { b.classList.add("ok"); toast("✓ تم النسخ"); setTimeout(() => b.classList.remove("ok"), 1800); }
+    else toast("تعذر النسخ — حدّد النص يدويًا", true);
+  });
+  $$("#histRows .erow").forEach(row => row.onclick = ev => {
+    if (ev.target.closest(".cpy")) return;
+    openError(+row.dataset.hi, HIST);
+  });
+  const more = $("#histMore");
+  if (more) {
+    more.style.display = list.length > 6 ? "flex" : "none";
+    more.innerHTML = '<button class="more" id="histMoreBtn">' + (state.showAllHist ? "عرض أقل" : "عرض السجل كاملًا (" + nf(list.length) + ")") + '</button>';
+    const hb = $("#histMoreBtn");
+    if (hb) hb.onclick = () => { state.showAllHist = !state.showAllHist; renderHistory(); };
+  }
 }
 
 function errReport(e) {
@@ -2450,6 +2980,7 @@ function errReport(e) {
     e.runId ? "رقم التشغيل: " + e.runId : null,
     e.sha ? "الـCommit: " + String(e.sha).slice(0, 7) : null,
     "الخطورة: " + SEV_AR[e.sev],
+    e.resolved ? "الحالة: خطأ سابق تم حله — الدورة الأحدث نجحت" : (e.resolved === false ? "الحالة: خطأ سابق" : null),
     "الرسالة: " + e.msg,
     e.detail ? "التفاصيل: " + e.detail : null,
     "الرابط: " + (e.link || "—")
@@ -2492,14 +3023,15 @@ $("#q").addEventListener("input", e => {
   qTimer = setTimeout(() => { renderErrors(); renderFeed(); }, 120);
 });
 document.addEventListener("keydown", e => {
-  if (e.key === "/" && document.activeElement !== $("#q") && !$("#tokenModal").classList.contains("on")) { e.preventDefault(); $("#q").focus(); }
-  if (e.key === "Escape") closeToken();
+  if (e.key === "/" && document.activeElement !== $("#q") && !$("#tokenModal").classList.contains("on") && !$("#accModal").classList.contains("on")) { e.preventDefault(); $("#q").focus(); }
+  if (e.key === "Escape") { closeToken(); closeSheet(); closeFounder(); closeAccounts(); }
 });
 
 /* ===================== الوضع ===================== */
 function setTheme(t) {
   document.documentElement.dataset.theme = t;
   localStorage.setItem(THEME_KEY, t);
+  if (SESS && IDB_READY) { STORE.settings.theme = t; saveStore(); }
   $("#themeIcon").innerHTML = t === "dark"
     ? '<path d="M21 12.8A8.5 8.5 0 1 1 11.2 3a6.6 6.6 0 0 0 9.8 9.8z"/>'
     : '<circle cx="12" cy="12" r="4.2"/><path d="M12 3v2.4M12 18.6V21M3 12h2.4M18.6 12H21M5.6 5.6l1.7 1.7M16.7 16.7l1.7 1.7M18.3 5.6l-1.7 1.7M7.3 16.7l-1.7 1.7"/>';
@@ -2510,6 +3042,7 @@ $("#themeBtn").onclick = () => setTheme(document.documentElement.dataset.theme =
 
 /* ===================== التوكن ===================== */
 function openToken(wfFile, repoId) {
+  if (!canAct()) { toast("ربط توكن GitHub يحتاج صلاحية مشرف أو مالك", true); return; }
   const t = localStorage.getItem(PAT_KEY);
   const alt = $("#patAlt");
   const repo = repoId || "infinity-platform";
@@ -2542,6 +3075,10 @@ $("#patSave").onclick = async () => {
     localStorage.setItem(PAT_KEY, v);
     RATE.limit = body.resources.core.limit; RATE.remaining = body.resources.core.remaining;
     AUTH_BAD = false;
+    if (canManage()) {
+      const sealed = await sealToken(v);
+      if (sealed) { STORE.secrets.pat = sealed; saveStore(); }
+    }
     toast("✓ تم ربط التوكن — الحد " + RATE.limit + " طلب/ساعة");
     closeToken();
     refresh(true);
@@ -2553,6 +3090,7 @@ $("#patSave").onclick = async () => {
 $("#patClear").onclick = () => {
   localStorage.removeItem(PAT_KEY);
   localStorage.removeItem(CACHE_KEY);
+  if (STORE.secrets) { delete STORE.secrets.pat; saveStore(); }
   $("#patState").textContent = "الحالة: غير مربوط · الحد 60 طلب/ساعة";
   toast("تمت إزالة التوكن");
   closeToken();
@@ -2686,10 +3224,10 @@ function descFor(repo) {
   return (r && r.desc) || "";
 }
 
-function openError(idx) {
-  const e = CUR[idx];
+function openError(idx, list) {
+  const e = (Array.isArray(list) ? list : CUR)[idx];
   if (!e) return;
-  const fix = fixFor(e);
+  const fix = e.resolved ? null : fixFor(e);
   const body =
     '<div class="meta-grid">' +
       '<div><b>المستودع</b> ' + repoLogoImg(e.repo, "flogo") + " " + esc(e.repo) + "</div>" +
@@ -2701,6 +3239,7 @@ function openError(idx) {
     "</div>" +
     '<div class="block"><div class="bt">الرسالة</div><div class="bc">' + esc(e.msg) + "</div>" +
       (e.detail ? '<div class="bc" style="color:var(--faint);font-size:11.5px;margin-top:4px">' + esc(e.detail) + "</div>" : "") + "</div>" +
+    (e.resolved ? '<div class="block fix"><div class="bt">الحالة</div><div class="bc">حُلّ الخطأ — الدورة الأحدث «' + esc(e.newestName || "") + '» نجحت في ' + dateAr(e.newestAt || Date.now()) + " " + clock(e.newestAt || Date.now()) + '. لا تُحسب ضمن الأخطاء الحية.</div></div>' : '') +
     '<div class="block"><div class="bt">السبب المحتمل</div><div class="bc">' + esc(causeOf(e)) + "</div></div>" +
     '<div class="block fix"><div class="bt">الحل المقترح</div><div class="bc">' + esc(solutionOf(e)) + "</div>" +
       (e.kind === "desc" ? '<input class="fixinput" id="descInput" value="' + esc(descFor(e.repo)) + '" placeholder="وصف قصير للمستودع">' : "") + "</div>" +
@@ -2746,6 +3285,7 @@ async function loadJobs(e) {
 }
 
 async function rerunRun(repo, id, conclusion) {
+  if (!guardAct()) return;
   if (!localStorage.getItem(PAT_KEY)) { openToken(null, repo); return; }
   const ep = conclusion === "failure" ? "rerun-failed-jobs" : "rerun";
   try {
@@ -2763,6 +3303,7 @@ async function rerunRun(repo, id, conclusion) {
 }
 
 async function saveDesc(repo) {
+  if (!guardAct()) return;
   if (!localStorage.getItem(PAT_KEY)) { openToken(null, repo); return; }
   const inp = $("#descInput");
   const val = (inp && inp.value.trim()) || descFor(repo);
@@ -2805,6 +3346,7 @@ function renderPerf() {
 function setLite(on) {
   document.documentElement.dataset.lite = on ? "1" : "0";
   localStorage.setItem(LITE_KEY, on ? "1" : "0");
+  if (SESS && IDB_READY) { STORE.settings.lite = !!on; saveStore(); }
   const svg = $("#heroSvg");
   if (svg) {
     if (on && svg.pauseAnimations) svg.pauseAnimations();
@@ -2880,6 +3422,590 @@ $("#copyAll").onclick = async () => {
   if (ok) toast("✓ تم النسخ — جاهز للصق في أي AI");
   else toast("تعذر النسخ — حدّد النص يدويًا", true);
 };
+
+/* ===================== v42 · رسالة المؤسس ===================== */
+function openFounder() { $("#founderModal").classList.add("on"); }
+function closeFounder() { $("#founderModal").classList.remove("on"); }
+$("#heroMark").onclick = openFounder;
+$("#heroMark").onkeydown = e => { if (e.key === "Enter" || e.key === " ") { e.preventDefault(); openFounder(); } };
+$("#fndClose").onclick = closeFounder;
+$("#founderModal").onclick = e => { if (e.target.id === "founderModal") closeFounder(); };
+
+/* ===================== v42 · الحسابات والدخول والمزامنة (Supabase) =====================
+   - حساب المالك الأساسي مربوط تلقائيًا ببريده (The ∞ Engineer).
+   - الدخول بحساب قوقل (GIS) أو بالبريد/اسم الحساب وكلمة المرور (مهم داخل WebView).
+   - كلمات المرور تُحفظ بصمة SHA-256 مع ملح عشوائي، لا نصّها.
+   - الحسابات والإعدادات وتوكن GitHub مشفّرًا (AES-GCM) في جدول family_workspaces
+     صف واحد بمعرّف infinity-dashboard-v1، مع نسخة محلية في localStorage.
+   - توكن GitHub يُفكّ تلقائيًا عند دخول المالك فلا يُطلب مرة أخرى بعد الخروج أو تغيير الجهاز. */
+const SB_URL = "https://gyufbddujnllmmahysdz.supabase.co";
+const SB_KEY = "sb_publishable_8s14niKbonh-czes1Ey4tQ_Cbyg4x5d";
+const SB_TABLE = "family_workspaces";
+const WS_KEY = "infinity-dashboard-v1";
+const OWNER_MAIL = "engr.ayman.f.m@gmail.com";
+const OWNER_NAME = "The ∞ Engineer";
+const G_CLIENT = "247122116492-v49j2bg8f6mfqdmk1l5dgps7gs4v7m6a.apps.googleusercontent.com";
+const IDB_STORE_KEY = "idb-store-v1", IDB_SESS_KEY = "idb-session";
+const HAS_SUBTLE = !!(window.crypto && crypto.subtle && crypto.subtle.digest);
+const ROLES = { owner: { ar: "مالك", rank: 3 }, admin: { ar: "مشرف", rank: 2 }, viewer: { ar: "مشاهد", rank: 1 } };
+const STORE = { v: 1, updated_at: null, owner: { email: OWNER_MAIL, name: OWNER_NAME, salt: "", hash: "" }, accounts: [], settings: {}, secrets: {} };
+let SESS = null, SYNC_T = null, GSI_P = null, IDB_READY = false;
+
+const normMail = s => String(s || "").trim().toLowerCase();
+const nowIso = () => new Date().toISOString();
+function mkId() { return "u" + Date.now().toString(36) + Math.random().toString(36).slice(2, 7); }
+function mkSalt() {
+  const b = new Uint8Array(16);
+  try { crypto.getRandomValues(b); } catch (e) { for (let i = 0; i < b.length; i++) b[i] = Math.floor(Math.random() * 256); }
+  return Array.from(b).map(x => x.toString(16).padStart(2, "0")).join("");
+}
+function hexOf(buf) { return Array.from(new Uint8Array(buf)).map(b => b.toString(16).padStart(2, "0")).join(""); }
+async function sha256Hex(txt) {
+  if (HAS_SUBTLE) {
+    try { return hexOf(await crypto.subtle.digest("SHA-256", new TextEncoder().encode(txt))); } catch (e) {}
+  }
+  let a = 0x811c9dc5, b = 0x1000193;
+  for (let i = 0; i < txt.length; i++) {
+    a = Math.imul(a ^ txt.charCodeAt(i), 16777619) >>> 0;
+    b = Math.imul(b ^ txt.charCodeAt(i), 2246822519) >>> 0;
+  }
+  return a.toString(16).padStart(8, "0") + b.toString(16).padStart(8, "0");
+}
+async function hashPw(pw, salt) { return (HAS_SUBTLE ? "sha256" : "alt") + ":" + salt + ":" + await sha256Hex("idb-pass:" + salt + ":" + String(pw || "")); }
+function sameStr(a, b) {
+  a = String(a || ""); b = String(b || "");
+  if (a.length !== b.length) return false;
+  let d = 0;
+  for (let i = 0; i < a.length; i++) d |= a.charCodeAt(i) ^ b.charCodeAt(i);
+  return d === 0;
+}
+async function verifyPw(pw, rec) {
+  if (!rec || !rec.hash || !rec.salt) return false;
+  return sameStr(await hashPw(pw, rec.salt), rec.hash);
+}
+function roleRank(r) { return (ROLES[r] || ROLES.viewer).rank; }
+function canAct() { return !!SESS && !SESS.guest && roleRank(SESS.role) >= 2; }
+function canManage() { return !!SESS && roleRank(SESS.role) >= 3; }
+function guardAct() {
+  if (!SESS) { showAuth(); return false; }
+  if (!canAct()) { toast("صلاحيتك «" + ROLES[SESS.role].ar + "» قراءة فقط — تحتاج مشرفًا أو مالكًا للتشغيل", true); return false; }
+  return true;
+}
+
+/* ---------- المخزن المحلي والسحابي ---------- */
+function loadStore() {
+  try {
+    const raw = localStorage.getItem(IDB_STORE_KEY);
+    if (!raw) return false;
+    const s = JSON.parse(raw);
+    if (!s || typeof s !== "object") return false;
+    STORE.owner = Object.assign({ email: OWNER_MAIL, name: OWNER_NAME, salt: "", hash: "" }, s.owner || {});
+    STORE.accounts = Array.isArray(s.accounts) ? s.accounts : [];
+    STORE.settings = s.settings || {};
+    STORE.secrets = s.secrets || {};
+    STORE.updated_at = s.updated_at || null;
+    return true;
+  } catch (e) { return false; }
+}
+function saveStore() {
+  STORE.updated_at = nowIso();
+  try { localStorage.setItem(IDB_STORE_KEY, JSON.stringify(STORE)); } catch (e) {}
+  clearTimeout(SYNC_T);
+  SYNC_T = setTimeout(() => { sbPush(); }, 900);
+}
+function setSyncState(kind, text) {
+  const dot = $("#syncDot"), txt = $("#syncTxt");
+  if (dot) dot.className = kind === "bad" ? "bad" : kind === "run" ? "run" : "";
+  if (txt) txt.textContent = text;
+}
+function sbHeaders(extra) {
+  return Object.assign({ apikey: SB_KEY, Authorization: "Bearer " + SB_KEY, "Content-Type": "application/json", Accept: "application/json" }, extra || {});
+}
+async function sbFetch(url, opts, ms) {
+  const ctl = new AbortController();
+  const t = setTimeout(() => { try { ctl.abort(); } catch (e) {} }, ms || 12000);
+  try { return await fetch(url, Object.assign({ signal: ctl.signal, cache: "no-store" }, opts || {})); }
+  finally { clearTimeout(t); }
+}
+async function sbPull() {
+  if (!navigator.onLine) { setSyncState("bad", "بلا اتصال — تُعرض النسخة المحفوظة"); return { error: -2 }; }
+  try {
+    const url = SB_URL + "/rest/v1/" + SB_TABLE + "?workspace_key=eq." + encodeURIComponent(WS_KEY) + "&select=id,payload,created_at&order=created_at.desc&limit=1";
+    const r = await sbFetch(url, { headers: sbHeaders() }, 9000);
+    if (!r.ok) { setSyncState("bad", "تعذر جلب الحسابات من السحابة (" + r.status + ")"); return { error: r.status }; }
+    const rows = await r.json();
+    const row = (Array.isArray(rows) && rows.length) ? rows[0] : null;
+    return { row, payload: (row && row.payload) || null };
+  } catch (e) {
+    setSyncState("bad", e && e.name === "AbortError" ? "انتهت مهلة المزامنة — النسخة المحلية" : "تعذر الاتصال بالسحابة — النسخة المحلية");
+    return { error: -1 };
+  }
+}
+async function sbPush() {
+  if (!navigator.onLine) { setSyncState("bad", "بلا اتصال — يُحفظ محليًا وتُعاد المحاولة"); return false; }
+  const body = JSON.stringify({ workspace_key: WS_KEY, payload: STORE });
+  try {
+    const r = await sbFetch(SB_URL + "/rest/v1/" + SB_TABLE + "?workspace_key=eq." + encodeURIComponent(WS_KEY),
+      { method: "PATCH", headers: sbHeaders({ Prefer: "return=representation" }), body }, 12000);
+    if (r.ok) {
+      let arr = null;
+      try { arr = await r.json(); } catch (e) {}
+      if (Array.isArray(arr) && arr.length) { setSyncState("ok", "محفوظ في السحابة · " + clockS(Date.now())); return true; }
+    }
+    const c = await sbFetch(SB_URL + "/rest/v1/" + SB_TABLE,
+      { method: "POST", headers: sbHeaders({ Prefer: "return=minimal" }), body }, 12000);
+    if (c.ok) { setSyncState("ok", "محفوظ في السحابة · " + clockS(Date.now())); return true; }
+    setSyncState("bad", "تعذر الحفظ في السحابة (" + c.status + ") — محفوظ محليًا");
+    return false;
+  } catch (e) {
+    setSyncState("bad", "تعذر الحفظ في السحابة — محفوظ محليًا");
+    return false;
+  }
+}
+async function idbLoad() {
+  setSyncState("run", "جارٍ مزامنة الحسابات…");
+  const local = loadStore();
+  const { payload } = await sbPull();
+  if (payload && Array.isArray(payload.accounts)) {
+    const ct = Date.parse(payload.updated_at || "") || 0, lt = Date.parse(STORE.updated_at || "") || 0;
+    if (!local || ct > lt) {
+      STORE.owner = Object.assign({ email: OWNER_MAIL, name: OWNER_NAME, salt: "", hash: "" }, payload.owner || {});
+      STORE.accounts = payload.accounts;
+      STORE.settings = payload.settings || {};
+      STORE.secrets = payload.secrets || {};
+      STORE.updated_at = payload.updated_at || nowIso();
+      try { localStorage.setItem(IDB_STORE_KEY, JSON.stringify(STORE)); } catch (e) {}
+      setSyncState("ok", "حُدّثت الحسابات من السحابة · " + clockS(Date.now()));
+    } else if (ct < lt) {
+      setSyncState("run", "جارٍ رفع نسختك الأحدث…");
+      sbPush();
+    } else {
+      setSyncState("ok", "مزامنة سحابية · " + clockS(Date.now()));
+    }
+  } else if (!payload && local) {
+    sbPush();
+  } else if (!payload && !local) {
+    setSyncState("ok", "جاهز — أول حفظ ينشئ السجل السحابي");
+  }
+  if (STORE.owner) STORE.owner.email = normMail(STORE.owner.email || OWNER_MAIL);
+  if (STORE.settings && STORE.settings.theme) setTheme(STORE.settings.theme === "light" ? "light" : "dark");
+  if (STORE.settings && STORE.settings.lite) document.documentElement.dataset.lite = "1";
+}
+
+/* ---------- تشفير توكن GitHub (AES-GCM مفتاح مشتق من ملف المالك) ---------- */
+function b64(u8) { let s = ""; u8.forEach(b => { s += String.fromCharCode(b); }); return btoa(s); }
+function unb64(s) { const bin = atob(String(s || "")); const u = new Uint8Array(bin.length); for (let i = 0; i < bin.length; i++) u[i] = bin.charCodeAt(i); return u; }
+async function tokenAesKey(salt) {
+  const base = await crypto.subtle.importKey("raw", new TextEncoder().encode("idb-owner:" + OWNER_MAIL + ":" + WS_KEY), "PBKDF2", false, ["deriveBits"]);
+  const bits = await crypto.subtle.deriveBits({ name: "PBKDF2", salt: new TextEncoder().encode(salt), iterations: 120000, hash: "SHA-256" }, base, 256);
+  return crypto.subtle.importKey("raw", bits, { name: "AES-GCM" }, false, ["encrypt", "decrypt"]);
+}
+async function sealToken(pat) {
+  if (!HAS_SUBTLE) return null;
+  try {
+    const salt = mkSalt(), iv = new Uint8Array(12);
+    crypto.getRandomValues(iv);
+    const key = await tokenAesKey(salt);
+    const ct = await crypto.subtle.encrypt({ name: "AES-GCM", iv }, key, new TextEncoder().encode(pat));
+    return { v: 1, salt, iv: b64(iv), ct: b64(new Uint8Array(ct)), at: nowIso() };
+  } catch (e) { return null; }
+}
+async function openSealed(rec) {
+  if (!HAS_SUBTLE || !rec || !rec.salt || !rec.iv || !rec.ct) return "";
+  try {
+    const key = await tokenAesKey(rec.salt);
+    const plain = await crypto.subtle.decrypt({ name: "AES-GCM", iv: unb64(rec.iv) }, key, unb64(rec.ct));
+    return new TextDecoder().decode(plain);
+  } catch (e) { return ""; }
+}
+async function restoreCloudToken() {
+  if (!SESS || SESS.role !== "owner") return false;
+  const sealed = STORE.secrets && STORE.secrets.pat;
+  if (!sealed || localStorage.getItem(PAT_KEY)) return false;
+  const pat = await openSealed(sealed);
+  if (pat && /^(ghp_|github_pat_)/.test(pat)) {
+    localStorage.setItem(PAT_KEY, pat);
+    setSyncState("ok", "استُعيد توكن GitHub تلقائيًا لحساب المالك");
+    return true;
+  }
+  return false;
+}
+
+/* ---------- الجلسة والأدوار ---------- */
+function readSession() {
+  try {
+    const s = JSON.parse(localStorage.getItem(IDB_SESS_KEY) || "null");
+    if (!s || !ROLES[s.role]) return null;
+    if (s.guest && s.role !== "viewer") return null;
+    return s;
+  } catch (e) { return null; }
+}
+function enterSession(s) {
+  SESS = s;
+  try { localStorage.setItem(IDB_SESS_KEY, JSON.stringify(s)); } catch (e) {}
+  hideAuth();
+  applyRoleUI();
+  toast("أهلاً " + (s.name || "بك"));
+  if (s.role === "owner") restoreCloudToken();
+}
+function logout() {
+  SESS = null;
+  try { localStorage.removeItem(IDB_SESS_KEY); } catch (e) {}
+  applyRoleUI();
+  showAuth();
+  toast("خرجت من اللوحة — البيانات والتوكن محفوظان");
+}
+function applyRoleUI() {
+  const ut = $("#userTxt"), pill = $("#userPill"), accBtn = $("#accBtn"), lg = $("#logoutBtn"), tb = $("#tokenBtn");
+  if (ut) ut.textContent = SESS
+    ? ((SESS.name || "مستخدم") + " · " + (SESS.name === ROLES[SESS.role].ar ? (SESS.role === "viewer" ? "قراءة فقط" : ROLES[SESS.role].ar) : ROLES[SESS.role].ar))
+    : "غير مسجل";
+  if (pill) pill.className = "pill userpill " + (SESS ? (SESS.role === "owner" ? "ok" : SESS.role === "admin" ? "warn" : "") : "bad");
+  if (accBtn) accBtn.hidden = !canManage();
+  if (lg) lg.hidden = !SESS;
+  if (tb) tb.hidden = !canAct();
+  document.documentElement.dataset.role = SESS ? SESS.role : "none";
+  $$("#actGrid .act[data-kind]").forEach(b => { b.disabled = !canAct(); });
+  $$("#secGroups .sbtn[data-file]").forEach(b => { b.disabled = !canAct(); });
+}
+
+/* ---------- شاشة الدخول ---------- */
+function authErr(msg) {
+  const box = $("#signupPane").hidden ? $("#liErr") : $("#suErr");
+  if (!box) return;
+  box.textContent = msg || "";
+  box.classList.toggle("on", !!msg);
+  return false;
+}
+function setAuthTab(tab) {
+  const login = tab !== "signup";
+  $("#tabLogin").classList.toggle("on", login);
+  $("#tabSignup").classList.toggle("on", !login);
+  $("#tabLogin").setAttribute("aria-selected", login ? "true" : "false");
+  $("#tabSignup").setAttribute("aria-selected", login ? "false" : "true");
+  $("#loginPane").hidden = !login;
+  $("#signupPane").hidden = login;
+  $$(".authErr").forEach(e => { e.textContent = ""; e.classList.remove("on"); });
+  setTimeout(() => { const f = login ? $("#liId") : $("#suName"); if (f && $("#authScr").classList.contains("on")) try { f.focus(); } catch (e) {} }, 60);
+}
+let GSI_STARTED = false;
+function showAuth() {
+  const s = $("#authScr");
+  if (!s) return;
+  s.classList.add("on");
+  document.body.style.overflow = "hidden";
+  try { setAuthTab("login"); } catch (e) {}
+  if (!GSI_STARTED) { GSI_STARTED = true; setTimeout(() => { try { initGoogle(); } catch (e) {} }, 250); }
+  setTimeout(() => { const f = $("#liId"); if (f) try { f.focus(); } catch (e) {} }, 320);
+}
+function hideAuth() {
+  const s = $("#authScr");
+  if (s) s.classList.remove("on");
+  document.body.style.overflow = "";
+}
+$("#tabLogin").onclick = () => setAuthTab("login");
+$("#tabSignup").onclick = () => setAuthTab("signup");
+$("#liShow").onchange = e => { $("#liPw").type = e.target.checked ? "text" : "password"; };
+$("#liForgot").onclick = () => authErr("للمالك: سجّل بحساب قوقل ثم عيّن كلمة مرور جديدة من «إدارة الحسابات». ولغيره: يطلب من المالك إعادة تعيينها.");
+$("#guestGo").onclick = () => enterSession({ role: "viewer", guest: true, name: "مشاهد", email: "", src: "guest", at: Date.now() });
+$("#liGo").onclick = doLogin;
+$("#suGo").onclick = doSignup;
+$("#liPw").onkeydown = e => { if (e.key === "Enter") doLogin(); };
+$("#suPw2").onkeydown = e => { if (e.key === "Enter") doSignup(); };
+$("#userPill").onclick = () => {
+  if (!SESS) return showAuth();
+  if (canManage()) return openAccounts();
+  toast("مسجّل كـ" + ROLES[SESS.role].ar + " · " + (SESS.email || "بدون بريد"));
+};
+$("#logoutBtn").onclick = logout;
+$("#accBtn").onclick = () => openAccounts();
+
+async function doLogin() {
+  const idv = ($("#liId").value || "").trim(), pw = $("#liPw").value || "";
+  authErr("");
+  if (!idv || !pw) return authErr("اكتب البريد (أو اسم الحساب) وكلمة المرور.");
+  const btn = $("#liGo"), old = btn.textContent;
+  btn.disabled = true; btn.textContent = "جارٍ الدخول…";
+  try {
+    const mail = normMail(idv);
+    const isOwner = mail === normMail(STORE.owner.email) || mail === OWNER_MAIL || idv === (STORE.owner.name || OWNER_NAME);
+    if (isOwner) {
+      if (!STORE.owner.hash) return authErr("لم تُضبط كلمة مرور المالك بعد. سجّل بحساب قوقل، أو «أنشئ حسابًا» بنفس البريد لضبطها أول مرة.");
+      if (!await verifyPw(pw, STORE.owner)) return authErr("كلمة مرور المالك غير صحيحة.");
+      enterSession({ role: "owner", name: STORE.owner.name || OWNER_NAME, email: mail === OWNER_MAIL ? OWNER_MAIL : normMail(STORE.owner.email), src: "pass", at: Date.now() });
+      return;
+    }
+    const acc = STORE.accounts.find(a => normMail(a.email) === mail || normMail(a.name) === mail);
+    if (!acc) return authErr("لا حساب بهذا البريد أو الاسم. اطلب من المالك إضافتك.");
+    if (acc.active === false) return authErr("هذا الحساب موقوف — راجع المالك.");
+    if (!await verifyPw(pw, acc)) return authErr("كلمة المرور غير صحيحة.");
+    enterSession({ role: acc.role, name: acc.name, email: normMail(acc.email), id: acc.id, src: "pass", at: Date.now() });
+    touchLogin(acc);
+  } finally { btn.disabled = false; btn.textContent = old; }
+}
+async function doSignup() {
+  const name = ($("#suName").value || "").trim();
+  const mail = normMail($("#suMail").value);
+  const pw = $("#suPw").value || "", pw2 = $("#suPw2").value || "";
+  authErr("");
+  if (!name || !mail || !pw) return authErr("اكمل الاسم والبريد وكلمة المرور.");
+  if (!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(mail)) return authErr("البريد الإلكتروني غير صحيح.");
+  if (pw.length < 6) return authErr("كلمة المرور 6 أحرف على الأقل.");
+  if (pw !== pw2) return authErr("كلمتا المرور غير متطابقتين.");
+  const btn = $("#suGo"), old = btn.textContent;
+  btn.disabled = true; btn.textContent = "جارٍ الحفظ…";
+  try {
+    if (mail === normMail(STORE.owner.email) || mail === OWNER_MAIL) {
+      if (STORE.owner.hash) return authErr("حساب المالك موجود مسبقًا. سجّل بحساب قوقل أو بكلمة المرور.");
+      const salt = mkSalt();
+      STORE.owner.salt = salt;
+      STORE.owner.hash = await hashPw(pw, salt);
+      STORE.owner.name = name || OWNER_NAME;
+      saveStore();
+      enterSession({ role: "owner", name: STORE.owner.name, email: OWNER_MAIL, src: "pass", at: Date.now() });
+      return;
+    }
+    if (STORE.accounts.some(a => normMail(a.email) === mail)) return authErr("البريد مضاف مسبقًا. سجّل الدخول.");
+    const salt = mkSalt();
+    const acc = { id: mkId(), name, email: mail, role: "viewer", active: true, salt, hash: await hashPw(pw, salt), created_at: nowIso(), last: null, by: "self" };
+    STORE.accounts.push(acc);
+    saveStore();
+    enterSession({ role: "viewer", name, email: mail, id: acc.id, src: "pass", at: Date.now() });
+    toast("أُنشئ حسابك كمشاهد — المالك يرفع صلاحيتك عند الحاجة");
+  } finally { btn.disabled = false; btn.textContent = old; }
+}
+function touchLogin(acc) {
+  const a = STORE.accounts.find(x => x.id === acc.id);
+  if (!a) return;
+  a.last = nowIso();
+  saveStore();
+}
+
+/* ---------- دخول قوقل (GIS) + بديل WebView ---------- */
+const GSI_SRC = "https://accounts.google.com/gsi/client";
+function inWebView() {
+  try {
+    const ua = navigator.userAgent || "";
+    return /; wv\)/.test(ua) || /InfinityDashboardApp\//.test(ua) || typeof window.AndroidDownload !== "undefined" || (window.ReactNativeWebView && !window.chrome);
+  } catch (e) { return false; }
+}
+function loadGsi() {
+  if (window.google && google.accounts && google.accounts.id) return Promise.resolve(true);
+  if (GSI_P) return GSI_P;
+  GSI_P = new Promise(res => {
+    let done = false;
+    const finish = ok => { if (done) return; done = true; res(ok); };
+    try {
+      const s = document.createElement("script");
+      s.src = GSI_SRC; s.async = true; s.defer = true;
+      s.onload = () => finish(!!(window.google && google.accounts && google.accounts.id));
+      s.onerror = () => finish(false);
+      document.head.appendChild(s);
+    } catch (e) { finish(false); }
+    setTimeout(() => finish(!!(window.google && google.accounts && google.accounts.id)), 9000);
+  }).then(ok => { if (!ok) GSI_P = null; return ok; });
+  return GSI_P;
+}
+async function initGoogle() {
+  const host = $("#gHost"), fb = $("#gFallback"), note = $("#gNote");
+  if (!host) return;
+  host.style.display = "none"; host.innerHTML = "";
+  if (inWebView()) {
+    if (fb) fb.style.display = "none";
+    if (note) note.textContent = "داخل تطبيق أندرويد (WebView) يمنع قوقل نافذته — سجّل بالبريد أو اسم الحساب وكلمة المرور، وكل شيء يتزامن تلقائيًا.";
+    return;
+  }
+  if (fb) fb.style.display = "";
+  const ok = await loadGsi();
+  if (!ok) { if (note) note.textContent = "تعذر تحميل خدمة قوقل — سجّل بالبريد وكلمة المرور."; return; }
+  try {
+    google.accounts.id.initialize({ client_id: G_CLIENT, callback: onGoogle, ux_mode: "popup", auto_select: false, cancel_on_tap_outside: true, itp_support: true });
+    const cardW = (($(".authCard") && $(".authCard").clientWidth) || 380) - 44;
+    const gW = Math.max(220, Math.min(330, cardW));
+    google.accounts.id.renderButton(host, { type: "standard", theme: "filled_blue", size: "large", text: "signin_with", shape: "pill", logo_alignment: "left", locale: "ar", width: gW });
+    host.style.display = "flex";
+    if (fb) fb.style.display = "none";
+    if (note) note.textContent = "";
+  } catch (e) {
+    if (fb) fb.style.display = "";
+    if (note) note.textContent = "تعذر تجهيز زر قوقل — استخدم البريد وكلمة المرور.";
+  }
+}
+$("#gFallback").onclick = async () => {
+  if (inWebView()) return;
+  const ok = await loadGsi();
+  if (ok && window.google && google.accounts && google.accounts.id) {
+    try { google.accounts.id.prompt(); return; } catch (e) {}
+  }
+  toast("تعذر فتح نافذة قوقل — سجّل بالبريد وكلمة المرور", true);
+};
+function b64urlDecode(str) {
+  let s = String(str || "").replace(/-/g, "+").replace(/_/g, "/");
+  while (s.length % 4) s += "=";
+  const bin = atob(s);
+  const bytes = new Uint8Array(bin.length);
+  for (let i = 0; i < bin.length; i++) bytes[i] = bin.charCodeAt(i);
+  try { return new TextDecoder("utf-8").decode(bytes); } catch (e) { return bin; }
+}
+async function verifyGoogle(idToken) {
+  if (!idToken) return { ok: false, msg: "لم يصل رمز من قوقل — أعد المحاولة." };
+  let p = null;
+  try { p = JSON.parse(b64urlDecode(String(idToken).split(".")[1])); } catch (e) {}
+  try {
+    const r = await fetch("https://oauth2.googleapis.com/tokeninfo?id_token=" + encodeURIComponent(idToken), { cache: "no-store" });
+    if (r.ok) { const j = await r.json(); if (j && j.email) p = j; }
+  } catch (e) {}
+  if (!p || !p.email) return { ok: false, msg: "تعذر التحقق من حساب قوقل — تحقق من الاتصال وأعد المحاولة." };
+  if (p.aud && p.aud !== G_CLIENT) return { ok: false, msg: "رمز قوقل لا يخص هذه اللوحة (aud غير مطابق)." };
+  if (String(p.email_verified) === "false") return { ok: false, msg: "بريد قوقل غير موثّق." };
+  if (p.exp && (+p.exp) * 1000 < Date.now()) return { ok: false, msg: "انتهت صلاحية رمز قوقل — أعد الدخول." };
+  return { ok: true, email: normMail(p.email), name: p.name || p.email };
+}
+async function onGoogle(resp) {
+  authErr("");
+  const note = $("#gNote");
+  if (note) note.textContent = "جارٍ التحقق من حساب قوقل…";
+  const v = await verifyGoogle(resp && resp.credential);
+  if (note) note.textContent = "";
+  if (!v.ok) return authErr(v.msg);
+  if (v.email === OWNER_MAIL || v.email === normMail(STORE.owner.email)) {
+    enterSession({ role: "owner", name: STORE.owner.name || OWNER_NAME, email: v.email, src: "google", at: Date.now() });
+    return;
+  }
+  const acc = STORE.accounts.find(a => normMail(a.email) === v.email);
+  if (acc && acc.active !== false) {
+    enterSession({ role: acc.role, name: acc.name || v.name, email: v.email, id: acc.id, src: "google", at: Date.now() });
+    touchLogin(acc);
+    return;
+  }
+  authErr("بريدك (" + v.email + ") غير مضاف إلى اللوحة. اطلب من المالك إضافته من «إدارة الحسابات والصلاحيات».");
+}
+
+/* ---------- إدارة الحسابات والصلاحيات (المالك) ---------- */
+function openAccounts() {
+  if (!canManage()) { toast("إدارة الحسابات والصلاحيات للمالك فقط", true); return; }
+  renderAccounts();
+  $("#accModal").classList.add("on");
+}
+function closeAccounts() { $("#accModal").classList.remove("on"); }
+$("#accClose").onclick = closeAccounts;
+$("#accDone").onclick = closeAccounts;
+$("#accModal").onclick = e => { if (e.target.id === "accModal") closeAccounts(); };
+function roleBadge(r) {
+  const cls = r === "owner" ? "fixed" : r === "admin" ? "warning" : "info";
+  return '<span class="badge ' + cls + '">' + (ROLES[r] || ROLES.viewer).ar + '</span>';
+}
+function renderAccounts() {
+  const list = $("#accList");
+  if (!list) return;
+  const nAdmin = STORE.accounts.filter(a => a.role === "admin").length;
+  const nView = STORE.accounts.filter(a => a.role === "viewer").length;
+  $("#accStats").innerHTML = '<div class="dstat"><b>' + nf(STORE.accounts.length + 1) + '</b><span>إجمالي الحسابات</span></div>' +
+    '<div class="dstat"><b>' + nf(nAdmin) + '</b><span>مشرف</span></div>' +
+    '<div class="dstat"><b>' + nf(nView) + '</b><span>مشاهد</span></div>' +
+    '<div class="dstat"><b>' + (STORE.updated_at ? clock(new Date(STORE.updated_at).getTime()) : "—") + '</b><span>آخر حفظ</span></div>';
+  $("#accCount").textContent = "· " + (STORE.accounts.length + 1) + " حسابًا (مع المالك)";
+  if (!STORE.accounts.length) {
+    list.innerHTML = '<div class="errempty" style="padding:18px"><div class="big" style="color:var(--dim);font-size:12px">لا حسابات بعد غير المالك</div><p>أضف شخصًا من النموذج أعلاه وحدد صلاحيته وكلمة مروره.</p></div>';
+    return;
+  }
+  list.innerHTML = STORE.accounts.map(a =>
+    '<div class="accrow ' + (a.active === false ? "off" : "") + '" data-id="' + esc(a.id) + '">' +
+      '<div><div class="nm">' + esc(a.name) + ' ' + roleBadge(a.role) + (a.active === false ? ' <span class="badge past">موقوف</span>' : '') + '</div>' +
+        '<div class="ml">' + esc(a.email) + (a.last ? " · آخر دخول " + dateShort(new Date(a.last).getTime()) : " · لم يدخل بعد") + '</div>' +
+        '<div class="pwline"><input type="password" data-pwinput="' + esc(a.id) + '" placeholder="كلمة مرور جديدة" autocomplete="new-password"><button class="mini" data-pwset="' + esc(a.id) + '" type="button">تعيين</button></div>' +
+      '</div>' +
+      '<div class="tools">' +
+        '<select data-role="' + esc(a.id) + '" aria-label="الصلاحية">' +
+          ['owner', 'admin', 'viewer'].map(r => '<option value="' + r + '"' + (a.role === r ? ' selected' : '') + '>' + ROLES[r].ar + '</option>').join('') +
+        '</select>' +
+        '<button class="mini" data-toggle="' + esc(a.id) + '" type="button">' + (a.active === false ? "تفعيل" : "إيقاف") + '</button>' +
+        '<button class="mini bad" data-del="' + esc(a.id) + '" type="button">حذف</button>' +
+      '</div>' +
+    '</div>').join("");
+}
+$("#accList").addEventListener("click", async ev => {
+  const b = ev.target.closest("button");
+  if (!b) return;
+  const id = b.dataset.pwset || b.dataset.toggle || b.dataset.del;
+  const acc = STORE.accounts.find(a => a.id === id);
+  if (!acc) return;
+  if (b.dataset.pwset) {
+    const inp = $('[data-pwinput="' + id + '"]');
+    const pw = (inp && inp.value) || "";
+    if (pw.length < 6) return toast("كلمة المرور 6 أحرف على الأقل", true);
+    acc.salt = mkSalt();
+    acc.hash = await hashPw(pw, acc.salt);
+    saveStore(); renderAccounts();
+    toast("✓ عيّنت كلمة مرور " + acc.name);
+    return;
+  }
+  if (b.dataset.toggle) {
+    acc.active = acc.active === false;
+    saveStore(); renderAccounts();
+    toast(acc.active ? "✓ فُعّل " + acc.name : "أُوقف " + acc.name);
+    return;
+  }
+  if (b.dataset.del) {
+    if (b.dataset.confirm !== "1") {
+      b.dataset.confirm = "1"; b.textContent = "تأكيد الحذف؟";
+      setTimeout(() => { b.dataset.confirm = ""; b.textContent = "حذف"; }, 4000);
+      return;
+    }
+    STORE.accounts = STORE.accounts.filter(a => a.id !== id);
+    saveStore(); renderAccounts();
+    toast("حُذف حساب " + acc.name);
+  }
+});
+$("#accList").addEventListener("change", ev => {
+  const sel = ev.target.closest("select[data-role]");
+  if (!sel) return;
+  const acc = STORE.accounts.find(a => a.id === sel.dataset.role);
+  if (!acc) return;
+  acc.role = ROLES[sel.value] ? sel.value : "viewer";
+  saveStore(); renderAccounts();
+  toast("✓ صلاحية " + acc.name + ": " + ROLES[acc.role].ar);
+});
+$("#acAdd").onclick = async () => {
+  const name = ($("#acName").value || "").trim();
+  const mail = normMail($("#acMail").value);
+  const role = ROLES[$("#acRole").value] ? $("#acRole").value : "viewer";
+  const pw = $("#acPw").value || "";
+  if (!name || !mail) return toast("اكتب الاسم والبريد", true);
+  if (!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(mail)) return toast("البريد غير صحيح", true);
+  if (mail === OWNER_MAIL || mail === normMail(STORE.owner.email)) return toast("هذا بريد المالك الأساسي", true);
+  if (STORE.accounts.some(a => normMail(a.email) === mail)) return toast("البريد مضاف مسبقًا", true);
+  if (pw.length < 6) return toast("كلمة المرور 6 أحرف على الأقل", true);
+  const salt = mkSalt();
+  STORE.accounts.push({ id: mkId(), name, email: mail, role, active: true, salt, hash: await hashPw(pw, salt), created_at: nowIso(), last: null, by: SESS ? SESS.email : "owner" });
+  saveStore();
+  $("#acName").value = ""; $("#acMail").value = ""; $("#acPw").value = "";
+  renderAccounts();
+  toast("✓ أُضيف " + name + " بصلاحية " + ROLES[role].ar);
+};
+$("#ownerPwSave").onclick = async () => {
+  const pw = $("#ownerPw").value || "";
+  if (pw.length < 6) return toast("كلمة المرور 6 أحرف على الأقل", true);
+  STORE.owner.salt = mkSalt();
+  STORE.owner.hash = await hashPw(pw, STORE.owner.salt);
+  STORE.owner.name = STORE.owner.name || OWNER_NAME;
+  saveStore();
+  $("#ownerPw").value = "";
+  toast("✓ عُيّنت كلمة مرور المالك وتُزامن سحابيًا");
+};
+
+/* ---------- تشغيل الدخول والمزامنة عند فتح اللوحة ---------- */
+(async function initAuth() {
+  loadStore();
+  SESS = readSession();
+  applyRoleUI();
+  if (!SESS) showAuth(); else hideAuth();
+  try { await Promise.race([idbLoad(), new Promise(r => setTimeout(r, 4200))]); } catch (e) {}
+  IDB_READY = true;
+  if (SESS && SESS.role === "owner") { try { await restoreCloudToken(); } catch (e) {} }
+  applyRoleUI();
+  if (!SESS) setSyncState("ok", STORE.accounts.length ? "جاهز · " + (STORE.accounts.length + 1) + " حسابًا" : "جاهز للدخول");
+})();
 
 /* ===================== بدء ===================== */
 setTheme(localStorage.getItem(THEME_KEY) || "dark");
