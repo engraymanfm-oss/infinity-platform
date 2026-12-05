@@ -884,7 +884,8 @@ button{font:inherit;color:inherit}
 /* قاعدة المالك الصارمة: غير المالك لا يرى أدوات الإدارة ولا التشغيل */
 html[data-ro="1"] #tokenBtn,html[data-ro="1"] #accBtn,html[data-ro="1"] #refreshBtn,
 html[data-ro="1"] .actions,html[data-ro="1"] .sections,html[data-ro="1"] .perf,
-html[data-ro="1"] #cloudPanel,html[data-ro="1"] #assistPanel{display:none!important}
+html[data-ro="1"] #cloudPanel,html[data-ro="1"] #assistBtn,html[data-ro="1"] #assistFab,
+html[data-ro="1"] #assistChat,html[data-ro="1"] .askinf{display:none!important}
 .roBadge{display:inline-flex;align-items:center;gap:5px;padding:4px 9px;border-radius:999px;
   font-size:10px;letter-spacing:.02em;color:#F0E1C4;background:rgba(240,225,196,.10);
   border:1px solid rgba(240,225,196,.32);white-space:nowrap}
@@ -978,17 +979,131 @@ html[data-ro="1"] #cloudPanel,html[data-ro="1"] #assistPanel{display:none!import
 }
 </style>
 <style id="assistCss">
-/* v44 · تنسيق قسم المساعد الشخصي */
-#assistPanel .block{display:block}
-#assistPanel h2{font-size:12.5px;font-weight:700;color:var(--num);margin:0}
-#assistPanel .sec-tag{font-size:9.5px;letter-spacing:1.4px;color:var(--gold,#F0E1C4);border:1px solid var(--line2);border-radius:999px;padding:1px 8px}
-#assistPanel .fld{display:block;margin:6px 0}
-#assistPanel .fld input,#assistPanel .fld select{width:100%;box-sizing:border-box;background:var(--chip);border:1px solid var(--line);color:var(--num);border-radius:9px;padding:9px 11px;font:inherit;font-size:13px}
-#assistPanel .fld input:focus,#assistPanel .fld select:focus{outline:none;border-color:var(--line2)}
-#assistPanel .acts{display:flex;gap:8px;flex-wrap:wrap;margin-top:10px}
-#assistPanel .acts .btn{flex:0 0 auto}
-#assistPanel .chk{display:flex;align-items:center;gap:8px;font-size:12.5px;margin:5px 0;color:var(--num);cursor:pointer}
-#assistPanel .note{font-size:11px;color:var(--faint);margin-top:8px;line-height:1.75}
+/* v44/v46 · تنسيق إعدادات المساعد الشخصي — صارت نافذة #assistModal بدل قسم مضمّن */
+#assistModal .card{max-width:600px}
+#assistBtn .lbl-sm{display:none}
+#assistBody{max-height:min(68vh,640px);overflow:auto;overscroll-behavior:contain;margin-top:14px;
+  padding-inline-end:4px;padding-bottom:4px;scrollbar-gutter:stable}
+#assistBody::-webkit-scrollbar{width:8px}
+#assistBody::-webkit-scrollbar-thumb{background:rgba(127,178,229,.25);border-radius:8px}
+#assistBody .block{margin-top:0}
+#assistBody .block+.block{margin-top:10px}
+#assistBody h2{font-size:12.5px;font-weight:700;color:var(--num);margin:0}
+#assistBody .sec-tag{font-size:9.5px;letter-spacing:1.4px;color:var(--gold,#F0E1C4);border:1px solid var(--line2);border-radius:999px;padding:1px 8px}
+#assistBody .fld{display:block;margin:6px 0}
+#assistBody .fld input,#assistBody .fld select{width:100%;box-sizing:border-box;background:var(--chip);border:1px solid var(--line);color:var(--num);border-radius:9px;padding:9px 11px;font:inherit;font-size:13px}
+#assistBody .fld input:focus,#assistBody .fld select:focus{outline:none;border-color:var(--line2)}
+#assistBody .acts{display:flex;gap:8px;flex-wrap:wrap;margin-top:10px}
+#assistBody .acts .btn{flex:0 0 auto}
+#assistBody .chk{display:flex;align-items:center;gap:8px;font-size:12.5px;margin:5px 0;color:var(--num);cursor:pointer}
+#assistBody .chk input{width:15px;height:15px;padding:0;flex:none;accent-color:var(--gold)}
+#assistBody .note{font-size:11px;color:var(--faint);margin-top:8px;line-height:1.75}
+#assistBody .spd{display:flex;justify-content:space-between;align-items:center;font-size:11px;color:var(--dim);margin-bottom:6px}
+#assistBody .spd b{color:var(--num);font-variant-numeric:tabular-nums}
+#assistBody .fld input[type=range]{padding:0;border:0;background:transparent;accent-color:var(--gold);height:20px}
+#assistBody .fld input[type=range]:focus{box-shadow:none}
+#assistBody #dashElBox,#assistBody #dashGqBox{margin-top:2px}
+#assistBody #dashVoiceStat{min-height:16px}
+.btn-logo{width:18px;height:18px;object-fit:contain;flex:none}
+#amTitle .am-logo{width:26px;height:26px;object-fit:contain;flex:none}
+@media(max-width:560px){#assistBtn{padding:9px 13px;flex:0 0 auto}#assistBtn .lbl-lg{display:none}#assistBtn .lbl-sm{display:inline}#assistBtn span{white-space:nowrap}}
+
+/* v46 · زر «اسأل Infinity» على بطاقات اللوحة */
+.askinf{display:inline-flex;align-items:center;gap:5px;font:inherit;font-size:10.5px;line-height:1.4;
+  padding:5px 10px;border-radius:999px;border:1px solid var(--goldLine);cursor:pointer;
+  background:rgba(240,225,196,.08);color:var(--num);white-space:nowrap;transition:.18s}
+.askinf::before{content:"∞";font-size:12px;line-height:1;opacity:.95}
+.askinf:hover{background:rgba(240,225,196,.16);transform:translateY(-1px)}
+[data-theme="light"] .askinf{background:rgba(11,60,122,.06);border-color:rgba(11,60,122,.28)}
+[data-theme="light"] .askinf:hover{background:rgba(11,60,122,.12)}
+[data-theme="light"] .askinf::before{color:#0B3C7A}
+.askbar{display:flex;justify-content:flex-start;margin:0 2px 6px}
+.phead-r{display:inline-flex;align-items:center;gap:8px;flex-wrap:wrap}
+.errtitle-ask{margin-top:8px}
+@media(max-width:560px){.askinf{font-size:9.5px;padding:4px 8px}.askinf::before{font-size:10px}}
+
+/* ============ v46 · مساعد لوحة القيادة: الزر العائم والنافذة ============ */
+#assistFab{position:fixed;left:max(14px,env(safe-area-inset-left));bottom:max(16px,calc(env(safe-area-inset-bottom) + 12px));
+  z-index:58;width:56px;height:56px;border-radius:16px;border:1px solid var(--goldLine);cursor:pointer;padding:0;
+  display:grid;place-items:center;background:linear-gradient(150deg,rgba(11,34,68,.96),rgba(4,12,26,.98));
+  box-shadow:0 14px 34px rgba(0,0,0,.45),0 0 0 1px rgba(240,225,196,.10) inset;transition:.22s}
+#assistFab img{width:44px;height:44px;object-fit:contain;border-radius:0;border:0;pointer-events:none}
+#assistFab:hover{transform:translateY(-2px);border-color:var(--gold)}
+#assistFab:focus-visible{outline:2px solid var(--gold);outline-offset:3px}
+body.ac-open #assistFab{opacity:0;pointer-events:none;transform:scale(.85)}
+#assistFab .af-dot{position:absolute;top:5px;inset-inline-end:5px;width:9px;height:9px;border-radius:50%;
+  background:var(--ok);border:2px solid #04070E;box-shadow:0 0 8px rgba(76,195,138,.8)}
+#assistFab .af-dot.key{background:var(--gold);box-shadow:0 0 8px rgba(240,225,196,.8)}
+[data-theme="light"] #assistFab{background:linear-gradient(150deg,#fff,#F0F3F8)}
+[data-theme="light"] #assistFab .af-dot{border-color:#F7F5EF}
+
+#assistChat{position:fixed;left:max(16px,env(safe-area-inset-left));bottom:max(84px,calc(env(safe-area-inset-bottom) + 80px));
+  z-index:57;width:380px;max-width:calc(100vw - 32px);height:min(560px,72vh);display:none;flex-direction:column;
+  border:1px solid var(--line2);border-radius:18px;background:#050D1B;box-shadow:0 28px 70px rgba(0,0,0,.55);
+  overflow:hidden;animation:acIn .22s ease both}
+[data-theme="dark"] #assistChat{background:linear-gradient(158deg,#0B2244,#040A14)}
+[data-theme="light"] #assistChat{background:linear-gradient(158deg,#FFFFFF,#F7F5EF)}
+#assistChat.on{display:flex}
+@keyframes acIn{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
+#acHead{display:flex;align-items:center;gap:9px;padding:11px 12px;border-bottom:1px solid var(--line);
+  background:linear-gradient(140deg,rgba(240,225,196,.10),rgba(240,225,196,.02))}
+#acHead .ac-logo{width:34px;height:34px;object-fit:contain;border:0;border-radius:0;background:transparent;flex:none}
+#acHead .ac-tt{min-width:0;flex:1;display:grid;gap:2px}
+#acHead .ac-tt b{font-size:12px;font-weight:700;color:var(--num);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+#acHead .ac-tt span{font-size:9.5px;color:var(--faint);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+#acLog{flex:1;min-height:0;overflow:auto;overscroll-behavior:contain;padding:12px;display:flex;flex-direction:column;gap:9px;scrollbar-gutter:stable}
+#acLog::-webkit-scrollbar{width:7px}
+#acLog::-webkit-scrollbar-thumb{background:rgba(127,178,229,.25);border-radius:8px}
+.acm{max-width:88%;border-radius:14px;padding:9px 11px;font-size:12px;line-height:1.85;word-break:break-word;position:relative}
+.acm .ac-t{display:block;font-size:9px;color:var(--faint);margin-top:5px;text-align:end}
+.acm.a{align-self:flex-start;background:var(--chip);border:1px solid var(--line);border-start-start-radius:5px;color:var(--fg)}
+.acm.u{align-self:flex-end;background:linear-gradient(140deg,rgba(240,225,196,.16),rgba(240,225,196,.05));
+  border:1px solid var(--goldLine);border-start-end-radius:5px;color:var(--num)}
+.acm.bad{border-color:rgba(229,101,83,.45);background:rgba(229,101,83,.10);color:#FFE7E2}
+.acm a{color:var(--sky);text-decoration:underline;text-underline-offset:2px;overflow-wrap:anywhere}
+.acm code{font-family:ui-monospace,Menlo,Consolas,monospace;font-size:11px;direction:ltr;display:inline-block;
+  background:rgba(4,12,26,.5);border:1px solid var(--line);border-radius:5px;padding:0 5px}
+.acm .achd{display:block;margin:5px 0 2px;color:var(--num);font-size:12.5px;font-weight:700}
+.acm .achd:first-child{margin-top:0}
+.acm b{font-weight:700;color:var(--num)}
+.acm .row{display:flex;justify-content:space-between;gap:10px;padding:3px 0;border-bottom:1px dashed var(--line)}
+.acm .row:last-of-type{border-bottom:0}
+.acm .row i{font-style:normal;color:var(--dim);font-size:11px}
+.acm .row b{font-variant-numeric:tabular-nums;white-space:nowrap}
+.ac-acts{display:flex;gap:6px;flex-wrap:wrap;margin-top:8px}
+.ac-acts button{font:inherit;font-size:10.5px;padding:5px 10px;border-radius:8px;cursor:pointer;
+  border:1px solid var(--line2);background:transparent;color:var(--dim);display:inline-flex;align-items:center;gap:4px}
+.ac-acts button:hover{border-color:var(--goldLine);color:var(--num)}
+.ac-acts button.pri{border-color:var(--goldLine);background:rgba(240,225,196,.08);color:var(--num);font-weight:700}
+.actyp{display:inline-flex;gap:4px;align-items:center}
+.actyp i{width:5px;height:5px;border-radius:50%;background:var(--dim);animation:acBlink 1.1s infinite}
+.actyp i:nth-child(2){animation-delay:.18s}
+.actyp i:nth-child(3){animation-delay:.36s}
+@keyframes acBlink{0%,80%,100%{opacity:.25;transform:translateY(0)}40%{opacity:1;transform:translateY(-2px)}}
+#acChips{display:flex;gap:6px;flex-wrap:wrap;padding:0 12px 8px}
+#acChips button{font:inherit;font-size:10.5px;padding:6px 10px;border-radius:999px;cursor:pointer;
+  border:1px solid var(--line2);background:var(--chip);color:var(--dim);transition:.18s}
+#acChips button:hover{border-color:var(--goldLine);color:var(--num);transform:translateY(-1px)}
+#acForm{display:flex;align-items:flex-end;gap:7px;padding:8px 10px;border-top:1px solid var(--line)}
+#acIn{flex:1;min-width:0;max-height:96px;resize:none;font:inherit;font-size:12.5px;line-height:1.6;
+  padding:9px 11px;border-radius:11px;border:1px solid var(--line2);background:rgba(4,12,26,.45);color:var(--fg);outline:0}
+[data-theme="light"] #acIn{background:#fff}
+#acIn:focus{border-color:var(--goldLine)}
+#acSend{flex:none;width:38px;height:38px;border-radius:11px;border:1px solid var(--goldLine);cursor:pointer;
+  display:grid;place-items:center;background:linear-gradient(140deg,rgba(240,225,196,.18),rgba(240,225,196,.05));color:var(--num)}
+#acSend:disabled{opacity:.5;cursor:not-allowed}
+#acSend svg{width:16px;height:16px;stroke:currentColor;fill:none;stroke-width:1.9}
+#acFoot{display:flex;align-items:center;justify-content:space-between;gap:8px;padding:0 12px 8px}
+#acFoot button{font:inherit;font-size:10px;color:var(--faint);background:none;border:0;cursor:pointer;padding:2px 0;text-decoration:underline;text-underline-offset:3px}
+#acFoot button:hover{color:var(--num)}
+#acFoot{flex-wrap:wrap;row-gap:4px}
+#acFoot .ac-id{font-size:9.5px;color:var(--faint);letter-spacing:.02em}
+#acFoot .ac-fbtns{display:inline-flex;gap:9px;flex-wrap:wrap;align-items:center}
+#acFoot button.on{color:var(--gold);font-weight:700;text-decoration:none}
+@media(max-width:640px){
+  #assistChat{inset-inline:8px;left:8px;width:auto;max-width:none;bottom:8px;height:calc(100dvh - 16px);border-radius:16px}
+  #assistFab{bottom:max(14px,calc(env(safe-area-inset-bottom) + 10px))}
+}
 </style>
 </head>
 <body>
@@ -1763,7 +1878,7 @@ window.InfinitySSO = (function(){
 
   <section class="panel platcard">
     <div class="pc-head">
-      <div class="pc-t"><b>المنصات الثلاث</b><span>اختر منصة لفلترة اللوحة كاملة</span></div>
+      <div class="pc-t"><b>المنصات الثلاث</b><span>اختر منصة لفلترة اللوحة كاملة</span><button class="askinf" type="button" data-ask="plats">اسأل Infinity</button></div>
       <button class="pc-all" id="pcAll">الكل</button>
     </div>
     <div class="pc-grid" id="pcGrid"></div>
@@ -1778,6 +1893,11 @@ window.InfinitySSO = (function(){
     <div class="tools">
       <button class="btn icon" id="themeBtn" title="الوضع الفاتح / الداكن" aria-label="تبديل الوضع">
         <svg id="themeIcon" viewBox="0 0 24 24"><path d="M21 12.8A8.5 8.5 0 1 1 11.2 3a6.6 6.6 0 0 0 9.8 9.8z"/></svg>
+      </button>
+      <button class="btn" id="assistBtn" title="إعدادات المساعد الشخصي" aria-label="إعدادات المساعد الشخصي" aria-haspopup="dialog" aria-controls="assistModal">
+        <img class="btn-logo" src="assets/logo-platform.png" alt="">
+        <span class="lbl-lg">إعدادات المساعد</span>
+        <span class="lbl-sm">المساعد</span>
       </button>
       <button class="btn" id="tokenBtn">
         <svg viewBox="0 0 24 24"><circle cx="7.5" cy="15.5" r="3.5"/><path d="M10 13l9-9M16.5 6.5l2 2M14 9l2 2"/></svg>
@@ -1797,61 +1917,17 @@ window.InfinitySSO = (function(){
   </div>
   <div class="banner" id="banner"></div>
 
-  <section class="panel" id="assistPanel" aria-label="المساعد الشخصي والمزامنة">
-  <div class="sec-head">
-    <img class="slogo" src="assets/logo-platform.png" alt="">
-    <h2>إعدادات المساعد الشخصي</h2>
-    <span class="sec-tag">المصدر الرئيسي</span>
-  </div>
+  <!-- v46 · قسم المساعد الشخصي المضمّن انتقل إلى نافذة #assistModal أسفل -->
 
-  <div class="block">
-    <div class="bt">الذكاء الحي (API) — المصدر الرئيسي</div>
-    <div class="fld"><select id="dashProv" aria-label="المزوّد"></select></div>
-    <div class="fld"><input id="dashBase" type="text" dir="ltr" placeholder="Base URL" spellcheck="false"></div>
-    <div class="fld"><input id="dashModel" type="text" dir="ltr" placeholder="model" spellcheck="false"></div>
-    <div class="fld"><input id="dashKey" type="password" dir="ltr" placeholder="API Key" spellcheck="false" autocomplete="off"></div>
-    <div class="acts">
-      <button class="btn primary" id="dashSave" type="button">حفظ الإعداد</button>
-      <button class="btn" id="dashTest" type="button">اختبر الاتصال</button>
-    </div>
-    <div class="note" id="dashStatus">بلا مفتاح — المساعد يجاوب من بيانات اللوحة</div>
-  </div>
 
-  <div class="block">
-    <div class="bt">الصوت (TTS)</div>
-    <div class="fld"><select id="dashVoice" aria-label="مزوّد الصوت">
-      <option value="native">صوت الجهاز</option>
-      <option value="eleven">ElevenLabs</option>
-      <option value="groq">Groq Orpheus</option>
-    </select></div>
-    <div class="fld"><input id="dashEl" type="password" dir="ltr" placeholder="ElevenLabs API Key" spellcheck="false" autocomplete="off"></div>
-    <div class="fld"><input id="dashGq" type="password" dir="ltr" placeholder="Groq API Key" spellcheck="false" autocomplete="off"></div>
-    <div class="acts"><button class="btn primary" id="dashVoiceSave" type="button">حفظ الصوت</button></div>
-  </div>
-
-  <div class="block">
-    <div class="bt">المزامنة إلى منصاتي</div>
-    <div class="note">١) حط إعدادات المساعد هنا مرة وحدة · ٢) اختر المنصات · ٣) اكتب باسوورد · ٤) «تأكيد ومزامنة». الإعدادات تُشفَّر قبل الرفع (السحابة ما تشوف المفاتيح)، والمنصة تستقبلها لما تكتب نفس الباسوورد هناك وتضغط «تأكيد ومزامنة».</div>
-    <label class="chk"><input type="checkbox" id="tgtInf" checked> Infinity Platform</label>
-    <label class="chk"><input type="checkbox" id="tgtAroma" checked> مختبر العطور (Aroma Lab)</label>
-    <div class="note" style="margin:2px 0 8px">شجرة العائلة ما فيها مساعد شخصي — تصير منصة ثالثة أول ما نضيفه لها.</div>
-    <div class="fld"><input id="dashSyncPw" type="password" dir="ltr" placeholder="باسوورد المزامنة — نفسه تكتبه في المنصات (8 أحرف)" autocomplete="off"></div>
-    <div class="acts">
-      <button class="btn primary" id="dashSyncPush" type="button">تأكيد ومزامنة</button>
-      <button class="btn" id="dashSyncPull" type="button">جلب من السحابة</button>
-      <button class="btn ghost" id="dashSyncForget" type="button">نسيان الباسوورد</button>
-    </div>
-    <div class="note" id="dashSyncStat">لم تتم مزامنة بعد</div>
-  </div>
-</section>
-
+<div class="askbar"><button class="askinf" type="button" data-ask="kpi" aria-label="اسأل Infinity عن المؤشرات">اسأل Infinity</button></div>
 <section class="kpis" id="kpis" aria-label="المؤشرات الرئيسية"></section>
 
   <section class="charts">
     <div class="panel chart-area">
       <div class="phead">
         <h2>اتجاه التحديثات والمخرجات</h2>
-        <span class="hint" id="areaHint">آخر 14 يومًا</span>
+        <span class="phead-r"><span class="hint" id="areaHint">آخر 14 يومًا</span><button class="askinf" type="button" data-ask="area">اسأل Infinity</button></span>
       </div>
       <div class="legend" id="areaLegend"></div>
       <div class="chartwrap" id="areaWrap">
@@ -1862,7 +1938,7 @@ window.InfinitySSO = (function(){
     <div class="panel chart-donut">
       <div class="phead">
         <h2 id="donutTitle">توزيع التحديثات حسب المستودع</h2>
-        <span class="hint">آخر 14 يومًا</span>
+        <span class="phead-r"><span class="hint">آخر 14 يومًا</span><button class="askinf" type="button" data-ask="donut">اسأل Infinity</button></span>
       </div>
       <div class="donutwrap" id="donutWrap"></div>
       <div class="legend grid" id="donutLegend"></div>
@@ -1883,7 +1959,7 @@ window.InfinitySSO = (function(){
 <section class="panel cloud" id="cloudPanel" hidden>
   <div class="phead">
     <h2>قاعدة البيانات السحابية · Supabase</h2>
-    <span class="hint" id="cloudFetched">آخر جلب: —</span>
+    <span class="phead-r"><span class="hint" id="cloudFetched">آخر جلب: —</span><button class="askinf" type="button" data-ask="cloud">اسأل Infinity</button></span>
   </div>
   <div class="cloudBar">
     <button class="btn primary" id="cloudRefresh" type="button">🔄 تحديث من Supabase</button>
@@ -1915,7 +1991,7 @@ window.InfinitySSO = (function(){
   <section class="panel perf">
     <div class="phead">
       <h2>تسريع المنصة وإدارة الكاش</h2>
-      <span class="hint" id="perfHint">أدوات أداء تعمل في متصفحك</span>
+      <span class="phead-r"><span class="hint" id="perfHint">أدوات أداء تعمل في متصفحك</span><button class="askinf" type="button" data-ask="perf">اسأل Infinity</button></span>
     </div>
     <div class="perfgrid">
       <button class="act perf-act" id="clearCacheBtn" title="يمسح كاش اللوحة و CacheStorage ثم يعيد الجلب النظيف">
@@ -1936,7 +2012,7 @@ window.InfinitySSO = (function(){
 
   <!-- v44 · المساعد الشخصي: إعدادات موحّدة + مزامنة إلى منصات مختارة -->
 <section class="panel" id="livePanel" aria-label="من يستخدم المنصات الآن">
-  <div class="sec-head"><b>من يستخدم المنصات الآن</b><span class="seclast"><i class="ok"></i><span id="liveAt">—</span></span></div>
+  <div class="sec-head"><b>من يستخدم المنصات الآن</b><span class="seclast"><i class="ok"></i><span id="liveAt">—</span></span><button class="askinf" type="button" data-ask="live">اسأل Infinity</button></div>
   <div id="liveBox" class="note">جاري القراءة…</div>
 </section>
 
@@ -1947,6 +2023,7 @@ window.InfinitySSO = (function(){
       <div class="errtitle">
         <h2>كشف الأخطاء</h2>
         <p>الأخطاء الحية النشطة فقط — أحدث دورة لكل Workflow · والسجل المنتهي أسفل القسم</p>
+        <button class="askinf errtitle-ask" type="button" data-ask="errors">اسأل Infinity</button>
       </div>
       <button class="copyai" id="copyAll">
         <span class="ctx"><b>نسخ رمز/تقرير الخطأ للذكاء الاصطناعي</b><span>Copy Error Code for AI</span></span>
@@ -1975,7 +2052,7 @@ window.InfinitySSO = (function(){
   <section class="panel feed">
     <div class="phead">
       <h2>سجل الكوميتات</h2>
-      <span class="hint" id="feedHint"></span>
+      <span class="phead-r"><span class="hint" id="feedHint"></span><button class="askinf" type="button" data-ask="feed">اسأل Infinity</button></span>
     </div>
     <div id="commitFeed"></div>
   </section>
@@ -2043,6 +2120,91 @@ window.InfinitySSO = (function(){
     <div class="acts">
       <button class="btn" id="patClear">إزالة التوكن</button>
       <button class="btn ghost" id="patClose">إغلاق</button>
+    </div>
+  </div>
+</div>
+
+<!-- v46 · إعدادات المساعد الشخصي في نافذة مثل «ربط التوكن» — نفس معرّفات v44 بلا تغيير -->
+<div class="modal" id="assistModal" role="dialog" aria-modal="true" aria-labelledby="amTitle">
+  <div class="card">
+    <div class="sheet-head">
+      <h3 id="amTitle">
+        <img class="am-logo" src="assets/logo-platform.png" alt="">
+        إعدادات المساعد الشخصي
+      </h3>
+      <button class="xbtn" id="assistClose" aria-label="إغلاق">
+        <svg viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18"/></svg>
+      </button>
+    </div>
+    <p class="sub">المصدر الرئيسي لكل المنصات — ومنه يقرأ مساعد هذه اللوحة نفسه: احفظ الإعداد هنا مرة وحدة، واختر من يستقبله بالمزامنة.</p>
+    <div class="ibody" id="assistBody">
+      <div class="block">
+        <div class="bt">الذكاء الحي (API) — المصدر الرئيسي</div>
+        <div class="fld"><select id="dashProv" aria-label="المزوّد"></select></div>
+        <div class="fld"><input id="dashBase" type="text" dir="ltr" placeholder="Base URL" spellcheck="false"></div>
+        <div class="fld"><input id="dashModel" type="text" dir="ltr" placeholder="model" spellcheck="false"></div>
+        <div class="fld"><input id="dashKey" type="password" dir="ltr" placeholder="API Key" spellcheck="false" autocomplete="off"></div>
+        <div class="acts">
+          <button class="btn primary" id="dashSave" type="button">حفظ الإعداد</button>
+          <button class="btn" id="dashTest" type="button">اختبر الاتصال</button>
+        </div>
+        <div class="note" id="dashStatus">بلا مفتاح — المساعد يجاوب من بيانات اللوحة</div>
+      </div>
+
+      <div class="block">
+        <div class="bt">الترجمة بالذكاء الاصطناعي</div>
+        <label class="chk"><input type="checkbox" id="dashTrAI" checked> تفعيل الترجمة بالذكاء الاصطناعي على المنصات</label>
+        <div class="note" id="dashTrStat">تحكم وضع E الذكي في منصة Infinity (واللوحة لاحقًا). تحتاج نفس مفتاح الذكاء أعلاه، وتُحفظ وتُزامن مع بقية الإعدادات.</div>
+      </div>
+
+      <div class="block">
+        <div class="bt">الصوت (TTS) — نفس أصوات المنصات</div>
+        <div class="fld"><select id="dashVoice" aria-label="مزوّد الصوت">
+          <option value="device">صوت الجوال (افتراضي)</option>
+          <option value="elevenlabs">ElevenLabs (صوت عربي احترافي)</option>
+          <option value="groq">Groq Orpheus (صوت سعودي)</option>
+        </select></div>
+
+        <div id="dashElBox">
+          <div class="fld"><select id="dashElVoice" aria-label="صوت ElevenLabs"></select></div>
+          <div class="fld"><input id="dashElCustom" type="text" dir="ltr" placeholder="Voice ID مخصص (اختياري)" spellcheck="false" autocomplete="off"></div>
+          <div class="fld"><input id="dashEl" type="password" dir="ltr" placeholder="ElevenLabs API Key" spellcheck="false" autocomplete="off"></div>
+        </div>
+
+        <div id="dashGqBox">
+          <div class="fld"><select id="dashGqVoice" aria-label="صوت Groq"></select></div>
+          <div class="fld"><input id="dashGq" type="password" dir="ltr" placeholder="Groq API Key" spellcheck="false" autocomplete="off"></div>
+        </div>
+
+        <div class="fld">
+          <label class="spd" for="dashSpeed">سرعة القراءة <b id="dashSpeedVal">1.0×</b></label>
+          <input id="dashSpeed" type="range" min="0.7" max="1.4" step="0.05" value="1" aria-label="سرعة القراءة">
+        </div>
+        <div class="acts">
+          <button class="btn primary" id="dashVoiceSave" type="button">حفظ الصوت</button>
+          <button class="btn" id="dashVoiceTest" type="button">اختبار الصوت</button>
+        </div>
+        <div class="note" id="dashVoiceStat">—</div>
+      </div>
+
+      <div class="block">
+        <div class="bt">المزامنة إلى منصاتي</div>
+        <div class="note">١) حط إعدادات المساعد هنا مرة وحدة · ٢) اختر المنصات · ٣) اكتب باسوورد · ٤) «تأكيد ومزامنة». الإعدادات تُشفَّر قبل الرفع (السحابة ما تشوف المفاتيح)، والمنصة تستقبلها لما تكتب نفس الباسوورد هناك وتضغط «تأكيد ومزامنة».</div>
+        <label class="chk"><input type="checkbox" id="tgtDash" checked> لوحة القيادة (هنا — المصدر)</label>
+        <label class="chk"><input type="checkbox" id="tgtInf" checked> Infinity Platform</label>
+        <label class="chk"><input type="checkbox" id="tgtAroma" checked> مختبر العطور (Aroma Lab)</label>
+        <div class="note" style="margin:6px 0 8px">اللوحة تستخدم نفس هذه الإعدادات مباشرة لمساعدها الشخصي؛ الخيارات الأخرى هي المنصات التي تستقبلها بالمزامنة.<br>شجرة العائلة ما فيها مساعد شخصي — تصير منصة رابعة أول ما نضيفه لها.</div>
+        <div class="fld"><input id="dashSyncPw" type="password" dir="ltr" placeholder="باسوورد المزامنة — نفسه تكتبه في المنصات (8 أحرف)" autocomplete="off"></div>
+        <div class="acts">
+          <button class="btn primary" id="dashSyncPush" type="button">تأكيد ومزامنة</button>
+          <button class="btn" id="dashSyncPull" type="button">جلب من السحابة</button>
+          <button class="btn ghost" id="dashSyncForget" type="button">نسيان الباسوورد</button>
+        </div>
+        <div class="note" id="dashSyncStat">لم تتم مزامنة بعد</div>
+      </div>
+    </div>
+    <div class="acts">
+      <button class="btn ghost" id="assistClose2" type="button">إغلاق</button>
     </div>
   </div>
 </div>
@@ -3516,8 +3678,9 @@ $("#q").addEventListener("input", e => {
   qTimer = setTimeout(() => { renderErrors(); renderFeed(); }, 120);
 });
 document.addEventListener("keydown", e => {
-  if (e.key === "/" && document.activeElement !== $("#q") && !$("#tokenModal").classList.contains("on") && !$("#accModal").classList.contains("on")) { e.preventDefault(); $("#q").focus(); }
-  if (e.key === "Escape") { closeToken(); closeSheet(); closeFounder(); closeAccounts(); }
+  const modalOn = $("#tokenModal").classList.contains("on") || $("#accModal").classList.contains("on") || $("#assistModal").classList.contains("on");
+  if (e.key === "/" && document.activeElement !== $("#q") && !modalOn) { e.preventDefault(); $("#q").focus(); }
+  if (e.key === "Escape") { closeToken(); closeSheet(); closeFounder(); closeAccounts(); closeAssist(); }
 });
 
 /* ===================== الوضع ===================== */
@@ -3554,6 +3717,28 @@ function openToken(wfFile, repoId) {
   setTimeout(() => $("#patInput").focus(), 80);
 }
 function closeToken() { $("#tokenModal").classList.remove("on"); }
+/* v46 · إعدادات المساعد الشخصي: نافذة بنفس سلوك نافذة التوكن — للمالك فقط */
+function openAssist() {
+  if (typeof canManage === "function" && !canManage()) { toast("إعدادات المساعد للمالك فقط", true); return; }
+  const m = $("#assistModal");
+  if (!m) return;
+  m.classList.add("on");
+  if (window.__dashRefreshCfg) { try { window.__dashRefreshCfg(); } catch (e) {} }
+  if (window.__dashVoiceUI) { try { window.__dashVoiceUI(); } catch (e) {} }
+  if (window.__dashTrUI) { try { window.__dashTrUI(); } catch (e) {} }
+  setTimeout(() => { const s = $("#dashProv"); if (s) try { s.focus(); } catch (e) {} }, 80);
+}
+function closeAssist() {
+  const m = $("#assistModal");
+  if (!m) return;
+  m.classList.remove("on");
+  const k = $("#dashKey");
+  if (k) k.value = "";   /* المفتاح لا يبقى في الحقل بعد الإغلاق */
+}
+$("#assistBtn").onclick = () => openAssist();
+$("#assistClose").onclick = closeAssist;
+if ($("#assistClose2")) $("#assistClose2").onclick = closeAssist;
+$("#assistModal").onclick = e => { if (e.target.id === "assistModal") closeAssist(); };
 $("#tokenBtn").onclick = () => openToken();
 $("#patClose").onclick = closeToken;
 $("#tokenModal").onclick = e => { if (e.target.id === "tokenModal") closeToken(); };
@@ -4175,6 +4360,11 @@ function applyRoleUI() {
   $$("#actGrid .act[data-kind]").forEach(b => { b.disabled = !canAct(); });
   $$("#secGroups .sbtn[data-file]").forEach(b => { b.disabled = !canAct(); });
   const cp = $("#cloudPanel"); if (cp) cp.hidden = !canManage();
+  /* v46 · المساعد الشخصي (إعداداته ونافذته وزرّه العائم) للمالك وحده */
+  const ab = $("#assistBtn"), af = $("#assistFab");
+  if (ab) ab.hidden = !canManage();
+  if (af) af.hidden = !canManage();
+  if (!canManage()) { try { closeAssist(); } catch (e) {} if (window.__dashCloseChat) { try { window.__dashCloseChat(); } catch (e) {} } }
   if (canManage() && !window.__cloudLoaded) loadCloud();
 }
 
@@ -4733,8 +4923,33 @@ refresh(false);
   function ls(k,v){ try{ if(v===undefined) return localStorage.getItem(k); localStorage.setItem(k,v); }catch(e){ return null; } }
   function cfg(){ try{ return JSON.parse(ls('inf_ai_cfg')||'{}')||{}; }catch(e){ return {}; } }
   function setCfg(o){ ls('inf_ai_cfg', JSON.stringify(o)); }
-  function vcfg(){ try{ return JSON.parse(ls('inf_voice_cfg')||'{}')||{}; }catch(e){ return {}; } }
-  function setVcfg(o){ ls('inf_voice_cfg', JSON.stringify(o)); }
+  /* v46 · إعداد الصوت بصيغة المنصات نفسها: provider/elVoice/elModel/elKey/gqVoice/gqKey/auto/speed.
+     القديم {prov, rate} يُرحَّل عند القراءة كي لا يضيع مفتاح محفوظ، وأي شكل غير معروف يرجع لصوت الجوال. */
+  var EL0='EXAVITQu4vr4xnSDxMaL';
+  function vcfg(){
+    var o={}; try{ o=JSON.parse(ls('inf_voice_cfg')||'{}')||{}; }catch(e){ o={}; }
+    if(o.prov && !o.provider) o.provider = (o.prov==='eleven'?'elevenlabs':(o.prov==='groq'?'groq':'device'));
+    if(o.rate!=null && o.speed==null) o.speed = Number(o.rate);
+    var prov=(o.provider==='elevenlabs'||o.provider==='groq')?o.provider:'device';
+    var sp=Number(o.speed);
+    return { provider:prov,
+      elVoice:String(o.elVoice||EL0),
+      elModel:String(o.elModel||'eleven_flash_v2_5'),
+      elKey:String(o.elKey||'').trim(),
+      gqVoice:String(o.gqVoice||'noura'),
+      gqKey:String(o.gqKey||'').trim(),
+      auto:!!o.auto,
+      speed:(sp>=0.7&&sp<=1.4)?sp:1 };
+  }
+  function setVcfg(c){
+    var sp=Number(c&&c.speed);
+    ls('inf_voice_cfg', JSON.stringify({
+      provider:(c.provider==='elevenlabs'||c.provider==='groq')?c.provider:'device',
+      elVoice:String(c.elVoice||EL0), elModel:String(c.elModel||'eleven_flash_v2_5'),
+      elKey:String(c.elKey||''), gqVoice:String(c.gqVoice||'noura'), gqKey:String(c.gqKey||''),
+      auto:!!c.auto, speed:(sp>=0.7&&sp<=1.4)?sp:1 }));
+  }
+  window.__dashVcfg=vcfg; window.__dashSetVcfg=setVcfg;
   function b64(buf){ var b=new Uint8Array(buf), s=''; for(var i=0;i<b.length;i++) s+=String.fromCharCode(b[i]); return btoa(s); }
   function unb64(str){ var s=atob(str), b=new Uint8Array(s.length); for(var i=0;i<s.length;i++) b[i]=s.charCodeAt(i); return b; }
   function keyFrom(pw, salt){
@@ -4765,6 +4980,7 @@ refresh(false);
   }
   function targets(){
     var t=[];
+    if($('tgtDash') && $('tgtDash').checked) t.push('dash');
     if($('tgtInf') && $('tgtInf').checked) t.push('inf');
     if($('tgtAroma') && $('tgtAroma').checked) t.push('aroma');
     return t;
@@ -4786,10 +5002,6 @@ refresh(false);
       var q = PROV.filter(function(x){ return x.id===sel.value; })[0]; if(!q) return;
       $('dashBase').value = q.base; $('dashModel').value = q.model;
     });
-    var v=vcfg();
-    if($('dashVoice')) $('dashVoice').value = v.prov || 'native';
-    if($('dashEl')) $('dashEl').value = v.elKey || '';
-    if($('dashGq')) $('dashGq').value = v.gqKey || '';
     var pw = ls(PWLS); if(pw && $('dashSyncPw')) $('dashSyncPw').value = pw;
     syncStat(lastSync());
     if(c.key) stat('محفوظ · '+(c.pid||'gemini')+' · '+(c.model||''));
@@ -4800,12 +5012,17 @@ refresh(false);
     var c=cfg(); if(!key && !c.key){ stat('الصق المفتاح أولًا'); return; }
     setCfg({pid:pid, base:base, model:model, key:key||c.key||'', acct:c.acct||''});
     stat('محفوظ · '+pid+' · '+model);
+    if($('dashKey')) $('dashKey').value='';
+    if(window.__dashAssistStatus) { try{ window.__dashAssistStatus(); }catch(e){} }
   });
 
-  $('dashVoiceSave') && $('dashVoiceSave').addEventListener('click', function(){
-    setVcfg({prov:$('dashVoice').value, elKey:$('dashEl').value.trim(), gqKey:$('dashGq').value.trim(), rate:(vcfg().rate||1)});
-    stat('حُفظ إعداد الصوت');
-  });
+  /* فتح النافذة يحدّث سطر الحالة من الإعداد المحفوظ */
+  window.__dashRefreshCfg = function(){
+    if(!$('dashStatus')) return;
+    var c=cfg();
+    if(c.key) stat('محفوظ · '+(c.pid||'gemini')+' · '+(c.model||''));
+    else stat('بلا مفتاح — المساعد يجاوب من بيانات اللوحة');
+  };
 
   $('dashTest') && $('dashTest').addEventListener('click', function(){
     var c=cfg(); if(!c.key){ stat('احفظ مفتاحًا أولًا'); return; }
@@ -4844,7 +5061,7 @@ refresh(false);
     var t=targets(); if(!t.length){ syncStat('اختر منصة واحدة على الأقل'); return; }
     var payload={};
     var obj={src:'dash', savedAt:new Date().toISOString(), targets:t,
-      settings:{ai_cfg:ls('inf_ai_cfg')||'', voice_cfg:ls('inf_voice_cfg')||''}};
+      settings:{ai_cfg:ls('inf_ai_cfg')||'', voice_cfg:ls('inf_voice_cfg')||'', tr_ai_v1:(ls('inf_tr_ai_v1')==null? '1' : ls('inf_tr_ai_v1'))}};
     syncStat('... جاري الرفع');
     seal(obj, pw).then(function(p){
       payload=p;
@@ -4877,6 +5094,7 @@ refresh(false);
         var s=(obj&&obj.settings)||{}, n=0;
         if(s.ai_cfg){ ls('inf_ai_cfg', s.ai_cfg); n++; }
         if(s.voice_cfg){ ls('inf_voice_cfg', s.voice_cfg); n++; }
+        if(s.tr_ai_v1!=null){ ls('inf_tr_ai_v1', String(s.tr_ai_v1)); n++; }
         ls(PWLS, pw); ls(ATLS, new Date().toISOString());
         syncStat('تم الجلب ✓ — '+n+' إعداد · '+lastSync());
         setTimeout(function(){ location.reload(); }, 800);
@@ -4938,6 +5156,1231 @@ refresh(false);
     if(at) at.textContent=new Date().toLocaleTimeString('ar-SA');
   }
   load(); setInterval(load, 60000);
+})();
+</script>
+
+<!-- v46 · مساعد لوحة القيادة: زر عائم + نافذة محادثة (للمالك فقط) -->
+<button id="assistFab" type="button" aria-label="مساعد Infinity" title="مساعد Infinity" aria-expanded="false" aria-controls="assistChat">
+  <img src="assets/logo-platform.png" alt="">
+  <span class="af-dot" aria-hidden="true"></span>
+</button>
+<section id="assistChat" role="region" aria-label="مساعد Infinity">
+  <header id="acHead">
+    <img class="ac-logo" src="assets/logo-platform.png" alt="">
+    <div class="ac-tt"><b>مساعد Infinity</b><span id="acMeta">…</span></div>
+    <button class="xbtn" id="acClose" type="button" aria-label="إغلاق المساعد"><svg viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18"/></svg></button>
+  </header>
+  <div id="acLog" role="log" aria-live="polite" aria-label="المحادثة"></div>
+  <div id="acChips" aria-label="أسئلة سريعة"></div>
+  <form id="acForm" autocomplete="off">
+    <textarea id="acIn" rows="1" placeholder="اسأل عن المنصات… أو اكتب «تقرير»" aria-label="سؤالك للمساعد"></textarea>
+    <button id="acSend" type="submit" aria-label="إرسال"><svg viewBox="0 0 24 24"><path d="M4 11.5L20 4l-7.5 16-1.7-6.3L4 11.5z"/></svg></button>
+  </form>
+  <footer id="acFoot">
+    <span class="ac-id">مساعد Infinity</span>
+    <span class="ac-fbtns">
+      <button id="acClear" type="button">مسح</button>
+      <button id="acAuto" type="button" aria-pressed="false">🔊 تلقائي</button>
+      <button id="acWatch" type="button" aria-pressed="false">⏱ متابعة</button>
+      <button id="acCfg" type="button">إعدادات</button>
+    </span>
+  </footer>
+</section>
+
+<script>
+/* v46 · مساعد لوحة القيادة
+   يحلّل المنصات الثلاث من بيانات اللوحة نفسها (REPOS/DATA/CUR + حضور Supabase)،
+   يجاوب بلا مفتاح بقواعد ثابتة من اللقطة، ويستخدم إعداد المساعد المحفوظ (inf_ai_cfg)
+   للأسئلة الحرة. لا يعدّل كودًا ولا يفتح PR: إصلاح الكود ودمجه يتولاه مساعد Pickle. */
+(function(){
+  "use strict";
+  var SB='https://gyufbddujnllmmahysdz.supabase.co', SBK='sb_publishable_8s14niKbonh-czes1Ey4tQ_Cbyg4x5d';
+  var HKEY='dash_ac_hist', MAXH=40;
+  /* v48 · أسماء المنصات من REPOS نفسها (أي منصة تُضاف هناك تُغطّى تلقائيًا) + بدائل لمفاتيح الحضور */
+  var PK_ALIAS={inf:'infinity-platform',aroma:'infinity-perfume-lab',tree:'family-tree'};
+  var PK_FALLBACK={dash:'لوحة القيادة',tree:'شجرة العائلة',inf:'Infinity Platform',aroma:'مختبر العطور'};
+  function pname(key){
+    var rid=PK_ALIAS[key]||key, r=null;
+    try{ r=(typeof REPOS!=='undefined'? REPOS:[]).filter(function(x){ return x.id===rid; })[0]; }catch(e){}
+    if(r && r.ar) return r.ar;
+    return PK_FALLBACK[key]||key;
+  }
+  function platformList(){
+    try{ return (typeof REPOS!=='undefined'? REPOS:[]).map(function(r){ return r.ar; }).join('، '); }catch(e){ return ''; }
+  }
+  var PROV=[
+    {id:'gemini',n:'Google Gemini',kind:'gemini',base:'https://generativelanguage.googleapis.com/v1beta',model:'gemini-3.5-flash'},
+    {id:'groq',n:'Groq',kind:'openai',base:'https://api.groq.com/openai/v1',model:'openai/gpt-oss-120b'},
+    {id:'openrouter',n:'OpenRouter',kind:'openai',base:'https://openrouter.ai/api/v1',model:'google/gemma-4-31b-it:free'},
+    {id:'cerebras',n:'Cerebras',kind:'openai',base:'https://api.cerebras.ai/v1',model:'llama-3.3-70b'},
+    {id:'mistral',n:'Mistral',kind:'openai',base:'https://api.mistral.ai/v1',model:'mistral-small-latest'},
+    {id:'nvidia',n:'NVIDIA NIM (محجوب عن المتصفح)',kind:'openai',base:'https://integrate.api.nvidia.com/v1',model:'nvidia/nemotron-3-ultra-550b-a55b'},
+    {id:'llm7',n:'LLM7.io (بلا مفتاح)',kind:'openai',base:'https://api.llm7.io/v1',model:'gpt-oss:20b'}
+  ];
+  var CHIPS=[
+    'ايش الأخطاء الحالية؟',
+    'مين يستخدم المنصات الآن؟',
+    'لخّص آخر ٢٤ ساعة',
+    'أعطني تقرير'
+  ];
+
+  function $(id){ return document.getElementById(id); }
+  function esc(s){ return String(s==null?'':s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;').replace(/'/g,'&#39;'); }
+  function nf(n){ return Number(n||0).toLocaleString('en-US'); }
+  function ago(t){
+    if(!t) return '—';
+    var m=Math.round((Date.now()-t)/60000);
+    if(m<1) return 'الآن';
+    if(m<60) return 'قبل '+m+' دقيقة';
+    var h=Math.round(m/60); if(h<24) return 'قبل '+h+' ساعة';
+    return 'قبل '+Math.round(h/24)+' يوم';
+  }
+  function clock(ts){ var d=new Date(ts); return String(d.getHours()).padStart(2,'0')+':'+String(d.getMinutes()).padStart(2,'0'); }
+  function dayStr(ts){ var d=new Date(ts); return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0'); }
+  function mmss(s){ var t=Math.max(0,Math.round(s)); return String(Math.floor(t/60)).padStart(2,'0')+':'+String(t%60).padStart(2,'0'); }
+  function cut(s,n){ s=String(s==null?'':s); return s.length>n? s.slice(0,n-1)+'…' : s; }
+  function ls(k){ try{ return localStorage.getItem(k); }catch(e){ return null; } }
+  function lsSet(k,v){ try{ localStorage.setItem(k,v); }catch(e){} }
+  function lsDel(k){ try{ localStorage.removeItem(k); }catch(e){} }
+  function aiCfg(){ try{ return JSON.parse(ls('inf_ai_cfg')||'{}')||{}; }catch(e){ return {}; } }
+  function provOf(id){ return PROV.filter(function(p){ return p.id===id; })[0]||PROV[0]; }
+
+  /* ---------- الحضور (قراءة فقط من Supabase) ---------- */
+  var PRES={t:0,data:null,err:null};
+  function presence(force){
+    if(!force && PRES.data && Date.now()-PRES.t<60000) return Promise.resolve(PRES);
+    var day=new Date().toISOString().slice(0,10);
+    return fetch(SB+'/rest/v1/family_workspaces?select=workspace_key,payload&workspace_key=like.'+encodeURIComponent('presence:*'),
+      {headers:{apikey:SBK,Authorization:'Bearer '+SBK},cache:'no-store'})
+      .then(function(r){ if(!r.ok) throw new Error('HTTP '+r.status); return r.json(); })
+      .then(function(rows){
+        var agg={}, now=Date.now();
+        (rows||[]).forEach(function(row){
+          var parts=String(row.workspace_key||'').split(':'), p=parts[1]||'?', d=parts[2]||'';
+          var list=(row.payload&&row.payload.list)||{};
+          agg[p]=agg[p]||{online:0,today:0,last:0};
+          Object.keys(list).forEach(function(sid){
+            var t=+list[sid]||0;
+            if(d===day) agg[p].today++;
+            if(now-t<=5*60000) agg[p].online++;
+            if(t>agg[p].last) agg[p].last=t;
+          });
+        });
+        PRES={t:now,data:agg,err:null};
+        return PRES;
+      })
+      .catch(function(e){ PRES={t:Date.now(),data:PRES.data,err:(e&&e.message)||'network'}; return PRES; });
+  }
+
+  /* ---------- لقطة البيانات ---------- */
+  function collect(){
+    var now=Date.now();
+    var repos=(typeof REPOS!=='undefined')?REPOS:[];
+    var data=(typeof DATA!=='undefined')?DATA:{};
+    var live=(typeof LIVE!=='undefined')?LIVE:{};
+    var cur=(typeof CUR!=='undefined')?CUR:[];
+    var C={now:now,platforms:[],errors:[],allC:[],tot:{commits14:0,commits7:0,commitsPrev7:0,commits24:0,runs24:0,ok24:0,fail24:0,done:0,ok:0,dur:0,durN:0},meta:{}};
+    C.meta.stamp=(typeof STAMP!=='undefined')?STAMP:0;
+    C.meta.cache=(typeof FROM_CACHE!=='undefined')?!!FROM_CACHE:false;
+    C.meta.authBad=(typeof AUTH_BAD!=='undefined')?!!AUTH_BAD:false;
+    C.rate=(typeof RATE!=='undefined'&&RATE)?RATE:{limit:null,remaining:null};
+    C.workflows=(typeof WORKFLOWS!=='undefined')?WORKFLOWS:[];
+    repos.forEach(function(r){
+      var d=data[r.id]||{};
+      var p={id:r.id,ar:r.ar,site:r.site,desc:r.desc,hasData:!!d.info,err:d.error||'',
+        commits24:0,commits14:0,last:null,runs24:0,ok24:0,fail24:0,latest:[],fails:[],live:live[r.id]||null,
+        pushed:0,draft:0};
+      if(d.info&&d.info.pushed_at) p.pushed=new Date(d.info.pushed_at).getTime();
+      (d.commits||[]).forEach(function(c){
+        var t=new Date((c.commit&&c.commit.author&&c.commit.author.date)||0).getTime();
+        if(!t) return;
+        var age=now-t;
+        if(age<=14*86400000){ p.commits14++; C.tot.commits14++; }
+        if(age<=7*86400000) C.tot.commits7++;
+        else if(age<=14*86400000) C.tot.commitsPrev7++;
+        if(age<=86400000){ p.commits24++; C.tot.commits24++; }
+        C.allC.push(t);
+        if(!p.last||t>p.last.t) p.last={t:t,msg:((c.commit&&c.commit.message)||'').split('\n')[0],sha:(c.sha||'').slice(0,7),author:(c.author&&c.author.login)||(c.commit&&c.commit.author&&c.commit.author.name)||'—',url:c.html_url};
+      });
+      var runs=(d.runs||[]).slice().sort(function(a,b){
+        return new Date(b.created_at||b.updated_at||0)-new Date(a.created_at||a.updated_at||0);
+      });
+      runs.forEach(function(run){
+        var t=new Date(run.created_at||run.updated_at||0).getTime();
+        if(run.conclusion){ C.tot.done++; if(run.conclusion==='success') C.tot.ok++; }
+        if(t&&now-t<=86400000){
+          p.runs24++; C.tot.runs24++;
+          if(run.conclusion==='success'){ p.ok24++; C.tot.ok24++; }
+          else if(run.conclusion&&run.conclusion!=='skipped'){ p.fail24++; C.tot.fail24++; }
+        }
+        if(run.run_started_at&&run.updated_at&&run.conclusion){
+          var s=(new Date(run.updated_at)-new Date(run.run_started_at))/1000;
+          if(s>0&&s<21600){ C.tot.dur+=s; C.tot.durN++; }
+        }
+      });
+      p.latest=runs.slice(0,3).map(function(run){
+        return {name:run.name||run.path||'—',branch:run.head_branch||'—',conclusion:run.conclusion||run.status||'—',
+          t:new Date(run.created_at||run.updated_at||0).getTime(),id:run.id,url:run.html_url||'https://github.com/'+OWNER+'/'+r.id+'/actions/runs/'+run.id};
+      });
+      /* فاشلة «حية» فقط: أحدث دورة مكتملة لكل ووركفل — نفس منطق collectErrors (القديمة السابقة تبقى في السجل) */
+      var newestByWf={};
+      runs.forEach(function(run){
+        if(!run.conclusion||run.conclusion==='skipped') return;
+        var k=run.path||run.name||('run-'+run.id);
+        if(!newestByWf[k]) newestByWf[k]=run;
+      });
+      p.fails=Object.keys(newestByWf).map(function(k){ return newestByWf[k]; })
+        .filter(function(run){ return /failure|timed_out|cancelled|action_required/.test(run.conclusion||''); })
+        .slice(0,3).map(function(run){
+          return {name:run.name||run.path||'—',conclusion:run.conclusion,t:new Date(run.created_at||run.updated_at||0).getTime(),
+            url:run.html_url||'https://github.com/'+OWNER+'/'+r.id+'/actions/runs/'+run.id,id:run.id,
+            file:(String(run.path||'').split('/').pop()||'')};
+        });
+      C.platforms.push(p);
+    });
+    C.errors=cur.slice(0,8).map(function(e){
+      return {sev:e.sev,repo:e.repo,file:e.file,msg:e.msg,code:e.code,time:e.time,link:e.link,runId:e.runId};
+    });
+    C.errAll=cur.length;
+    C.kpi={
+      rate:C.tot.done? (100*C.tot.ok/C.tot.done):null,
+      avg:C.tot.durN? C.tot.dur/C.tot.durN : null,
+      eC:cur.filter(function(e){return e.sev==='critical';}).length,
+      eW:cur.filter(function(e){return e.sev==='warning';}).length,
+      eI:cur.filter(function(e){return e.sev==='info';}).length
+    };
+    C.anyData=C.platforms.some(function(p){ return p.hasData; });
+    return C;
+  }
+
+  function repoAr(id){ return (typeof REPOS!=='undefined'&&REPOS.filter(function(r){return r.id===id;})[0]||{}).ar||id; }
+
+  function snapText(C,P){
+    var L=[];
+    L.push('الوقت الآن: '+new Date(C.now).toLocaleString('ar-SA')+' · آخر جلب من GitHub: '+(C.meta.stamp? new Date(C.meta.stamp).toLocaleString('ar-SA'):'—')+(C.meta.cache?' (من الكاش)':''));
+    L.push('حد GitHub: '+(C.rate.remaining!=null? C.rate.remaining+' من '+C.rate.limit : '—')+' · '+(C.meta.authBad?'التوكن المحفوظ غير صالح':'بلا توكن خاص'));
+    L.push('المؤشرات (كل المستودعات): تحديثات 7 أيام '+C.tot.commits7+' · كوميتات 24 ساعة '+C.tot.commits24+
+      ' · دورات مكتملة '+C.tot.done+' بنجاح '+(C.kpi.rate==null?'—':C.kpi.rate.toFixed(1)+'%')+
+      ' · متوسط البناء '+(C.kpi.avg==null?'—':mmss(C.kpi.avg))+' · أخطاء حية '+C.errAll+' (حرج '+C.kpi.eC+' / تحذير '+C.kpi.eW+' / معلومات '+C.kpi.eI+')');
+    if(C.workflows&&C.workflows.length) L.push('ووركفلوات المنصة: '+C.workflows.map(function(w){return w.ar+' ('+w.file+')';}).join(' · '));
+    L.push('');
+    L.push('[المنصات]');
+    C.platforms.forEach(function(p){
+      L.push('• '+p.id+' | '+p.ar+' | '+p.site);
+      L.push('  وصف: '+cut(p.desc||'—',90));
+      if(!p.hasData){ L.push('  بيانات GitHub: غير متاحة'+(p.err? ' ('+p.err+')':'')); }
+      else {
+        L.push('  كوميتات 14 يوم: '+p.commits14+' (آخر 24 ساعة: '+p.commits24+') · آخر دفع: '+(p.pushed?ago(p.pushed):'—'));
+        if(p.last) L.push('  آخر كوميت: '+p.last.sha+' «'+cut(p.last.msg,90)+'» — '+p.last.author+' — '+ago(p.last.t));
+        L.push('  دورات 24 ساعة: '+p.runs24+' (نجاح '+p.ok24+' / فشل '+p.fail24+')');
+        L.push('  أحدث دورات: '+(p.latest.length? p.latest.map(function(r){return r.name+' ['+r.conclusion+'] '+ago(r.t);}).join(' · ') : '—'));
+        if(p.fails.length) L.push('  فاشلة حية (أحدث دورة لكل ووركفل): '+p.fails.map(function(r){return r.name+' ['+r.conclusion+'] '+ago(r.t)+' '+r.url;}).join(' · '));
+      }
+      L.push('  الموقع الحي: '+(p.live? (p.live.ok? 'يعمل HTTP '+p.live.status+' ('+p.live.ms+'ms)':'لا يستجيب'+(p.live.status? ' HTTP '+p.live.status:''))+' — '+ago(p.live.at) : 'لم يُفحص'));
+    });
+    L.push('');
+    L.push('[الأخطاء الحية: '+C.errAll+']');
+    if(!C.errors.length) L.push('لا أخطاء حية.');
+    C.errors.forEach(function(e,i){
+      L.push((i+1)+'. ['+(e.sev==='critical'?'حرج':e.sev==='warning'?'تحذير':'معلومات')+'] '+repoAr(e.repo)+' · '+(e.file||'—')+' · '+cut(e.msg,110)+' · '+ago(e.time)+' · '+(e.link||'—'));
+    });
+    L.push('');
+    L.push('[الحضور — آخر 5 دقائق]');
+    if(P&&P.err&&!P.data) L.push('تعذّر قراءة الحضور: '+P.err);
+    else if(P&&P.data){
+      var keys=Object.keys(P.data).sort();
+      if(!keys.length) L.push('ما وصلت نبضة حضور بعد.');
+      keys.forEach(function(k){ var a=P.data[k]; L.push('• '+pname(k)+': '+a.online+' أونلاين · '+a.today+' جلسة اليوم · آخر ظهور '+(a.last?ago(a.last):'—')); });
+      L.push('(العدّ جلسات متصفح مجهولة بلا أسماء؛ الأسماء تُعرف فقط لمن يسجل دخول.)');
+    }
+    var s=L.join('\n');
+    if(s.length>6000) s=s.slice(0,5900)+'\n… (باقي اللقطة مقصوصة)';
+    return s;
+  }
+
+  /* ---------- صياغة الردود بلا مفتاح ---------- */
+  function liveLine(C){
+    var bad=C.platforms.filter(function(p){ return p.live&&!p.live.ok; });
+    if(bad.length) return 'المواقع: '+bad.map(function(p){ return p.ar+' لا يستجيب'+(p.live.status? ' (HTTP '+p.live.status+')':''); }).join(' · ');
+    var tested=C.platforms.filter(function(p){ return p.live; });
+    return tested.length? ('المواقع تستجيب: '+tested.map(function(p){ return p.ar+' '+p.live.status; }).join(' · ')) : '';
+  }
+
+  function fixBrief(C,fp){
+    var L=['# طلب إصلاح — '+(fp? fp.p.ar : 'لوحة القيادة'),''];
+    if(fp){
+      L.push('- المستودع: '+fp.p.id);
+      L.push('- الـworkflow: '+fp.f.name+(fp.f.file? ' ('+fp.f.file+')':''));
+      L.push('- الدورة الفاشلة: '+fp.f.url);
+      L.push('- النتيجة: '+fp.f.conclusion+' · '+ago(fp.f.t));
+    }
+    L.push('');
+    L.push('## الأخطاء الحية ('+C.errAll+')');
+    C.errors.forEach(function(e,i){
+      L.push((i+1)+'. ['+(e.sev==='critical'?'حرج':e.sev==='warning'?'تحذير':'معلومات')+'] '+repoAr(e.repo)+' · '+(e.file||'—')+' · '+e.msg+(e.link? ' — '+e.link:''));
+    });
+    L.push('');
+    L.push('## المطلوب');
+    L.push('افحص السبب، أصلح الكود، وشغّل الدورة للتأكد — ثم افتح PR. (يُنفَّذ عبر مساعد Pickle.)');
+    L.push('');
+    L.push('_توليد تلقائي من مساعد Infinity في لوحة القيادة — '+new Date(C.now).toLocaleString('ar-SA')+'_');
+    return L.join('\n');
+  }
+
+  function ansErrors(C){
+    if(!C.anyData) return {text:'ما وصلتني بيانات GitHub بعد — اللوحة لسه تجلب. اضغط «تحديث» أو انتظر ثوانٍ واسألني مرة ثانية.'};
+    if(!C.errors.length){
+      return {text:'**ما فيه أخطاء حية الآن ✅**\nأحدث دورة لكل ووركفل ناجحة، والمواقع تستجيب.\n'+(liveLine(C)?'_'+liveLine(C)+'_':'')};
+    }
+    var hard=C.kpi.eC+C.kpi.eW;
+    var out=hard? ('**عندك '+C.errAll+' خطأ حي**'+(C.errAll>C.errors.length? ' (أعرض أهم '+C.errors.length+')':'')+':\n')
+                : ('**ما فيه خطأ حرج أو تحذير** — عندك '+C.errAll+' ملاحظة معلومات فقط:\n');
+    C.errors.forEach(function(e,i){
+      out+='\n'+(i+1)+'. **'+(e.sev==='critical'?'حرج':e.sev==='warning'?'تحذير':'معلومات')+'** — '+repoAr(e.repo)+' · '+ago(e.time)+'\n'+cut(e.msg,150)+'\n';
+      if(e.link) out+='فتح: '+e.link+'\n';
+    });
+    var acts=[];
+    var fp=null;
+    C.platforms.forEach(function(p){ if(!fp && p.fails && p.fails.length) fp={p:p,f:p.fails[0]}; });
+    if(fp){
+      out+='\nإصلاح الكود وفتح/دمج PR ينفّذه مساعدك Pickle — وهذي خطوات تقدر تنفّذها من هنا بزر تأكيد:';
+      acts.push({t:'open',url:fp.f.url,label:'افتح الدورة الفاشلة'});
+      if(fp.f.file) acts.push({t:'run',repo:fp.p.id,file:fp.f.file,label:fp.f.name});
+      acts.push({t:'issue',repo:fp.p.id,title:'فشل دورة «'+fp.f.name+'» في '+fp.p.ar,body:fixBrief(C,fp)});
+    } else {
+      out+='\nما فيها دورة فاشلة تحتاج إعادة تشغيل — هذي ملاحظات بسيطة (وصف مستودع/حد الطلبات) تنحل من GitHub مباشرة.';
+    }
+    acts.push({t:'fix',text:fixBrief(C)});
+    return {text:out.trim(),acts:acts};
+  }
+
+  function ansPresence(P){
+    if(!P||(P.err&&!P.data)) return {text:'ما قدرت أقرأ الحضور من السحابة الآن'+(P&&P.err? ' ('+P.err+')':'')+' — جرّب «مين يستخدم المنصات الآن؟» بعد لحظة، أو حدّث الصفحة.'};
+    var keys=Object.keys(P.data||{}).sort();
+    if(!keys.length) return {text:'ما وصلت أي نبضة حضور بعد — البطاقة تتحرك أول ما يدخل أحد أي منصة (تحتاج تحديث الصفحات الثلاث).'};
+    var out='**آخر ٥ دقائق · جلسات اليوم**\n';
+    keys.forEach(function(k){
+      var a=P.data[k];
+      out+='\n• **'+pname(k)+'**: '+a.online+' أونلاين · '+a.today+' جلسة اليوم · آخر ظهور '+(a.last?ago(a.last):'—');
+    });
+    out+='\n\nالعدّ جلسات متصفح مجهولة (رقم عشوائي للتبويب، بلا كوكيز تعريف ولا IP) — الأسماء ما تنعرف إلا لمن يسجل دخول.';
+    return {text:out};
+  }
+
+  function ansSummary(C,P){
+    if(!C.anyData) return {text:'ما وصلتني بيانات GitHub بعد — انتظر ثوانٍ ثم اسألني مرة ثانية.'};
+    var out='**آخر ٢٤ ساعة**\n';
+    out+='\n• كوميتات: **'+C.tot.commits24+'**'+ (C.tot.commits24? ' — '+C.platforms.filter(function(p){return p.commits24;}).map(function(p){return p.ar+' '+p.commits24;}).join(' · '):' (ما فيه تحديث)');
+    out+='\n• دورات Actions: **'+C.tot.runs24+'** — نجاح '+C.tot.ok24+' · فشل '+C.tot.fail24;
+    out+='\n• أخطاء حية الآن: **'+C.errAll+'** (حرج '+C.kpi.eC+' · تحذير '+C.kpi.eW+')';
+    var last=C.platforms.filter(function(p){return p.last;}).sort(function(a,b){return b.last.t-a.last.t;})[0];
+    if(last) out+='\n• آخر كوميت: «'+cut(last.last.msg,80)+'» — '+last.ar+' — '+ago(last.last.t);
+    if(P&&P.data){
+      var k=Object.keys(P.data).sort();
+      if(k.length) out+='\n• الآن: '+k.map(function(x){return pname(x)+' '+(P.data[x].online)+' أونلاين';}).join(' · ');
+    }
+    var fails=C.platforms.filter(function(p){return p.fails&&p.fails.length;});
+    if(fails.length){
+      out+='\n\n**يحتاج نظرة:**\n';
+      out+=fails.map(function(p){ return '• '+p.ar+' — '+p.fails[0].name+' ('+ago(p.fails[0].t)+')\n'+p.fails[0].url; }).join('\n');
+    } else if(C.tot.fail24){
+      out+='\n\nفيه '+C.tot.fail24+' دورة فاشلة في ٢٤ ساعة، لكن أحدث دورة لكل ووركفل ناجحة — يعني تم حلها.';
+    } else out+='\n\nما فيه فشل في آخر ٢٤ ساعة.';
+    return {text:out};
+  }
+
+  function ansCommits(C){
+    if(!C.anyData) return {text:'ما وصلتني بيانات GitHub بعد.'};
+    var out='**تحديثات الأسبوع** ('+C.tot.commits7+' كوميت)\n';
+    C.platforms.forEach(function(p){
+      out+='\n• **'+p.ar+'**: '+p.commits14+' كوميت في ١٤ يوم · '+(p.pushed? 'آخر دفع '+ago(p.pushed):'—');
+      if(p.last) out+='\n  آخر: '+p.last.sha+' «'+cut(p.last.msg,70)+'» — '+ago(p.last.t);
+    });
+    return {text:out};
+  }
+
+  function ansRuns(C){
+    if(!C.anyData) return {text:'ما وصلتني بيانات GitHub بعد.'};
+    var out='**دورات Actions** — '+C.tot.runs24+' في ٢٤ ساعة · نجاح '+(C.kpi.rate==null?'—':C.kpi.rate.toFixed(1)+'%')+' من '+C.tot.done+' دورة\n';
+    C.platforms.forEach(function(p){
+      out+='\n• **'+p.ar+'**: '+(p.latest.length? p.latest.map(function(r){return r.name+' ['+r.conclusion+'] '+ago(r.t);}).join(' · '):'لا دورات مسجّلة');
+      if(p.fails.length) out+='\n  فاشلة حية: '+p.fails.map(function(r){return r.name+' '+r.url;}).join(' · ');
+    });
+    return {text:out};
+  }
+
+  function ansLive(C){
+    var out='**حالة المواقع الحية**\n';
+    var tested=C.platforms.filter(function(p){return p.live;});
+    if(!tested.length) return {text:'اللوحة ما فحصت المواقع بعد — اضغط «تحديث» ثم اسألني.'};
+    tested.forEach(function(p){
+      out+='\n• **'+p.ar+'**: '+(p.live.ok? 'يعمل · HTTP '+p.live.status+(p.live.ms?' · '+p.live.ms+'ms':'') : 'لا يستجيب'+(p.live.status? ' · HTTP '+p.live.status:''))+' — '+ago(p.live.at);
+    });
+    out+='\n_/'+C.platforms.map(function(p){return p.site;}).join(' · ')+'/_';
+    return {text:out};
+  }
+
+  function ansOverview(C,P){
+    var out='**صورة سريعة**\n';
+    out+='\n• تحديثات: '+C.tot.commits7+' في ٧ أيام · '+C.tot.commits24+' في ٢٤ ساعة';
+    out+='\n• البناء: '+(C.kpi.rate==null?'—':C.kpi.rate.toFixed(1)+'%')+' نجاح من '+C.tot.done+' دورة مكتملة';
+    out+='\n• الأخطاء الحية: '+C.errAll+' (حرج '+C.kpi.eC+' · تحذير '+C.kpi.eW+')';
+    out+='\n• GitHub: '+(C.rate.remaining!=null? 'بقي '+C.rate.remaining+' طلب من '+C.rate.limit : '—')+(C.meta.authBad?' — التوكن المحفوظ غير صالح':'');
+    if(P&&P.data){ var k=Object.keys(P.data).sort(); if(k.length) out+='\n• الآن: '+k.map(function(x){return pname(x)+' '+P.data[x].online;}).join(' · '); }
+    out+='\n\nتقدر تسألني: «ايش الأخطاء الحالية؟» · «مين يستخدم المنصات الآن؟» · «لخّص آخر ٢٤ ساعة» · «أعطني تقرير».';
+    return {text:out};
+  }
+
+  function recs(C,P){
+    var R=[];
+    C.platforms.forEach(function(p){
+      if(p.fails&&p.fails.length) R.push('افتح دورة «'+p.fails[0].name+'» الفاشلة في '+p.ar+' وأعد تشغيلها (Re-run): '+p.fails[0].url);
+      if(p.live&&!p.live.ok) R.push('الموقع الحي لـ'+p.ar+' لا يستجيب'+(p.live.status? ' (HTTP '+p.live.status+')':'')+' — تحقق من GitHub Pages.');
+      if(p.pushed&&C.now-p.pushed>7*86400000) R.push(p.ar+': ما فيه دفع منذ '+Math.floor((C.now-p.pushed)/86400000)+' يوم.');
+      if(p.hasData&&p.commits24===0&&p.commits14===0) R.push(p.ar+': صفر كوميتات في ١٤ يوم — أيقونة/محتوى ثابت؟');
+    });
+    if(C.rate.remaining!=null&&C.rate.remaining<=10) R.push('حد GitHub قرب يخلص (بقي '+C.rate.remaining+') — اربط توكن من «ربط التوكن» يرفعه إلى 5000/ساعة.');
+    if(C.meta.authBad) R.push('التوكن المحفوظ غير صالح (401) — أزل التوكن وأعد ربطه.');
+    if(P&&P.data&&!Object.keys(P.data).length) R.push('ما وصلت نبضة حضور — تأكد أن صفحات المنصات محدّثة وتفتح مرة واحدة.');
+    if(C.kpi.eC) R.push('فيه '+C.kpi.eC+' خطأ حرج حي — ابدأ به قبل أي شيء.');
+    if(!R.length) R.push(C.errAll? ('ما فيه إجراء عاجل: لا أخطاء حرجة أو تحذيرات، والمواقع تستجيب. باقي '+C.errAll+' ملاحظة معلومات (وصف مستودع فارغ/حد الطلبات) — تنحل من إعدادات GitHub نفسها.')
+                                    : 'كل شيء مستقر: لا أخطاء حية، والمواقع تستجيب، وأحدث دورة لكل ووركفل ناجحة.');
+    return R;
+  }
+
+  function rescan(C){
+    var R=[];
+    C.platforms.forEach(function(p){
+      if(p.hasData&&p.commits24===0&&p.commits14===0) R.push('افحص محتوى '+p.ar+' — ما فيه أي تحديث في ١٤ يوم.');
+      if(p.hasData&&p.last&&C.now-p.last.t>3*86400000) R.push(p.ar+': آخر كوميت '+ago(p.last.t)+' — إذا فيه عمل جديد ادفعه.');
+      if(p.live&&p.live.ok&&p.live.ms>2500) R.push(p.ar+' يفتح ببطء ('+p.live.ms+'ms) — راجع الصور/الخطوط الثقيلة.');
+    });
+    return R;
+  }
+
+  function buildReport(C,P){
+    var L=[];
+    L.push('# تقرير لوحة القيادة — '+dayStr(C.now));
+    L.push('');
+    L.push('**الوقت:** '+new Date(C.now).toLocaleString('ar-SA'));
+    L.push('**المصدر:** GitHub API'+(C.meta.authBad?' (توكن غير صالح)':' (بلا توكن)')+(C.meta.cache?' · من الكاش':'')+' · جلب '+ (C.meta.stamp? new Date(C.meta.stamp).toLocaleString('ar-SA'):'—'));
+    L.push('');
+    L.push('## المنصات');
+    L.push('');
+    C.platforms.forEach(function(p){
+      L.push('### '+p.ar+' — `'+p.id+'`');
+      L.push('- الموقع: '+p.site);
+      if(!p.hasData){ L.push('- بيانات GitHub: غير متاحة'+(p.err? ' ('+p.err+')':'')); L.push(''); return; }
+      L.push('- كوميتات ١٤ يوم: '+p.commits14+' · آخر ٢٤ ساعة: '+p.commits24);
+      L.push('- آخر دفع: '+(p.pushed? ago(p.pushed):'—')+' · آخر كوميت: '+(p.last? '`'+p.last.sha+'` «'+cut(p.last.msg,80)+'» — '+ago(p.last.t):'—'));
+      L.push('- دورات ٢٤ ساعة: '+p.runs24+' (نجاح '+p.ok24+' · فشل '+p.fail24+')');
+      if(p.fails.length) L.push('- فاشلة حية: '+p.fails.map(function(r){return r.name+' ['+r.conclusion+'] '+r.url;}).join(' · '));
+      L.push('- الموقع الحي: '+(p.live? (p.live.ok? 'يعمل HTTP '+p.live.status:'لا يستجيب'+(p.live.status? ' HTTP '+p.live.status:'')): 'لم يُفحص'));
+      L.push('');
+    });
+    L.push('## آخر ٢٤ ساعة');
+    L.push('');
+    L.push('- كوميتات: '+C.tot.commits24);
+    L.push('- دورات Actions: '+C.tot.runs24+' — نجاح '+C.tot.ok24+' · فشل '+C.tot.fail24);
+    L.push('- أخطاء حية: '+C.errAll+' (حرج '+C.kpi.eC+' · تحذير '+C.kpi.eW+' · معلومات '+C.kpi.eI+')');
+    L.push('- معدل نجاح البناء: '+(C.kpi.rate==null?'—':C.kpi.rate.toFixed(1)+'%')+' من '+C.tot.done+' دورة · متوسط البناء '+(C.kpi.avg==null?'—':mmss(C.kpi.avg)));
+    L.push('');
+    L.push('## الأخطاء الحالية');
+    L.push('');
+    if(!C.errors.length) L.push('لا أخطاء حية.');
+    C.errors.forEach(function(e,i){
+      L.push((i+1)+'. **'+(e.sev==='critical'?'حرج':e.sev==='warning'?'تحذير':'معلومات')+'** — '+repoAr(e.repo)+' · '+(e.file||'—')+' · '+cut(e.msg,140)+' · '+ago(e.time));
+      if(e.link) L.push('   '+e.link);
+    });
+    L.push('');
+    L.push('## من يستخدمها الآن');
+    L.push('');
+    if(P&&P.data&&Object.keys(P.data).length){
+      Object.keys(P.data).sort().forEach(function(k){
+        var a=P.data[k];
+        L.push('- '+pname(k)+': '+a.online+' أونلاين · '+a.today+' جلسة اليوم · آخر ظهور '+(a.last? ago(a.last):'—'));
+      });
+      L.push('');
+      L.push('_العدّ جلسات متصفح مجهولة بلا أسماء؛ الأسماء تُعرف فقط لمن يسجل دخول._');
+    } else L.push(P&&P.err? 'تعذّر قراءة الحضور: '+P.err : 'ما وصلت نبضة حضور بعد.');
+    L.push('');
+    L.push('## توصيات');
+    L.push('');
+    recs(C,P).concat(rescan(C)).forEach(function(r){ L.push('- '+r); });
+    L.push('');
+    L.push('---');
+    L.push('_إصلاح الكود وفتح/دمج PR ينفّذه مساعد Pickle — هذا التقرير تشخيص من بيانات اللوحة فقط._');
+    return L.join('\n');
+  }
+
+  function rules(q,C,P){
+    var s=String(q||'').toLowerCase();
+    if(/\[بيانات البطاقة/.test(q)) return ansBlock(q,C);
+    if(/تقرير|report/.test(s)) return {kind:'report',text:buildReport(C,P),acts:['copy','dl']};
+    if(/مين|من يستخدم|اونلاين|أونلاين|online|مستخدم|زوار|حضور/.test(s)) return ansPresence(P);
+    if(/خطأ|أخطاء|مشكل|مشاكل|عطل|فشل|متعطل|error|bug/.test(s)) return ansErrors(C);
+    if(/24|٢٤|اليوم|ملخص|لخّص|آخر يوم|اخر يوم/.test(s)) return ansSummary(C,P);
+    if(/كوميت|تحديث|commit|تحديثات/.test(s)) return ansCommits(C);
+    if(/بناء|ووركفل|workflow|actions|دورة|دورات|ci/.test(s)) return ansRuns(C);
+    if(/موقع|سرعة|لايف|live|صفحة|صفحات/.test(s)) return ansLive(C);
+    return ansOverview(C,P);
+  }
+
+  /* ---------- نداء الذكاء الحي ---------- */
+  function sysPrompt(){
+   var L=['أنت «مساعد Infinity» للوحة قيادة إنفينيتي، ومساعد المهندس أيمن (المالك).',
+    'تشوف بيانات حية من منصاته ('+platformList()+') — الكوميتات، دورات GitHub Actions، الأخطاء، حالة المواقع، وعدد من يستخدمها الآن.',
+    'قواعد صارمة:',
+    '1) جاوب بالعربي السعودي، مختصر وعملي، بدون مقدمات طويلة.',
+    '2) كل رقم أو وقت أو رابط تذكره لازم يكون حرفيًا من «لقطة البيانات» المرفقة. لا تخترع ولا تخمّن. إذا المعلومة غير موجودة قل «ما عنديها في اللقطة الآن» واذكر أيش ينقص.',
+    '3) لو طلب إصلاح خطأ أو تحديث الكود: إصلاح الكود وفتح/دمج PR ينفّذه مساعد Pickle الخاص به، مو أنت. لا تدّعي أبدًا إنك عدّلت الكود أو دفعت شيئًا. بدل ذلك أعطه الخطوة العملية: اسم المستودع، اسم الـworkflow، رابط الدورة الفاشلة، وأي إعادة تشغيل (Re-run) أو ملف يستحق النظر.',
+    '4) الروابط تُكتب كما هي كاملة https://github.com/...',
+    '5) لو سأل عن شخص بالاسم: الحضور مجهول الهوية (جلسات متصفح بلا كوكيز تعريف) — قل ذلك بصراحة ولا تخمّن أسماء.',
+    '6) لا تخرج عن نطاق المنصات والحالة التشغيلية؛ لو السؤال خارج النطاق اعتذر بسطر واحد.',
+    '7) لا تنفّذ أي كتابة على GitHub من نفسك: تشغيل ووركفل أو فتح Issue يتم فقط بعد ما يضغط المستخدم زر التأكيد في المحادثة، وأنت لا تزعم أنك نفّذتها.'];
+   return L.join('\n');
+  }
+
+  function aiErrText(e){
+    var msg=(e&&(e.msg||e.message))||'';
+    var st=e&&e.status;
+    if(e&&e.code==='nokey') return 'ما فيه مفتاح ذكاء محفوظ. حط مفتاحك في «إعدادات المساعد» وأنا أجاوب على أي سؤال — أو اسألني بالخيارات الجاهزة وأنا أجاوب من بيانات اللوحة.';
+    if(e&&e.code==='empty') return 'المزوّد رجّع ردًا فاضيًا'+(msg? ' ('+msg+')':'')+' — جرّب مرة ثانية أو بدّل الموديل.';
+    if(/Failed to fetch|NetworkError|Load failed|network/i.test(msg)) return 'تعذّر الوصول لمزوّد الذكاء من المتصفح (CORS أو الشبكة). جرّب Gemini أو Groq أو OpenRouter من «إعدادات المساعد» — هذي تسمح بالنداء من المتصفح.';
+    if(st===401||st===403) return 'المفتاح مرفوض ('+st+') — تأكد إنه صح وعنده صلاحية على الموديل، أو بدّل المزوّد.';
+    if(st===402) return 'رصيد المزوّد خلص (402) — اشحن أو بدّل مزوّدًا مجانيًا.';
+    if(st===404) return 'الموديل أو العنوان غير موجود (404) — راجع Base URL وModel في «إعدادات المساعد».';
+    if(st===429) return 'وصلنا حد المزوّد (429) — انتظر دقيقة أو بدّل المزوّد من الإعدادات.';
+    if(st>=500) return 'المزوّد عليه عطل ('+st+') — جرّب بعد شوي أو بدّل المزوّد.';
+    return 'ما قدر المزوّد يجاوب'+(st? ' ('+st+')':'')+(msg? ': '+cut(msg,140):'')+'.';
+  }
+
+  function callAI(q,ctx){
+    var c=aiCfg();
+    if(!c.key) return Promise.reject({code:'nokey'});
+    var P=provOf(c.pid||'gemini');
+    var base=String(c.base||P.base).replace(/\/+$/,''), model=String(c.model||P.model);
+    var sys=sysPrompt()+'\n\n=== لقطة البيانات الحية ===\n'+ctx.text;
+    var hist=MSGS.filter(function(m){ return m.role==='u'||m.role==='a'; }).slice(-9,-1).map(function(m){
+      return {role:m.role==='u'?'user':'assistant', text:m.text};
+    });
+    hist=hist.filter(function(m){ return m.text && m.text.length<4000; });
+    var url, body, headers={'Content-Type':'application/json'};
+    if(P.kind==='gemini'){
+      url=base+'/models/'+encodeURIComponent(model)+':generateContent?key='+encodeURIComponent(c.key);
+      body={ systemInstruction:{parts:[{text:sys}]},
+        contents: hist.map(function(m){ return {role:m.role==='user'?'user':'model',parts:[{text:m.text}]}; }).concat([{role:'user',parts:[{text:q}]}]),
+        generationConfig:{temperature:0.35,maxOutputTokens:1200} };
+    } else {
+      url=base+'/chat/completions';
+      headers.Authorization='Bearer '+c.key;
+      body={ model:model, temperature:0.35, max_tokens:1200,
+        messages:[{role:'system',content:sys}].concat(hist.map(function(m){ return {role:m.role,content:m.text}; })).concat([{role:'user',content:q}]) };
+    }
+    return fetch(url,{method:'POST',headers:headers,body:JSON.stringify(body)}).then(function(r){
+      return r.text().then(function(txt){
+        var d=null; try{ d=JSON.parse(txt); }catch(e){}
+        if(!r.ok){
+          var m=(d&&((d.error&&(d.error.message||d.error))||d.message))||txt||('HTTP '+r.status);
+          throw {status:r.status,msg:String(m).slice(0,300)};
+        }
+        if(!d) throw {status:r.status,msg:'رد غير مفهوم من المزوّد'};
+        var out='';
+        if(P.kind==='gemini'){
+          var cand=(d.candidates&&d.candidates[0])||null;
+          if(cand&&cand.content&&cand.content.parts) out=cand.content.parts.map(function(p){return p.text||'';}).join('');
+          if(!out) throw {code:'empty',msg:(d.promptFeedback&&d.promptFeedback.blockReason)||'candidates فاضية'};
+        } else {
+          out=(d.choices&&d.choices[0]&&d.choices[0].message&&d.choices[0].message.content)||'';
+          if(!out) throw {code:'empty',msg:(d.error&&d.error.message)||''};
+        }
+        return String(out).trim();
+      });
+    });
+  }
+
+  /* ---------- الواجهة ---------- */
+  var LOG=$('acLog'), IN=$('acIn'), SEND=$('acSend'), CHAT=$('assistChat'), FAB=$('assistFab'), META=$('acMeta');
+  if(!LOG||!IN||!CHAT) return;
+  var MSGS=[], BUSY=false;
+
+  function saveHist(){ try{ lsSet(HKEY, JSON.stringify(MSGS.slice(-MAXH))); }catch(e){} }
+  function loadHist(){
+    try{ var a=JSON.parse(ls(HKEY)||'[]'); if(Array.isArray(a)) MSGS=a.filter(function(m){return m&&m.role&&m.text;}); }catch(e){ MSGS=[]; }
+    /* تحية محفوظة من نسخة أقدم (قبل تسمية «مساعد Infinity») تُستبدل بالتحية الحالية */
+    if(MSGS.length===1 && MSGS[0].role==='a' && !MSGS[0].acts && /أنا مساعد/.test(MSGS[0].text)) MSGS=[];
+  }
+
+  function fmt(t){
+    var h=esc(t);
+    h=h.replace(/^#{1,4}\s*(.+)$/gm,'<b class="achd">$1</b>');
+    h=h.replace(/^---$/gm,'');
+    h=h.replace(/^-\s+/gm,'• ');
+    h=h.replace(/\*\*([^*]+)\*\*/g,'<b>$1</b>');
+    h=h.replace(/`([^`]+)`/g,'<code>$1</code>');
+    h=h.replace(/_([^_\n]+)_/g,'<i>$1</i>');
+    h=h.replace(/\[([^\]]+)\]\((https?:\/\/[^)\s]+)\)/g,'<a href="$2" target="_blank" rel="noopener">$1</a>');
+    h=h.replace(/(^|[\s(])(https?:\/\/[^\s<)"]+)/g,function(m,p1,u){ return p1+'<a href="'+u+'" target="_blank" rel="noopener">'+u+'</a>'; });
+    return h.replace(/\n{3,}/g,'\n\n').replace(/\n/g,'<br>');
+  }
+
+  function scrollEnd(){ try{ LOG.scrollTop=LOG.scrollHeight; }catch(e){} }
+
+  function msgNode(m){
+    var d=document.createElement('div');
+    d.className='acm '+(m.role==='u'?'u':'a')+(m.kind==='error'?' bad':'');
+    d.innerHTML=fmt(m.text)+(m.at? '<span class="ac-t">'+clock(m.at)+'</span>':'');
+    var box=document.createElement('div'); box.className='ac-acts';
+    if(m.role==='a'){
+      var spk=document.createElement('button');
+      spk.type='button'; spk.title='اسمع الرد بصوت المساعد'; spk.setAttribute('aria-label','اسمع الرد');
+      spk.textContent='🔊';
+      spk.onclick=function(){ speak(m.text); };
+      box.appendChild(spk);
+    }
+    if(m.acts&&m.acts.length){
+      m.acts.forEach(function(a){
+        if(a && typeof a==='object'){
+          var ob=document.createElement('button');
+          ob.type='button';
+          if(a.t==='open'){ ob.textContent=a.label||'افتح الرابط'; ob.onclick=function(){ window.open(a.url,'_blank','noopener'); }; }
+          else if(a.t==='run'){ ob.textContent='شغّل التحديث'; ob.className='pri'; ob.onclick=function(){ confirmRun(a); }; }
+          else if(a.t==='runGo'){ ob.textContent='تأكيد التشغيل'; ob.className='pri'; ob.onclick=function(){ doRun(a); }; }
+          else if(a.t==='issue'){ ob.textContent='افتح Issue'; ob.onclick=function(){ confirmIssue(a); }; }
+          else if(a.t==='issueGo'){ ob.textContent='تأكيد فتح Issue'; ob.className='pri'; ob.onclick=function(){ doIssue(a); }; }
+          else if(a.t==='cancel'){ ob.textContent='إلغاء'; ob.onclick=function(){ push({role:'a',at:Date.now(),text:'تم الإلغاء — ما غيّرت شي.'}); }; }
+          else if(a.t==='fix'){ ob.textContent='انسخ تقرير الإصلاح'; ob.onclick=function(){ copyText(a.text).then(function(ok){ toast(ok?'تم نسخ تقرير الإصلاح — سلّمه لمساعدك Pickle':'ما قدرنا ننسخ', !ok); }); }; }
+          else return;
+          box.appendChild(ob);
+          return;
+        }
+        if(a==='copy'){
+          var b=document.createElement('button'); b.type='button'; b.textContent='نسخ';
+          b.onclick=function(){ copyText(m.text).then(function(ok){ toast(ok?'تم نسخ التقرير':'ما قدرنا ننسخ', !ok); }); };
+          box.appendChild(b);
+        } else if(a==='dl'){
+          var b2=document.createElement('button'); b2.type='button'; b2.className='pri'; b2.textContent='تنزيل .md';
+          b2.onclick=function(){ downloadMd(m.text); };
+          box.appendChild(b2);
+        } else if(a==='cfg'){
+          var b3=document.createElement('button'); b3.type='button'; b3.className='pri'; b3.textContent='افتح الإعدادات';
+          b3.onclick=function(){ if(typeof window.openAssist==='function') window.openAssist(); else if(typeof openAssist==='function') openAssist(); };
+          box.appendChild(b3);
+        }
+      });
+    }
+    if(box.children.length) d.appendChild(box);
+    return d;
+  }
+
+  function downloadMd(text){
+    try{
+      var blob=new Blob([text],{type:'text/markdown;charset=utf-8'});
+      var a=document.createElement('a');
+      a.href=URL.createObjectURL(blob);
+      a.download='dash-report-'+dayStr(Date.now())+'.md';
+      document.body.appendChild(a); a.click();
+      setTimeout(function(){ URL.revokeObjectURL(a.href); a.remove(); },1500);
+      toast('نزّلنا التقرير');
+    }catch(e){ toast('ما قدرنا ننزّل التقرير',true); }
+  }
+
+  function renderAll(){
+    LOG.innerHTML='';
+    MSGS.forEach(function(m){ LOG.appendChild(msgNode(m)); });
+    scrollEnd();
+  }
+
+  function push(m,quiet){
+    MSGS.push(m);
+    if(MSGS.length>MAXH) MSGS=MSGS.slice(-MAXH);
+    saveHist();
+    if(!quiet){ renderAll(); }
+  }
+
+  function typing(on){
+    var t=$('acType');
+    if(on&&!t){
+      t=document.createElement('div'); t.className='acm a'; t.id='acType';
+      t.innerHTML='<span class="actyp"><i></i><i></i><i></i></span>';
+      LOG.appendChild(t); scrollEnd();
+    } else if(!on&&t){ t.remove(); }
+  }
+
+  function setBusy(b){ BUSY=b; if(SEND){ SEND.disabled=b; } }
+
+  function statusLine(){
+    if(!META) return;
+    var c=aiCfg();
+    if(c.key){
+      META.textContent='حي · '+provOf(c.pid||'gemini').n+' · '+(c.model||provOf(c.pid).model);
+      var dot=FAB&&FAB.querySelector('.af-dot'); if(dot) dot.classList.add('key');
+    } else {
+      META.textContent='بلا مفتاح — يجاوب من بيانات اللوحة';
+      var d2=FAB&&FAB.querySelector('.af-dot'); if(d2) d2.classList.remove('key');
+    }
+  }
+
+  function ask(q){
+    if(BUSY) return;
+    q=String(q||'').trim();
+    if(!q) return;
+    var greet=MSGS.filter(function(m){return m.role==='u';}).length===0;
+    push({role:'u',text:q,at:Date.now()});    IN.value='';
+    autoGrow();
+    setBusy(true); typing(true);
+    var t0=Date.now();
+    var ctxP=Promise.all([Promise.resolve(collect()), presence()]).then(function(a){ return {C:a[0],P:a[1],text:snapText(a[0],a[1])}; });
+    var wait=function(ms){ return new Promise(function(r){ setTimeout(r,ms); }); };
+    var work=ctxP.then(function(ctx){
+      var c=aiCfg();
+      if(c.key){
+        return callAI(q,ctx).then(function(txt){ return {role:'a',text:txt,at:Date.now()}; })
+          .catch(function(e){ return {role:'a',kind:'error',text:aiErrText(e),at:Date.now(),acts:['cfg']}; });
+      }
+      var r=rules(q,ctx.C,ctx.P);
+      var m={role:'a',text:r.text,at:Date.now()};
+      if(r.kind) m.kind=r.kind;
+      if(r.acts) m.acts=r.acts;
+      if(!r.acts) m.acts=['cfg'];
+      return m;
+    }).catch(function(e){
+      return {role:'a',kind:'error',text:'صار خطأ وأنا أقرأ بيانات اللوحة: '+((e&&e.message)||e)+' — جرّب تحديث الصفحة.',at:Date.now()};
+    });
+    Promise.all([work, wait(Math.max(0,380-(Date.now()-t0)))]).then(function(a){
+      var m=a[0];
+      if(!m.acts&&!m.kind) m.acts=['cfg'];
+      typing(false); push(m); setBusy(false);
+      statusLine();
+      if(m.role==='a' && m.kind!=='error' && autoOn()) speak(m.text);
+      if(greet===false){/* لا شيء */ }
+    });
+  }
+
+  function autoGrow(){
+    if(!IN) return;
+    IN.style.height='auto';
+    IN.style.height=Math.min(96,IN.scrollHeight)+'px';
+  }
+
+  function openChat(){
+    CHAT.classList.add('on');
+    document.body.classList.add('ac-open');
+    statusLine();
+    setTimeout(scrollEnd,30);
+    try{ IN.focus(); }catch(e){}
+  }
+  function closeChat(){ CHAT.classList.remove('on'); document.body.classList.remove('ac-open'); stopSpeech(); }
+
+  function greet(){
+    if(MSGS.length) return;
+    MSGS.push({role:'a',at:Date.now(),kind:'text',
+      text:'هلا أيمن 👋 أنا **مساعد Infinity** — أقرأ كل منصاتك من اللوحة نفسها: التحديثات، الدورات، الأخطاء، واللي يستخدمها الآن.\nاسألني أو اضغط خيارًا تحت. إصلاح الكود وفتح/دمج PR يتولاه مساعدك Pickle.'});
+    saveHist();
+  }
+
+
+
+  /* ---------- G) إجراءات كتابة بيد المستخدم فقط (تأكيد داخل المحادثة) ---------- */
+  function hasPat(){ try{ return !!localStorage.getItem('igc-pat'); }catch(e){ return false; } }
+  function ghErr(r){
+    return r.text().then(function(t){
+      var m='HTTP '+r.status;
+      try{ var b=JSON.parse(t); if(b&&b.message) m=b.message; }catch(e){}
+      return {status:r.status,msg:m};
+    });
+  }
+  function dispatchWf(repo,file){
+    if(!hasPat()) return Promise.reject({noPat:true});
+    return fetch('https://api.github.com/repos/'+OWNER+'/'+repo+'/actions/workflows/'+encodeURIComponent(file)+'/dispatches',
+      {method:'POST',
+       headers:{Accept:'application/vnd.github+json', Authorization:'Bearer '+localStorage.getItem('igc-pat'), 'Content-Type':'application/json'},
+       body:JSON.stringify({ref:'main'})})
+      .then(function(r){ if(r.status===204) return true; return ghErr(r).then(function(e){ throw e; }); });
+  }
+  function createIssue(repo,title,body){
+    if(!hasPat()) return Promise.reject({noPat:true});
+    return fetch('https://api.github.com/repos/'+OWNER+'/'+repo+'/issues',
+      {method:'POST',
+       headers:{Accept:'application/vnd.github+json', Authorization:'Bearer '+localStorage.getItem('igc-pat'), 'Content-Type':'application/json'},
+       body:JSON.stringify({title:title, body:body})})
+      .then(function(r){ if(r.ok) return r.json(); return ghErr(r).then(function(e){ throw e; }); });
+  }
+  function writeErr(e,kind){
+    if(e&&e.noPat) return 'ما فيه توكن GitHub مربوط في اللوحة — اضغط «ربط التوكن» أول. التشغيل وفتح Issue يحتاجان توكنك (Actions: write / Issues: write).';
+    var st=e&&e.status, m=(e&&e.msg)||'';
+    if(st===403) return 'GitHub رفض العملية (403): التوكن ما عنده الصلاحية المطلوبة'+(kind==='issue'? ' (Issues: write)':' (Actions: write)')+' — '+m;
+    if(st===404) return 'ما لقينا المسار (404) — قد يكون اسم الملف أو المستودع غلط. '+m;
+    if(st===422) return 'GitHub رفض الطلب (422): غالبًا الووركفل ما فيه workflow_dispatch (تشغيل يدوي). '+m;
+    if(st===410) return 'Actions موقوفة على هذا المستودع (410). '+m;
+    return 'ما قدرنا ننفّذ: '+m;
+  }
+  function confirmRun(a){
+    push({role:'a',at:Date.now(),acts:[{t:'runGo',repo:a.repo,file:a.file,label:a.label},{t:'cancel'}],
+      text:'أشغّل **'+a.label+'** على `'+a.repo+'` (ملف `'+a.file+'`)؟\nهذا يبدأ دورة جديدة على الفرع main — ما يعدّل كود، بس يشغّل الوركفلو.'});
+  }
+  function doRun(a){
+    push({role:'a',at:Date.now(),text:'… جاري إرسال طلب التشغيل إلى GitHub'});
+    dispatchWf(a.repo,a.file).then(function(){
+      push({role:'a',at:Date.now(),
+        text:'تم ✓ — بدأ تشغيل «'+a.label+'» على '+a.repo+'. تابع الدورة من صفحة Actions.',
+        acts:[{t:'open',url:'https://github.com/'+OWNER+'/'+a.repo+'/actions',label:'افتح Actions'}]});
+      setTimeout(function(){ try{ if(typeof refresh==='function') refresh(true); }catch(e){} }, 6000);
+    }).catch(function(e){ push({role:'a',kind:'error',at:Date.now(),text:writeErr(e,'run')}); });
+  }
+  function confirmIssue(a){
+    push({role:'a',at:Date.now(),acts:[{t:'issueGo',repo:a.repo,title:a.title,body:a.body},{t:'cancel'}],
+      text:'أفتح Issue في `'+a.repo+'` بعنوان:\n**'+a.title+'**\nالمحتوى تقرير تشخيص كامل. يحتاج توكنك فيه Issues: write.'});
+  }
+  function doIssue(a){
+    push({role:'a',at:Date.now(),text:'… جاري فتح الـIssue'});
+    createIssue(a.repo,a.title,a.body).then(function(d){
+      push({role:'a',at:Date.now(),text:'تم ✓ — فتحنا Issue #'+(d&&d.number)+': '+((d&&d.title)||a.title),
+        acts:[{t:'open',url:(d&&d.html_url)||('#'),label:'افتح الـIssue'}]});
+    }).catch(function(e){ push({role:'a',kind:'error',at:Date.now(),text:writeErr(e,'issue')}); });
+  }
+
+  /* ---------- G) متابعة التحديثات كل 5 دقائق ---------- */
+  var WATCH={timer:null,last:null};
+  function failMap(C){
+    var o={};
+    C.platforms.forEach(function(p){
+      (p.fails||[]).forEach(function(f){ o[p.id+'|'+f.name]={label:p.ar+' — '+f.name,url:f.url}; });
+    });
+    return o;
+  }
+  function paintWatch(){
+    var b=$('acWatch'); if(!b) return;
+    b.classList.toggle('on', !!WATCH.timer);
+    b.setAttribute('aria-pressed', WATCH.timer? 'true':'false');
+  }
+  function startWatch(){
+    if(WATCH.timer) return;
+    WATCH.last=failMap(collect());
+    WATCH.timer=setInterval(function(){
+      if(!CHAT.classList.contains('on')) return;    /* الوقفة بس، والمتابعة ترجع أول ما تفتح */
+      try{ if(typeof refresh==='function') refresh(true); }catch(e){}
+      setTimeout(function(){
+        var now=failMap(collect()), fresh=[];
+        Object.keys(now).forEach(function(k){ if(!WATCH.last || !(k in WATCH.last)) fresh.push(now[k]); });
+        WATCH.last=now;
+        if(fresh.length){
+          push({role:'a',at:Date.now(),
+            text:'**ظهر فشل جديد** —\n'+fresh.map(function(f){ return '• '+f.label+'\n'+f.url; }).join('\n')});
+          if(autoOn()) speak('ظهر فشل جديد في '+fresh.map(function(f){ return f.label; }).join(' و '));
+        }
+      },5000);
+    }, 5*60000);
+    paintWatch();
+  }
+  function stopWatch(){
+    if(WATCH.timer){ clearInterval(WATCH.timer); WATCH.timer=null; }
+    paintWatch();
+  }
+  if($('acWatch')) $('acWatch').onclick=function(){
+    if(WATCH.timer){ stopWatch(); toast('وقفنا المتابعة'); }
+    else { startWatch(); toast('المتابعة شغالة — أفحص كل ٥ دقائق وأنبّهك هنا'); }
+  };
+
+  /* ---------- H) «اسأل Infinity»: بيانات كل بطاقة ---------- */
+  function blockPayload(kind){
+    var C=collect();
+    var pre=(kind==='live'||kind==='plats')? presence() : Promise.resolve(null);
+    return pre.then(function(P){
+      var L=[], label='';
+      if(kind==='kpi'){
+        label='المؤشرات الرئيسية';
+        L.push('تحديثات ٧ أيام: '+C.tot.commits7+' · الأسبوع السابق: '+C.tot.commitsPrev7);
+        L.push('كوميتات ٢٤ ساعة: '+C.tot.commits24+' · دورات مكتملة: '+C.tot.done+' · نجاح البناء: '+(C.kpi.rate==null?'—':C.kpi.rate.toFixed(1)+'%'));
+        L.push('متوسط البناء: '+(C.kpi.avg==null?'—':mmss(C.kpi.avg))+' · أخطاء حية: '+C.errAll+' (حرج '+C.kpi.eC+' · تحذير '+C.kpi.eW+' · معلومات '+C.kpi.eI+')');
+      } else if(kind==='area'){
+        label='اتجاه التحديثات والمخرجات';
+        var days=dayKeys(14).map(function(d){ return C.allC.filter(function(t){ return sameDay(t,d); }).length; });
+        L.push('كوميتات آخر ١٤ يوم (من الأقدم): '+days.join(', '));
+        L.push('الأعلى: '+Math.max.apply(null,days)+' · المتوسط: '+(days.reduce(function(a,b){return a+b;},0)/14).toFixed(1));
+        L.push('إجمالي ١٤ يوم: '+C.tot.commits14+' · آخر ٧ أيام: '+C.tot.commits7);
+      } else if(kind==='donut'){
+        label='توزيع التحديثات حسب المستودع';
+        C.platforms.forEach(function(p){
+          var pct=C.tot.commits14? Math.round(100*p.commits14/C.tot.commits14) : 0;
+          L.push(p.ar+': '+p.commits14+' كوميت · '+pct+'%');
+        });
+        L.push('الإجمالي: '+C.tot.commits14+' كوميت في ١٤ يوم');
+      } else if(kind==='errors'){
+        label='كشف الأخطاء';
+        L.push('الأخطاء الحية: '+C.errAll+' (حرج '+C.kpi.eC+' · تحذير '+C.kpi.eW+' · معلومات '+C.kpi.eI+')');
+        C.errors.slice(0,4).forEach(function(e,i){ L.push((i+1)+'. '+(e.sev==='critical'?'حرج':e.sev==='warning'?'تحذير':'معلومات')+' — '+repoAr(e.repo)+' · '+cut(e.msg,80)); });
+        var f=null; C.platforms.forEach(function(p){ if(!f&&p.fails&&p.fails.length) f=p.ar+' — '+p.fails[0].name; });
+        if(f) L.push('دورة فاشلة حية: '+f);
+      } else if(kind==='feed'){
+        label='سجل الكوميتات';
+        var cm=[];
+        C.platforms.forEach(function(p){ if(p.last) cm.push({p:p.ar,t:p.last.t,m:p.last.msg}); });
+        cm.sort(function(a,b){return b.t-a.t;}).slice(0,5).forEach(function(x){ L.push(x.p+' · '+cut(x.m,70)+' · '+ago(x.t)); });
+        L.push('إجمالي ١٤ يوم: '+C.tot.commits14+' · ٢٤ ساعة: '+C.tot.commits24);
+      } else if(kind==='plats'){
+        label='بطاقة المنصات';
+        C.platforms.forEach(function(p){
+          L.push(p.ar+': كوميتات ٢٤س '+p.commits24+' · ١٤ يوم '+p.commits14+' · دورات فشلت '+(p.fails?p.fails.length:0)+' · الموقع '+(p.live? (p.live.ok? 'يعمل':'لا يستجيب') : 'غير مفحوص'));
+        });
+        if(P&&P.data) Object.keys(P.data).sort().forEach(function(k){ L.push('حضور '+pname(k)+': '+P.data[k].online+' أونلاين · '+P.data[k].today+' جلسة اليوم'); });
+      } else if(kind==='perf'){
+        label='تسريع المنصة وإدارة الكاش';
+        var pr=$('perfres'); L.push('نتائج الأدوات: '+cut((pr&&pr.innerText||'لم تُشغّل بعد').replace(/\s+/g,' '),240));
+        L.push('الكاش المحفوظ: '+cut((localStorage.getItem('igc-cache-v3')||'').length? Math.round(localStorage.getItem('igc-cache-v3').length/1024)+' KB على المتصفح':'لا كاش',60));
+      } else if(kind==='live'){
+        label='من يستخدم المنصات الآن';
+        if(P&&P.err&&!P.data) L.push('تعذّر قراءة الحضور: '+P.err);
+        else if(P&&P.data&&Object.keys(P.data).length){
+          Object.keys(P.data).sort().forEach(function(k){ L.push(pname(k)+': '+P.data[k].online+' أونلاين · '+P.data[k].today+' جلسة اليوم · آخر ظهور '+(P.data[k].last?ago(P.data[k].last):'—')); });
+        } else L.push('ما وصلت نبضة حضور بعد.');
+      } else if(kind==='cloud'){
+        label='قاعدة البيانات السحابية';
+        L.push('المستخدمون: '+(($('ssoCount')||{}).textContent||'0')+' · سطور family_workspaces: '+(($('wsCount')||{}).textContent||'0'));
+        L.push('الحالة: '+(($('cloudState')||{}).textContent||'—'));
+      } else { label='اللوحة'; L.push('لا بيانات لهذه البطاقة.'); }
+      return {label:label, lines:L};
+    });
+  }
+  function ansBlock(q,C){
+    var i=q.indexOf('[بيانات البطاقة');
+    var head=q.slice(i).split('\n')[0];
+    var label=(head.match(/·\s*(.+?)\]/)||[])[1] || (q.match(/«([^»]+)»/)||[])[1] || 'البطاقة';
+    var body=q.slice(q.indexOf('\n', i)+1).trim();
+    var out='**'+label+'** — قراءتي للأرقام:\n';
+    body.split('\n').forEach(function(ln){ if(ln.trim()) out+='• '+ln.trim()+'\n'; });
+    var flags=[], m;
+    if((m=/فشل (\d+)/.exec(body)) && +m[1]>0) flags.push('فيه '+m[1]+' دورة فاشلة');
+    if((m=/حرج (\d+)/.exec(body)) && +m[1]>0) flags.push('فيه '+m[1]+' خطأ حرج');
+    if(/لا يستجيب/.test(body)) flags.push('فيه موقع لا يستجيب');
+    if((m=/نجاح البناء: (\d+(?:\.\d+)?)%/.exec(body)) && +m[1]<80) flags.push('نجاح البناء تحت ٨٠٪');
+    out+='\n**الخلاصة:** '+(flags.length? flags.join(' · ')+' — اسألني «ايش الأخطاء الحالية؟» وأنا أفصّل.' : 'الأرقام ما فيها ما يقلق الآن.');
+    return {text:out, acts:[{t:'fix',text:fixBrief(C)}]};
+  }
+  function askBlock(kind){
+    if(typeof canManage==='function' && !canManage()) return;
+    if(!CHAT.classList.contains('on')) openChat();
+    blockPayload(kind).then(function(info){
+      ask('اشرح لي بطاقة «'+info.label+'» — وش تقول الأرقام؟ ولو فيه مشكلة أو انخفاض اشرح السبب.\n\n[بيانات البطاقة · '+info.label+']\n'+info.lines.join('\n'));
+    });
+  }
+  Array.prototype.forEach.call(document.querySelectorAll('.askinf[data-ask]'), function(b){
+    b.addEventListener('click', function(){ askBlock(b.getAttribute('data-ask')); });
+  });
+
+  /* ---------- I) الترجمة بالذكاء الاصطناعي ---------- */
+  function trOn(){
+    var v=ls('inf_tr_ai_v1');
+    return (v===null || v===undefined)? true : (v==='1');
+  }
+  function paintTr(){
+    var c=$('dashTrAI'); if(!c) return;
+    c.checked=trOn();
+    var e=$('dashTrStat');
+    if(e) e.textContent = c.checked
+      ? 'الترجمة الذكية مفعّلة — تُطبَّق في المنصات عند أول تحديث، وتحتاج مفتاح الذكاء أعلاه.'
+      : 'الترجمة الذكية موقوفة — المنصات ترجع لترجمة قوقل الحرفية.';
+  }
+  if($('dashTrAI')) $('dashTrAI').addEventListener('change', function(){
+    lsSet('inf_tr_ai_v1', $('dashTrAI').checked? '1':'0');
+    paintTr();
+    toast($('dashTrAI').checked? 'الترجمة الذكية مفعّلة':'الترجمة الذكية موقوفة');
+  });
+  window.__dashTrUI=paintTr;
+  paintTr();
+
+  /* ---------- الصوت: نفس أصوات المنصات + النطق داخل المحادثة ---------- */
+  var EL_VOICES=[
+    {id:'EXAVITQu4vr4xnSDxMaL',n:'سارة — متاح مجانًا (عربي فصيح)'},
+    {id:'FGY2WhTYpPnrIDTdsKH5',n:'لورا — متاح مجانًا'},
+    {id:'Xb7hH8MSUJpSbSDYk0k2',n:'أليس — متاح مجانًا'},
+    {id:'cgSgspJ2msm6clMCkdW9',n:'جيسيكا — متاح مجانًا'},
+    {id:'XgwA88S7GusfDYlhZ3jt',n:'لينا — سعودي (يتطلب باقة Creator+)'},
+    {id:'4vnBc21AifKbktKYIRdd',n:'صفاء — سعودي (يتطلب باقة Creator+)'}
+  ];
+  var GQ_VOICES=[
+    {id:'noura',n:'نورة — سعودي'},{id:'lulwa',n:'لولوة — سعودي'},{id:'aisha',n:'عائشة — سعودي'},
+    {id:'abdullah',n:'عبدالله — سعودي'},{id:'fahad',n:'فهد — سعودي'},{id:'sultan',n:'سلطان — سعودي'}
+  ];
+  var VOICE_SAMPLE='أهلًا بك، أنا مساعد لوحة القيادة. هذا اختبار للصوت السعودي، وأتمنى أن تكون القراءة واضحة وطبيعية.';
+
+  function vc(){ try{ return (window.__dashVcfg? window.__dashVcfg():{})||{}; }catch(e){ return {}; } }
+  function vSave(c){ try{ if(window.__dashSetVcfg) window.__dashSetVcfg(c); }catch(e){} }
+  function vName(id){
+    var x=EL_VOICES.filter(function(v){ return v.id===id; })[0];
+    return x? x.n : (id||'—');
+  }
+  function gName(id){
+    var x=GQ_VOICES.filter(function(v){ return v.id===id; })[0];
+    return x? x.n : (id||'—');
+  }
+  function vLabel(c){
+    c=c||vc();
+    if(c.provider==='elevenlabs') return 'ElevenLabs · '+vName(c.elVoice);
+    if(c.provider==='groq') return 'Groq Orpheus · '+gName(c.gqVoice);
+    return 'صوت الجوال';
+  }
+  function gqKeyOf(c){
+    c=c||vc();
+    var k=String(c.gqKey||'').trim();
+    if(k) return k;
+    try{ var a=aiCfg(); if(a.pid==='groq'&&a.key) return String(a.key); }catch(e){}
+    return '';
+  }
+  function vStat(msg, bad){
+    var e=$('dashVoiceStat');
+    if(e){ e.textContent=msg; e.style.color=bad? 'var(--bad)' : 'var(--faint)'; }
+    else if(bad) toast(msg,true);
+  }
+  function toggleVoiceBoxes(){
+    var p=$('dashVoice')? $('dashVoice').value : 'device';
+    if($('dashElBox')) $('dashElBox').style.display = (p==='elevenlabs')? '' : 'none';
+    if($('dashGqBox')) $('dashGqBox').style.display = (p==='groq')? '' : 'none';
+  }
+  function speedLabel(v){
+    var n=Number(v); if(!(n>=0.7&&n<=1.4)) n=1;
+    return n.toFixed(2).replace(/0$/,'')+'×';
+  }
+  function fillVoiceUI(){
+    if(!$('dashVoice')) return;
+    var c=vc();
+    $('dashVoice').value = c.provider||'device';
+    var elV=$('dashElVoice');
+    if(elV){
+      elV.innerHTML=EL_VOICES.map(function(v){ return '<option value="'+esc(v.id)+'">'+esc(v.n)+'</option>'; }).join('')
+        + '<option value="__custom">Voice ID مخصص…</option>';
+      var known=EL_VOICES.some(function(v){ return v.id===c.elVoice; });
+      elV.value=known? c.elVoice : '__custom';
+    }
+    if($('dashElCustom')) $('dashElCustom').value = EL_VOICES.some(function(v){ return v.id===c.elVoice; })? '' : (c.elVoice||'');
+    var gqV=$('dashGqVoice');
+    if(gqV){
+      gqV.innerHTML=GQ_VOICES.map(function(v){ return '<option value="'+esc(v.id)+'">'+esc(v.n)+'</option>'; }).join('');
+      gqV.value=c.gqVoice||'noura';
+    }
+    if($('dashEl')) $('dashEl').value=c.elKey||'';
+    if($('dashGq')) $('dashGq').value=c.gqKey||'';
+    if($('dashSpeed')) $('dashSpeed').value=c.speed||1;
+    if($('dashSpeedVal')) $('dashSpeedVal').textContent=speedLabel(c.speed||1);
+    toggleVoiceBoxes();
+    if($('dashVoiceStat')){
+      var ready=(c.provider==='elevenlabs'&&c.elKey)||(c.provider==='groq'&&gqKeyOf(c))||c.provider==='device';
+      $('dashVoiceStat').textContent = ready? ('الحالي: '+vLabel(c)+(c.provider==='device'?' (يقرأ بصوت الجهاز)':''))
+        : ('الحالي: '+vLabel(c)+' — بلا مفتاح، النطق يستخدم صوت الجوال حتى تحفظ المفتاح');
+    }
+  }
+  function collectVoice(){
+    var old=vc();
+    var p=$('dashVoice')? $('dashVoice').value : 'device';
+    var elv=$('dashElVoice')? $('dashElVoice').value : '';
+    var custom=$('dashElCustom')? $('dashElCustom').value.trim() : '';
+    var elVoice = (elv==='__custom')? (custom||old.elVoice||EL_VOICES[0].id) : (elv||EL_VOICES[0].id);
+    var sp=Number($('dashSpeed')? $('dashSpeed').value : 1);
+    return { provider:p, elVoice:elVoice, elModel:'eleven_flash_v2_5',
+      elKey:$('dashEl')? $('dashEl').value.trim() : (old.elKey||''),
+      gqVoice:$('dashGqVoice')? $('dashGqVoice').value : 'noura',
+      gqKey:$('dashGq')? $('dashGq').value.trim() : (old.gqKey||''),
+      auto:!!old.auto, speed:(sp>=0.7&&sp<=1.4)?sp:1 };
+  }
+  if($('dashVoice')) $('dashVoice').addEventListener('change', function(){
+    toggleVoiceBoxes();
+    vStat('المحدد: '+vLabel(collectVoice())+' — اضغط «حفظ الصوت» ليتغيّر النطق');
+  });
+  if($('dashSpeed')) $('dashSpeed').addEventListener('input', function(){
+    if($('dashSpeedVal')) $('dashSpeedVal').textContent=speedLabel($('dashSpeed').value);
+  });
+  if($('dashVoiceSave')) $('dashVoiceSave').addEventListener('click', function(){
+    var c=collectVoice();
+    vSave(c);
+    var note=(c.provider==='elevenlabs'&&!c.elKey)? ' — بلا مفتاح ElevenLabs، النطق يستخدم صوت الجوال'
+            : (c.provider==='groq'&&!gqKeyOf(c))? ' — بلا مفتاح Groq، النطق يستخدم صوت الجوال' : '';
+    vStat('حُفظ ✓ — '+vLabel(c)+note);
+    toast('حُفظ إعداد الصوت');
+  });
+  if($('dashVoiceTest')) $('dashVoiceTest').addEventListener('click', function(){
+    var c=collectVoice();
+    vSave(c);
+    fillVoiceUI();
+    speak(VOICE_SAMPLE,{status:'#dashVoiceStat'});
+  });
+
+  /* ---------- محرّك النطق ---------- */
+  var SPK={seq:0, audio:null, abort:null};
+  function stripForSpeech(t){
+    return String(t||'')
+      .replace(/```[\s\S]*?```/g,' ')
+      .replace(/\[([^\]]+)\]\((https?:\/\/[^)\s]+)\)/g,'$1')
+      .replace(/https?:\/\/[^\s)]+/g,' ')
+      .replace(/\*\*([^*]+)\*\*/g,'$1')
+      .replace(/`([^`]+)`/g,'$1')
+      .replace(/_([^_\n]+)_/g,'$1')
+      .replace(/^\s*#{1,4}\s*/gm,'')
+      .replace(/^\s*[-•*]\s*/gm,' ')
+      .replace(/[\u2600-\u27BF\uFE0F\u200D]|[\uD800-\uDBFF][\uDC00-\uDFFF]/g,' ')
+      .replace(/[|<>#]/g,' ')
+      .replace(/\s+/g,' ').trim();
+  }
+  function stopSpeech(){
+    SPK.seq++;
+    if(SPK.abort){ try{ SPK.abort.abort(); }catch(e){} SPK.abort=null; }
+    if(SPK.audio){ try{ SPK.audio.pause(); }catch(e){} SPK.audio=null; }
+    try{ if(window.speechSynthesis) speechSynthesis.cancel(); }catch(e){}
+  }
+  function playBlob(b){
+    return new Promise(function(res,rej){
+      var u=URL.createObjectURL(b);
+      var a=new Audio(u);
+      SPK.audio=a;
+      var done=function(err){
+        try{ URL.revokeObjectURL(u); }catch(e){}
+        if(SPK.audio===a) SPK.audio=null;
+        err? rej(err) : res();
+      };
+      a.onended=function(){ done(null); };
+      a.onerror=function(){ done(new Error('تعذّر تشغيل الصوت')); };
+      var p=a.play();
+      if(p&&p.catch) p.catch(function(e){ done(e); });
+    });
+  }
+  function ttsText(e){
+    var m=String((e&&e.message)||e||'');
+    if(/HTTP 401/.test(m)) return 'مفتاح الصوت مرفوض (401) — راجع الإعدادات.';
+    if(/HTTP 403/.test(m)) return 'المفتاح ما عنده صلاحية على هذا الصوت (403).';
+    if(/HTTP 404/.test(m)) return 'الصوت أو الموديل غير موجود (404) — اختر صوتًا من القائمة.';
+    if(/HTTP 429/.test(m)) return 'وصلنا حد مزوّد الصوت (429) — جرّب بعد دقيقة.';
+    if(/HTTP 400/.test(m)) return 'طلب الصوت مرفوض (400): '+m.slice(0,110);
+    if(/Failed to fetch|NetworkError|Load failed/i.test(m)) return 'تعذّر الوصول لمزوّد الصوت من المتصفح (CORS أو الشبكة).';
+    return 'تعذّر النطق: '+m.slice(0,120);
+  }
+  function chunks190(t){
+    var words=String(t||'').split(/\s+/).filter(Boolean), out=[], cur='';
+    words.forEach(function(w){
+      if(!cur){ cur=w; return; }
+      if((cur+' '+w).length<=190){ cur+=' '+w; }
+      else { out.push(cur); cur=w; }
+    });
+    if(cur) out.push(cur);
+    return out;
+  }
+  function speak(text, opts){
+    opts=opts||{};
+    var t=stripForSpeech(text);
+    if(!t) return;
+    stopSpeech();
+    var my=++SPK.seq;
+    var c=vc();
+    var say=function(msg,bad){ if(opts.status) vStat(msg,bad); else if(bad) toast(msg,true); };
+    var alive=function(){ return my===SPK.seq; };
+
+    if(c.provider==='elevenlabs' && c.elKey){
+      var ctrl=null; try{ ctrl=new AbortController(); }catch(e){}
+      SPK.abort=ctrl;
+      say('... جاري توليد الصوت',false);
+      fetch('https://api.elevenlabs.io/v1/text-to-speech/'+encodeURIComponent(c.elVoice||EL_VOICES[0].id)+'?output_format=mp3_44100_128',
+        {method:'POST', signal:ctrl?ctrl.signal:undefined,
+         headers:{'xi-api-key':c.elKey,'Content-Type':'application/json','Accept':'audio/mpeg'},
+         body:JSON.stringify({text:t.slice(0,2500), model_id:c.elModel||'eleven_flash_v2_5',
+           voice_settings:{stability:0.45, similarity_boost:0.8, style:0.28, use_speaker_boost:true, speed:Number(c.speed||1)}})})
+        .then(function(r){
+          if(!r.ok) return r.text().then(function(m){ throw new Error('ElevenLabs HTTP '+r.status+(m? ' · '+m.slice(0,120):'')); });
+          return r.blob();
+        })
+        .then(function(b){ if(!alive()) return; return playBlob(b).then(function(){ if(alive()) say('يشتغل ✓ — '+vName(c.elVoice),false); }); })
+        .catch(function(e){ if(!alive()) return; if(e&&/abort/i.test(e.name||'')) return; say(ttsText(e),true); });
+      return;
+    }
+
+    var gk=gqKeyOf(c);
+    if(c.provider==='groq' && gk){
+      var parts=chunks190(t), i=0;
+      var ctrl2=null; try{ ctrl2=new AbortController(); }catch(e){}
+      SPK.abort=ctrl2;
+      say('... جاري توليد الصوت',false);
+      (function next(){
+        if(!alive()||i>=parts.length) return;
+        var part=parts[i++];
+        fetch('https://api.groq.com/openai/v1/audio/speech',
+          {method:'POST', signal:ctrl2?ctrl2.signal:undefined,
+           headers:{'Authorization':'Bearer '+gk,'Content-Type':'application/json'},
+           body:JSON.stringify({model:'canopylabs/orpheus-arabic-saudi', voice:c.gqVoice||'noura', input:part, response_format:'wav'})})
+          .then(function(r){
+            if(!r.ok) return r.text().then(function(m){ throw new Error('Groq HTTP '+r.status+(m? ' · '+m.slice(0,120):'')); });
+            return r.blob();
+          })
+          .then(function(b){ if(!alive()) return; return playBlob(b).then(function(){ if(i<parts.length) next(); else say('يشتغل ✓ — '+gName(c.gqVoice),false); }); })
+          .catch(function(e){ if(!alive()) return; if(e&&/abort/i.test(e.name||'')) return; say(ttsText(e),true); });
+      })();
+      return;
+    }
+
+    /* صوت الجوال */
+    if(!('speechSynthesis' in window)){ say('هذا المتصفح ما يدعم صوت الجهاز',true); return; }
+    var u=new SpeechSynthesisUtterance(t.slice(0,1200));
+    u.lang='ar-SA';
+    u.rate=(c.speed>=0.7&&c.speed<=1.4)? c.speed : 1;
+    var vs=[]; try{ vs=speechSynthesis.getVoices()||[]; }catch(e){}
+    var ar=vs.filter(function(v){ return /^ar/i.test(v.lang||''); });
+    var pick=ar.filter(function(v){ return /ar[-_]SA/i.test(v.lang); })[0]||ar[0];
+    if(pick) u.voice=pick;
+    u.onend=function(){ if(alive()) say('يشتغل ✓ — صوت الجوال',false); };
+    u.onerror=function(){ if(alive()) say('صوت الجهاز ما اشتغل على هذا المتصفح',true); };
+    try{ speechSynthesis.speak(u); }catch(e){ say('صوت الجهاز ما اشتغل على هذا المتصفح',true); }
+  }
+  function autoOn(){ return !!vc().auto; }
+  function paintAuto(){
+    var b=$('acAuto');
+    if(!b) return;
+    b.classList.toggle('on', autoOn());
+    b.setAttribute('aria-pressed', autoOn()? 'true':'false');
+  }
+  if($('acAuto')) $('acAuto').onclick=function(){
+    var c=vc();
+    c.auto=!c.auto;
+    vSave(c);
+    paintAuto();
+    if(!c.auto) stopSpeech();
+    toast(c.auto? 'المساعد بيقرأ ردوده بصوت '+vLabel(c) : 'وقفنا القراءة التلقائية');
+  };
+  window.__dashVoiceUI=fillVoiceUI;
+  window.__dashSpeak=speak;   /* للنطق من خارج المحادثة (اختبار/تكامل) */
+  fillVoiceUI();
+  paintAuto();
+
+  /* ربط الأحداث */
+  if(FAB) FAB.onclick=function(){ CHAT.classList.contains('on')? closeChat() : openChat(); };
+  var acClose=$('acClose'); if(acClose) acClose.onclick=closeChat;
+  var acClear=$('acClear');
+  if(acClear) acClear.onclick=function(){
+    MSGS=[]; lsDel(HKEY); LOG.innerHTML=''; greet(); renderAll();
+    toast('انمسحت المحادثة');
+  };
+  var acCfg=$('acCfg');
+  if(acCfg) acCfg.onclick=function(){ if(typeof window.openAssist==='function') window.openAssist(); else if(typeof openAssist==='function') openAssist(); };
+  var chips=$('acChips');
+  if(chips){
+    CHIPS.forEach(function(q){
+      var b=document.createElement('button'); b.type='button'; b.textContent=q;
+      b.onclick=function(){ if(!CHAT.classList.contains('on')) openChat(); ask(q); };
+      chips.appendChild(b);
+    });
+  }
+  if(IN){
+    IN.addEventListener('input',autoGrow);
+    IN.addEventListener('keydown',function(e){
+      if(e.key==='Enter'&&!e.shiftKey){ e.preventDefault(); ask(IN.value); }
+    });
+  }
+  var form=$('acForm');
+  if(form) form.onsubmit=function(e){ e.preventDefault(); ask(IN.value); };
+
+  /* اللوحة تنادي هذه بعد الحفظ/التحديث أو تغيير الصلاحية */
+  window.__dashCloseChat=closeChat;
+  window.__dashAssistStatus=statusLine;
+
+  loadHist();
+  greet();
+  renderAll();
+  statusLine();
 })();
 </script>
 
