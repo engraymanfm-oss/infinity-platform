@@ -1,5 +1,80 @@
 [
 {
+"n": "Block Blast Lite",
+"pkg": "com.blockblast.lite",
+"i": "https://play-lh.googleusercontent.com/PtTrZ-8NOtDd8UkPQ9Ka0s0z2uCHWTs7IB4LiiMLzea_TsMgDv6LXhhr4vRHGCp7Wj8N3xVnAnTLsSiScaRr_MI",
+"dev": "HungryStudio",
+"price": "مجاني · مشتريات داخلية",
+"note": "ألغاز · 4.3★ · 10 مليون+ تنزيل",
+"l": "https://play.google.com/store/apps/details?id=com.blockblast.lite",
+"ad": "2026-12-05",
+"src": "Google Play SA",
+"b3": [
+"HungryStudio · ألغاز على Google Play، تقييمها 4.3 من 5.",
+"10 مليون+ تنزيل · مجاني · مشتريات داخلية · متجر السعودية."
+]
+},
+{
+"n": "Candy Crush Saga",
+"pkg": "com.king.candycrushsaga",
+"i": "https://play-lh.googleusercontent.com/JvMhIxuwArVmcMReJQB8PIEB1MIQNMGf9j5i914JtkBrHrA55K-nMUIVlYCa7SXAdHtzLtsycEo6NpXeHFxLwvI",
+"dev": "King",
+"price": "مجاني · مشتريات داخلية",
+"note": "بسيطة · 4.5★ · 1 مليار+ تنزيل",
+"l": "https://play.google.com/store/apps/details?id=com.king.candycrushsaga",
+"ad": "2026-12-05",
+"src": "Google Play SA",
+"b3": [
+"King · بسيطة على Google Play، تقييمها 4.5 من 5.",
+"1 مليار+ تنزيل · مجاني · مشتريات داخلية · متجر السعودية."
+]
+},
+{
+"n": "Differences - لعبة الاختلافات",
+"pkg": "com.easybrain.find.the.difference",
+"i": "https://play-lh.googleusercontent.com/C3nmR_LJIOU62dwbFCGIW-u8brngE5Z1yBxYXTwj93BvI1wXRqHHDg7sl-eI_jKH_I3bXUQBKL2hPymzil4HXmE",
+"dev": "Easybrain",
+"price": "مجاني · مشتريات داخلية",
+"note": "ألغاز · 4.5★ · 50 مليون+ تنزيل",
+"l": "https://play.google.com/store/apps/details?id=com.easybrain.find.the.difference",
+"ad": "2026-12-05",
+"src": "Google Play SA",
+"b3": [
+"Easybrain · ألغاز على Google Play، تقييمها 4.5 من 5.",
+"50 مليون+ تنزيل · مجاني · مشتريات داخلية · متجر السعودية."
+]
+},
+{
+"n": "سودوكو-الألغاز سودوكو",
+"pkg": "easy.sudoku.puzzle.solver.free",
+"i": "https://play-lh.googleusercontent.com/5fwa6KT5cglDIrpPgr09W5IUz22dW8GIZ1fxHedRocpWFLMsWqXyCPTRPT3ezj8W2FIWdkzSiMvzGx3DHBTlkQ",
+"dev": "Oakever Games",
+"price": "مجاني · مشتريات داخلية",
+"note": "ألغاز · 4.8★ · 100 مليون+ تنزيل",
+"l": "https://play.google.com/store/apps/details?id=easy.sudoku.puzzle.solver.free",
+"ad": "2026-12-05",
+"src": "Google Play SA",
+"b3": [
+"Oakever Games · ألغاز على Google Play، تقييمها 4.8 من 5.",
+"100 مليون+ تنزيل · مجاني · مشتريات داخلية · متجر السعودية."
+]
+},
+{
+"n": "Arrow Puzzle – ألعاب ألغاز",
+"pkg": "com.easybrain.arrow.puzzle.game",
+"i": "https://play-lh.googleusercontent.com/b--9J_VPY-VBj6ZAYDkXBZIni5JSi44_tFOeJ_HW3uVnxw1XNIkUvHF8qT9V6aLzyK_W4U5EAlDoofjjOfqWXQ",
+"dev": "Easybrain",
+"price": "مجاني · مشتريات داخلية",
+"note": "ألغاز · 4.7★ · 100 مليون+ تنزيل",
+"l": "https://play.google.com/store/apps/details?id=com.easybrain.arrow.puzzle.game",
+"ad": "2026-12-05",
+"src": "Google Play SA",
+"b3": [
+"Easybrain · ألغاز على Google Play، تقييمها 4.7 من 5.",
+"100 مليون+ تنزيل · مجاني · مشتريات داخلية · متجر السعودية."
+]
+},
+{
 "n": "Brain Test: أحجيات مخادعة",
 "pkg": "com.unicostudio.braintest",
 "i": "https://play-lh.googleusercontent.com/LAs19uR6zoIFbFPugcmg25pNP1H8nDdnusVffUDtWO_-BLurQ6cvQJvLYZbp8lWMtGLWDT6csN2yQZ-PFfk",
