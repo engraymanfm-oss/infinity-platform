@@ -1296,6 +1296,8 @@ window.InfinitySSO = (function(){
   var KEY = 'sb_publishable_8s14niKbonh-czes1Ey4tQ_Cbyg4x5d';
   var WS = 'infinity-sso-accounts';
   var OWNER = 'engr.ayman.f.m@gmail.com';
+  /* اسم المالك المعروض في كل المنصات — لا يُؤخذ من اسم حساب قوقل ولا من أي اسم آخر */
+  var OWNER_NAME = 'The ∞ Engineer';
   var SKEY = 'inf-sso-session';
   var GKEY = 'inf-sso-guest';
   var GCID = '247122116492-v49j2bg8f6mfqdmk1l5dgps7gs4v7m6a.apps.googleusercontent.com';
@@ -1348,6 +1350,11 @@ window.InfinitySSO = (function(){
     p = (p && typeof p === 'object') ? p : {};
     if (!Array.isArray(p.accounts)) p.accounts = [];
     p.v = p.v || 1;
+    /* حساب المالك يبقى اسمه «The ∞ Engineer» مهما كان الاسم المحفوظ أو الوارد من قوقل */
+    for (var i = 0; i < p.accounts.length; i++) {
+      var a = p.accounts[i];
+      if (a && normMail(a.email) === OWNER) { a.isOwner = true; a.name = OWNER_NAME; }
+    }
     return p;
   }
   async function pull(){
@@ -1436,7 +1443,7 @@ window.InfinitySSO = (function(){
     var mail = normMail(o.email);
     if (findIn(p, mail)) return { ok: false, msg: 'هذا البريد مسجّل مسبقًا — سجّل الدخول به.' };
     var acc = {
-      id: mkId(), name: String(o.name || '').trim() || mail.split('@')[0], email: mail,
+      id: mkId(), name: mail === OWNER ? OWNER_NAME : (String(o.name || '').trim() || mail.split('@')[0]), email: mail,
       passHash: await hashPw(o.password, mkSalt()), alg: 'sso', provider: o.provider || 'local',
       isOwner: mail === OWNER, createdAt: nowIso(), updatedAt: nowIso()
     };
@@ -1450,7 +1457,7 @@ window.InfinitySSO = (function(){
     var mail = normMail(o.email);
     if (findIn(p, mail)) return { ok: false, msg: 'هذا البريد مسجّل مسبقًا.' };
     var acc = {
-      id: mkId(), name: String(o.name || '').trim() || mail.split('@')[0], email: mail,
+      id: mkId(), name: mail === OWNER ? OWNER_NAME : (String(o.name || '').trim() || mail.split('@')[0]), email: mail,
       passHash: o.password ? await hashPw(o.password, mkSalt()) : '', alg: 'sso',
       provider: o.provider || 'local', isOwner: mail === OWNER, createdAt: nowIso(), updatedAt: nowIso()
     };
@@ -1520,8 +1527,9 @@ window.InfinitySSO = (function(){
     var p;
     try { p = await load(true); } catch(e){ return { ok: false, msg: 'تعذّر الوصول لسجل الحسابات.' }; }
     var acc = findIn(p, v.email);
+    if (acc && normMail(acc.email) === OWNER) acc.name = OWNER_NAME;
     if (!acc) {
-      acc = { id: mkId(), name: v.name, email: v.email, passHash: '', alg: 'sso', provider: 'google', isOwner: v.email === OWNER, createdAt: nowIso(), updatedAt: nowIso() };
+      acc = { id: mkId(), name: v.email === OWNER ? OWNER_NAME : v.name, email: v.email, passHash: '', alg: 'sso', provider: 'google', isOwner: v.email === OWNER, createdAt: nowIso(), updatedAt: nowIso() };
       p.accounts.push(acc);
       try { await push(p); } catch(e){}
     }
@@ -1535,11 +1543,13 @@ window.InfinitySSO = (function(){
       var s = JSON.parse(localStorage.getItem(SKEY) || 'null');
       if (!s || !s.email) return null;
       s.isOwner = normMail(s.email) === OWNER;
+      if (s.isOwner) s.name = OWNER_NAME;
       return s;
     } catch(e){ return null; }
   }
   function setSession(acc){
-    var s = { id: acc.id, name: acc.name, email: normMail(acc.email), provider: acc.provider || 'local', isOwner: normMail(acc.email) === OWNER, at: Date.now() };
+    var own = normMail(acc.email) === OWNER;
+    var s = { id: acc.id, name: own ? OWNER_NAME : acc.name, email: normMail(acc.email), provider: acc.provider || 'local', isOwner: own, at: Date.now() };
     try { localStorage.setItem(SKEY, JSON.stringify(s)); } catch(e){}
     try { sessionStorage.removeItem(GKEY); } catch(e){}
     return s;
@@ -1549,7 +1559,7 @@ window.InfinitySSO = (function(){
   function setGuest(v){ try { v ? sessionStorage.setItem(GKEY, '1') : sessionStorage.removeItem(GKEY); } catch(e){} }
 
   return {
-    OWNER: OWNER, GCID: GCID, WS: WS, SB: SB,
+    OWNER: OWNER, OWNER_NAME: OWNER_NAME, GCID: GCID, WS: WS, SB: SB,
     normMail: normMail, nowIso: nowIso, hashPw: hashPw, verify: verify,
     load: load, pull: pull, push: push, all: function(){ return cache ? cache.accounts : []; },
     find: function(q){ return cache ? findIn(cache, q) : null; },
@@ -1560,7 +1570,6 @@ window.InfinitySSO = (function(){
     lastError: function(){ return lastErr; }
   };
 })();
-
 </script>
 
 <!-- v42 · نافذة رسالة المؤسس -->
@@ -4125,13 +4134,15 @@ function readSession() {
     const s = JSON.parse(localStorage.getItem(IDB_SESS_KEY) || "null");
     if (!s || !ROLES[s.role]) return null;
     if (s.guest && s.role !== "viewer") return null;
+    /* جلسة المالك تُعرض باسمه الثابت مهما كان الاسم المحفوظ قديمًا */
+    if (s.email && normMail(s.email) === OWNER_MAIL) { s.role = "owner"; s.isOwner = true; s.name = OWNER_NAME; }
     return s;
   } catch (e) { return null; }
 }
 function enterSession(s) {
   /* لا صلاحية إلا للمالك: أي حساب آخر (حتى المسجّل) مشاهدة فقط */
   if (!s || !s.email || normMail(s.email) !== OWNER_MAIL) s = Object.assign({}, s, { role: "viewer", isOwner: false, guest: s && s.guest });
-  else { s.role = "owner"; s.isOwner = true; }
+  else { s.role = "owner"; s.isOwner = true; s.name = OWNER_NAME; }
   SESS = s;
   try { localStorage.setItem(IDB_SESS_KEY, JSON.stringify(s)); } catch (e) {}
   hideAuth();
@@ -4236,7 +4247,7 @@ async function doLogin() {
     try { res = await InfinitySSO.login(idv, pw); } catch (e) { res = null; }
     if (res && res.ok) {
       const acc = res.acc, own = normMail(acc.email) === OWNER_MAIL;
-      enterSession({ role: own ? "owner" : "viewer", name: acc.name, email: normMail(acc.email), id: acc.id, src: "pass", at: Date.now() });
+      enterSession({ role: own ? "owner" : "viewer", name: own ? OWNER_NAME : acc.name, email: normMail(acc.email), id: acc.id, src: "pass", at: Date.now() });
       return;
     }
     if (res && !res.net) return authErr(res.msg);
@@ -4246,7 +4257,7 @@ async function doLogin() {
     if (isOwner) {
       if (!STORE.owner.hash) return authErr("تعذّر الوصول للسحابة، ولم تُضبط كلمة مرور المالك على هذا الجهاز بعد.");
       if (!await verifyPw(pw, STORE.owner)) return authErr("كلمة مرور المالك غير صحيحة.");
-      enterSession({ role: "owner", name: STORE.owner.name || OWNER_NAME, email: OWNER_MAIL, src: "pass", at: Date.now() });
+      enterSession({ role: "owner", name: OWNER_NAME, email: OWNER_MAIL, src: "pass", at: Date.now() });
       return;
     }
     authErr("تعذّر الوصول لسجل الحسابات — تحقق من الإنترنت وأعد المحاولة.");
@@ -4267,7 +4278,7 @@ async function doSignup() {
     const r = await InfinitySSO.register({ name: name, email: mail, password: pw });
     if (!r.ok) return authErr(r.msg);
     const own = normMail(r.acc.email) === OWNER_MAIL;
-    enterSession({ role: own ? "owner" : "viewer", name: r.acc.name, email: normMail(r.acc.email), id: r.acc.id, src: "pass", at: Date.now() });
+    enterSession({ role: own ? "owner" : "viewer", name: own ? OWNER_NAME : r.acc.name, email: normMail(r.acc.email), id: r.acc.id, src: "pass", at: Date.now() });
     if (!own) toast("أُنشئ حسابك — مشاهدة فقط حتى يمنحك المالك صلاحية");
   } finally { btn.disabled = false; btn.textContent = old; }
 }
@@ -4375,7 +4386,7 @@ async function onGoogle(resp) {
   if (note) note.textContent = "";
   if (!r.ok) return authErr(r.msg);
   const own = normMail(r.acc.email) === OWNER_MAIL;
-  enterSession({ role: own ? "owner" : "viewer", name: r.acc.name, email: normMail(r.acc.email), id: r.acc.id, src: "google", at: Date.now() });
+  enterSession({ role: own ? "owner" : "viewer", name: own ? OWNER_NAME : r.acc.name, email: normMail(r.acc.email), id: r.acc.id, src: "google", at: Date.now() });
 }
 
 /* ---------- دخول قوقل داخل التطبيق (Custom Tab → auth-callback → deep link) ---------- */
@@ -4530,7 +4541,7 @@ $("#ownerPwSave").onclick = async () => {
   if (pw.length < 6) return toast("كلمة المرور 6 أحرف على الأقل", true);
   STORE.owner.salt = mkSalt();
   STORE.owner.hash = await hashPw(pw, STORE.owner.salt);
-  STORE.owner.name = STORE.owner.name || OWNER_NAME;
+  STORE.owner.name = OWNER_NAME;
   saveStore();
   $("#ownerPw").value = "";
   toast("✓ عُيّنت كلمة مرور المالك وتُزامن سحابيًا");
@@ -4547,7 +4558,7 @@ $("#ownerPwSave").onclick = async () => {
   /* ترحيل حسابات اللوحة القديمة إلى السجل الموحّد بلا فقدان كلمات مرورها */
   try {
     const legacy = [];
-    if (STORE.owner && STORE.owner.hash) legacy.push({ name: STORE.owner.name || OWNER_NAME, email: STORE.owner.email || OWNER_MAIL, passHash: STORE.owner.hash, salt: STORE.owner.salt, alg: "idb", from: "dashboard-owner" });
+    if (STORE.owner && STORE.owner.hash) legacy.push({ name: OWNER_NAME, email: STORE.owner.email || OWNER_MAIL, passHash: STORE.owner.hash, salt: STORE.owner.salt, alg: "idb", from: "dashboard-owner" });
     (STORE.accounts || []).forEach(a => { if (a && a.email && a.hash) legacy.push({ name: a.name, email: a.email, passHash: a.hash, salt: a.salt, alg: "idb", from: "dashboard" }); });
     if (legacy.length) await InfinitySSO.migrate(legacy);
   } catch (e) {}
