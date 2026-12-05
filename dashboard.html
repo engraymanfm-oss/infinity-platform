@@ -2111,7 +2111,7 @@ window.InfinitySSO = (function(){
         <svg viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18"/></svg>
       </button>
     </div>
-    <p class="sub">الحسابات الموحّدة (InfinitySSO) ومساحات العمل المشتركة — آخر جلب <b id="cloudFetched">—</b></p>
+    <p class="sub">الحسابات الموحّدة (InfinitySSO) ومساحات العمل المشتركة · <b id="cloudFetched">آخر جلب: —</b></p>
     <div class="ibody" id="cloudPanel">
 <div class="cloudBar">
     <button class="btn primary" id="cloudRefresh" type="button">🔄 تحديث من Supabase</button>
@@ -2224,7 +2224,7 @@ window.InfinitySSO = (function(){
       <div class="block">
         <div class="bt">المزامنة إلى منصاتي</div>
         <div class="note">١) حط إعدادات المساعد هنا مرة وحدة · ٢) اختر المنصات · ٣) اكتب باسوورد · ٤) «تأكيد ومزامنة». الإعدادات تُشفَّر قبل الرفع (السحابة ما تشوف المفاتيح)، والمنصة تستقبلها لما تكتب نفس الباسوورد هناك وتضغط «تأكيد ومزامنة».</div>
-        <label class="chk"><input type="checkbox" id="tgtDash" checked> لوحة القيادة (هنا — المصدر)</label>
+        <label class="chk"><input type="checkbox" id="tgtDash" checked> Infinity Dashboard (هذه اللوحة — المصدر)</label>
         <label class="chk"><input type="checkbox" id="tgtInf" checked> Infinity Platform</label>
         <label class="chk"><input type="checkbox" id="tgtAroma" checked> مختبر العطور (Aroma Lab)</label>
         <div class="note" style="margin:6px 0 8px">اللوحة تستخدم نفس هذه الإعدادات مباشرة لمساعدها الشخصي؛ الخيارات الأخرى هي المنصات التي تستقبلها بالمزامنة.<br>شجرة العائلة ما فيها مساعد شخصي — تصير منصة رابعة أول ما نضيفه لها.</div>
@@ -5315,7 +5315,10 @@ refresh(false);
         if(c&&c.at&&Date.now()-c.at<ARCHE_TTL&&Array.isArray(c.list)){ AR_CACHE=c.list; AR_AT=c.at; return Promise.resolve(AR_CACHE); }
       }catch(e){}
     }
-    return fetch('https://api.github.com/users/'+OWNER+'/repos?per_page=100&sort=pushed',{headers:ghHeaders(),cache:'no-store'})
+    var tok=null; try{ tok=localStorage.getItem(PATKEY); }catch(e){}
+    var ep=tok? ('https://api.github.com/user/repos?per_page=100&sort=pushed&affiliation=owner')
+              : ('https://api.github.com/users/'+OWNER+'/repos?per_page=100&sort=pushed');
+    return fetch(ep,{headers:ghHeaders(),cache:'no-store'})
       .then(function(r){ if(!r.ok) throw new Error('HTTP '+r.status); return r.json(); })
       .then(function(list){
         AR_CACHE=(list||[]).filter(function(x){ return x&&!x.fork; }).map(function(x){
@@ -6200,7 +6203,13 @@ refresh(false);
     if((m=/حرج (\d+)/.exec(body)) && +m[1]>0) flags.push('فيه '+m[1]+' خطأ حرج');
     if(/لا يستجيب/.test(body)) flags.push('فيه موقع لا يستجيب');
     if((m=/نجاح البناء: (\d+(?:\.\d+)?)%/.exec(body)) && +m[1]<80) flags.push('نجاح البناء تحت ٨٠٪');
-    out+='\n**الخلاصة:** '+(flags.length? flags.join(' · ')+' — اسألني «ايش الأخطاء الحالية؟» وأنا أفصّل.' : 'الأرقام ما فيها ما يقلق الآن.');
+    var sol=(body.match(/الحل المقترح:\s*([^\n]+)/)||[])[1];
+    var isErr=/^خطأ/.test(label)||/رمز\s+[A-Z]{2,}/.test(body);
+    if(isErr){
+      out+='\n**الخلاصة:** '+(flags.length? flags.join(' · ')+' — ' : '')+(sol? ('الحل: '+sol) : 'راجع السبب والحل فوق.');
+    } else {
+      out+='\n**الخلاصة:** '+(flags.length? flags.join(' · ')+' — اسألني «ايش الأخطاء الحالية؟» وأنا أفصّل.' : 'الأرقام ما فيها ما يقلق الآن.');
+    }
     return {text:out, acts:[{t:'fix',text:fixBrief(C)}]};
   }
   function askBlock(kind){
