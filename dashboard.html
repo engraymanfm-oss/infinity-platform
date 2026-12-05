@@ -1007,6 +1007,7 @@ html[data-ro="1"] #assistChat{display:none!important}
 #assistFab img{width:40px;height:40px;border-radius:50%;object-fit:cover;pointer-events:none}
 #assistFab:hover{transform:translateY(-2px);border-color:var(--gold)}
 #assistFab:focus-visible{outline:2px solid var(--gold);outline-offset:3px}
+body.ac-open #assistFab{opacity:0;pointer-events:none;transform:scale(.85)}
 #assistFab .af-dot{position:absolute;top:5px;inset-inline-end:5px;width:9px;height:9px;border-radius:50%;
   background:var(--ok);border:2px solid #04070E;box-shadow:0 0 8px rgba(76,195,138,.8)}
 #assistFab .af-dot.key{background:var(--gold);box-shadow:0 0 8px rgba(240,225,196,.8)}
@@ -5702,11 +5703,12 @@ refresh(false);
 
   function openChat(){
     CHAT.classList.add('on');
+    document.body.classList.add('ac-open');
     statusLine();
     setTimeout(scrollEnd,30);
     try{ IN.focus(); }catch(e){}
   }
-  function closeChat(){ CHAT.classList.remove('on'); }
+  function closeChat(){ CHAT.classList.remove('on'); document.body.classList.remove('ac-open'); }
 
   function greet(){
     if(MSGS.length) return;
