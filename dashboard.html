@@ -1045,13 +1045,11 @@ html[data-ro="1"] #assistChat,html[data-ro="1"] .askinf{display:none!important}
   z-index:58;width:56px;height:56px;border-radius:16px;border:1px solid var(--goldLine);cursor:pointer;padding:0;
   display:grid;place-items:center;background:linear-gradient(150deg,rgba(11,34,68,.96),rgba(4,12,26,.98));
   box-shadow:0 14px 34px rgba(0,0,0,.45),0 0 0 1px rgba(240,225,196,.10) inset;transition:.22s}
-#assistFab img{width:44px;height:44px;object-fit:contain;border-radius:0;border:0;pointer-events:none}
+#assistFab img{width:100%;height:100%;object-fit:cover;border-radius:15px;border:0;pointer-events:none}
 #assistFab:hover{transform:translateY(-2px);border-color:var(--gold)}
 #assistFab:focus-visible{outline:2px solid var(--gold);outline-offset:3px}
 body.ac-open #assistFab{opacity:0;pointer-events:none;transform:scale(.85)}
-#assistFab .af-dot{position:absolute;top:5px;inset-inline-end:5px;width:9px;height:9px;border-radius:50%;
-  background:var(--ok);border:2px solid #04070E;box-shadow:0 0 8px rgba(76,195,138,.8)}
-#assistFab .af-dot.key{background:var(--gold);box-shadow:0 0 8px rgba(240,225,196,.8)}
+#assistFab .af-dot{display:none}
 [data-theme="light"] #assistFab{background:linear-gradient(150deg,#fff,#F0F3F8)}
 [data-theme="light"] #assistFab .af-dot{border-color:#F7F5EF}
 
@@ -5216,7 +5214,6 @@ refresh(false);
 <!-- v46 · مساعد لوحة القيادة: زر عائم + نافذة محادثة (للمالك فقط) -->
 <button id="assistFab" type="button" aria-label="مساعد Infinity" title="مساعد Infinity" aria-expanded="false" aria-controls="assistChat">
   <img src="assets/dashboard-icon-192.png" alt="">
-  <span class="af-dot" aria-hidden="true"></span>
 </button>
 <section id="assistChat" role="region" aria-label="مساعد Infinity">
   <header id="acHead">
