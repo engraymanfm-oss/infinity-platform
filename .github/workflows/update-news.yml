@@ -1,5 +1,7 @@
 name: Update News
 
+# تحديث المنصة قسمًا قسمًا من الداشبورد (workflow_dispatch.inputs.section)
+# أو الدورة الكاملة المجدولة كل 4 ساعات (section=all).
 on:
   push:
     branches: [ main ]
@@ -14,13 +16,28 @@ on:
     # الدورة الكاملة — كل 4 ساعات، بالرياض: 03:17 · 07:17 · 11:17 · 15:17 · 19:17 · 23:17
     # برشلونة الحية صارت وركفلو مستقلًا: barca-live.yml كل 15 دقيقة
     - cron: '17 0,4,8,12,16,20 * * *'
-  workflow_dispatch: {}
+  workflow_dispatch:
+    inputs:
+      section:
+        description: 'القسم المطلوب: all · news · ai · apps_games · boxoffice · anime_movies · football · devices'
+        type: choice
+        default: all
+        options:
+          - all
+          - news
+          - ai
+          - apps_games
+          - boxoffice
+          - anime_movies
+          - football
+          - devices
 
 
 permissions:
   contents: write
   pages: write
   id-token: write
+  actions: write
 
 concurrency:
   group: pages
@@ -29,23 +46,86 @@ concurrency:
 jobs:
   update:
     runs-on: ubuntu-latest
+    env:
+      SECTION: ${{ github.event.inputs.section || 'all' }}
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5
         with:
           python-version: '3.11'
-      - run: pip install -r scripts/requirements.txt 2>/dev/null || true
+      - name: تجهيز الاعتماديات
+        run: |
+          pip install -r scripts/requirements.txt 2>/dev/null || true
+          pip install -q google-play-scraper 2>/dev/null || echo "google-play-scraper غير متاح — ألعاب أندرويد تُتخطى"
+      - name: القسم المطلوب
+        run: echo "SECTION=$SECTION"
+
+      # ── الدورة الكاملة (schedule) ───────────────────────────────────────────
       - name: الدورة الكاملة (كل 4 ساعات)
+        if: env.SECTION == 'all'
         run: python3 scripts/update_news.py
-      - name: نمو الكتالوجات (أفلام · أنمي · تطبيقات)
+      - name: نمو الكتالوجات (أفلام · أنمي · تطبيقات · ألعاب)
+        if: env.SECTION == 'all'
         run: python3 scripts/auto_grow.py
-      - run: python3 scripts/tmdb_cinema.py
-        env:
-          TMDB_API_KEY: ${{ secrets.TMDB_API_KEY }}
-      - name: درجات الذكاء والأجهزة الحية (بند 5)
+
+      # ── الأخبار العامة والتقنية ────────────────────────────────────────────
+      - name: الأخبار العامة والتقنية
+        if: env.SECTION == 'news'
+        run: python3 scripts/update_news.py --section news
+
+      # ── حرب الذكاء الاصطناعي ───────────────────────────────────────────────
+      - name: أخبار الذكاء الاصطناعي
+        if: env.SECTION == 'ai'
+        run: python3 scripts/update_news.py --section ai
+      - name: درجات الذكاء الحية (Arena · Artificial Analysis)
+        if: env.SECTION == 'all' || env.SECTION == 'ai' || env.SECTION == 'devices'
         run: python3 scripts/ai_scores_live.py
       - name: مراقب تغيّر الدرجات (مقارنة قديم/جديد + تعليم)
+        if: env.SECTION == 'all' || env.SECTION == 'ai' || env.SECTION == 'devices'
         run: python3 scripts/ai_scores_diff.py
+
+      # ── التطبيقات والألعاب التراكمية ───────────────────────────────────────
+      - name: نمو التطبيقات والألعاب
+        if: env.SECTION == 'apps_games'
+        run: |
+          python3 scripts/auto_grow.py --section apps
+          python3 scripts/auto_grow.py --section games
+      - name: أخبار الألعاب
+        if: env.SECTION == 'apps_games'
+        run: python3 scripts/update_news.py --section apps_games
+
+      # ── شباك التذاكر ───────────────────────────────────────────────────────
+      - name: شباك التذاكر و«فين تشاهده» (TMDB)
+        if: env.SECTION == 'all' || env.SECTION == 'boxoffice' || env.SECTION == 'anime_movies'
+        run: python3 scripts/tmdb_cinema.py
+        env:
+          TMDB_API_KEY: ${{ secrets.TMDB_API_KEY }}
+
+      # ── الأنمي والأفلام التراكمية ──────────────────────────────────────────
+      - name: أخبار الأنمي والأفلام
+        if: env.SECTION == 'anime_movies'
+        run: python3 scripts/update_news.py --section anime_movies
+      - name: نمو كتالوجات الأفلام والأنمي
+        if: env.SECTION == 'anime_movies'
+        run: |
+          python3 scripts/auto_grow.py --section movies
+          python3 scripts/auto_grow.py --section anime
+
+      # ── الكورة والمباريات اليومية ──────────────────────────────────────────
+      - name: الكورة والمباريات اليومية
+        if: env.SECTION == 'football'
+        run: python3 scripts/update_news.py --section football
+      - name: تشغيل برشلونة الحية
+        if: env.SECTION == 'all' || env.SECTION == 'football'
+        run: |
+          curl -sS -o /dev/null -w "barca-live dispatch: %{http_code}\n" -X POST \
+            -H "Authorization: Bearer ${{ secrets.GITHUB_TOKEN }}" \
+            -H "Accept: application/vnd.github+json" \
+            -H "X-GitHub-Api-Version: 2022-11-28" \
+            https://api.github.com/repos/${{ github.repository }}/actions/workflows/barca-live.yml/dispatches \
+            -d '{"ref":"main"}'
+
+      # ── الحفظ ──────────────────────────────────────────────────────────────
       - name: Commit and push if changed
         run: |
           git config user.name "infinity-bot"
@@ -54,17 +134,17 @@ jobs:
           if git diff --cached --quiet; then
             echo "لا تغييرات — لا كوميت"
           else
-            git commit -m "news: تحديث تلقائي للأخبار [skip ci]"
+            git commit -m "news($SECTION): تحديث يدوي للقسم [skip ci]"
             git pull --rebase --autostash -q origin main
             git push || { sleep 20; git rebase --abort 2>/dev/null || true; git pull --rebase --autostash -q origin main && git push; } || { sleep 45; git rebase --abort 2>/dev/null || true; git pull --rebase --autostash -q origin main && git push; }
           fi
       - name: مؤشر النجاح
         if: success()
         run: |
-          python3 scripts/cycle_status.py ok "اكتملت بنجاح"
-          git add -A && (git commit -m "status: نجحت الدورة [skip ci]" || true) && git pull --rebase --autostash -q origin main && git push
+          python3 scripts/cycle_status.py ok "اكتمل القسم $SECTION بنجاح"
+          git add -A && (git commit -m "status: نجح القسم $SECTION [skip ci]" || true) && git pull --rebase --autostash -q origin main && git push
       - name: مؤشر الفشل
         if: failure()
         run: |
-          python3 scripts/cycle_status.py failed "فشلت إحدى خطوات الدورة — راجع السجل"
-          git add -A && (git commit -m "status: فشلت الدورة [skip ci]" || true) && (git pull --rebase --autostash -q origin main && git push || true)
+          python3 scripts/cycle_status.py failed "فشل القسم $SECTION — راجع السجل"
+          git add -A && (git commit -m "status: فشل القسم $SECTION [skip ci]" || true) && (git pull --rebase --autostash -q origin main && git push || true)
