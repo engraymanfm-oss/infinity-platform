@@ -6230,13 +6230,12 @@ refresh(false);
   function selKey(){ try{ if(typeof state!=='undefined'&&state&&SEL[state.sel]) return SEL[state.sel]; }catch(e){} return ''; }
   function set(h){ if(h===LAST) return; LAST=h; box.innerHTML=h; }
 
+  /* المنصات الثلاث تُعرض دائمًا جنبًا إلى جنب (حتى بصفر أونلاين) — الحضور يملأ الأرقام، ولا يُخفي بطاقة. */
+  var BASE=['inf','aroma','tree'];
   function render(){
     if(!AGG) return;
     var keys=Object.keys(AGG);
-    if(!keys.length){
-      set('<div class="lv-empty">ما وصلت نبضة بعد — البطاقة تتحرك أول ما يدخل أحد أي منصة (وتحتاج تحديث الصفحات الثلاث).</div>');
-      return;
-    }
+    BASE.forEach(function(k){ if(keys.indexOf(k)<0) keys.push(k); });
     var sel=selKey();
     keys.sort(function(a,b){
       if(a===sel) return -1; if(b===sel) return 1;
