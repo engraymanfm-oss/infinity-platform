@@ -6651,11 +6651,75 @@ refresh(false);
       .replace(/`([^`]+)`/g,'$1')
       .replace(/_([^_\n]+)_/g,'$1')
       .replace(/^\s*#{1,4}\s*/gm,'')
-      .replace(/^\s*[-•*]\s*/gm,' ')
+      .replace(/^\s*(?:[-\u2013\u2014]\s+|[•*]\s*)/gm,' ')
       .replace(/[\u2600-\u27BF\uFE0F\u200D]|[\uD800-\uDBFF][\uDC00-\uDFFF]/g,' ')
       .replace(/[|<>#]/g,' ')
       .replace(/\s+/g,' ').trim();
   }
+  /* v1.3.4 · نطق الأرقام بالإنجليزية: ElevenLabs يقرأ 0-9 وسط نص عربي بالعربية («سبعمائة واثنا عشر»)،
+     فنحوّلها هنا إلى كلمات إنجليزية داخل نص النطق فقط. النص المعروض في الشات يبقى أرقامًا 0-9. */
+  var EN_ONES=['zero','one','two','three','four','five','six','seven','eight','nine','ten',
+    'eleven','twelve','thirteen','fourteen','fifteen','sixteen','seventeen','eighteen','nineteen'];
+  var EN_TENS=['','','twenty','thirty','forty','fifty','sixty','seventy','eighty','ninety'];
+  var EN_SCALES=['','thousand','million','billion','trillion'];
+  function enDigitWords(s){
+    return String(s==null? '':s).split('').map(function(d){ return EN_ONES[+d]||'zero'; }).join(' ');
+  }
+  function enBelow1000(n){
+    var out=[], h=Math.floor(n/100), r=n%100;
+    if(h) out.push(EN_ONES[h]+' hundred');
+    if(r){
+      if(r<20) out.push(EN_ONES[r]);
+      else { var t=EN_TENS[Math.floor(r/10)], o=r%10; out.push(o? t+'-'+EN_ONES[o] : t); }
+    }
+    return out.join(' ');
+  }
+  /* الأعداد حتى 6 خانات تُقرأ كلمات، والأرقام التي تبدأ بصفر أو الرموز الأطول من 6 خانات تُقرأ خانة بخانة.
+     الأرقام المفصولة بفواصل آلاف (1,000,000) تُقرأ كلمات مهما طالت لأنها كميات لا رموز. */
+  function enIntWords(s, grouped){
+    var str=String(s==null? '':s).replace(/[,\u066C]/g,'');
+    if(!/^\d+$/.test(str)) return String(s==null? '':s);
+    if(str.length>1 && str.charAt(0)==='0') return enDigitWords(str);
+    if(str.length>(grouped? 15 : 6)) return enDigitWords(str);
+    var n=parseInt(str,10);
+    if(!n) return 'zero';
+    var groups=[];
+    while(n>0){ groups.unshift(n%1000); n=Math.floor(n/1000); }
+    var out=[];
+    for(var i=0;i<groups.length;i++){
+      if(!groups[i]) continue;
+      var sc=groups.length-1-i;
+      out.push(enBelow1000(groups[i])+(sc&&EN_SCALES[sc]? ' '+EN_SCALES[sc] : ''));
+    }
+    return out.join(' ');
+  }
+  /* يحوّل كل رقم داخل النص إلى كلمات إنجليزية: 24 ← twenty-four · 3.5 ← three point five ·
+     96% ← ninety-six percent · 05 ← zero five · -7 ← minus seven · 712 ← seven hundred twelve */
+  function enSpeakNumbers(t){
+    var s=String(t==null? '':t);
+    if(!s) return s;
+    s=s.replace(/\u066C/g,',').replace(/\u066B/g,'.');        /* فاصلة الآلاف والفاصلة العشرية العربية */
+    s=s.replace(/([+\-]?)(\d{1,3}(?:,\d{3})+|\d+)(?:\.(\d+))?/g,
+      function(m, sign, ints, dec, off, whole){
+        var prev=(off>0)? whole.charAt(off-1) : '';
+        var pre='';
+        /* الإشارة سالبة/موجبة فقط إذا لم تكن ملتصقة بحرف أو رقم (24-30 ليست سالبًا) */
+        if(sign && (!prev || !/[\d\u0660-\u0669\u06F0-\u06F9A-Za-z\u0600-\u06FF]/.test(prev))){
+          pre=(sign==='-')? 'minus ' : 'plus ';
+        }
+        var w=(pre==='plus ')? enDigitWords(String(ints).replace(/,/g,'')) : enIntWords(ints, ints.indexOf(',')>=0);
+        if(dec) w+=' point '+enDigitWords(dec);
+        return ' '+pre+w+' ';
+      });
+    return s.replace(/\s*[%\u066A\uFF05]\s*/g,' percent ').replace(/\s+([،؛,.!?؟:])/g,'$1').replace(/\s+/g,' ').trim();
+  }
+  /* نص النطق النهائي: تنظيف الماركداون + أرقام إنجليزية كلمات عند تفعيل الخيار */
+  function speechText(t){
+    var plain=stripForSpeech(toEnDigits(t));
+    return enDigitsOn()? enSpeakNumbers(plain) : plain;
+  }
+  window.__dashEnSpeakNumbers=enSpeakNumbers;
+  window.__dashSpeechText=speechText;
   function stopSpeech(){
     SPK.seq++;
     if(SPK.abort){ try{ SPK.abort.abort(); }catch(e){} SPK.abort=null; }
@@ -6700,7 +6764,7 @@ refresh(false);
   }
   function speak(text, opts){
     opts=opts||{};
-    var t=stripForSpeech(toEnDigits(text));
+    var t=speechText(text);
     var finish=function(err){ try{ if(opts.done) opts.done(err||null); }catch(e){} };
     if(!t){ finish('empty'); return; }
     stopSpeech();
@@ -6968,7 +7032,7 @@ refresh(false);
   }
   function lvSpeak(text){
     if(!LIVE.on) return;
-    var plain=stripForSpeech(toEnDigits(text)).slice(0,900);
+    var plain=speechText(text).slice(0,900);
     if(!plain){ lvSpeechDone(LIVE.speakGen); return; }
     var my=++LIVE.speakGen;
     LIVE.speaking=true; LIVE.busy=false;
