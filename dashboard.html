@@ -1123,6 +1123,52 @@ body.ac-open #assistFab{opacity:0;pointer-events:none;transform:scale(.85)}
 [data-theme="light"] #assistChat{background:linear-gradient(158deg,#FFFFFF,#F7F5EF)}
 #assistChat.on{display:flex}
 @keyframes acIn{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
+/* ===== v52 · صحة المنصات الأربع + الخط الزمني + سجل العمليات ===== */
+#hmGrid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px}
+.hm{position:relative;border:1px solid var(--line);border-radius:14px;padding:12px;background:var(--chip);display:flex;flex-direction:column;gap:7px;min-height:196px;transition:border-color .2s}
+.hm:hover{border-color:var(--goldLine)}
+.hm .hm-top{display:flex;align-items:center;gap:8px;min-width:0}
+.hm .hm-top img{width:26px;height:26px;border-radius:8px;object-fit:contain;background:rgba(4,12,26,.35);flex:none}
+.hm .hm-top b{font-size:11.5px;color:var(--num);line-height:1.35;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.hm .hm-row{display:flex;align-items:baseline;justify-content:space-between;gap:6px}
+.hm .hm-score{font-size:26px;font-weight:800;letter-spacing:-.02em;color:var(--num);font-variant-numeric:tabular-nums;line-height:1}
+.hm .hm-score i{font-size:10px;font-style:normal;color:var(--faint);font-weight:600}
+.hm .hm-st{display:inline-flex;align-items:center;gap:5px;font-size:9.5px;font-weight:700}
+.hm .hm-st i{width:6px;height:6px;border-radius:50%;background:currentColor}
+.hm .hm-st.ok{color:var(--ok)}.hm .hm-st.warn{color:var(--gold)}.hm .hm-st.bad{color:var(--bad)}.hm .hm-st.unk{color:var(--faint)}
+.hm .hm-bar{height:5px;border-radius:5px;background:rgba(127,178,229,.16);overflow:hidden}
+.hm .hm-bar i{display:block;height:100%;border-radius:5px;background:linear-gradient(90deg,#7FB2E5,#F0E1C4);transition:width .35s ease}
+.hm .hm-meta{font-size:9.5px;color:var(--faint);line-height:1.75}
+.hm .hm-meta b{color:var(--dim);font-weight:600}
+.hm .hm-acts{display:flex;gap:5px;flex-wrap:wrap;margin-top:auto}
+.hm .hm-acts button,.hm .hm-acts a{font:inherit;font-size:9.5px;padding:6px 8px;border-radius:8px;border:1px solid var(--line2);background:transparent;color:var(--dim);cursor:pointer;text-decoration:none;line-height:1.2}
+.hm .hm-acts button:hover,.hm .hm-acts a:hover{border-color:var(--goldLine);color:var(--num)}
+#tlStrip{display:flex;gap:2px;height:24px;margin:4px 0 2px}
+#tlStrip span{flex:1 1 0;border-radius:2px;background:rgba(127,178,229,.16);min-width:1px}
+#tlStrip span.ok{background:rgba(76,195,138,.85)}#tlStrip span.bad{background:rgba(229,101,83,.9)}#tlStrip span.warn{background:rgba(229,180,91,.9)}#tlStrip span.run{background:rgba(56,117,176,.95)}
+#tlLegend{display:flex;gap:12px;flex-wrap:wrap;font-size:9px;color:var(--faint);margin-bottom:10px}
+#tlLegend i{display:inline-block;width:8px;height:8px;border-radius:2px;margin-inline-end:4px;vertical-align:-1px}
+#incList{display:grid;gap:8px}
+.inc{border:1px solid var(--line);border-radius:12px;padding:10px;background:var(--chip);display:grid;gap:6px}
+.inc .inc-h{display:flex;justify-content:space-between;gap:8px;align-items:center;flex-wrap:wrap}
+.inc b{font-size:11px;color:var(--num)}
+.inc .inc-tag{font-size:9px;padding:1px 7px;border-radius:999px;border:1px solid var(--line2);color:var(--faint)}
+.inc .inc-tag.crit{color:var(--bad);border-color:rgba(229,101,83,.4)}
+.inc .inc-tag.warn{color:var(--gold);border-color:var(--goldLine)}
+.inc .inc-m{font-size:10px;color:var(--dim);line-height:1.75}
+.inc .inc-acts{display:flex;gap:5px;flex-wrap:wrap}
+.inc .inc-acts button{font:inherit;font-size:9.5px;padding:5px 8px;border-radius:8px;border:1px solid var(--line2);background:transparent;color:var(--dim);cursor:pointer}
+.inc .inc-acts button:hover{border-color:var(--goldLine);color:var(--num)}
+.inc .inc-acts button.pri{border-color:var(--goldLine);color:var(--num);font-weight:700}
+#alList{display:grid;gap:2px;max-height:260px;overflow:auto}
+.al-row{display:grid;grid-template-columns:58px 1fr 86px;gap:8px;font-size:9.5px;padding:5px 6px;border-bottom:1px dashed var(--line);color:var(--dim);align-items:center}
+.al-row b{color:var(--num);font-weight:600}
+.al-row span:last-child{color:var(--faint);text-align:end}
+#alEmpty{font-size:10px;color:var(--faint);padding:6px}
+.al-sec{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:8px;font-size:10px;color:var(--dim);align-items:center}
+.al-sec .pill{font-size:9.5px}
+@media(max-width:980px){#hmGrid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:560px){#hmGrid{grid-template-columns:1fr}.hm{min-height:0}}
 #acHead{display:flex;align-items:center;gap:9px;padding:11px 12px;border-bottom:1px solid var(--line);
   background:linear-gradient(140deg,rgba(240,225,196,.10),rgba(240,225,196,.02))}
 #acHead .ac-logo{width:34px;height:34px;object-fit:contain;border:0;border-radius:0;background:transparent;flex:none}
@@ -1215,8 +1261,14 @@ body.ac-open #assistFab{opacity:0;pointer-events:none;transform:scale(.85)}
 #acFoot .ac-fbtns{display:inline-flex;gap:9px;flex-wrap:wrap;align-items:center}
 #acFoot button.on{color:var(--gold);font-weight:700;text-decoration:none}
 @media(max-width:640px){
-  #assistChat{inset-inline:8px;left:8px;width:auto;max-width:none;bottom:8px;height:calc(100dvh - 16px);border-radius:16px}
+  #assistChat{inset-inline:0;left:0;width:100%;max-width:none;bottom:0;height:min(90dvh,780px);border-radius:18px 18px 0 0;
+    padding-bottom:env(safe-area-inset-bottom);animation:none;transform:translateY(14px);opacity:0;
+    transition:transform .22s ease,opacity .22s ease}
+  #assistChat.on{display:flex;transform:none;opacity:1}
   #assistFab{bottom:max(14px,calc(env(safe-area-inset-bottom) + 10px))}
+  #acFoot button,#acChips button,#acLiveBtn{min-height:44px}
+  #acSend{width:44px;height:44px}
+  #acIn{font-size:16px}
 }
 </style>
 </head>
@@ -2002,6 +2054,41 @@ window.InfinitySSO = (function(){
     <div class="pc-grid" id="pcGrid"></div>
   </section>
 
+  <!-- v52 · صحة المنصات الأربع -->
+  <section class="panel" id="healthPanel" aria-label="صحة المنصات الأربع">
+    <div class="phead">
+      <h2>صحة المنصات الأربع</h2>
+      <span class="phead-r"><span class="hint" id="hmHint">فحص مباشر + لقطة محفوظة</span><button class="askinf" type="button" id="hmAsk" aria-label="اسأل المساعد عن صحة المنصات">اسأل المساعد</button></span>
+    </div>
+    <div id="hmGrid" aria-live="polite"></div>
+  </section>
+
+  <!-- v52 · الخط الزمني والحوادث · 24 ساعة -->
+  <section class="panel" id="incPanel" aria-label="الخط الزمني والحوادث">
+    <div class="phead">
+      <h2>الخط الزمني والحوادث · 24 ساعة</h2>
+      <span class="phead-r"><span class="hint" id="tlHint">—</span></span>
+    </div>
+    <div id="tlStrip" role="img" aria-label="شريط آخر 24 ساعة لكل دورة"></div>
+    <div id="tlLegend">
+      <span><i style="background:rgba(76,195,138,.85)"></i>نجحت</span>
+      <span><i style="background:rgba(229,101,83,.9)"></i>فشلت</span>
+      <span><i style="background:rgba(229,180,91,.9)"></i>ملغاة/معلّقة</span>
+      <span><i style="background:rgba(56,117,176,.95)"></i>جارٍ الآن</span>
+    </div>
+    <div id="incList"></div>
+  </section>
+
+  <!-- v52 · سجل العمليات والأمان -->
+  <section class="panel" id="auditPanel" aria-label="سجل العمليات والأمان">
+    <div class="phead">
+      <h2>سجل العمليات والأمان</h2>
+      <span class="phead-r"><span class="hint" id="alHint">محلي في متصفحك فقط</span><button class="askinf" type="button" id="alAsk" aria-label="اسأل المساعد عن سجل العمليات">اسأل المساعد</button></span>
+    </div>
+    <div class="al-sec" id="alSec"></div>
+    <div id="alList"></div>
+  </section>
+
   <div class="toolbar">
     <label class="search" for="q">
       <svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.6-3.6"/></svg>
@@ -2313,7 +2400,7 @@ window.InfinitySSO = (function(){
 
       <div class="block">
         <div class="bt">GitHub Token (PAT) — اختياري</div>
-        <div class="note" style="margin:0 0 7px">للمساعد الهجين: بوجوده يفتح Issue بتقرير الخطأ ويعيد تشغيل أي workflow فاشل من داخل اللوحة مباشرة، ويرفع حد طلبات GitHub من 60 إلى 5000/ساعة. يُحفظ في متصفحك (localStorage) فقط، ولا يُرسل إلى أي جهة غير api.github.com.</div>
+        <div class="note" style="margin:0 0 7px">للمساعد الهجين: بوجوده يفتح Issue بتقرير الخطأ ويعيد تشغيل أي workflow فاشل من داخل اللوحة مباشرة، ويرفع حد طلبات GitHub من 60 إلى 5000/ساعة. يُحفظ في <b>جلسة هذا التبويب فقط (sessionStorage)</b> ويُمسح بإغلاقه — لا يبقى على الجهاز — ولا يُرسل إلى أي جهة غير api.github.com.</div>
         <div class="fld"><input id="dashPat" type="password" dir="ltr" placeholder="ghp_… أو github_pat_…" spellcheck="false" autocomplete="off"></div>
         <div class="acts">
           <button class="btn primary" id="dashPatSave" type="button">حفظ التوكن</button>
@@ -2402,6 +2489,13 @@ window.InfinitySSO = (function(){
 const OWNER = "engraymanfm-oss";
 const DAY = 86400000, WINDOW = 14, TTL = 5 * 60000;
 const PAT_KEY = "igc-pat", CACHE_KEY = "igc-cache-v3", THEME_KEY = "igc-theme", LITE_KEY = "igc-lite";
+const PAT_SESSION_KEY = "igc-pat-session";
+/* v52 · توكن GitHub: يفضّل توكن الجلسة (sessionStorage) على المتخزن الدائم في localStorage.
+   توكن الجلسة يُمسح بإغلاق التبويب ولا يبقى على الجهاز، حسب طلب أيمن. */
+function patToken(){
+  try{ var s=sessionStorage.getItem(PAT_SESSION_KEY); if(s) return s; }catch(e){}
+  try{ return localStorage.getItem(PAT_KEY)||""; }catch(e){ return ""; }
+}
 const MONTHS = ["يناير","فبراير","مارس","أبريل","مايو","يونيو","يوليو","أغسطس","سبتمبر","أكتوبر","نوفمبر","ديسمبر"];
 const REPOS = [
   {id:"infinity-platform",   ar:"منصة إنفينيتي", color:"#F0E1C4", site:"https://engraymanfm-oss.github.io/infinity-platform/",  icon:"stack",
@@ -2496,7 +2590,7 @@ window.__dashLiveObj = function(){ return LIVE; };
 /* ===================== الشبكة ===================== */
 function authHeaders() {
   const h = { Accept: "application/vnd.github+json" };
-  const t = localStorage.getItem(PAT_KEY);
+  const t = patToken();
   if (t) h.Authorization = "Bearer " + t;
   return h;
 }
@@ -2712,11 +2806,14 @@ function setPill(kind, txt) {
    وإلا فهو غير مربوط فعلًا. لا تُستنتج الحالة من AUTH_BAD وحده أبدًا. */
 function patInfo() {
   let t = "";
-  try { t = localStorage.getItem(PAT_KEY) || ""; } catch (e) {}
+  try { t = patToken() || ""; } catch (e) {}
+  let sess = false;
+  try { sess = !!sessionStorage.getItem(PAT_SESSION_KEY); } catch (e) {}
   let sealed = false;
   try { sealed = !!(typeof STORE !== "undefined" && STORE && STORE.secrets && STORE.secrets.pat); } catch (e) {}
   return {
     live: !!t,
+    session: sess,
     sealed: sealed,
     has: !!t || sealed,
     tail: t ? (t.slice(0, 4) + "…" + t.slice(-4)) : (sealed ? "مخزّن مشفّرًا في حسابك" : ""),
@@ -2777,7 +2874,7 @@ function renderStatus(fromCache) {
 
   let rate = "";
   if (RATE.remaining != null) {
-    rate = "حد GitHub: " + RATE.remaining + " من " + (RATE.limit || "—") + " طلب" + (localStorage.getItem(PAT_KEY) ? " (توكن مربوط)" : " (بدون توكن)");
+    rate = "حد GitHub: " + RATE.remaining + " من " + (RATE.limit || "—") + " طلب" + (patToken() ? " (توكن مربوط)" : " (بدون توكن)");
   }
   $("#rateLine").textContent = rate;
   $("#srcLine").textContent = partial.length ? "نقص جزئي: " + partial.join(" · ") : "";
@@ -3236,7 +3333,7 @@ function renderActions() {
     return '<button class="act" data-kind="' + a.kind + '" data-file="' + esc(a.file || "") + '" data-repo="' + esc(a.repo || rid) + '">' + inner + "</button>";
   }).join("");
   $$("#actGrid .act[data-kind]").forEach(b => b.onclick = () => runAction(b));
-  const hasPat = !!localStorage.getItem(PAT_KEY);
+  const hasPat = !!patToken();
   let note;
   if (rid === "infinity-platform") {
     note = "تُشغَّل على engraymanfm-oss/infinity-platform · main" +
@@ -3367,7 +3464,7 @@ function renderSections() {
     '</div>';
   }).join("");
   $$("#secGroups .sbtn[data-file]").forEach(b => b.onclick = () => runSection(b));
-  const hasPat = !!localStorage.getItem(PAT_KEY);
+  const hasPat = !!patToken();
   const n = groups.reduce((a, g) => a + g.items.length + (g.extra || []).length, 0);
   $("#secNote").textContent = n + " زرًا · " + (state.sel === "all" ? "المنصات الثلاث" : groups[0].repo) +
     (hasPat ? " · التوكن مربوط، التشغيل مباشر" : " · اربط توكن GitHub (صلاحية Actions: write) لتعمل الأزرار مباشرة");
@@ -3380,7 +3477,7 @@ async function runSection(btn) {
   const repo = btn.dataset.repo, file = btn.dataset.file, sec = btn.dataset.section;
   const st = btn.querySelector(".stt");
   const name = btn.querySelector(".lb b").textContent;
-  if (!localStorage.getItem(PAT_KEY)) {
+  if (!patToken()) {
     btn.dataset.state = "err";
     if (st) st.textContent = "اربط التوكن";
     toast("اربط توكن GitHub أولًا — أزرار الأقسام تشغّل Actions مباشرة", true);
@@ -3597,7 +3694,7 @@ async function probeSupabase(btn) {
 
 async function rerunLast(repoId, btn) {
   if (!guardAct()) return;
-  const pat = localStorage.getItem(PAT_KEY);
+  const pat = patToken();
   const d = DATA[repoId] || {};
   const runs = (d.runs || []).filter(x => x.status === "completed");
   const pages = runs.find(x => /pages/i.test(x.name || ""));
@@ -3627,7 +3724,7 @@ async function rerunLast(repoId, btn) {
 
 async function dispatchFlow(file, btn) {
   if (!guardAct()) return;
-  const pat = localStorage.getItem(PAT_KEY);
+  const pat = patToken();
   if (!pat) { openToken(file); return; }
   const wf = WORKFLOWS.find(w => w.file === file);
   btn.classList.remove("done", "err"); btn.classList.add("busy"); btn.disabled = true;
@@ -3954,7 +4051,7 @@ $("#themeBtn").onclick = () => setTheme(document.documentElement.dataset.theme =
 /* ===================== التوكن ===================== */
 function openToken(wfFile, repoId) {
   if (!canAct()) { toast("ربط توكن GitHub يحتاج صلاحية مشرف أو مالك", true); return; }
-  const t = localStorage.getItem(PAT_KEY);
+  const t = patToken();
   const alt = $("#patAlt");
   const repo = repoId || "infinity-platform";
   if (wfFile) {
@@ -4243,7 +4340,7 @@ function openError(idx, list) {
 }
 
 async function loadJobs(e) {
-  if (!localStorage.getItem(PAT_KEY)) return;
+  if (!patToken()) return;
   const box = $("#jobBox");
   if (!box) return;
   box.innerHTML = '<div class="block"><div class="bt">الخطوات</div><div class="bc">جارٍ قراءة مهام الدورة…</div></div>';
@@ -4265,7 +4362,7 @@ async function loadJobs(e) {
 
 async function rerunRun(repo, id, conclusion) {
   if (!guardAct()) return;
-  if (!localStorage.getItem(PAT_KEY)) { openToken(null, repo); return; }
+  if (!patToken()) { openToken(null, repo); return; }
   const ep = conclusion === "failure" ? "rerun-failed-jobs" : "rerun";
   try {
     const res = await fetch("https://api.github.com/repos/" + OWNER + "/" + repo + "/actions/runs/" + id + "/" + ep, { method: "POST", headers: authHeaders() });
@@ -4283,7 +4380,7 @@ async function rerunRun(repo, id, conclusion) {
 
 async function saveDesc(repo) {
   if (!guardAct()) return;
-  if (!localStorage.getItem(PAT_KEY)) { openToken(null, repo); return; }
+  if (!patToken()) { openToken(null, repo); return; }
   const inp = $("#descInput");
   const val = (inp && inp.value.trim()) || descFor(repo);
   if (!val) { toast("اكتب وصفًا أولًا", true); return; }
@@ -4527,7 +4624,7 @@ async function sbPull() {
 async function ensureSealedPat() {
   if (!canManage()) return false;
   var live = "";
-  try { live = localStorage.getItem(PAT_KEY) || ""; } catch (e) {}
+  try { live = patToken() || ""; } catch (e) {}
   if (STORE.secrets && STORE.secrets.pat) return true;
   if (!live) return false;
   try {
@@ -4625,7 +4722,7 @@ async function openSealed(rec) {
 async function restoreCloudToken() {
   if (!SESS || SESS.role !== "owner") return false;
   const sealed = STORE.secrets && STORE.secrets.pat;
-  if (!sealed || localStorage.getItem(PAT_KEY)) return false;
+  if (!sealed || patToken()) return false;
   const pat = await openSealed(sealed);
   if (pat && /^(ghp_|github_pat_)/.test(pat)) {
     localStorage.setItem(PAT_KEY, pat);
@@ -5100,7 +5197,7 @@ let CLOUD_ROWS = [], CLOUD_AT = 0, CLOUD_LOADED = false, SSO_ACCS = [], SSO_PW_I
 /* v49.4 · التوكن يبقى مربوطًا بعد إعادة التحميل أو العودة للتطبيق أو عودة الشبكة */
 function relinkToken() {
   try { renderLinkPills(); } catch (e) {}
-  if (SESS && canAct() && !localStorage.getItem(PAT_KEY)) { try { restoreCloudToken(); } catch (e) {} }
+  if (SESS && canAct() && !patToken()) { try { restoreCloudToken(); } catch (e) {} }
 }
 window.addEventListener("pageshow", relinkToken);
 window.addEventListener("online", relinkToken);
@@ -5927,6 +6024,306 @@ refresh(false);
 })();
 </script>
 
+<script>
+/* v52 · صحة المنصات الأربع + الخط الزمني والحوادث + سجل العمليات والأمان
+   يعمل فوق البيانات الموجودة في اللوحة (REPOS/DATA/LIVE/CUR) ويقرأ data/status.json
+   إن وُجد كبديل/مصدر إضافي مع بيان عمر اللقطة. لا استعلام دوري إضافي: كل شيء عند الطلب. */
+(function(){
+  "use strict";
+  var AL_KEY='igc-audit-v1', AL_MAX=100;
+  var STATUS={json:null,at:0,err:''};
+  var FIXES=[];
+  function $(id){ return document.getElementById(id); }
+  function nf(n){ return Number(n||0).toLocaleString('en-US'); }
+  function nm(id){ return (typeof PLATFORM_NAMES!=='undefined'&&PLATFORM_NAMES[id])? PLATFORM_NAMES[id] : {en:id,ar:id}; }
+  function lv(){ return (typeof window.__dashLiveObj==='function')? window.__dashLiveObj() : (typeof LIVE!=='undefined'?LIVE:{}); }
+  function tstamp(t){ try{ return dateAr(t); }catch(e){ return '—'; } }
+  function safe(fn,d){ try{ return fn(); }catch(e){ return d; } }
+
+  /* ---------- تنقية أي نص قبل النسخ/التنزيل/الإرسال ---------- */
+  function sanitize(s){
+    return String(s==null?'':s)
+      .replace(/github_pat_[A-Za-z0-9_]{20,}/g,'github_pat_REDACTED')
+      .replace(/gh[pousr]_[A-Za-z0-9]{20,}/g,'ghX_REDACTED')
+      .replace(/AIza[0-9A-Za-z_\-]{25,}/g,'AIza_REDACTED')
+      .replace(/sk-[A-Za-z0-9]{16,}/g,'sk-REDACTED')
+      .replace(/(Bearer\s+)[A-Za-z0-9._\-]{8,}/gi,'$1REDACTED')
+      .replace(/(apikey=)[^&\s"']+/gi,'$1REDACTED')
+      .replace(/eyJ[A-Za-z0-9._\-]{20,}/g,'jwt_REDACTED')
+      .replace(/sb_publishable_[A-Za-z0-9_\-]+/g,'sb_publishable_REDACTED');
+  }
+
+  /* ---------- سجل العمليات (محلي) ---------- */
+  function readLog(){
+    try{ var a=JSON.parse(localStorage.getItem(AL_KEY)||'[]'); return Array.isArray(a)?a:[]; }catch(e){ return []; }
+  }
+  function opLog(platform,action,result){
+    try{
+      var a=readLog();
+      a.unshift({t:Date.now(),p:String(platform||'—').slice(0,40),a:String(action||'').slice(0,60),r:String(result||'تم').slice(0,40)});
+      localStorage.setItem(AL_KEY,JSON.stringify(a.slice(0,AL_MAX)));
+    }catch(e){}
+    renderAuditLog();
+  }
+  window.__dashOpLog=opLog;
+  window.__dashSanitize=sanitize;
+
+  /* ---------- data/status.json ---------- */
+  function loadStatus(){
+    return fetch('data/status.json?t='+Date.now(),{cache:'no-store'})
+      .then(function(r){ if(!r.ok) throw new Error('HTTP '+r.status); return r.json(); })
+      .then(function(j){ STATUS={json:j,at:Date.now(),err:''}; renderHealth(); renderAuditLog(); })
+      .catch(function(e){ STATUS.err=(e&&e.message)||'no'; renderHealth(); renderAuditLog(); });
+  }
+
+  /* ---------- الصحة ---------- */
+  function dashHealth(){
+    var errs=(window.__DASH_ERR||[]).length, broken=0, bad=0;
+    try{ for(var i=0;i<document.images.length;i++){ var im=document.images[i]; if(im&&im.src&&im.complete&&im.naturalWidth===0) broken++; } }catch(e){}
+    try{ ['igc-cache-v3','dash_ac_hist'].forEach(function(k){ var v=localStorage.getItem(k); if(v){ try{ JSON.parse(v); }catch(e){ bad++; } } }); }catch(e){}
+    var s=100; s-=Math.min(30,errs*6); s-=Math.min(18,broken*4); if(bad) s-=15;
+    if(typeof STAMP==='undefined'||!STAMP) s-=30; else if(Date.now()-STAMP>20*60000) s-=8;
+    return {score:Math.max(0,Math.min(100,s)),errs:errs,broken:broken,bad:bad};
+  }
+  function stateOf(score,liveOk,hasData,ageMs){
+    if(!hasData) return {k:'unk',t:'تعذّر التحقق'};
+    if(liveOk===false) return {k:'bad',t:'متعطل'};
+    if(ageMs && ageMs>3*3600000) return {k:'warn',t:'بيانات قديمة'};
+    if(score>=90) return {k:'ok',t:'سليم'};
+    if(score>=60) return {k:'warn',t:'متدهور'};
+    return {k:'bad',t:'متعطل'};
+  }
+  function newestRun(d,filter){
+    var runs=((d&&d.runs)||[]).slice().sort(function(a,b){ return new Date(b.created_at||b.updated_at||0)-new Date(a.created_at||a.updated_at||0); });
+    for(var i=0;i<runs.length;i++){ if(!filter||filter(runs[i])) return runs[i]; }
+    return null;
+  }
+  function runLbl(run){
+    if(!run) return '—';
+    var st=run.status==='completed'? (run.conclusion||'—') : 'جارٍ';
+    return (st==='success'?'نجح':(/fail|timed/.test(st)?'فشل':st==='cancelled'?'ألغيت':st))+' · '+ago(new Date(run.created_at||run.updated_at||0).getTime());
+  }
+  function hmHtml(c){
+    return '<div class="hm" data-r="'+esc(c.id)+'">'+
+      '<div class="hm-top">'+(c.logo?'<img src="'+esc(c.logo)+'" alt="" loading="lazy">':'')+'<b>'+esc(c.name)+'</b></div>'+
+      (c.score==null? '<div class="hm-row"><span class="hm-st unk"><i></i>'+esc(c.st.t)+'</span></div>'
+                    : '<div class="hm-row"><span class="hm-score">'+nf(c.score)+'<i>%</i></span><span class="hm-st '+c.st.k+'"><i></i>'+esc(c.st.t)+'</span></div><div class="hm-bar"><i style="width:'+c.score+'%"></i></div>')+
+      '<div class="hm-meta">'+c.meta+'</div>'+
+      '<div class="hm-acts">'+
+        '<button type="button" data-hm="check" data-r="'+esc(c.id)+'">فحص</button>'+
+        '<button type="button" data-hm="fix" data-r="'+esc(c.id)+'">إصلاح آمن</button>'+
+        '<button type="button" data-hm="ask" data-r="'+esc(c.id)+'">اسأل المساعد</button>'+
+      '</div></div>';
+  }
+  function renderHealth(force){
+    var g=$('hmGrid'); if(!g) return;
+    var live=lv(), cards=[];
+    var dh=dashHealth();
+    cards.push({id:'dash',name:'Infinity Dashboard',logo:'assets/dashboard-icon-192.png',score:dh.score,
+      st:stateOf(dh.score,null,true,0),
+      meta:'• آخر فحص: الآن · <b>فحص مباشر</b><br>• أخطاء التشغيل: '+nf(dh.errs)+' · صور مكسورة: '+nf(dh.broken)+(dh.bad? ' · كاش تالف: '+dh.bad:'')+'<br>• بيانات GitHub: '+((typeof STAMP!=='undefined'&&STAMP)? (FROM_CACHE?'لقطة محفوظة ':'فحص مباشر ')+ago(STAMP) : 'لم تُجلب')});
+    (typeof REPOS!=='undefined'?REPOS:[]).forEach(function(r){
+      var d=(typeof DATA!=='undefined')?DATA[r.id]:null;
+      var l=live[r.id]||null;
+      var sj=(STATUS.json&&STATUS.json.platforms&&STATUS.json.platforms[r.id])||null;
+      var age=d&&d.info? Date.now()-new Date(d.info.pushed_at).getTime() : (STAMP? Date.now()-STAMP : Infinity);
+      var score=d&&d.info? safe(function(){ return healthOf(r); },null) : (sj&&typeof sj.health==='number'? sj.health : null);
+      var src = (sj && sj.checked_at)? 'status.json' : ((typeof STAMP!=='undefined'&&STAMP)? (FROM_CACHE?'لقطة محفوظة':'فحص مباشر') : (d&&d.info?'فحص مباشر':'—'));
+      var pages=d?newestRun(d,function(x){ return /pages/i.test((x.name||'')+(x.path||'')); }):null;
+      var last=d?newestRun(d,null):null;
+      var okRun=d?newestRun(d,function(x){ return x.conclusion==='success'; }):null;
+      var meta='• آخر نشر Pages: '+(pages?runLbl(pages):'—')+'<br>• آخر تشغيل Actions: '+(last?runLbl(last):'—')+'<br>• آخر نجاح: '+(okRun?runLbl(okRun):'—')+'<br>• المصدر: <b>'+esc(src)+'</b> · '+((typeof STAMP!=='undefined'&&STAMP)?ago(STAMP):'—');
+      cards.push({id:r.id,name:nm(r.id).en,logo:logoOf(r),score:score,
+        st:stateOf(score, l?l.ok:null, !!(d&&d.info)||!!sj, age), meta:meta});
+    });
+    g.innerHTML=cards.map(hmHtml).join('');
+    if($('hmHint')) $('hmHint').textContent='فحص مباشر + status.json'+(STATUS.json&&STATUS.json.generated_at? ' · عمر اللقطة '+ago(new Date(STATUS.json.generated_at).getTime()) : '');
+  }
+
+  /* ---------- حياة الخط الزمني ---------- */
+  function renderTimeline(){
+    var strip=$('tlStrip'); if(!strip) return;
+    var now=Date.now(), bins=new Array(48);
+    (typeof REPOS!=='undefined'?REPOS:[]).forEach(function(r){
+      var d=(typeof DATA!=='undefined')?DATA[r.id]:null; if(!d) return;
+      (d.runs||[]).forEach(function(run){
+        var t=new Date(run.created_at||run.updated_at||0).getTime(); if(!t||now-t>86400000) return;
+        var idx=47-Math.floor((now-t)/1800000); if(idx<0||idx>47) return;
+        var cls = run.status!=='completed'? 'run' : (run.conclusion==='success'? 'ok' : (/fail|timed/.test(run.conclusion||'')? 'bad' : (run.conclusion==='cancelled'||run.conclusion==='action_required')?'warn':'ok'));
+        var cur=bins[idx];
+        if(!cur || cls==='bad' || (cls==='run'&&cur!=='bad')) bins[idx]=cls;
+      });
+    });
+    var html='';
+    for(var i=0;i<48;i++){ html+='<span class="'+(bins[i]||'')+'" title="'+(bins[i]?({ok:'نجحت',bad:'فشلت',warn:'ملغاة',run:'جارٍ'}[bins[i]]||''):'لا دورات')+'"></span>'; }
+    strip.innerHTML=html;
+    if($('tlHint')) $('tlHint').textContent='آخر 24 ساعة · '+nf(((typeof CUR!=='undefined')?CUR.length:0))+' حادثة حية';
+    renderIncidents();
+  }
+  function sevTag(e){ return e.sev==='critical'? '<span class="inc-tag crit">حرج</span>' : e.sev==='warning'? '<span class="inc-tag warn">تحذير</span>' : '<span class="inc-tag">معلومات</span>'; }
+  function playbook(e){
+    var s=((e&&e.msg)||'')+' '+((e&&e.detail)||'')+' '+(e&&e.code||'');
+    if(/rate limit|حد طلبات|403/i.test(s)) return {c:'تجاوز حد GitHub أو صلاحية ناقصة.',h:'اربط توكن GitHub (يرفع الحد ويشغّل الأزرار) أو انتظر ساعة، ثم أعد الفحص.',a:{label:'ربط التوكن',t:'token'}};
+    if(/401|غير صالح|invalid/i.test(s)) return {c:'توكن GitHub منتهي أو غير صالح.',h:'أزل التوكن وأعد ربطه من جديد (Actions: write).',a:{label:'إدارة التوكن',t:'token'}};
+    if(/rebase|conflict|تعارض|push/i.test(s)) return {c:'تعارض دفع من دورة تلقائية متزامنة.',h:'أعد المزامنة على main ثم ادفع—دورة البوت تُعيد المحاولة وحدها بعد دقائق.',a:null};
+    if(/422/i.test(s)) return {c:'الوركفلو لا يدعم workflow_dispatch.',h:'شغّله من تبويب Actions أو أضف workflow_dispatch.',a:null};
+    if(/لا يستجيب|LIVE-|HTTP 5\d\d/i.test(s)) return {c:'الموقع الحي لا يعيد استجابة سليمة.',h:'أعد نشر GitHub Pages من Actions، أو أعد تشغيل آخر دورة نشر ناجحة.',a:{label:'إعادة تشغيل النشر',t:'rerun'}};
+    if(/STALL-/i.test(s)) return {c:'دورة معلّقة أكثر من 20 دقيقة.',h:'ألغها من GitHub ثم أعد تشغيلها لتجنّب التكرار.',a:{label:'افتح الدورة',t:'open'}};
+    if(/API-/i.test(s)) return {c:'تعذّر قراءة بيانات المستودع.',h:'أعد الفحص مع توكن؛ إن استمر فالحد نفد.',a:{label:'ربط التوكن',t:'token'}};
+    return {c:'دورة فاشلة أو سلوك غير متوقع.',h:'افحص سجل الدورة ثم أعد التشغيل بعد التأكد.',a:null};
+  }
+  function incReport(inc){
+    var e=inc.e, pb=playbook(e), L=[];
+    L.push('# حادثة · '+nm(e.repo).en+' · '+(e.code||'—'));
+    L.push('');
+    L.push('- **الوقت:** '+new Date(e.time||Date.now()).toISOString());
+    L.push('- **المنصة:** '+nm(e.repo).en+' (`'+e.repo+'`)');
+    L.push('- **الملف:** '+(e.file||'—'));
+    L.push('- **الخطورة:** '+(e.sev||'—'));
+    L.push('- **التكرار:** '+inc.list.length+' مرة · آخر ظهور '+ago(e.time));
+    L.push('- **الرسالة:** '+((e.msg||'').slice(0,300)));
+    L.push('- **الدليل:** '+(e.link||'—'));
+    L.push('');
+    L.push('**السبب:** '+pb.c);
+    L.push('**الخطوة المقترحة:** '+pb.h);
+    L.push('');
+    L.push('_تقرير من لوحة Infinity — لا يحتوي أي توكن أو بيانات عائلية._');
+    return sanitize(L.join('\n'));
+  }
+  var INCS=[];
+  function renderIncidents(){
+    var box=$('incList'); if(!box) return;
+    var map={}, order=[];
+    ((typeof CUR!=='undefined')?CUR:[]).forEach(function(e){
+      if(!e) return;
+      var k=(e.repo||'')+'|'+(e.code||'')+'|'+(e.file||'');
+      if(!map[k]){ map[k]={e:e,list:[]}; order.push(k); }
+      map[k].list.push(e);
+    });
+    INCS=order.map(function(k){ return map[k]; }).sort(function(a,b){ return (b.list.length-a.list.length)||((b.e.sortT||0)-(a.e.sortT||0)); }).slice(0,8);
+    if(!INCS.length){ box.innerHTML='<div class="empty" style="font-size:10.5px">ما فيه حوادث حية الآن — أحدث دورة لكل workflow ناجحة.</div>'; return; }
+    box.innerHTML=INCS.map(function(inc,i){
+      var e=inc.e, pb=playbook(e);
+      return '<article class="inc" data-i="'+i+'">'+
+        '<div class="inc-h"><b>'+esc((e.msg||'').slice(0,90))+'</b>'+sevTag(e)+'</div>'+
+        '<div class="inc-m">'+esc(nm(e.repo).en)+' · '+(e.file? esc(e.file)+' · ':'')+'الوقت '+ago(e.time)+' · <b>'+inc.list.length+'</b> تكرار<br>'+esc(pb.c)+' — '+esc(pb.h)+'</div>'+
+        '<div class="inc-acts">'+
+          '<button type="button" data-inc="copy" data-i="'+i+'">نسخ التقرير</button>'+
+          '<button type="button" data-inc="dl" data-i="'+i+'">تنزيل</button>'+
+          '<button type="button" data-inc="issue" data-i="'+i+'">فتح Issue</button>'+
+          '<button type="button" class="pri" data-inc="ai" data-i="'+i+'">حلّل بالذكاء الخارجي</button>'+
+        '</div></article>';
+    }).join('');
+  }
+  function dlText(name,text){
+    try{
+      var b=new Blob([text],{type:'text/markdown;charset=utf-8'});
+      var a=document.createElement('a'); a.href=URL.createObjectURL(b); a.download=name;
+      document.body.appendChild(a); a.click(); setTimeout(function(){ URL.revokeObjectURL(a.href); a.remove(); },1200);
+    }catch(e){}
+  }
+  function issueUrl(repo,title,body){
+    return 'https://github.com/'+OWNER+'/'+repo+'/issues/new?title='+encodeURIComponent(title)+'&body='+encodeURIComponent(body.slice(0,3500));
+  }
+
+  /* ---------- الأمان والسجل ---------- */
+  function renderAuditLog(){
+    var box=$('alList'), sec=$('alSec'); if(!box) return;
+    var pi=safe(function(){ return patInfo(); },{has:false,tail:''});
+    var conn=navigator.connection||null;
+    var used=0; try{ for(var i=0;i<localStorage.length;i++){ var k=localStorage.key(i),v=localStorage.getItem(k)||''; used+=k.length+v.length; } }catch(e){}
+    if(sec){
+      sec.innerHTML=
+        '<span class="pill '+(pi.has?'ok':'bad')+'" style="font-size:9.5px"><i></i>التوكن: '+(pi.has? 'مربوط '+esc(pi.tail):'غير مربوط')+'</span>'+
+        '<span class="pill '+(conn&&conn.saveData?'warn':'')+'" style="font-size:9.5px"><i></i>'+(conn&&conn.saveData? 'موفّر البيانات مفعّل':'بيانات عادية')+'</span>'+
+        '<span class="pill" style="font-size:9.5px"><i></i>تخزين محلي '+Math.round(used/1024)+' KB</span>'+
+        '<span class="pill" style="font-size:9.5px"><i></i>status.json: '+(STATUS.json? ('مقروء · '+ago(STATUS.at)) : (STATUS.err? 'غير متوفر': 'لم يُطلب'))+'</span>';
+    }
+    var a=readLog();
+    if(!a.length){ box.innerHTML='<div id="alEmpty">ما فيه عمليات مسجلة بعد. تُسجّل هنا: الفحص، الإصلاح الآمن، إعادة التشغيل، فتح Issue، وحفظ/إزالة التوكن.</div>'; return; }
+    box.innerHTML=a.slice(0,40).map(function(x){
+      return '<div class="al-row"><span>'+new Date(x.t).toLocaleTimeString('en-GB',{hour:'2-digit',minute:'2-digit'})+'</span><b>'+esc(x.p)+' · '+esc(x.a)+'</b><span>'+esc(x.r)+'</span></div>';
+    }).join('');
+  }
+  function clearLog(){ try{ localStorage.removeItem(AL_KEY); }catch(e){} renderAuditLog(); }
+
+  /* ---------- الأفعال ---------- */
+  function opAsk(id){
+    var lines=[], label='';
+    if(id==='dash'){
+      var dh=dashHealth(); label='Infinity Dashboard';
+      lines.push('الصور: '+document.images.length+' · مكسورة: '+dh.broken+' · أخطاء JS: '+dh.errs+' · كاش تالف: '+dh.bad);
+      lines.push('بيانات GitHub: '+(STAMP? ago(STAMP)+(FROM_CACHE?' (كاش)':''):'لم تُجلب')+' · حدود GitHub: '+(RATE.remaining!=null? RATE.remaining+'/'+RATE.limit:'—'));
+    } else {
+      var r=(REPOS.filter(function(x){return x.id===id;})[0])||{id:id,ar:id};
+      var d=DATA[id]||{}; var l=lv()[id];
+      label=nm(id).en;
+      lines.push('الموقع: '+(r.site||'—')+' — '+(l? (l.ok? 'يعمل HTTP '+l.status:(l.status? 'HTTP '+l.status:'لا يستجيب')):'لم يُفحص'));
+      lines.push('آخر دفع: '+(d.info? ago(new Date(d.info.pushed_at).getTime()):'—')+' · كوميتات/14يوم: '+((d.commits||[]).length)+' · إشارات مفتوحة: '+((d.issues||[]).length));
+      var last=newestRun(d,null), okRun=newestRun(d,function(x){return x.conclusion==='success';});
+      lines.push('آخر دورة: '+(last? (last.name||'—')+' · '+runLbl(last):'—')+' · آخر نجاح: '+(okRun? runLbl(okRun):'—'));
+      var fails=(d.runs||[]).filter(function(x){ return /failure|timed_out/.test(x.conclusion||''); }).slice(0,2);
+      if(fails.length) lines.push('دورات فاشلة حديثة: '+fails.map(function(f){ return (f.name||'—')+' '+f.conclusion; }).join(' · '));
+    }
+    if(typeof window.__dashAskCard==='function') window.__dashAskCard(label,lines,[]);
+  }
+  function opFix(id){
+    var now=Date.now(); FIXES=FIXES.filter(function(t){ return now-t<5*60000; });
+    if(FIXES.length>=3){ toast('توقفت: ٣ إصلاحات في ٥ دقائق — عشان ما يصير حلقة إصلاح.',true); opLog(id==='dash'?'Infinity Dashboard':nm(id).en,'إصلاح آمن','موقوف (حلقة)'); return; }
+    var plan='سيُنفّذ إصلاح آمن فقط:\n• إخفاء الصور المكسورة\n• حذف الكاش التالف (بلا مسّ مفاتيح API/التوكن/تفضيلاتك)\n• إعادة فحص المواقع والبيانات\n\nالمتابعة؟';
+    if(!window.confirm(plan)) return;
+    FIXES.push(now);
+    opLog(id==='dash'?'Infinity Dashboard':nm(id).en,'إصلاح آمن','بدأ');
+    if(window.__dashHybrid&&window.__dashHybrid.heal){
+      window.__dashHybrid.heal().then(function(){ opLog(id==='dash'?'Infinity Dashboard':nm(id).en,'إصلاح آمن','تم'); renderHealth(); renderTimeline(); });
+    } else { toast('المحرّك المحلي غير جاهز بعد',true); }
+  }
+
+  /* ---------- ربط الأحداث ---------- */
+  var hg=$('hmGrid');
+  if(hg) hg.addEventListener('click',function(ev){
+    var b=ev.target.closest('button[data-hm]'); if(!b) return;
+    var id=b.getAttribute('data-r'), act=b.getAttribute('data-hm');
+    if(act==='check'){
+      opLog(id==='dash'?'Infinity Dashboard':nm(id).en,'فحص','بدأ');
+      if(id!=='dash'&&typeof probeSite==='function'){ Promise.resolve(probeSite(id,null)).then(function(){ renderHealth(); renderTimeline(); opLog(id==='dash'?'Infinity Dashboard':nm(id).en,'فحص','تم'); }); }
+      else { Promise.resolve(typeof checkLive==='function'?checkLive():null).then(function(){ renderHealth(); opLog('Infinity Dashboard','فحص','تم'); }); }
+    }
+    else if(act==='fix') opFix(id);
+    else if(act==='ask') opAsk(id);
+  });
+  var il=$('incList');
+  if(il) il.addEventListener('click',function(ev){
+    var b=ev.target.closest('button[data-inc]'); if(!b) return;
+    var i=+b.getAttribute('data-i'), act=b.getAttribute('data-inc'), inc=INCS[i]; if(!inc) return;
+    var txt=incReport(inc), e=inc.e;
+    if(act==='copy'){ copyText(txt).then(function(ok){ toast(ok?'نسخنا التقرير المنقّى':'ما قدرنا ننسخ',!ok); opLog(nm(e.repo).en,'نسخ تقرير حادثة','تم'); }); }
+    else if(act==='dl'){ dlText('incident-'+e.repo+'-'+(e.code||'x')+'.md',txt); opLog(nm(e.repo).en,'تنزيل تقرير حادثة','تم'); }
+    else if(act==='issue'){ window.open(issueUrl(e.repo,'حادثة '+(e.code||'')+' · '+nm(e.repo).en,txt),'_blank','noopener'); opLog(nm(e.repo).en,'فتح Issue','رابط جاهز'); }
+    else if(act==='ai'){
+      if(!window.confirm('سيُرسل هذا الملخص المنقّى إلى مزوّد الذكاء الخارجي (إن وُجد مفتاح):\n\n'+txt.slice(0,400)+'\n\nمتابعة؟')) return;
+      if(typeof window.__dashAskCard==='function') window.__dashAskCard('حادثة '+(e.code||''),txt.split('\n'),[]);
+      opLog(nm(e.repo).en,'تحليل بالذكاء الخارجي','أُرسل ملخص منقّى');
+    }
+  });
+  var alAsk=$('alAsk');
+  if(alAsk) alAsk.addEventListener('click',function(){
+    var a=readLog().slice(0,10).map(function(x){ return new Date(x.t).toLocaleString('en-GB')+' · '+x.p+' · '+x.a+' · '+x.r; });
+    if(typeof window.__dashAskCard==='function') window.__dashAskCard('سجل العمليات والأمان',a.length?a:['لا عمليات مسجلة'],[]);
+  });
+  var hmAsk=$('hmAsk');
+  if(hmAsk) hmAsk.addEventListener('click',function(){ opAsk('dash'); });
+
+  /* ---------- التهيئة ---------- */
+  function boot(){
+    renderHealth(); renderTimeline(); renderAuditLog();
+    loadStatus();
+  }
+  window.__dashOps={health:renderHealth,timeline:renderTimeline,incidents:renderIncidents,log:opLog,readLog:readLog,clearLog:clearLog,status:STATUS,sanitize:sanitize,report:incReport};
+  if(document.readyState==='loading') document.addEventListener('DOMContentLoaded',boot); else boot();
+})();
+</script>
+
 <!-- v46 · مساعد لوحة القيادة: زر عائم + نافذة محادثة (للمالك فقط) -->
 <button id="assistFab" type="button" aria-label="مساعد Infinity" title="مساعد Infinity" aria-expanded="false" aria-controls="assistChat">
   <img src="assets/dashboard-icon-192.png" alt="">
@@ -6085,6 +6482,8 @@ refresh(false);
   function hyEnName(id){ return HY_EN_NAME[id]||id; }
   function hyPlatName(p){ return hyEn()? hyEnName(p.id) : (hyEnName(p.id)+' — '+p.ar); }
   function hyMsg(text,acts){ return {role:'a',at:Date.now(),text:text,acts:acts||[]}; }
+  function hySan(s){ try{ return (typeof window.__dashSanitize==='function')? window.__dashSanitize(s) : String(s); }catch(e){ return String(s==null?'':s); } }
+  function hyOpLog(p,a,r){ try{ if(typeof window.__dashOpLog==='function') window.__dashOpLog(p,a,r); }catch(e){} }
   var HY_MONTHS_EN=['January','February','March','April','May','June','July','August','September','October','November','December'];
   function hyStamp(ts){
     var d=new Date(ts||Date.now());
@@ -6314,10 +6713,33 @@ refresh(false);
     return runs[0]||null;
   }
 
+  /* ---------- فحص مخصص: مكتبة العطور + رابط شجرة العائلة ---------- */
+  var HY_PERF={t:0,json:null,verify:null,err:''};
+  function hyPerfData(){
+    if(HY_PERF.t && Date.now()-HY_PERF.t<10*60000) return Promise.resolve(HY_PERF);
+    var b='https://engraymanfm-oss.github.io/infinity-perfume-lab/';
+    return Promise.all([
+      fetch(b+'data/library-status.json?p='+Date.now(),{cache:'no-store'}).then(function(r){ return r.ok? r.json() : null; }).catch(function(){ return null; }),
+      fetch(b+'data/verify-status.json?p='+Date.now(),{cache:'no-store'}).then(function(r){ return r.ok? r.json() : null; }).catch(function(){ return null; })
+    ]).then(function(a){ HY_PERF={t:Date.now(),json:a[0],verify:a[1],err:''}; return HY_PERF; });
+  }
+  var HY_FAM={t:0,apk:null,err:''};
+  function hyFamilyData(){
+    if(HY_FAM.t && Date.now()-HY_FAM.t<10*60000) return Promise.resolve(HY_FAM);
+    return fetch('https://github.com/engraymanfm-oss/family-tree/releases/latest',{method:'HEAD',cache:'no-store'})
+      .then(function(r){ HY_FAM={t:Date.now(),apk:{ok:r.ok,status:r.status},err:''}; return HY_FAM; })
+      .catch(function(){ HY_FAM={t:Date.now(),apk:{ok:false,status:0},err:'net'}; return HY_FAM; });
+  }
+
   /* ---------- التدقيق الموحّد للمنصات الأربع ---------- */
+  var HY_AC={t:0,scope:'',msg:null};
   function hyAudit(scope){
     scope=scope||'all';
     var en=hyEn();
+    if(HY_AC.msg && HY_AC.scope===scope && Date.now()-HY_AC.t<3*60000){
+      var c=HY_AC.msg;
+      return Promise.resolve({role:'a',at:Date.now(),text:c.text,acts:(c.acts||[]).slice(),src:'local',cached:true});
+    }
     var needLive=function(){
       var ids=(typeof REPOS!=='undefined'?REPOS:[]).map(function(r){ return r.id; });
       var __SL=(typeof window.__dashLiveObj==='function')? window.__dashLiveObj():{};
@@ -6325,8 +6747,8 @@ refresh(false);
       if(stale&&typeof checkLive==='function'){ return Promise.resolve(checkLive()).catch(function(){}); }
       return Promise.resolve();
     };
-    return Promise.all([needLive(),hyReleases(),hyDataFiles()]).then(function(res){
-      var rel=res[1], dfAll=res[2], C=collect(), Lc=(scope==='all')? hyLocal():null;
+    return Promise.all([needLive(),hyReleases(),hyDataFiles(),hyPerfData(),hyFamilyData()]).then(function(res){
+      var rel=res[1], dfAll=res[2], perf=res[3], fam=res[4], C=collect(), Lc=(scope==='all')? hyLocal():null;
       var out=[], bad=0, warn=0, acts=[];
       out.push(scope==='repos'
         ? (en? ('**Repo status** · '+hyStamp(C.now)) : ('**حالة المستودعات** · '+hyStamp(C.now)))
@@ -6346,6 +6768,11 @@ refresh(false);
           (en?'• Images ':'• الصور ')+Lc.imgs+(en?' · broken ':' · مكسورة ')+Lc.broken.length+(en?' · JS errors ':' · أخطاء JS ')+Lc.errs.length,
           (en?'• Local storage: ':'• التخزين المحلي: ')+Lc.storage.keys+(en?' keys · ':' مفتاح · ')+Math.round(Lc.storage.bytes/1024)+' KB'+(Lc.storage.bad.length? (en?' · corrupted: ':' · تالف: ')+Lc.storage.bad.join(', ') : (en?' · healthy':' · سليم')),
           (en?'• GitHub data: ':'• بيانات GitHub: ')+(Lc.stamp? ((en?'fetched ':'جُلب ')+ago(Lc.stamp)+(Lc.cache?(en?' (cache)':' (كاش)'):(en?'':' · حيّ'))) : (en?'not fetched yet — press Refresh':'لم تُجلب بعد — اضغط «تحديث»')),
+          (function(){
+            var s=(window.__dashOps&&window.__dashOps.status)? window.__dashOps.status : null;
+            var j=s&&s.json;
+            return (en?'• status.json: ':'• status.json: ')+(j? ((en?'read ':'مقروء ')+ago(s.at)+(j.generated_at? (en?' · snapshot age ':' · عمر اللقطة ')+ago(new Date(j.generated_at).getTime()):'')) : (s&&s.err? (en?'not available ('+s.err+')':'غير متوفر ('+s.err+')') : (en?'not present':'غير موجود')));
+          })(),
           (en?'• Verdict: ':'• الحكم: ')+(dWarn.length? ((en?'⚠️ needs a look — ':'⚠️ يحتاج نظرة — ')+dWarn.join(' · ')) : (en?'healthy ✅':'سليم ✅'))
         ].join('\n'));
         if(dWarn.length) acts.push({t:'heal',label:en?'🛠️ Heal now':'🛠️ عالجها الآن'});
@@ -6388,6 +6815,14 @@ refresh(false);
           var badf=df.filter(function(x){ return !x.ok; });
           L.push((en?'• Data files: ':'• ملفات البيانات: ')+(df.length-badf.length)+'/'+df.length+' HTTP 200'+(badf.length? ' — '+(en?'not responding: ':'لا تستجيب: ')+badf.map(function(x){ return x.file+' ('+(x.status||'ERR')+')'; }).join(', ') : ''));
         }
+        if(p.id==='infinity-perfume-lab'&&perf&&(perf.json||perf.verify)){
+          var pj=perf.json||{};
+          L.push((en?'• Perfume library: ':'• مكتبة العطور: ')+(pj.total!=null? pj.total:'—')+(en?' perfumes (unique ids ':' عطرًا (معرّفات فريدة ')+(pj.unique_ids!=null? pj.unique_ids:'—')+') · '+(en?'missing images ':'صور ناقصة ')+((pj.missing_img||[]).length)+(en?' · bad notes ':' نوتات ناقصة ')+((pj.bad_notes||[]).length)+(en?' · empty ':' · فارغة ')+((pj.empty||[]).length)+(pj.at? ' · '+(en?'checked ':'فحص ')+pj.at:''));
+          if(perf.verify&&perf.verify.result) L.push((en?'• Perfume verify: ':'• فحص منصة العطور: ')+perf.verify.result+(perf.verify.at? ' · '+perf.verify.at:''));
+        }
+        if(p.id==='family-tree'&&fam){
+          L.push((en?'• Family APK link: ':'• رابط APK للعائلة: ')+(fam.apk&&fam.apk.ok? ('HTTP '+fam.apk.status+(en?' (works)':' (يعمل)')) : (en?'not responding':'لا يستجيب'))+(en?' · no family data is sent anywhere':' · لا تُرسل أي بيانات عائلية إلى أي جهة'));
+        }
         L.push((en?'• Live site: ':'• الموقع الحي: ')+(p.live? (p.live.ok? ((en?'up HTTP ':'يعمل HTTP ')+p.live.status+(p.live.ms? ' · '+p.live.ms+'ms':'')) : ((en?'not responding':'لا يستجيب')+(p.live.status? ' HTTP '+p.live.status:''))) : (en?'not probed':'لم يُفحص')));
         var rl=rel&&rel.data? rel.data[p.id] : null;
         if(rl&&rl.tag) L.push((en?'• Release: ':'• الإصدار: ')+rl.tag+(rl.at? ' · '+ago(rl.at):''));
@@ -6396,6 +6831,12 @@ refresh(false);
         (p.fails||[]).forEach(function(f){ pb.push(f.name+' ['+f.conclusion+']'); });
         if(p.live&&!p.live.ok) pb.push(en?'live site down':'الموقع الحي لا يستجيب');
         if(df&&df.length){ df.filter(function(x){ return !x.ok; }).forEach(function(x){ pb.push((en?'data file down: ':'ملف بيانات لا يستجيب: ')+x.file); }); }
+        if(p.id==='infinity-perfume-lab'&&perf&&perf.json){
+          var pj2=perf.json;
+          if((pj2.dupes||[]).length) pb.push((en?'duplicate perfume ids: ':'معرّفات عطور مكررة: ')+(pj2.dupes||[]).length);
+          if((pj2.missing_img||[]).length) pw.push((en?'perfumes without image: ':'عطور بلا صورة: ')+(pj2.missing_img||[]).length);
+        }
+        if(p.id==='family-tree'&&fam&&fam.apk&&!fam.apk.ok) pb.push(en?'family APK link down':'رابط APK للعائلة لا يستجيب');
         if(issN||prN) pw.push(en?'open issues/PRs ('+(issN+prN)+')':'إشارات/PRs مفتوحة ('+(issN+prN)+')');
         if(p.id==='infinity-platform'){
           var ex={'update-news.yml':5*60,'barca-live.yml':90};
@@ -6425,7 +6866,9 @@ refresh(false);
       if(bad) finalActs.push({t:'issue',repo:(C.platforms.filter(function(p){return p.fails&&p.fails.length;})[0]||{id:'infinity-platform'}).id,title:(en?'Diagnostics report · ':'تقرير تشخيص · ')+hyStamp(C.now),body:hyTechReport()});
       var seen={}, uniq=[];
       acts.forEach(function(a){ var k=a.t+'|'+(a.url||a.repo||'')+(a.id||''); if(seen[k]) return; seen[k]=1; uniq.push(a); });
-      return hyMsg(text, finalActs.concat(uniq).slice(0,7));
+      var msg=hyMsg(hySan(text), finalActs.concat(uniq).slice(0,7));
+      HY_AC={t:Date.now(),scope:scope,msg:msg};
+      return msg;
     });
   }
 
@@ -6459,7 +6902,7 @@ refresh(false);
       L.push('');
     });
     L.push('_'+hyStamp(C.now)+' · Infinity Dashboard hybrid engine v51_');
-    return L.join('\n');
+    return hySan(L.join('\n'));
   }
 
   /* ---------- المعالجة الذاتية الآمنة ---------- */
@@ -6491,6 +6934,7 @@ refresh(false);
       L.push((en?'• Captured JS errors: ':'• أخطاء JS ملتقطة: ')+before.errs.length);
       L.push((en?'• Re-probed the three live sites and re-fetched GitHub data':'• أعدت فحص المواقع الثلاثة وأعدت جلب بيانات GitHub'));
       L.push((en?'• Untouched: your AI key, GitHub token, settings (language/theme/voice), and cloud rows.':'• ما لم أمسّه: مفتاح الذكاء، توكن GitHub، تفضيلاتك (اللغة/المظهر/الصوت)، وصفوف السحابة.'));
+      hyOpLog('Infinity Dashboard','معالجة ذاتية',(cleared.length? 'تم · '+cleared.length+' مفتاح':'تم'));
       var acts=[{t:'fix',text:report,label:en?'📋 Copy technical report':'📋 انسخ التقرير التقني'}];
       if(before.errs.length||before.broken.length) acts.push({t:'issue',repo:'infinity-platform',title:(en?'Diagnostics report · ':'تقرير تشخيص · ')+hyStamp(Date.now()),body:report});
       return hyMsg(L.join('\n'),acts);
@@ -7230,12 +7674,14 @@ refresh(false);
           else if(a.t==='run'){ ob.textContent='شغّل التحديث'; ob.className='pri'; ob.onclick=function(){ confirmRun(a); }; }
           else if(a.t==='runGo'){ ob.textContent='تأكيد التشغيل'; ob.className='pri'; ob.onclick=function(){ doRun(a); }; }
           else if(a.t==='issue'){ ob.textContent=a.label||'افتح Issue'; ob.onclick=function(){ confirmIssue(a); }; }
-          else if(a.t==='issueGo'){ ob.textContent='تأكيد فتح Issue'; ob.className='pri'; ob.onclick=function(){ doIssue(a); }; }
+          else if(a.t==='issueGo'){ ob.textContent='تأكيد فتح Issue'; ob.className='pri'; ob.onclick=function(){ askIssueFinal(a); }; }
+          else if(a.t==='issueDo'){ ob.textContent='تأكيد نهائي · افتح Issue'; ob.className='pri'; ob.onclick=function(){ doIssue(a); }; }
+          else if(a.t==='rerunGo'){ ob.textContent='تأكيد التشغيل'; ob.className='pri'; ob.onclick=function(){ doRerun(a); }; }
           else if(a.t==='cancel'){ ob.textContent='إلغاء'; ob.onclick=function(){ push({role:'a',at:Date.now(),text:'تم الإلغاء — ما غيّرت شي.'}); }; }
           else if(a.t==='fix'){ ob.textContent=a.label||'انسخ تقرير الإصلاح'; ob.onclick=function(){ copyText(a.text).then(function(ok){ toast(ok?'تم نسخ تقرير الإصلاح — سلّمه لمساعدك Pickle':'ما قدرنا ننسخ', !ok); }); }; }
           else if(a.t==='heal'){ ob.textContent=a.label||'🛠️ عالج الأخطاء'; ob.className='pri'; ob.onclick=function(){ ask(a.label||'معالجة الأخطاء'); }; }
           else if(a.t==='audit'){ ob.textContent=a.label||'🔍 تدقيق المنصات'; ob.onclick=function(){ ask(a.label||'تدقيق المنصات'); }; }
-          else if(a.t==='rerun'){ ob.textContent=a.label||'🔄 إعادة تشغيل الدورة'; ob.className='pri'; ob.onclick=function(){ doRerun(a); }; }
+          else if(a.t==='rerun'){ ob.textContent=a.label||'🔄 إعادة تشغيل الدورة'; ob.className='pri'; ob.onclick=function(){ confirmRerun(a); }; }
           else if(a.t==='cache'){ ob.textContent='🧹 امسح الكاش وأعد الجلب'; ob.onclick=function(){ if(typeof clearCacheAndRefresh==='function') clearCacheAndRefresh(); }; }
           else if(a.t==='token'){ ob.textContent='🔑 ربط التوكن'; ob.onclick=function(){ if(typeof openToken==='function') openToken(); }; }
           else if(a.t==='cloud'){ ob.textContent='🗄️ نافذة Supabase'; ob.onclick=function(){ if(typeof openCloud==='function') openCloud(); }; }
@@ -7415,7 +7861,15 @@ refresh(false);
 
 
   /* ---------- G) إجراءات كتابة بيد المستخدم فقط (تأكيد داخل المحادثة) ---------- */
-  function hasPat(){ try{ return !!localStorage.getItem('igc-pat'); }catch(e){ return false; } }
+  function hasPat(){ try{ return !!patToken(); }catch(e){ return false; } }
+  function askIssueFinal(a){
+    push({role:'a',at:Date.now(),acts:[{t:'issueDo',repo:a.repo,title:a.title,body:a.body},{t:'cancel'}],
+      text:'تأكيد نهائي: سيُفتح Issue عام في `'+a.repo+'` بعنوان:\n**'+a.title+'**\nما نقدر نحذفه بعد الفتح ولا نرجع عنه — متأكد؟'});
+  }
+  function confirmRerun(a){
+    push({role:'a',at:Date.now(),acts:[{t:'rerunGo',repo:a.repo,id:a.id,label:a.label},{t:'cancel'}],
+      text:'تأكيد مزدوج: أعيد تشغيل الدورة `'+a.id+'` على `'+a.repo+'`.\nهذا يستهلك دورة GitHub وقد يتعارض مع دورة تلقائية قائمة — متأكد؟'});
+  }
   function doRerun(a){
     var acts=[{t:'open',url:'https://github.com/'+OWNER+'/'+a.repo+'/actions',label:'افتح Actions'}];
     if(!hasPat()){
@@ -7423,10 +7877,11 @@ refresh(false);
       return;
     }
     fetch('https://api.github.com/repos/'+OWNER+'/'+a.repo+'/actions/runs/'+a.id+'/rerun-failed-jobs',{
-      method:'POST', headers:{'Authorization':'Bearer '+localStorage.getItem('igc-pat'),'Accept':'application/vnd.github+json','Content-Type':'application/json'}
+      method:'POST', headers:{'Authorization':'Bearer '+patToken(),'Accept':'application/vnd.github+json','Content-Type':'application/json'}
     }).then(function(r){
       if(r.status===201||r.status===204){
         push({role:'a',at:Date.now(),text:'✓ أعدت تشغيل الدورة `'+a.id+'` في '+a.repo+' — ستظهر النتيجة في اللوحة خلال دقائق.',acts:acts});
+        hyOpLog(a.repo,'إعادة تشغيل دورة','تم');
         if(typeof refreshRepoRuns==='function') setTimeout(function(){ refreshRepoRuns(a.repo); },5000);
       } else {
         return r.text().then(function(t){ var m='HTTP '+r.status; try{ var b=JSON.parse(t); if(b&&b.message) m=b.message; }catch(e){} throw new Error(m); });
@@ -7446,7 +7901,7 @@ refresh(false);
   function wfBusy(repo,file){
     if(!hasPat()) return Promise.resolve(null);
     var base='https://api.github.com/repos/'+OWNER+'/'+repo+'/actions/workflows/'+encodeURIComponent(file)+'/runs?per_page=1';
-    var H={Accept:'application/vnd.github+json', Authorization:'Bearer '+localStorage.getItem('igc-pat')};
+    var H={Accept:'application/vnd.github+json', Authorization:'Bearer '+patToken()};
     return Promise.all(['in_progress','queued'].map(function(st){
       return fetch(base+'&status='+st,{headers:H,cache:'no-store'})
         .then(function(r){ return r.ok? r.json() : null; })
@@ -7462,7 +7917,7 @@ refresh(false);
       if(inputs&&Object.keys(inputs).length) body.inputs=inputs;
       return fetch('https://api.github.com/repos/'+OWNER+'/'+repo+'/actions/workflows/'+encodeURIComponent(file)+'/dispatches',
         {method:'POST',
-         headers:{Accept:'application/vnd.github+json', Authorization:'Bearer '+localStorage.getItem('igc-pat'), 'Content-Type':'application/json'},
+         headers:{Accept:'application/vnd.github+json', Authorization:'Bearer '+patToken(), 'Content-Type':'application/json'},
          body:JSON.stringify(body)})
         .then(function(r){ if(r.status===204) return true; return ghErr(r).then(function(e){ throw e; }); });
     });
@@ -7471,7 +7926,7 @@ refresh(false);
     if(!hasPat()) return Promise.reject({noPat:true});
     return fetch('https://api.github.com/repos/'+OWNER+'/'+repo+'/issues',
       {method:'POST',
-       headers:{Accept:'application/vnd.github+json', Authorization:'Bearer '+localStorage.getItem('igc-pat'), 'Content-Type':'application/json'},
+       headers:{Accept:'application/vnd.github+json', Authorization:'Bearer '+patToken(), 'Content-Type':'application/json'},
        body:JSON.stringify({title:title, body:body})})
       .then(function(r){ if(r.ok) return r.json(); return ghErr(r).then(function(e){ throw e; }); });
   }
@@ -7496,6 +7951,7 @@ refresh(false);
       push({role:'a',at:Date.now(),
         text:'تم ✓ — بدأ تشغيل «'+a.label+'» على '+a.repo+'. تابع الدورة من صفحة Actions.',
         acts:[{t:'open',url:'https://github.com/'+OWNER+'/'+a.repo+'/actions',label:'افتح Actions'}]});
+      hyOpLog(a.repo,'تشغيل '+(a.label||'workflow'),'تم');
       setTimeout(function(){ try{ if(typeof refresh==='function') refresh(true); }catch(e){} }, 6000);
     }).catch(function(e){ push({role:'a',kind:'error',at:Date.now(),text:writeErr(e,'run')}); });
   }
@@ -7506,6 +7962,7 @@ refresh(false);
   function doIssue(a){
     push({role:'a',at:Date.now(),text:'… جاري فتح الـIssue'});
     createIssue(a.repo,a.title,a.body).then(function(d){
+      hyOpLog(a.repo,'فتح Issue','#'+(d&&d.number));
       push({role:'a',at:Date.now(),text:'تم ✓ — فتحنا Issue #'+(d&&d.number)+': '+((d&&d.title)||a.title),
         acts:[{t:'open',url:(d&&d.html_url)||('#'),label:'افتح الـIssue'}]});
     }).catch(function(e){ push({role:'a',kind:'error',at:Date.now(),text:writeErr(e,'issue')}); });
@@ -7644,7 +8101,7 @@ refresh(false);
           pr.fails.forEach(function(f){ L.push('فاشلة حية · '+f.name+' ('+f.conclusion+') · '+ago(f.t)+' · '+(f.url||'')); });
         } else L.push('ما فيه دورة فاشلة حية في هذا المستودع.');
         L.push('آخر تحديث للبيانات: '+(C.meta.stamp? ago(C.meta.stamp): '—')+(C.meta.cache? ' (من الكاش)':''));
-        L.push('توكن GitHub: '+(localStorage.getItem(PAT_KEY)? 'مربوط — التشغيل مباشر':'غير مربوط — الأزرار تفتح صفحة Actions'));
+        L.push('توكن GitHub: '+(patToken()? 'مربوط — التشغيل مباشر':'غير مربوط — الأزرار تفتح صفحة Actions'));
       } else if(kind==='secs'){
         label='التحديث اليدوي للأقسام';
         var groups=(typeof SECTION_GROUPS!=='undefined')? SECTION_GROUPS : [];
@@ -7665,7 +8122,7 @@ refresh(false);
             if(prev.length) L.push('  قبلها: '+prev.map(function(x){ var lv=x.status!=='completed'; return (lv? 'جارٍ' : runAr(x.conclusion))+' '+ago(new Date(x.created_at||x.updated_at||0).getTime()); }).join(' · '));
           } else L.push('  آخر تشغيل '+g.wf+': لا دورة مقروءة الآن.');
         });
-        L.push('توكن GitHub: '+(localStorage.getItem(PAT_KEY)? 'مربوط — التشغيل مباشر':'غير مربوط — الأزرار تفتح صفحة Actions'));
+        L.push('توكن GitHub: '+(patToken()? 'مربوط — التشغيل مباشر':'غير مربوط — الأزرار تفتح صفحة Actions'));
       } else { label='اللوحة'; L.push('لا بيانات لهذه البطاقة.'); }
       return {label:label, lines:L};
     });
@@ -8341,6 +8798,16 @@ refresh(false);
   if(chips){ hyRenderChips(); }
   var lgBtn=$('acLang');
   if(lgBtn) lgBtn.onclick=function(){ hySetLang(hyEn()? 'ar':'en').then(function(m){ push(m); }); };
+  /* v52 · Ctrl/Cmd+K ومنع الاستعلامات عند إخفاء الصفحة */
+  document.addEventListener('keydown',function(e){
+    if((e.ctrlKey||e.metaKey)&&String(e.key||'').toLowerCase()==='k'){
+      e.preventDefault();
+      if(CHAT.classList.contains('on')){ try{ IN.focus(); }catch(err){} } else openChat();
+    }
+  });
+  document.addEventListener('visibilitychange',function(){
+    if(document.hidden){ try{ if(WATCH.timer) stopWatch(); }catch(err){} }
+  });
   if(IN){
     IN.addEventListener('input',autoGrow);
     IN.addEventListener('keydown',function(e){
@@ -8359,7 +8826,7 @@ refresh(false);
     var st=$('dashPatStat');
     var pi=patInfo();
     if(st) st.textContent=pi.has
-      ? (hyEn()? 'Linked ':'مربوط ')+'('+pi.tail+') — '+(hyEn()?'re-run and Issue enabled':'إعادة التشغيل وفتح Issue مفعّلة')
+      ? (hyEn()? 'Linked ':'مربوط ')+'('+pi.tail+')'+(pi.session? (hyEn()?' · this tab session only':' · جلسة هذا التبويب فقط') : (hyEn()? ' · saved on this device':' · محفوظ على هذا الجهاز'))+' — '+(hyEn()?'re-run and Issue enabled':'إعادة التشغيل وفتح Issue مفعّلة')
       : (hyEn()? 'Not linked — public limit 60/hour, ready links only':'غير مربوط — حد عام 60/ساعة وروابط جاهزة');
     var inp=$('dashPat'); if(inp) inp.value='';
   }
@@ -8367,16 +8834,20 @@ refresh(false);
   if($('dashPatSave')) $('dashPatSave').onclick=function(){
     var v=($('dashPat')&&$('dashPat').value||'').trim();
     if(!v){ toast(hyEn()?'Paste a token first':'الصق التوكن أول',true); return; }
-    try{ localStorage.setItem('igc-pat',v); }catch(e){ toast('ما قدرنا نحفظ التوكن',true); return; }
+    try{ sessionStorage.setItem('igc-pat-session',v); }catch(e){ toast('ما قدرنا نحفظ التوكن',true); return; }
     hyPaintPatCfg();
     try{ if(typeof renderLinkPills==='function') renderLinkPills(); }catch(e){}
-    toast(hyEn()?'GitHub token saved in this browser':'حُفظ توكن GitHub في متصفحك');
+    if(window.__dashOpLog) window.__dashOpLog('اعدادات المساعد','حفظ توكن GitHub','جلسة التبويب');
+    toast(hyEn()?'GitHub token saved for this tab session only':'حُفظ توكن GitHub لجلسة هذا التبويب فقط — يُمسح بإغلاقه');
   };
   if($('dashPatClear')) $('dashPatClear').onclick=function(){
-    try{ localStorage.removeItem('igc-pat'); }catch(e){}
+    var had=false;
+    try{ if(sessionStorage.getItem('igc-pat-session')){ sessionStorage.removeItem('igc-pat-session'); had=true; } }catch(e){}
+    try{ if(localStorage.getItem('igc-pat')){ localStorage.removeItem('igc-pat'); had=true; } }catch(e){}
     hyPaintPatCfg();
     try{ if(typeof renderLinkPills==='function') renderLinkPills(); }catch(e){}
-    toast(hyEn()?'Token removed':'انحذف التوكن');
+    if(window.__dashOpLog) window.__dashOpLog('اعدادات المساعد','إزالة توكن GitHub',had?'تم':'لا يوجد');
+    toast(hyEn()? 'Token removed':'انحذف التوكن');
   };
   hyPaintPatCfg();
 
