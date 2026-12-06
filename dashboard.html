@@ -6295,7 +6295,7 @@ refresh(false);
   function renderTimeline(){
     var strip=$('tlStrip'); if(!strip) return;
     var now=Date.now(), bins=new Array(48), data=new Array(48), sel=(typeof state!=='undefined')?state.sel:'all';
-    for(var i=0;i<48;i++){ bins[i]=''; data[i]={runs:[],incs:[]}; }
+    for(var i=0;i<48;i++){ bins[i]=''; data[i]={runs:[],incs:[],from:now-(48-i)*1800000,to:now-(47-i)*1800000}; }
     selRepos().forEach(function(r){
       var d=(typeof DATA!=='undefined')?DATA[r.id]:null; if(!d) return;
       (d.runs||[]).forEach(function(run){
@@ -6329,8 +6329,8 @@ refresh(false);
   }
   function openBin(i){
     var b=TL_BINS[i]; if(!b) return;
-    var now=Date.now(), lab=binRange(i,now), sel=(typeof state!=='undefined')?state.sel:'all';
     function hh(t){ var x=new Date(t); return pad(x.getHours())+':'+pad(x.getMinutes()); }
+    var lab=hh(b.from)+'–'+hh(b.to), sel=(typeof state!=='undefined')?state.sel:'all';
     var LB={ok:'نجحت',bad:'فشلت',warn:'ملغاة',run:'جارٍ'};
     var rows='';
     b.runs.slice().sort(function(x,y){ return y.t-x.t; }).forEach(function(x){
@@ -6339,7 +6339,7 @@ refresh(false);
     if(!rows) rows='<div class="pd-empty">'+(sel==='all'? 'ما فيه دورات في هذه الفترة — ولا لمنصة من المنصات.':'ما فيه دورات لهذه المنصة في هذه الفترة.')+'</div>';
     var incHtml='';
     b.incs.slice().sort(function(x,y){ return (y.time||0)-(x.time||0); }).forEach(function(e){
-      incHtml+='<div class="pd-row"><span>'+hh(e.time||now)+' · '+esc(nm(e.repo).en)+'</span><b class="'+(e.sev==='critical'?'st-bad':e.sev==='warning'?'st-warn':'')+'">'+esc(e.code||'حادثة')+'</b><i>'+esc((e.msg||'').slice(0,110))+'</i></div>';
+      incHtml+='<div class="pd-row"><span>'+hh(e.time||b.from)+' · '+esc(nm(e.repo).en)+'</span><b class="'+(e.sev==='critical'?'st-bad':e.sev==='warning'?'st-warn':'')+'">'+esc(e.code||'حادثة')+'</b><i>'+esc((e.msg||'').slice(0,110))+'</i></div>';
     });
     var body='<div class="pd-head"><b>'+esc(selName())+' · '+lab+'</b><span class="pd-age">'+nf(b.runs.length)+' دورة · '+nf(b.incs.length)+' حادثة</span></div>'+
       '<div class="pd-rows">'+rows+'</div>'+
