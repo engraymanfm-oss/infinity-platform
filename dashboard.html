@@ -7,6 +7,25 @@
 <link rel="apple-touch-icon" href="assets/dashboard-logo.png">
 <meta name="description" content="لوحة قيادة تنفيذية حيّة لمستودعات إنفينيتي على GitHub: تحديثات، بناء، أخطاء، وإجراءات تشغيل.">
 <meta name="theme-color" content="#04070E">
+<!-- v51 · التقاط أخطاء التشغيل للتدقيق المحلي في المساعد الهجين (خفيف: مصفوفة بحد 25 عنصر) -->
+<script>
+window.__DASH_ERR=window.__DASH_ERR||[];(function(){
+  function add(kind,msg,src){
+    try{
+      var a=window.__DASH_ERR;
+      a.push({kind:kind,msg:String(msg||"").slice(0,300),src:String(src||"").slice(0,140),at:Date.now()});
+      if(a.length>25) a.shift();
+    }catch(e){}
+  }
+  window.addEventListener("error",function(e){
+    if(e&&e.target&&e.target.tagName==="IMG"){ add("img",(e.target.currentSrc||e.target.src||"").slice(0,300),"<img>"); return; }
+    add("js",(e&&e.message)||"error",(e&&e.filename? String(e.filename).split("/").pop()+":"+(e.lineno||0) : ""));
+  },true);
+  window.addEventListener("unhandledrejection",function(e){
+    var r=e&&e.reason; add("promise",(r&&(r.message||r))||"unhandledrejection","");
+  });
+})();
+</script>
 <link rel="icon" href="assets/dashboard-icon-192.png">
 <style id="splashCss">
 /* v41 · شاشة انترو اللوحة — نفس فكرة انترو Infinity Platform (خلفية متدرجة، شعار متوهج،
@@ -1083,6 +1102,9 @@ body.ac-open #assistFab{opacity:0;pointer-events:none;transform:scale(.85)}
 #acLog::-webkit-scrollbar-thumb{background:rgba(127,178,229,.25);border-radius:8px}
 .acm{max-width:88%;border-radius:14px;padding:9px 11px;font-size:12px;line-height:1.85;word-break:break-word;position:relative}
 .acm .ac-t{display:block;font-size:9px;color:var(--faint);margin-top:5px;text-align:end}
+.acm .ac-src{display:inline-block;margin-top:6px;margin-inline-end:6px;font-size:8.5px;line-height:1.6;padding:1px 7px;
+  border-radius:999px;border:1px solid var(--line2);color:var(--faint);letter-spacing:.01em;vertical-align:middle}
+.acm .ac-src.ai{color:var(--sky);border-color:rgba(56,117,176,.38);background:rgba(56,117,176,.08)}
 .acm.a{align-self:flex-start;background:var(--chip);border:1px solid var(--line);border-start-start-radius:5px;color:var(--fg)}
 .acm.u{align-self:flex-end;background:linear-gradient(140deg,rgba(240,225,196,.16),rgba(240,225,196,.05));
   border:1px solid var(--goldLine);border-start-end-radius:5px;color:var(--num)}
@@ -1111,6 +1133,14 @@ body.ac-open #assistFab{opacity:0;pointer-events:none;transform:scale(.85)}
 #acChips button{font:inherit;font-size:10.5px;padding:6px 10px;border-radius:999px;cursor:pointer;
   border:1px solid var(--line2);background:var(--chip);color:var(--dim);transition:.18s}
 #acChips button:hover{border-color:var(--goldLine);color:var(--num);transform:translateY(-1px)}
+/* v51 · المساعد الهجين: زر اللغة، تمييز القسم المنقول إليه */
+#acHead .ac-lang{flex:none;width:30px;height:26px;border-radius:8px;border:1px solid var(--line2);background:transparent;
+  color:var(--dim);font:inherit;font-size:11px;font-weight:700;cursor:pointer;line-height:1;transition:.18s}
+#acHead .ac-lang:hover{border-color:var(--goldLine);color:var(--num)}
+#assistChat[dir="ltr"] #acLog .acm{text-align:left}
+#assistChat[dir="ltr"] #acFoot .ac-fbtns{direction:ltr}
+.ac-nav-hl{outline:2px solid var(--gold);outline-offset:6px;border-radius:14px;animation:acNavPulse 1.7s ease-out 1}
+@keyframes acNavPulse{0%{outline-color:var(--gold)}100%{outline-color:transparent}}
 /* v1.3 · شريط المحادثة المباشرة: أعلى نافذة المساعد تحت الرأس وتحت #acLog مباشرة (تصميم Infinity Platform) */
 #acLive{display:flex;align-items:center;gap:9px;flex-wrap:nowrap;padding:8px 12px;
   border-bottom:1px solid var(--line);background:rgba(3,17,36,.32)}
@@ -2225,6 +2255,17 @@ window.InfinitySSO = (function(){
       </div>
 
       <div class="block">
+        <div class="bt">GitHub Token (PAT) — اختياري</div>
+        <div class="note" style="margin:0 0 7px">للمساعد الهجين: بوجوده يفتح Issue بتقرير الخطأ ويعيد تشغيل أي workflow فاشل من داخل اللوحة مباشرة، ويرفع حد طلبات GitHub من 60 إلى 5000/ساعة. يُحفظ في متصفحك (localStorage) فقط، ولا يُرسل إلى أي جهة غير api.github.com.</div>
+        <div class="fld"><input id="dashPat" type="password" dir="ltr" placeholder="ghp_… أو github_pat_…" spellcheck="false" autocomplete="off"></div>
+        <div class="acts">
+          <button class="btn primary" id="dashPatSave" type="button">حفظ التوكن</button>
+          <button class="btn" id="dashPatClear" type="button">إزالة</button>
+        </div>
+        <div class="note" id="dashPatStat">غير مربوط — القراءة العامة والروابط الجاهزة فقط</div>
+      </div>
+
+      <div class="block">
         <div class="bt">الترجمة بالذكاء الاصطناعي</div>
         <label class="chk"><input type="checkbox" id="dashTrAI" checked> تفعيل الترجمة بالذكاء الاصطناعي على المنصات</label>
         <div class="note" id="dashTrStat">تحكم وضع E الذكي في منصة Infinity (واللوحة لاحقًا). تحتاج نفس مفتاح الذكاء أعلاه، وتُحفظ وتُزامن مع بقية الإعدادات.</div>
@@ -2391,6 +2432,9 @@ async function copyText(txt) {
 const state = { sel: "all", sev: "all", q: "", showAllErr: false, showAllHist: false, feedLimit: 20, hidden: {} };
 let DATA = {}, LIVE = {}, STAMP = 0, RATE = { limit: null, remaining: null }, AUTH_BAD = false, RATE_EXHAUSTED = false;
 let CUR = [], HIST = [], LOADING = false, FROM_CACHE = false;
+/* v51 · منفذ ثابت لحالة المواقع الحية: داخل محرك المساعد يوجد متغير LIVE خاص بالمحادثة،
+   فبدونه تُقرأ المواقع على أنها «لم تُفحص». هذا المنفذ يعيد كائن الفحص الحقيقي دائمًا. */
+window.__dashLiveObj = function(){ return LIVE; };
 
 /* ===================== الشبكة ===================== */
 function authHeaders() {
@@ -2451,7 +2495,14 @@ async function loadRepo(r, since) {
   if (rn.status === "fulfilled") out.runs = (rn.value.data && rn.value.data.workflow_runs) || [];
   else out.partial.push("تعذر قراءة دورات Actions");
 
-  if (iss.status === "fulfilled") out.issues = (iss.value.data || []).filter(i => !i.pull_request);
+  if (iss.status === "fulfilled") {
+    out.issues = (iss.value.data || []).filter(i => !i.pull_request);
+    /* v51 · طلبات الدمج تُقرأ من نفس الرد بلا طلب إضافي (GitHub يرجّعها ضمن /issues) */
+    out.prs = (iss.value.data || []).filter(i => i.pull_request).map(i => ({
+      number: i.number, title: i.title, html_url: i.html_url, created_at: i.created_at,
+      draft: !!(i.pull_request && i.pull_request.draft), updated_at: i.updated_at
+    }));
+  }
   else out.partial.push("تعذر قراءة الـIssues");
 
   return out;
@@ -2502,7 +2553,8 @@ function slimData() {
         created_at: r.created_at, updated_at: r.updated_at, run_started_at: r.run_started_at,
         html_url: r.html_url, head_sha: r.head_sha, head_branch: r.head_branch, event: r.event, run_number: r.run_number
       })),
-      issues: (d.issues || []).map(i => ({ number: i.number, title: i.title, html_url: i.html_url, created_at: i.created_at, labels: (i.labels || []).map(l => ({ name: l.name })) }))
+      issues: (d.issues || []).map(i => ({ number: i.number, title: i.title, html_url: i.html_url, created_at: i.created_at, labels: (i.labels || []).map(l => ({ name: l.name })) })),
+      prs: (d.prs || []).map(i => ({ number: i.number, title: i.title, html_url: i.html_url, created_at: i.created_at, draft: !!i.draft }))
     };
   }
   return out;
@@ -3868,6 +3920,7 @@ function openAssist() {
   if (window.__dashRefreshCfg) { try { window.__dashRefreshCfg(); } catch (e) {} }
   if (window.__dashVoiceUI) { try { window.__dashVoiceUI(); } catch (e) {} }
   if (window.__dashTrUI) { try { window.__dashTrUI(); } catch (e) {} }
+  if (window.__dashPatUI) { try { window.__dashPatUI(); } catch (e) {} }
   setTimeout(() => { const s = $("#dashProv"); if (s) try { s.focus(); } catch (e) {} }, 80);
 }
 function closeAssist() {
@@ -5411,6 +5464,7 @@ refresh(false);
   <header id="acHead">
     <img class="ac-logo" src="assets/dashboard-icon-192.png" alt="">
     <div class="ac-tt"><b>مساعد Infinity</b><span id="acMeta">…</span></div>
+    <button class="ac-lang" id="acLang" type="button" title="اللغة / Language" aria-label="تبديل لغة المساعد">ع</button>
     <button class="xbtn" id="acClose" type="button" aria-label="إغلاق المساعد"><svg viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18"/></svg></button>
   </header>
   <!-- v1.3 · محادثة مباشرة: مايك → رد → نطق → مايك، مع إمكانية مقاطعة المساعد أثناء كلامه -->
@@ -5486,13 +5540,7 @@ refresh(false);
     {id:'kimi',n:'Kimi (Moonshot AI) — يتطلب اشتراك',kind:'openai',base:'https://api.moonshot.ai/v1',model:'kimi-k3.1-pro'},
     {id:'mistral',n:'Mistral — يتطلب اشتراك',kind:'openai',base:'https://api.mistral.ai/v1',model:'mistral-small-latest'}
   ];
-  var CHIPS=[
-    'ايش الأخطاء الحالية؟',
-    'مين يستخدم المنصات الآن؟',
-    'لخّص آخر 24 ساعة',
-    'ايش مستودعاتي كلها؟',
-    'أعطني تقرير'
-  ];
+  /* v51 · الاقتراحات السريعة صارت ثنائية اللغة وديناميكية في hyChips() */
 
   function $(id){ return document.getElementById(id); }
   function esc(s){ return String(s==null?'':s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;').replace(/'/g,'&#39;'); }
@@ -5548,6 +5596,616 @@ refresh(false);
   }
   function knownRepo(name){ return (typeof REPOS!=='undefined')&&REPOS.filter(function(r){ return r.id===name; })[0]||null; }
 
+  /* =====================================================================
+     v51 · الهجين المحلي أولًا (Local-First Command & Diagnostics)
+     كل أمر/سؤال يمرّ هنا قبل أي مزوّد ذكاء خارجي:
+       • تنفيذ أوامر اللوحة (تنقّل، مظهر، لغة، إعدادات، تحديث)
+       • تدقيق المنصات الأربع (اللوحة + الثلاثة) محليًا وعبر GitHub
+       • معالجة ذاتية آمنة (كاش تالف، صور مكسورة، إعادة فحص)
+       • فتح المستودعات و Actions/Issues/المواقع، وIssue/إعادة تشغيل بتوكن
+     لا يعدّل كودًا ولا يفتح PR — هذا عمل مساعد Pickle.
+     ===================================================================== */
+  var HY_LANG_KEY='dash_ac_lang';
+  var HY_EN_NAME={'infinity-platform':'Infinity Platform','infinity-perfume-lab':'Infinity Perfume Lab','family-tree':'Infinity Family'};
+  var HY_WF_EN={'update-news.yml':'Update News','barca-live.yml':'Barca Live','preflight.yml':'Preflight','build-apk.yml':'Build APK','maintain-tree.yml':'Maintain Tree','update-perfumes.yml':'Update Perfumes'};
+  function hyLang(){ try{ return localStorage.getItem(HY_LANG_KEY)==='en'? 'en':'ar'; }catch(e){ return 'ar'; } }
+  function hyEn(){ return hyLang()==='en'; }
+  function hyL(ar,en){ return hyEn()? en : ar; }
+  function hyEnName(id){ return HY_EN_NAME[id]||id; }
+  function hyPlatName(p){ return hyEn()? hyEnName(p.id) : (hyEnName(p.id)+' — '+p.ar); }
+  function hyMsg(text,acts){ return {role:'a',at:Date.now(),text:text,acts:acts||[]}; }
+  var HY_MONTHS_EN=['January','February','March','April','May','June','July','August','September','October','November','December'];
+  function hyStamp(ts){
+    var d=new Date(ts||Date.now());
+    var mo=(hyEn()? HY_MONTHS_EN[d.getMonth()] : ((typeof MONTHS!=='undefined'&&MONTHS[d.getMonth()])? MONTHS[d.getMonth()] : String(d.getMonth()+1)));
+    return d.getDate()+' '+mo+' '+d.getFullYear()+' · '+clock(d.getTime());
+  }
+  function hyChips(){
+    return hyEn()
+      ? ['🔍 Audit platforms','🛠️ Auto-heal','📦 Repo status','🔗 Open a repo','⚡ Quick overview']
+      : ['🔍 تدقيق المنصات','🛠️ معالجة الأخطاء','📦 حالة المستودعات','🔗 فتح مستودع','⚡ صورة سريعة'];
+  }
+  function hyRenderChips(){
+    var box=$('acChips'); if(!box) return;
+    box.innerHTML='';
+    hyChips().forEach(function(q){
+      var b=document.createElement('button'); b.type='button'; b.textContent=q;
+      b.onclick=function(){ if(!CHAT.classList.contains('on')) openChat(); ask(q); };
+      box.appendChild(b);
+    });
+  }
+
+  /* ---------- واجهة المساعد بالعربية/الإنجليزية ---------- */
+  function hyPaintUI(){
+    var en=hyEn();
+    var t=$('acHead')&&$('acHead').querySelector('.ac-tt b');
+    if(t) t.textContent=en? 'Infinity Assistant':'مساعد Infinity';
+    if(CHAT) CHAT.setAttribute('dir', en? 'ltr':'rtl');
+    var lb=$('acLiveBtn')&&$('acLiveBtn').querySelector('b'); if(lb) lb.textContent=en? 'Live talk':'محادثة مباشرة';
+    if(IN) IN.placeholder=en? 'Ask about the platforms… or type «Audit platforms»' : 'اسأل عن المنصات… أو اكتب «تدقيق المنصات»';
+    var cl=$('acClear'), au=$('acAuto'), wa=$('acWatch'), cf=$('acCfg');
+    if(cl) cl.textContent=en? 'Clear':'مسح';
+    if(au) au.textContent=en? '🔊 Replies':'🔊 تلقائي';
+    if(wa) wa.textContent=en? '⏱ Watch':'⏱ متابعة';
+    if(cf) cf.textContent=en? 'Settings':'إعدادات';
+    var lgB=$('acLang');
+    if(lgB){
+      lgB.textContent=en? 'ع':'E';
+      lgB.title=en? 'Switch to Arabic':'التبديل إلى الإنجليزية';
+      lgB.setAttribute('aria-label', en? 'Switch to Arabic':'Switch to English');
+    }
+    hyRenderChips();
+    try{ if(typeof statusLine==='function') statusLine(); }catch(e){}
+  }
+  function hySetLang(l){
+    try{ lsSet(HY_LANG_KEY,l); }catch(e){}
+    hyPaintUI();
+    return Promise.resolve(hyMsg(l==='en'
+      ? '**English mode on** — I answer in English from now on, and the chips and buttons are translated. Type «عربي» anytime to switch back.'
+      : '**الوضع العربي** — رجعت أجاوبك بالعربي، والاقتراحات والأزرار عربية. اكتب «English» وقت ما تبغى تبدّل.'));
+  }
+  function hySetTheme(t){
+    try{ if(typeof setTheme==='function') setTheme(t); }catch(e){}
+    var en=hyEn(), light=t==='light';
+    return Promise.resolve(hyMsg(en? (light?'Done — light theme is on.':'Done — dark theme is on.') : (light?'تم — الوضع الفاتح مفعّل.':'تم — الوضع الداكن مفعّل.')));
+  }
+
+  /* ---------- أقسام اللوحة الفعلية للتنقّل ---------- */
+  var HY_SEC=[
+    {sel:'.platcard', k:['المنصات الثلاث','المنصات','المنصه','platforms'], ar:'المنصات الثلاث', en:'The three platforms'},
+    {sel:'#kpis', k:['المؤشرات','مؤشرات','kpi','kpis'], ar:'المؤشرات الرئيسية', en:'Main KPIs'},
+    {sel:'.chart-area', k:['اتجاه التحديثات','الاتجاه','الرسوم','الرسم البياني','trend','chart'], ar:'اتجاه التحديثات', en:'Commit trend'},
+    {sel:'.chart-donut', k:['التوزيع','الدونات','donut','distribution'], ar:'توزيع التحديثات حسب المستودع', en:'Commit split'},
+    {sel:'section.actions', k:['شريط اجراءات','شريط الإجراءات','الاجراءات','actions'], ar:'شريط إجراءات المستودع', en:'Repo actions'},
+    {sel:'section.sections', k:['التحديث اليدوي','الاقسام','sections'], ar:'التحديث اليدوي للأقسام', en:'Manual section updates'},
+    {sel:'section.perf', k:['التسريع','الكاش','الاداء','perf','performance'], ar:'تسريع المنصة وإدارة الكاش', en:'Performance & cache'},
+    {sel:'#livePanel', k:['الحضور','المستخدمين','الزوار','live','presence'], ar:'من يستخدم المنصات الآن', en:'Live presence'},
+    {sel:'section.errors', k:['الاخطاء','الخطا','errors'], ar:'كشف الأخطاء', en:'Errors'},
+    {sel:'section.feed', k:['سجل الكوميتات','السجل','الكوميتات','commits','feed'], ar:'سجل الكوميتات', en:'Commit feed'},
+    {sel:'footer.foot', k:['الفوتر','footer'], ar:'الفوتر', en:'Footer'},
+    {sel:null, k:['الرئيسيه','اعلى الصفحه','فوق الصفحه','top','home'], ar:'أعلى الصفحة', en:'Top of page'}
+  ];
+  function hyFindSec(s){
+    for(var i=0;i<HY_SEC.length;i++){
+      for(var j=0;j<HY_SEC[i].k.length;j++){
+        if(s.indexOf(hyNorm(HY_SEC[i].k[j]))>=0) return HY_SEC[i];
+      }
+    }
+    return null;
+  }
+  function hyGo(sec){
+    if(!sec) return false;
+    if(!sec.sel){ try{ window.scrollTo({top:0,behavior:'smooth'}); }catch(e){ window.scrollTo(0,0); } return true; }
+    var el=document.querySelector(sec.sel); if(!el) return false;
+    try{ el.scrollIntoView({behavior:'smooth',block:'start'}); }catch(e){ try{ el.scrollIntoView(); }catch(e2){} }
+    el.classList.remove('ac-nav-hl'); void el.offsetWidth; el.classList.add('ac-nav-hl');
+    setTimeout(function(){ el.classList.remove('ac-nav-hl'); },2300);
+    return true;
+  }
+
+  /* ---------- تطبيع النص العربي/الإنجليزي ---------- */
+  function hyNorm(s){
+    return String(s==null?'':s).toLowerCase()
+      .replace(/[\u064B-\u0652\u0670\u0640]/g,'')
+      .replace(/[أإآٱ]/g,'ا').replace(/ى/g,'ي').replace(/ة/g,'ه')
+      .replace(/[٠-٩]/g,function(d){ return String(d.charCodeAt(0)-1632); })
+      .replace(/[۰-۹]/g,function(d){ return String(d.charCodeAt(0)-1776); })
+      .replace(/\s+/g,' ').trim();
+  }
+
+  /* ---------- المستودعات ---------- */
+  function hyFindRepo(s){
+    if(/داشبورد|dashboard|لوحه القياده/.test(s)) return {id:'dash',ar:'لوحة القيادة'};
+    if(/عطور|بيرفيوم|perfume|aroma/.test(s)) return knownRepo('infinity-perfume-lab');
+    if(/شجره|عائله|family|tree/.test(s)) return knownRepo('family-tree');
+    if(/منصه|بلاتفورم|platform|انفينيتي|infinity/.test(s)) return knownRepo('infinity-platform');
+    return null;
+  }
+  function hyRepoMenu(p){
+    var en=hyEn(), base='https://github.com/'+OWNER+'/'+p.id;
+    var L=[];
+    L.push('**'+hyEnName(p.id)+' — '+p.ar+'**');
+    L.push('• '+(en?'Code: ':'الكود: ')+base);
+    L.push('• '+(en?'Actions: ':'الدورات (Actions): ')+base+'/actions');
+    L.push('• '+(en?'Issues: ':'الإشارات (Issues): ')+base+'/issues');
+    L.push('• '+(en?'Live site: ':'الموقع الحي: ')+p.site);
+    return hyMsg(L.join('\n'),[
+      {t:'open',url:base,label:en?'📄 Code':'📄 الكود'},
+      {t:'open',url:base+'/actions',label:'⚡ Actions'},
+      {t:'open',url:base+'/issues',label:'🐞 Issues'},
+      {t:'open',url:p.site,label:en?'🌐 Live site':'🌐 الموقع الحي'}
+    ]);
+  }
+  function hyOpenRepo(s){
+    var en=hyEn(), p=hyFindRepo(s);
+    if(!p){
+      var acts=(typeof REPOS!=='undefined'?REPOS:[]).map(function(r){
+        return {t:'open',url:'https://github.com/'+OWNER+'/'+r.id,label:'📦 '+hyEnName(r.id)};
+      });
+      return Promise.resolve(hyMsg(en?'Which repo? Pick one below — each opens on GitHub.':'أي مستودع؟ اختر من الأزرار — كل واحد يفتح على GitHub.', acts));
+    }
+    if(p.id==='dash'){
+      var self=location.origin+location.pathname;
+      return Promise.resolve(hyMsg(en?'This page is Infinity Dashboard — `dashboard.html` in `infinity-platform`.':'هذي Infinity Dashboard نفسها — ملف `dashboard.html` داخل `infinity-platform`.',[
+        {t:'open',url:self,label:'🌐 Infinity Dashboard'},
+        {t:'open',url:'https://github.com/'+OWNER+'/infinity-platform/blob/main/dashboard.html',label:'📄 dashboard.html'}
+      ]));
+    }
+    var base='https://github.com/'+OWNER+'/'+p.id, target=null;
+    if(/actions|وركفلو|دورات/.test(s)) target={t:'open',url:base+'/actions',label:'⚡ Actions'};
+    else if(/issues|اشارات|بلاغ|قضايا/.test(s)) target={t:'open',url:base+'/issues',label:'🐞 Issues'};
+    else if(/الموقع|site|live|صفحه|الحي/.test(s)) target={t:'open',url:p.site,label:en?'🌐 Live site':'🌐 الموقع الحي'};
+    else if(/كود|code|ملفات|files/.test(s)) target={t:'open',url:base,label:en?'📄 Code':'📄 الكود'};
+    if(target){
+      try{ window.open(target.url,'_blank','noopener'); }catch(e){}
+      return Promise.resolve(hyMsg((en?'Opening ':'فتحت ')+target.label+' — '+hyEnName(p.id)+'.',[target]));
+    }
+    return Promise.resolve(hyRepoMenu(p));
+  }
+
+  /* ---------- الإصدارات (3 طلبات، مع كاش 10 دقائق) ---------- */
+  var HY_REL={t:0,data:{},err:''};
+  function hyReleases(){
+    if(HY_REL.t && Date.now()-HY_REL.t<10*60000) return Promise.resolve(HY_REL);
+    var rem=(typeof RATE!=='undefined'&&RATE&&RATE.remaining!=null)? RATE.remaining : 60;
+    if(!hasPat() && rem<15){ HY_REL={t:Date.now(),data:HY_REL.data||{},err:'rate'}; return Promise.resolve(HY_REL); }
+    var ids=(typeof REPOS!=='undefined'?REPOS:[]).map(function(r){ return r.id; });
+    return Promise.all(ids.map(function(id){
+      return fetch('https://api.github.com/repos/'+OWNER+'/'+id+'/releases?per_page=1',{headers:ghHeaders(),cache:'no-store'})
+        .then(function(r){ return r.ok? r.json() : null; })
+        .then(function(a){
+          var x=a&&a[0];
+          return x? {id:id,tag:x.tag_name||x.name||'',at:x.published_at? new Date(x.published_at).getTime():0,url:x.html_url||''} : null;
+        }).catch(function(){ return null; });
+    })).then(function(res){
+      var o={}; res.forEach(function(x){ if(x) o[x.id]=x; });
+      HY_REL={t:Date.now(),data:o,err:''};
+      return HY_REL;
+    });
+  }
+
+  /* ---------- ملفات البيانات الفعلية: HTTP 200 لكل ملف (HEAD، بلا تكلفة API) ---------- */
+  var HY_DATAF={
+    'infinity-platform':['data/movies-top30.json','data/anime-top30.json','data/apps-platforms.json','data/anime-catalog.json','data/fixtures.json'],
+    'infinity-perfume-lab':['data/library-status.json','data/notes-index.json','data/verify-status.json']
+  };
+  var HY_DF={t:0,data:{},err:''};
+  function hyDataFiles(){
+    if(HY_DF.t && Date.now()-HY_DF.t<10*60000) return Promise.resolve(HY_DF);
+    var jobs=[];
+    Object.keys(HY_DATAF).forEach(function(id){
+      var r=(typeof REPOS!=='undefined'?REPOS:[]).filter(function(x){ return x.id===id; })[0];
+      if(!r||!r.site) return;
+      var base=String(r.site).replace(/\/$/,'');
+      HY_DATAF[id].forEach(function(f){
+        jobs.push(fetch(base+'/'+f+'?probe='+Math.floor(Date.now()/60000),{method:'HEAD',cache:'no-store'})
+          .then(function(res){ return {id:id,file:f,status:res.status,ok:res.ok}; })
+          .catch(function(){ return {id:id,file:f,status:0,ok:false}; }));
+      });
+    });
+    return Promise.all(jobs).then(function(res){
+      var o={};
+      res.forEach(function(x){ (o[x.id]=o[x.id]||[]).push(x); });
+      HY_DF={t:Date.now(),data:o,err:''};
+      return HY_DF;
+    });
+  }
+
+  /* ---------- الفحص المحلي لهذه الصفحة ---------- */
+  function hyLocal(){
+    var out={imgs:0,broken:[],errs:[],storage:{keys:0,bytes:0,bad:[]},
+      stamp:(typeof STAMP!=='undefined'?STAMP:0),cache:!!(typeof FROM_CACHE!=='undefined'&&FROM_CACHE),
+      rate:(typeof RATE!=='undefined'?RATE:null),authBad:!!(typeof AUTH_BAD!=='undefined'&&AUTH_BAD)};
+    try{
+      var im=document.images||[];
+      out.imgs=im.length;
+      for(var i=0;i<im.length;i++){
+        var x=im[i];
+        if(x&&x.src&&x.complete&&x.naturalWidth===0) out.broken.push(String(x.currentSrc||x.src).slice(0,160));
+      }
+    }catch(e){}
+    out.errs=(window.__DASH_ERR||[]).slice(-12);
+    try{
+      var JSONK=/^(igc-cache-v3|dash_ac_hist|inf_ai_cfg|inf_voice_cfg)$/;
+      for(var j=0;j<localStorage.length;j++){
+        var k=localStorage.key(j); if(!k) continue;
+        var v=localStorage.getItem(k)||'';
+        out.storage.keys++; out.storage.bytes+=(k.length+v.length);
+        if(JSONK.test(k)){ try{ JSON.parse(v); }catch(e){ out.storage.bad.push(k); } }
+      }
+    }catch(e){}
+    return out;
+  }
+  function hyWf(id,file){
+    var d=(typeof DATA!=='undefined'&&DATA&&DATA[id])||{};
+    var runs=(d.runs||[]).filter(function(r){ return String(r.path||r.name||'').split('/').pop()===file; });
+    runs.sort(function(a,b){ return new Date(b.created_at||b.updated_at||0)-new Date(a.created_at||a.updated_at||0); });
+    return runs[0]||null;
+  }
+
+  /* ---------- التدقيق الموحّد للمنصات الأربع ---------- */
+  function hyAudit(scope){
+    scope=scope||'all';
+    var en=hyEn();
+    var needLive=function(){
+      var ids=(typeof REPOS!=='undefined'?REPOS:[]).map(function(r){ return r.id; });
+      var __SL=(typeof window.__dashLiveObj==='function')? window.__dashLiveObj():{};
+      var stale=ids.some(function(id){ var l=__SL[id]; return !l||Date.now()-l.at>10*60000; });
+      if(stale&&typeof checkLive==='function'){ return Promise.resolve(checkLive()).catch(function(){}); }
+      return Promise.resolve();
+    };
+    return Promise.all([needLive(),hyReleases(),hyDataFiles()]).then(function(res){
+      var rel=res[1], dfAll=res[2], C=collect(), Lc=(scope==='all')? hyLocal():null;
+      var out=[], bad=0, warn=0, acts=[];
+      out.push(scope==='repos'
+        ? (en? ('**Repo status** · '+hyStamp(C.now)) : ('**حالة المستودعات** · '+hyStamp(C.now)))
+        : (en? ('**Four-platform audit** · '+hyStamp(C.now)) : ('**تدقيق المنصات الأربع** · '+hyStamp(C.now))));
+      out.push(scope==='repos'
+        ? (en? '_Repos, workflows, live sites, data files, issues/PRs and releases._' : '_المستودعات والدورات والمواقع وملفات البيانات والإشارات/PRs والإصدارات._')
+        : (en? '_Local engine first: page, then GitHub API, live sites, workflows, issues/PRs and releases._' : '_المحرّك المحلي أولًا: الصفحة، ثم GitHub API، والمواقع الحية، والدورات، والإشارات وطلبات الدمج، والإصدارات._'));
+
+      if(Lc){
+        var dWarn=[];
+        if(Lc.broken.length) dWarn.push((en?'broken images ':'صور مكسورة ')+Lc.broken.length);
+        if(Lc.errs.length) dWarn.push((en?'JS errors ':'أخطاء JS ')+Lc.errs.length);
+        if(Lc.storage.bad.length) dWarn.push((en?'corrupted keys ':'مفاتيح تالفة ')+Lc.storage.bad.join(', '));
+        if(dWarn.length) warn++;
+        out.push([
+          '**1) '+(en?'Infinity Dashboard — this page':'Infinity Dashboard — لوحة القيادة (هذه الصفحة)')+'**',
+          (en?'• Images ':'• الصور ')+Lc.imgs+(en?' · broken ':' · مكسورة ')+Lc.broken.length+(en?' · JS errors ':' · أخطاء JS ')+Lc.errs.length,
+          (en?'• Local storage: ':'• التخزين المحلي: ')+Lc.storage.keys+(en?' keys · ':' مفتاح · ')+Math.round(Lc.storage.bytes/1024)+' KB'+(Lc.storage.bad.length? (en?' · corrupted: ':' · تالف: ')+Lc.storage.bad.join(', ') : (en?' · healthy':' · سليم')),
+          (en?'• GitHub data: ':'• بيانات GitHub: ')+(Lc.stamp? ((en?'fetched ':'جُلب ')+ago(Lc.stamp)+(Lc.cache?(en?' (cache)':' (كاش)'):(en?'':' · حيّ'))) : (en?'not fetched yet — press Refresh':'لم تُجلب بعد — اضغط «تحديث»')),
+          (en?'• Verdict: ':'• الحكم: ')+(dWarn.length? ((en?'⚠️ needs a look — ':'⚠️ يحتاج نظرة — ')+dWarn.join(' · ')) : (en?'healthy ✅':'سليم ✅'))
+        ].join('\n'));
+        if(dWarn.length) acts.push({t:'heal',label:en?'🛠️ Heal now':'🛠️ عالجها الآن'});
+      }
+
+      C.platforms.forEach(function(p,i){
+        var n=i+(Lc?2:1), L=[];
+        var issN=(p.issues&&p.issues.length)||0, prN=(p.prs&&p.prs.length)||0, pb=[], pw=[];
+        L.push('**'+n+') '+hyPlatName(p)+'**');
+        var l1=(en?'• Repo: ':'• المستودع: ')+'`'+p.id+'`';
+        if(p.hasData){ l1+=(p.pushed? (en?' · last push ':' · آخر دفع ')+ago(p.pushed):'')+(en?' · ':' · ')+p.commits14+(en?' commits / 14d':' كوميت في 14 يوم'); }
+        else l1+=(en?' · GitHub data unavailable':' · بيانات GitHub غير متاحة')+(p.err? ' ('+p.err+')':'');
+        L.push(l1);
+        var l2=(en?'• Open: ':'• مفتوح: ')+(en?'issues ':'إشارات ')+issN+(en?' · PRs ':' · طلبات دمج ')+prN;
+        if(issN) l2+=(en?' — newest: ':' — أحدثها: ')+'«'+cut(p.issues[0].title,46)+'» #'+p.issues[0].number;
+        L.push(l2);
+        L.push((en?'• Actions: ':'• الدورات: ')+p.runs24+(en?' runs / 24h':' دورة/24 ساعة')+(en?' · ok ':' · نجاح ')+p.ok24+(en?' · failed ':' · فشل ')+p.fail24);
+        if(p.id==='infinity-platform'){
+          var bits=[];
+          ['update-news.yml','barca-live.yml','preflight.yml'].forEach(function(f){
+            var r=hyWf(p.id,f); if(!r) return;
+            var st=r.conclusion||r.status||'—';
+            var mark=(st==='success')?'✓':(/fail|timed|cancel|action_required/.test(st)?'✗':'…');
+            bits.push((HY_WF_EN[f]||f)+' '+mark+' '+(r.conclusion? ago(new Date(r.created_at||r.updated_at||0).getTime()) : (en?'running':'جارٍ')));
+          });
+          if(bits.length) L.push((en?'• Workflows: ':'• الوظائف: ')+bits.join(' · '));
+        } else {
+          var wfOnly=(p.id==='infinity-perfume-lab')? 'update-perfumes.yml' : (p.id==='family-tree'? 'maintain-tree.yml' : null);
+          if(wfOnly){
+            var r1=hyWf(p.id,wfOnly);
+            if(r1){
+              var st1=r1.conclusion||r1.status||'—';
+              var mk1=(st1==='success')?'✓':(/fail|timed|cancel|action_required/.test(st1)?'✗':'…');
+              L.push((en?'• Workflow: ':'• الوظيفة: ')+(HY_WF_EN[wfOnly]||wfOnly)+' '+mk1+' '+(r1.conclusion? ago(new Date(r1.created_at||r1.updated_at||0).getTime()) : (en?'running':'جارٍ')));
+            }
+          }
+        }
+        var df=(dfAll&&dfAll.data)? dfAll.data[p.id] : null;
+        if(df&&df.length){
+          var badf=df.filter(function(x){ return !x.ok; });
+          L.push((en?'• Data files: ':'• ملفات البيانات: ')+(df.length-badf.length)+'/'+df.length+' HTTP 200'+(badf.length? ' — '+(en?'not responding: ':'لا تستجيب: ')+badf.map(function(x){ return x.file+' ('+(x.status||'ERR')+')'; }).join(', ') : ''));
+        }
+        L.push((en?'• Live site: ':'• الموقع الحي: ')+(p.live? (p.live.ok? ((en?'up HTTP ':'يعمل HTTP ')+p.live.status+(p.live.ms? ' · '+p.live.ms+'ms':'')) : ((en?'not responding':'لا يستجيب')+(p.live.status? ' HTTP '+p.live.status:''))) : (en?'not probed':'لم يُفحص')));
+        var rl=rel&&rel.data? rel.data[p.id] : null;
+        if(rl&&rl.tag) L.push((en?'• Release: ':'• الإصدار: ')+rl.tag+(rl.at? ' · '+ago(rl.at):''));
+        else if(rel&&rel.err==='rate') L.push(en?'• Release: skipped (GitHub quota)':'• الإصدار: متخطّى (حد طلبات GitHub)');
+
+        (p.fails||[]).forEach(function(f){ pb.push(f.name+' ['+f.conclusion+']'); });
+        if(p.live&&!p.live.ok) pb.push(en?'live site down':'الموقع الحي لا يستجيب');
+        if(df&&df.length){ df.filter(function(x){ return !x.ok; }).forEach(function(x){ pb.push((en?'data file down: ':'ملف بيانات لا يستجيب: ')+x.file); }); }
+        if(issN||prN) pw.push(en?'open issues/PRs ('+(issN+prN)+')':'إشارات/PRs مفتوحة ('+(issN+prN)+')');
+        if(p.id==='infinity-platform'){
+          var ex={'update-news.yml':5*60,'barca-live.yml':90};
+          Object.keys(ex).forEach(function(f){
+            var r=hyWf(p.id,f); if(!r||!r.conclusion) return;
+            var mins=Math.round((C.now-new Date(r.created_at||r.updated_at||0).getTime())/60000);
+            if(mins>ex[f]) pw.push((HY_WF_EN[f]||f)+(en?' late ':' متأخر ')+mins+(en?' min':' دقيقة'));
+          });
+        }
+        if(p.hasData&&p.last&&C.now-p.last.t>14*86400000) pw.push(en?'no commits for 14 days':'ما فيه كوميت في 14 يوم');
+        if(!p.hasData) pb.push(en?'GitHub data not loaded — press Refresh':'بيانات GitHub لم تُجلب — اضغط «تحديث»');
+
+        if(pb.length){ bad++; L.push((en?'• Verdict: ⚠️ needs a look — ':'• الحكم: ⚠️ يحتاج نظرة — ')+pb.join(' · ')); }
+        else if(pw.length){ warn++; L.push((en?'• Verdict: ✅ healthy — note: ':'• الحكم: ✅ سليم — ملاحظة: ')+pw.join(' · ')); }
+        else L.push(en?'• Verdict: ✅ healthy':'• الحكم: ✅ سليم');
+        out.push(L.join('\n'));
+        if(p.fails&&p.fails.length) acts.push({t:'rerun',repo:p.id,id:p.fails[0].id,label:(en?'🔄 Re-run ':'🔄 أعد تشغيل ')+p.fails[0].name});
+        acts.push({t:'open',url:p.site,label:'🌐 '+hyEnName(p.id)});
+      });
+
+      out.push((en?'**Summary:** ':'**الخلاصة:** ')+C.platforms.length+(en?' repos · ':' مستودعات · ')+(bad? bad+(en?' blocking':' حرج') : (en?'0 blocking':'0 حرج'))+' · '+warn+(en?' notes':' ملاحظة')+' · '+(en?'live sites probed from this browser':'المواقع الحية مفحوصة من هذا المتصفح'));
+      if(scope==='all') out.push(en?'_Code fixes and PRs stay with your Pickle assistant; this engine only detects, heals local state and prepares the report._'
+                                : '_إصلاح الكود وفتح/دمج PR يتولاه مساعد Pickle؛ هذا المحرّك يكشف، يعالج الحالة المحلية، ويجهّز التقرير._');
+      var text=out.join('\n\n');
+      var finalActs=[{t:'fix',text:text,label:en?'📋 Copy report':'📋 انسخ التقرير'}];
+      if(bad) finalActs.push({t:'issue',repo:(C.platforms.filter(function(p){return p.fails&&p.fails.length;})[0]||{id:'infinity-platform'}).id,title:(en?'Diagnostics report · ':'تقرير تشخيص · ')+hyStamp(C.now),body:hyTechReport()});
+      var seen={}, uniq=[];
+      acts.forEach(function(a){ var k=a.t+'|'+(a.url||a.repo||'')+(a.id||''); if(seen[k]) return; seen[k]=1; uniq.push(a); });
+      return hyMsg(text, finalActs.concat(uniq).slice(0,7));
+    });
+  }
+
+  /* ---------- تقرير تقني جاهز للنسخ/Issue ---------- */
+  function hyTechReport(){
+    var C=collect(), Lc=hyLocal(), L=[];
+    var pi=patInfo();
+    L.push('# '+(hyEn()? 'Infinity Dashboard — technical report':'لوحة Infinity — تقرير تقني'));
+    L.push('');
+    L.push('- '+(hyEn()?'Time: ':'الوقت: ')+hyStamp(C.now));
+    L.push('- '+(hyEn()?'Page: ':'الصفحة: ')+String(location.href).replace(/([?&])fresh=\d+/,''));
+    L.push('- '+(hyEn()?'Browser: ':'المتصفح: ')+navigator.userAgent);
+    L.push('- '+(hyEn()?'GitHub token: ':'توكن GitHub: ')+(pi.has? ((hyEn()?'linked ':'مربوط ')+'('+pi.tail+')') : (hyEn()?'not linked':'غير مربوط')));
+    L.push('- '+(hyEn()?'AI engine: ':'محرك الذكاء: ')+(aiCfg().key? provOf(aiCfg().pid||'gemini').n : (hyEn()?'no key — local analysis':'بلا مفتاح — تحليل محلي')));
+    L.push('');
+    L.push('## '+(hyEn()?'This page':'هذه الصفحة'));
+    L.push('- '+(hyEn()?'Images: ':'الصور: ')+Lc.imgs+' · '+(hyEn()?'broken: ':'مكسورة: ')+Lc.broken.length);
+    Lc.broken.slice(0,5).forEach(function(u){ L.push('  - '+u); });
+    L.push('- JS: '+(Lc.errs.length? Lc.errs.length+' '+(hyEn()?'errors':'أخطاء') : (hyEn()?'no captured errors':'لا أخطاء ملتقطة')));
+    Lc.errs.slice(0,6).forEach(function(e){ L.push('  - ['+e.kind+'] '+cut(e.msg,160)+(e.src? ' ('+e.src+')':'')); });
+    L.push('- '+(hyEn()?'Storage: ':'التخزين: ')+Lc.storage.keys+' keys · '+Math.round(Lc.storage.bytes/1024)+' KB'+(Lc.storage.bad.length? ' · '+(hyEn()?'corrupted: ':'تالف: ')+Lc.storage.bad.join(', '):''));
+    L.push('- '+(hyEn()?'Last GitHub fetch: ':'آخر جلب من GitHub: ')+(Lc.stamp? new Date(Lc.stamp).toISOString()+(Lc.cache?' (cache)':''):'—'));
+    L.push('');
+    L.push('## '+(hyEn()?'Platforms':'المنصات'));
+    C.platforms.forEach(function(p){
+      L.push('### '+hyPlatName(p)+' (`'+p.id+'`)');
+      L.push('- '+(hyEn()?'Site: ':'الموقع: ')+p.site+' — '+(p.live? (p.live.ok? 'HTTP '+p.live.status+' ('+p.live.ms+'ms)':(hyEn()?'not responding':'لا يستجيب')+(p.live.status? ' HTTP '+p.live.status:'')) : (hyEn()?'not probed':'لم يُفحص')));
+      L.push('- '+(hyEn()?'Last push: ':'آخر دفع: ')+(p.pushed? ago(p.pushed):'—')+' · '+(hyEn()?'commits/14d: ':'كوميت/14 يوم: ')+p.commits14+' · '+(hyEn()?'runs/24h: ':'دورات/24 ساعة: ')+p.runs24+' ('+(hyEn()?'ok ':'نجاح ')+p.ok24+' / '+(hyEn()?'failed ':'فشل ')+p.fail24+')');
+      L.push('- '+(hyEn()?'Open issues ':'إشارات مفتوحة ')+(p.issues? p.issues.length:0)+' · PRs '+(p.prs? p.prs.length:0));
+      (p.fails||[]).forEach(function(f){ L.push('- FAILED: '+f.name+' ['+f.conclusion+'] '+(f.url||'')); });
+      L.push('');
+    });
+    L.push('_'+hyStamp(C.now)+' · Infinity Dashboard hybrid engine v51_');
+    return L.join('\n');
+  }
+
+  /* ---------- المعالجة الذاتية الآمنة ---------- */
+  function hyHeal(){
+    var en=hyEn(), before=hyLocal(), hid=0, cleared=[], kept=['igc-pat','inf_ai_cfg','inf_voice_cfg','inf_tr_ai_v1','igc-theme','igc-lite','dash_sync_pw','idb-session','idb-store-v1'];
+    try{
+      Array.prototype.forEach.call(document.images||[],function(im){
+        if(im&&im.src&&im.complete&&im.naturalWidth===0){ im.style.visibility='hidden'; im.setAttribute('data-healed','img'); hid++; }
+      });
+    }catch(e){}
+    ['igc-cache-v3','dash_ac_hist'].forEach(function(k){
+      var v=null; try{ v=localStorage.getItem(k); }catch(e){}
+      if(v==null) return;
+      var bad=false; try{ JSON.parse(v); }catch(e){ bad=true; }
+      if(bad){ try{ localStorage.removeItem(k); cleared.push(k); }catch(e){} }
+    });
+    try{
+      var ar=sessionStorage.getItem('dash_allrepos_v1');
+      if(ar){ try{ JSON.parse(ar); }catch(e){ sessionStorage.removeItem('dash_allrepos_v1'); cleared.push('dash_allrepos_v1'); } }
+    }catch(e){}
+    var report=hyTechReport();
+    var tail=(typeof checkLive==='function')? Promise.resolve(checkLive()).catch(function(){}) : Promise.resolve();
+    return tail.then(function(){
+      try{ if(typeof refresh==='function') refresh(true); }catch(e){}
+      var L=[];
+      L.push(en?'**Auto-heal done**':'**المعالجة الذاتية تمّت**');
+      L.push((en?'• Broken images hidden: ':'• صور مكسورة أُخفيت: ')+hid);
+      L.push((en?'• Corrupted cache keys removed: ':'• مفاتيح كاش تالفة حُذفت: ')+(cleared.length? cleared.join(', ') : (en?'none':'ما فيه')));
+      L.push((en?'• Captured JS errors: ':'• أخطاء JS ملتقطة: ')+before.errs.length);
+      L.push((en?'• Re-probed the three live sites and re-fetched GitHub data':'• أعدت فحص المواقع الثلاثة وأعدت جلب بيانات GitHub'));
+      L.push((en?'• Untouched: your AI key, GitHub token, settings (language/theme/voice), and cloud rows.':'• ما لم أمسّه: مفتاح الذكاء، توكن GitHub، تفضيلاتك (اللغة/المظهر/الصوت)، وصفوف السحابة.'));
+      var acts=[{t:'fix',text:report,label:en?'📋 Copy technical report':'📋 انسخ التقرير التقني'}];
+      if(before.errs.length||before.broken.length) acts.push({t:'issue',repo:'infinity-platform',title:(en?'Diagnostics report · ':'تقرير تشخيص · ')+hyStamp(Date.now()),body:report});
+      return hyMsg(L.join('\n'),acts);
+    });
+  }
+
+  /* ---------- Issue وإعادة التشغيل ---------- */
+  function hyIssueCmd(){
+    var en=hyEn(), C=collect(), pr=null, f=null;
+    C.platforms.forEach(function(p){ if(!f&&p.fails&&p.fails.length){ f=p.fails[0]; pr=p; } });
+    var repo=pr? pr.id : 'infinity-platform';
+    var body=hyTechReport();
+    var title=(en?'Diagnostics report · ':'تقرير تشخيص · ')+hyStamp(Date.now());
+    if(hasPat()){
+      return Promise.resolve(hyMsg(en?'I prepared the report. Confirm to open the Issue on `'+repo+'`:':'جهّزت التقرير. أكّد فتح الـIssue على `'+repo+'`:',[
+        {t:'issueGo',repo:repo,title:title,body:body},
+        {t:'cancel'}
+      ]));
+    }
+    var url='https://github.com/'+OWNER+'/'+repo+'/issues/new?title='+encodeURIComponent(title)+'&body='+encodeURIComponent(body.slice(0,3500));
+    return Promise.resolve(hyMsg(en?'No GitHub token yet — I opened a ready Issue page with the title, and the full report is one tap to copy. Add a token in settings to open it directly from here.':'ما فيه توكن GitHub — جهّزت صفحة Issue بعنوان جاهز، والتقرير كامل بزر نسخ. أضف توكنًا من الإعدادات لفتحه مباشرة من هنا.',[
+      {t:'open',url:url,label:en?'🐞 Open ready Issue':'🐞 افتح Issue جاهز'},
+      {t:'fix',text:body,label:en?'📋 Copy report':'📋 انسخ التقرير'},
+      {t:'token'}
+    ]));
+  }
+  function hyRerunCmd(s){
+    var en=hyEn(), C=collect(), target=hyFindRepo(s), pick=null, fail=null;
+    C.platforms.forEach(function(p){
+      if(pick||!p.fails||!p.fails.length) return;
+      if(target&&target.id&&target.id!==p.id) return;
+      pick=p; fail=p.fails[0];
+    });
+    if(!fail) return Promise.resolve(hyMsg(en?'No failed workflow right now — the newest run of every workflow is healthy.':'ما فيه دورة فاشلة الآن — أحدث دورة لكل workflow ناجحة.'));
+    if(!hasPat()){
+      return Promise.resolve(hyMsg(en?'Re-running needs your GitHub token (Actions: write). Without it, open the failed run and press «Re-run».':'إعادة التشغيل تحتاج توكن GitHub (Actions: write). بدونه افتح الدورة الفاشلة واضغط «Re-run».',[
+        {t:'token'},{t:'open',url:fail.url,label:en?'Open failed run':'افتح الدورة الفاشلة'}
+      ]));
+    }
+    return Promise.resolve(hyMsg((en?'Re-run the newest failed workflow on ':'أعيد تشغيل أحدث دورة فاشلة في ')+hyPlatName(pick)+':\n**'+fail.name+'** ['+fail.conclusion+'] · '+ago(fail.t),[
+      {t:'rerun',repo:pick.id,id:fail.id,label:en?'🔄 Confirm re-run':'🔄 تأكيد التشغيل'},
+      {t:'open',url:fail.url,label:en?'Open run':'افتح الدورة'}
+    ]));
+  }
+
+  /* ---------- تشغيل الأقسام يدويًا (workflow_dispatch.inputs.section) ---------- */
+  var HY_SECTIONS={
+    'infinity-platform': {file:'update-news.yml', label:'Update News', map:{
+      'all':['all','كل الاقسام','الدوره الكامله','full','كامل'],
+      'news':['news','اخبار','الاخبار'],
+      'football':['football','كوره','الكوره','مباريات','برشلونه'],
+      'apps_games':['apps_games','تطبيقات','العاب','apps','games'],
+      'ai':['ai','الذكاء','الذكاء الاصطناعي','ai war'],
+      'boxoffice':['boxoffice','شباك التذاكر','تذاكر'],
+      'anime_movies':['anime_movies','انمي','افلام','الانمي'],
+      'devices':['devices','اجهزه','الاجهزه','مقارنات']
+    }},
+    'infinity-perfume-lab': {file:'update-perfumes.yml', label:'Update Perfumes', map:{
+      'library':['library','مكتبه العطور','مكتبه','العطور'],
+      'notes':['notes','نوتات','المكونات','النوتات'],
+      'verify':['verify','فحص المنصه','تحقق من المنصه']
+    }},
+    'family-tree': {file:'maintain-tree.yml', label:'Maintain Tree', map:{
+      'refresh':['refresh','تحديث المنصه','تحديث الشجره','pages'],
+      'tests':['tests','فحوصات','اختبارات'],
+      'sync_check':['sync_check','sync','مزامنه','فحص السحابه']
+    }}
+  };
+  function hySectionMatch(s){
+    var ids=Object.keys(HY_SECTIONS);
+    for(var i=0;i<ids.length;i++){
+      var id=ids[i], cfg=HY_SECTIONS[id];
+      var keys=Object.keys(cfg.map);
+      for(var j=0;j<keys.length;j++){
+        var sec=keys[j], words=cfg.map[sec];
+        var ok=false;
+        for(var k=0;k<words.length;k++){ if(s.indexOf(hyNorm(words[k]))>=0){ ok=true; break; } }
+        if(ok) return {repo:id,file:cfg.file,section:sec,label:(HY_WF_EN[cfg.file]||cfg.label)+' · '+sec};
+      }
+    }
+    return null;
+  }
+  function hyRunCmd(s){
+    var en=hyEn(), m=hySectionMatch(s);
+    if(!m) return hyRerunCmd(s);
+    var wfUrl='https://github.com/'+OWNER+'/'+m.repo+'/actions/workflows/'+encodeURIComponent(m.file);
+    if(!hasPat()){
+      return Promise.resolve(hyMsg((en?'Running a section needs your GitHub token (Actions: write). Without it, open the workflow page and press «Run workflow».':'تشغيل قسم يحتاج توكن GitHub (Actions: write). بدونه افتح صفحة الوركفلو واضغط «Run workflow».')+'\n`'+m.file+'` · '+m.section,[
+        {t:'token'},{t:'open',url:wfUrl,label:en?'Open workflow':'افتح الوركفلو'}
+      ]));
+    }
+    return wfBusy(m.repo,m.file).then(function(b){
+      if(b) return hyMsg((en?'There is already a '+b.state+' run for this workflow':'فيه تشغيل '+b.state+' لنفس الوركفلو')+((b.run&&b.run.run_number)?' (#'+b.run.run_number+')':'')+(en?' — skipping to avoid a duplicate or a cancelled run.':' — ما شغّلت مرة ثانية عشان ما يتكرر أو ينلغي.')+' '+ago(new Date((b.run&&(b.run.created_at||b.run.updated_at))||Date.now()).getTime()),[
+        {t:'open',url:(b.run&&b.run.html_url)||wfUrl,label:en?'Open running run':'افتح التشغيل الحالي'}
+      ]);
+      return hyMsg((en?'Ready to run section **':'جاهز لتشغيل قسم **')+m.section+'** ('+(en?'workflow ':'الوركفلو ')+m.file+'):',[
+        {t:'run',repo:m.repo,file:m.file,label:(en?'▶ Run ':'▶ شغّل ')+m.label,inputs:{section:m.section}},
+        {t:'open',url:wfUrl,label:'⚡ Actions'}
+      ]);
+    });
+  }
+
+  /* ---------- المساعدة والصورة السريعة ---------- */
+  function hyHelp(){
+    var en=hyEn(), L=[];
+    L.push(en?'**Local hybrid engine — what I do before any external API:**':'**المساعد الهجين المحلي — ايش أسوي قبل أي API خارجي:**');
+    L.push(en?'• 🔍 Audit the four platforms: page, GitHub, workflows, live sites, issues/PRs, releases.':'• 🔍 تدقيق المنصات الأربع: الصفحة، GitHub، الدورات، المواقع، الإشارات/PRs، الإصدارات.');
+    L.push(en?'• 🛠️ Auto-heal: hide broken images, clear corrupted cache, re-probe sites, refetch data — without touching your keys or settings.':'• 🛠️ معالجة ذاتية: إخفاء الصور المكسورة، تنظيف الكاش التالف، إعادة فحص المواقع والبيانات — بدون مسّ مفاتيحك أو تفضيلاتك.');
+    L.push(en?'• 📦 Repo status and quick links: code, Actions, Issues, live site.':'• 📦 حالة المستودعات وروابط سريعة: الكود، Actions، Issues، الموقع الحي.');
+    L.push(en?'• Execute dashboard commands: open a section, light/dark, switch language, settings.':'• تنفيذ أوامر اللوحة: فتح قسم، فاتح/داكن، تبديل اللغة، الإعدادات.');
+    L.push(en?'• With a GitHub token: open an Issue with the report, or re-run a failed workflow right here.':'• مع توكن GitHub: فتح Issue بالتقرير أو إعادة تشغيل أي دورة فاشلة من هنا.');
+    L.push('');
+    L.push(en?'Try: «Audit platforms» · «Auto-heal» · «Open the perfume repo» · «Repo status».':'جرّب: «تدقيق المنصات» · «معالجة الأخطاء» · «افتح مستودع العطور» · «حالة المستودعات».');
+    return hyMsg(L.join('\n'),[{t:'heal',label:en?'🛠️ Auto-heal':'🛠️ معالجة الأخطاء'}]);
+  }
+  function hyQuick(){
+    return Promise.all([Promise.resolve(collect()),presence()]).then(function(a){
+      var r=ansOverview(a[0],a[1]);
+      var en=hyEn();
+      return hyMsg(r.text,[{t:'audit',label:en?'🔍 Audit platforms':'🔍 تدقيق المنصات'},{t:'heal',label:en?'🛠️ Heal':'🛠️ عالج'}]);
+    });
+  }
+
+  /* ---------- الموجّه المحلي ---------- */
+  function hyRoute(q){
+    var s=hyNorm(q), en=hyEn();
+    if(!s) return Promise.resolve(null);
+    /* اللغة */
+    var wl=/(انجليزي|انقلش|english|اللغه الانجليزيه)/.test(s)? 'en'
+         : /(عربي|arabic|اللغه العربيه)/.test(s)? 'ar' : null;
+    if(wl && /(بدل|حول|غير|خلك|خليك|تكلم|اكتب|رد|وضع|switch|change|speak|reply|write|use|اللغه|language)/.test(s)) return hySetLang(wl);
+    if(/^(english|en)$/.test(s)) return hySetLang('en');
+    if(/^(عربي|ع)$/.test(s)) return hySetLang('ar');
+    /* المظهر */
+    if(/(فاتح|نهاري|light)/.test(s) && !/(عطر|perfume)/.test(s)) return hySetTheme('light');
+    if(/(داكن|ليلي|dark)/.test(s)) return hySetTheme('dark');
+    if(/(المظهر|الوضع|الثيم|theme|mode)/.test(s) && /(بدل|غير|حول|switch|toggle|change)/.test(s)) return hySetTheme(document.documentElement.dataset.theme==='dark'?'light':'dark');
+    /* الإعدادات */
+    if(/(اعدادات المساعد|اعدادات|settings)/.test(s) && !/(حاله|status)/.test(s)){
+      try{ if(typeof openAssist==='function') openAssist(); }catch(e){}
+      return Promise.resolve(hyMsg(en?'Opened assistant settings — AI key, GitHub token, voice and sync.':'فتحت إعدادات المساعد — مفتاح الذكاء، توكن GitHub، الصوت، والمزامنة.'));
+    }
+    /* التوكن */
+    if(/(توكن|token|\bpat\b)/.test(s)){
+      var pi=patInfo();
+      try{ if(typeof openToken==='function') openToken(); }catch(e){}
+      return Promise.resolve(hyMsg(pi.has? (en?'GitHub token is linked ('+pi.tail+') — it raises the API limit to 5000/hour and enables re-run and Issue from here.':'توكن GitHub مربوط ('+pi.tail+') — يرفع الحد إلى 5000/ساعة ويفعّل إعادة التشغيل وفتح Issue من هنا.') : (en?'No token yet — the panel works with the public 60/hour limit and ready links. Add one here to enable writes.':'ما فيه توكن — اللوحة تعمل بحد 60 طلب/ساعة وروابط جاهزة. أضفه هنا لتفعيل الكتابة.'),[{t:'token'}]));
+    }
+    /* المساعدة */
+    if(/(ايش تقدر|وش تقدر|مساعده|ساعدني|help|قدراتك)/.test(s)) return Promise.resolve(hyHelp());
+    /* معالجة الأخطاء */
+    if(/(عالج|معالجه|اصلح|صلح|نظف|heal|clean|autofix|auto.?heal)/.test(s)){
+      if(/(كود|برمج|code|ملفات|files)/.test(s)){
+        return Promise.resolve(hyMsg(en?'Code fixes and PRs are done by your Pickle assistant, not from here. I prepared a technical report you can hand over.':'إصلاح الكود وفتح/دمج PR يتولاه مساعد Pickle، مو من هنا. جهّزت تقريرًا تقنيًا تسلّمه له.',[ {t:'fix',text:hyTechReport(),label:en?'📋 Copy report':'📋 انسخ التقرير'},{t:'issue',repo:'infinity-platform',title:(en?'Diagnostics report · ':'تقرير تشخيص · ')+hyStamp(Date.now()),body:hyTechReport()} ]));
+      }
+      return hyHeal();
+    }
+    /* تشغيل/إعادة تشغيل — قبل التدقيق حتى «شغّل فحص المنصة» ينفّذ verify بدل ما يدقّق الكل */
+    if(/(شغل|شغّل|ابدأ|run|start)/.test(s) && /(اخبار|news|football|كوره|الكوره|apps|تطبيقات|العاب|ai|ذكاء|boxoffice|تذاكر|anime|انمي|افلام|devices|اجهزه|library|مكتبه|notes|نوتات|verify|فحص المنصه|refresh|تحديث المنصه|تحديث الشجره|tests|فحوصات|sync|مزامنه|all|full|كل الاقسام)/.test(s)) return hyRunCmd(s);
+    /* التدقيق */
+    if(/(تدقيق|دقق|افحص|فحص|تحقق|راجع|audit|health check|check)/.test(s) && /(المنصات|المنصه|المواقع|جميع|platforms|sites|everything|four|اربع)/.test(s)) return hyAudit('all');
+    /* حالة المستودعات */
+    if(/(حاله|وضع|status|state)/.test(s) && /(المستودعات|مستودعات|الريبو|repos|repositories)/.test(s)) return hyAudit('repos');
+    /* فتح المستودع */
+    if(/(افتح|فتح|روح|open|go to)/.test(s) && /(مستودع|ريبو|repo|github|جيت هب|جيتهاب)/.test(s)) return hyOpenRepo(s);
+    /* فتح Issue */
+    if(/(issue|بلاغ|قضيه)/.test(s) && /(افتح|انشئ|سو|open|create|new)/.test(s)) return hyIssueCmd();
+    if(/(اعد تشغيل|re-?run|rerun|run again)/.test(s)) return hyRerunCmd(s);
+    /* تنقّل داخل اللوحة */
+    var sec=hyFindSec(s);
+    if(sec && /(افتح|روح|انتقل|خذني|ودني|اذهب|go|jump|scroll|مرر|قسم|section|ورني|show)/.test(s)){
+      var ok=hyGo(sec);
+      return Promise.resolve(hyMsg(ok? (en?'Moved to **'+sec.en+'** on the dashboard.':'نقلتك إلى **'+sec.ar+'** في اللوحة.') : (en?'I could not find that section on this page.':'ما لقيت هذا القسم في الصفحة الحالية.')));
+    }
+    /* تحديث البيانات */
+    if(/(حدث البيانات|حدث اللوحه|تحديث اللوحه|refresh|reload data)/.test(s)){
+      try{ if(typeof refresh==='function') refresh(true); }catch(e){}
+      return Promise.resolve(hyMsg(en?'Refreshing GitHub data and live sites now.':'أحدّث بيانات GitHub والمواقع الحية الآن.'));
+    }
+    /* صورة سريعة */
+    if(/(صوره سريعه|نظره سريعه|quick overview|overview|ملخص سريع)/.test(s)) return hyQuick();
+    return Promise.resolve(null);
+  }
+
+  /* يكشف المساعد لأدوات التحقق فقط (لا كتابة على GitHub منه بلا ضغط زر) */
+  window.__dashHybrid={audit:hyAudit,heal:hyHeal,route:hyRoute,lang:hyLang,report:hyTechReport};
+
   /* ---------- الحضور (قراءة فقط من Supabase) ---------- */
   var PRES={t:0,data:null,err:null};
   function presence(force){
@@ -5580,7 +6238,7 @@ refresh(false);
     var now=Date.now();
     var repos=(typeof REPOS!=='undefined')?REPOS:[];
     var data=(typeof DATA!=='undefined')?DATA:{};
-    var live=(typeof LIVE!=='undefined')?LIVE:{};
+    var live=(typeof window.__dashLiveObj==='function')? window.__dashLiveObj() : {};
     var cur=(typeof CUR!=='undefined')?CUR:[];
     var C={now:now,platforms:[],errors:[],allC:[],tot:{commits14:0,commits7:0,commitsPrev7:0,commits24:0,runs24:0,ok24:0,fail24:0,done:0,ok:0,dur:0,durN:0},meta:{}};
     C.meta.stamp=(typeof STAMP!=='undefined')?STAMP:0;
@@ -5592,8 +6250,9 @@ refresh(false);
       var d=data[r.id]||{};
       var p={id:r.id,ar:r.ar,site:r.site,desc:r.desc,hasData:!!d.info,err:d.error||'',
         commits24:0,commits14:0,last:null,runs24:0,ok24:0,fail24:0,latest:[],fails:[],live:live[r.id]||null,
-        pushed:0,draft:0};
+        pushed:0,draft:0,issues:[],prs:[],openIss:0,partial:d.partial||[]};
       if(d.info&&d.info.pushed_at) p.pushed=new Date(d.info.pushed_at).getTime();
+      p.issues=(d.issues||[]); p.prs=(d.prs||[]); p.openIss=(d.info&&d.info.open_issues_count)||0;
       (d.commits||[]).forEach(function(c){
         var t=new Date((c.commit&&c.commit.author&&c.commit.author.date)||0).getTime();
         if(!t) return;
@@ -5977,7 +6636,9 @@ refresh(false);
     '6) لا تخرج عن نطاق المنصات والحالة التشغيلية؛ لو السؤال خارج النطاق اعتذر بسطر واحد.',
     '7) لا تنفّذ أي كتابة على GitHub من نفسك: تشغيل ووركفل أو فتح Issue يتم فقط بعد ما يضغط المستخدم زر التأكيد في المحادثة، وأنت لا تزعم أنك نفّذتها.',
     '8) حالتا الربط (توكن GitHub ومفتاح الذكاء الاصطناعي) تُقرآن حرفيًا من سطرَي «التوكن الخاص» و«محرك المساعد» في اللقطة: لو مكتوب «مربوط» فالتوكن مربوط ومستخدم في الطلبات فعلًا (يظهر في ارتفاع حد GitHub إلى 5000)؛ لا تقل أبدًا «غير موجود» أو «بلا توكن» وقتها. وإذا كان غير مربوط فقل إنه غير مربوط واقترح زر «ربط التوكن».',
-    '9) الأرقام تُكتب دائمًا بالأرقام الإنجليزية 0 1 2 3 4 5 6 7 8 9 حتى داخل النص العربي — ممنوع استخدام ٠١٢٣٤٥٦٧٨٩ أو ۰۱۲۳۴۵۶۷۸۹ إطلاقًا، في أي رد أو وقت أو نسبة أو مبلغ.']; 
+    '9) الأرقام تُكتب دائمًا بالأرقام الإنجليزية 0 1 2 3 4 5 6 7 8 9 حتى داخل النص العربي — ممنوع استخدام ٠١٢٣٤٥٦٧٨٩ أو ۰۱۲۳۴۵۶۷۸۹ إطلاقًا، في أي رد أو وقت أو نسبة أو مبلغ.',
+    '10) لغة الرد الحالية: '+(hyEn()?'English only — even if asked in Arabic, answer in English.':'العربية — جاوب بالعربية السعودية المختصرة.'),
+    '11) الأوامر المحلية (التنقّل، المظهر، اللغة، تدقيق المنصات، المعالجة، فتح المستودعات) ينفّذها المحرّك المحلي قبل وصول السؤال إليك؛ لا تدّعي أنك نفّذت أي إجراء بنفسك.'];
    return L.join('\n');
   }
 
@@ -6073,7 +6734,8 @@ refresh(false);
   function msgNode(m){
     var d=document.createElement('div');
     d.className='acm '+(m.role==='u'?'u':'a')+(m.kind==='error'?' bad':'');
-    d.innerHTML=fmt(m.text)+(m.at? '<span class="ac-t">'+clock(m.at)+'</span>':'');
+    var src= m.role==='a' && m.src ? '<span class="ac-src '+(m.src==='ai'?'ai':'loc')+'">'+(m.src==='ai'? (hyEn()?'External API':'API خارجي') : (hyEn()?'Local · free':'محلي مجاني'))+'</span>' : '';
+    d.innerHTML=fmt(m.text)+src+(m.at? '<span class="ac-t">'+clock(m.at)+'</span>':'');
     var box=document.createElement('div'); box.className='ac-acts';
     if(m.role==='a'){
       var spk=document.createElement('button');
@@ -6090,10 +6752,12 @@ refresh(false);
           if(a.t==='open'){ ob.textContent=a.label||'افتح الرابط'; ob.onclick=function(){ window.open(a.url,'_blank','noopener'); }; }
           else if(a.t==='run'){ ob.textContent='شغّل التحديث'; ob.className='pri'; ob.onclick=function(){ confirmRun(a); }; }
           else if(a.t==='runGo'){ ob.textContent='تأكيد التشغيل'; ob.className='pri'; ob.onclick=function(){ doRun(a); }; }
-          else if(a.t==='issue'){ ob.textContent='افتح Issue'; ob.onclick=function(){ confirmIssue(a); }; }
+          else if(a.t==='issue'){ ob.textContent=a.label||'افتح Issue'; ob.onclick=function(){ confirmIssue(a); }; }
           else if(a.t==='issueGo'){ ob.textContent='تأكيد فتح Issue'; ob.className='pri'; ob.onclick=function(){ doIssue(a); }; }
           else if(a.t==='cancel'){ ob.textContent='إلغاء'; ob.onclick=function(){ push({role:'a',at:Date.now(),text:'تم الإلغاء — ما غيّرت شي.'}); }; }
-          else if(a.t==='fix'){ ob.textContent='انسخ تقرير الإصلاح'; ob.onclick=function(){ copyText(a.text).then(function(ok){ toast(ok?'تم نسخ تقرير الإصلاح — سلّمه لمساعدك Pickle':'ما قدرنا ننسخ', !ok); }); }; }
+          else if(a.t==='fix'){ ob.textContent=a.label||'انسخ تقرير الإصلاح'; ob.onclick=function(){ copyText(a.text).then(function(ok){ toast(ok?'تم نسخ تقرير الإصلاح — سلّمه لمساعدك Pickle':'ما قدرنا ننسخ', !ok); }); }; }
+          else if(a.t==='heal'){ ob.textContent=a.label||'🛠️ عالج الأخطاء'; ob.className='pri'; ob.onclick=function(){ ask(a.label||'معالجة الأخطاء'); }; }
+          else if(a.t==='audit'){ ob.textContent=a.label||'🔍 تدقيق المنصات'; ob.onclick=function(){ ask(a.label||'تدقيق المنصات'); }; }
           else if(a.t==='rerun'){ ob.textContent=a.label||'🔄 إعادة تشغيل الدورة'; ob.className='pri'; ob.onclick=function(){ doRerun(a); }; }
           else if(a.t==='cache'){ ob.textContent='🧹 امسح الكاش وأعد الجلب'; ob.onclick=function(){ if(typeof clearCacheAndRefresh==='function') clearCacheAndRefresh(); }; }
           else if(a.t==='token'){ ob.textContent='🔑 ربط التوكن'; ob.onclick=function(){ if(typeof openToken==='function') openToken(); }; }
@@ -6142,6 +6806,8 @@ refresh(false);
   function push(m,quiet){
     /* v1.3 · كل رد مساعد يتحول لأرقام إنجليزية قبل الحفظ والعرض (0-9) */
     if(m && m.role==='a' && typeof m.text==='string') m.text=toEnDigits(m.text);
+    /* v51 · وسم المصدر: كل رد محلي يُوسم «محلي مجاني» إن لم يُوسم صراحةً */
+    if(m && m.role==='a' && !m.src) m.src='local';
     MSGS.push(m);
     if(MSGS.length>MAXH) MSGS=MSGS.slice(-MAXH);
     saveHist();
@@ -6163,10 +6829,10 @@ refresh(false);
     if(!META) return;
     var c=aiCfg();
     if(c.key){
-      META.textContent='حي · '+provOf(c.pid||'gemini').n+' · '+(c.model||provOf(c.pid).model);
+      META.textContent=(hyEn()?'Live · ':'حي · ')+provOf(c.pid||'gemini').n+' · '+(c.model||provOf(c.pid).model);
       var dot=FAB&&FAB.querySelector('.af-dot'); if(dot) dot.classList.add('key');
     } else {
-      META.textContent='بلا مفتاح — يجاوب من بيانات اللوحة';
+      META.textContent=hyEn()? 'No key — local answers from dashboard data' : 'بلا مفتاح — يجاوب محليًا من بيانات اللوحة';
       var d2=FAB&&FAB.querySelector('.af-dot'); if(d2) d2.classList.remove('key');
     }
   }
@@ -6180,26 +6846,33 @@ refresh(false);
     autoGrow();
     setBusy(true); typing(true);
     var t0=Date.now();
-    var ctxP=Promise.all([Promise.resolve(collect()), presence(), allRepos()]).then(function(a){
-      var C=a[0],P=a[1],R=a[2]||[];
-      return {C:C,P:P,R:R,text:snapText(C,P,R)};
-    });
     var wait=function(ms){ return new Promise(function(r){ setTimeout(r,ms); }); };
-    var work=ctxP.then(function(ctx){
-      var c=aiCfg();
-      if(c.key){
-        return callAI(q,ctx).then(function(txt){ return {role:'a',text:txt,at:Date.now(),acts:extraActs&&extraActs.length? extraActs.slice():undefined}; })
-          .catch(function(e){ return {role:'a',kind:'error',text:aiErrText(e),at:Date.now(),acts:['cfg']}; });
+    /* v51 · الهجين المحلي أولًا: الأمر يمرّ على الموجّه المحلي قبل أي مزوّد API */
+    var work=Promise.resolve(hyRoute(q)).then(function(lm){
+      if(lm){
+        lm.src='local';
+        if(extraActs&&extraActs.length) lm.acts=(lm.acts||[]).concat(extraActs);
+        return lm;
       }
-      var r=rules(q,ctx.C,ctx.P,ctx.R);
-      var m={role:'a',text:r.text,at:Date.now()};
-      if(r.kind) m.kind=r.kind;
-      if(r.acts) m.acts=r.acts;
-      if(!r.acts) m.acts=['cfg'];
-      if(extraActs&&extraActs.length) m.acts=(m.acts||[]).concat(extraActs);
-      return m;
+      return Promise.all([Promise.resolve(collect()), presence(), allRepos()]).then(function(a){
+        var C=a[0],P=a[1],R=a[2]||[];
+        return {C:C,P:P,R:R,text:snapText(C,P,R)};
+      }).then(function(ctx){
+        var c=aiCfg();
+        if(c.key){
+          return callAI(q,ctx).then(function(txt){ return {role:'a',text:txt,at:Date.now(),src:'ai',acts:extraActs&&extraActs.length? extraActs.slice():undefined}; })
+            .catch(function(e){ return {role:'a',kind:'error',text:aiErrText(e),at:Date.now(),src:'ai',acts:['cfg']}; });
+        }
+        var r=rules(q,ctx.C,ctx.P,ctx.R);
+        var m={role:'a',text:r.text,at:Date.now(),src:'local'};
+        if(r.kind) m.kind=r.kind;
+        if(r.acts) m.acts=r.acts;
+        if(!r.acts) m.acts=['cfg'];
+        if(extraActs&&extraActs.length) m.acts=(m.acts||[]).concat(extraActs);
+        return m;
+      });
     }).catch(function(e){
-      return {role:'a',kind:'error',text:'صار خطأ وأنا أقرأ بيانات اللوحة: '+((e&&e.message)||e)+' — جرّب تحديث الصفحة.',at:Date.now()};
+      return {role:'a',kind:'error',text:'صار خطأ وأنا أقرأ بيانات اللوحة: '+((e&&e.message)||e)+' — جرّب تحديث الصفحة.',at:Date.now(),src:'local'};
     });
     return Promise.all([work, wait(Math.max(0,380-(Date.now()-t0)))]).then(function(a){
       var m=a[0];
@@ -6238,8 +6911,10 @@ refresh(false);
 
   function greet(){
     if(MSGS.length) return;
-    MSGS.push({role:'a',at:Date.now(),kind:'text',
-      text:'هلا 👋 أنا **مساعد Infinity** — أقرأ منصاتك الثلاث وكل مستودعات حسابك من GitHub: التحديثات، الدورات، الأخطاء الحية والسجل، سجلات Supabase، واللي يستخدمها الآن.\nاسألني، أو افتح أي بطاقة واضغط «🤖 اسأل Infinity» وأنا أشرحها وأقترح الحل. إصلاح الكود وفتح/دمج PR يتولاه مساعدك Pickle.'});
+    MSGS.push({role:'a',at:Date.now(),kind:'text',src:'local',
+      text: hyEn()
+        ? 'Hi 👋 I am **Infinity Assistant** — a local-first hybrid engine for Infinity Dashboard: I audit the four platforms (Dashboard, Infinity Platform, Infinity Perfume Lab, Infinity Family), watch workflows, errors and live sites, heal local state, and open your repos — before any external AI API.\nTry a chip below, or type «Audit platforms».'
+        : 'هلا 👋 أنا **مساعد Infinity** — محرك هجين محلي أولًا للوحة القيادة: أدقّق المنصات الأربع (Dashboard وInfinity Platform وInfinity Perfume Lab وInfinity Family)، وأراقب الدورات والأخطاء والمواقع، وأعالج الحالة المحلية، وأفتح مستودعاتك — قبل أي API خارجي.\nجرّب زرًا من تحت، أو اكتب «تدقيق المنصات».'});
     saveHist();
   }
 
@@ -6273,13 +6948,30 @@ refresh(false);
       return {status:r.status,msg:m};
     });
   }
-  function dispatchWf(repo,file){
+  /* v51 · حارس التكرار: قبل أي تشغيل يدوي نتأكد ما فيه دورة in_progress/queued لنفس الوركفلو */
+  function wfBusy(repo,file){
+    if(!hasPat()) return Promise.resolve(null);
+    var base='https://api.github.com/repos/'+OWNER+'/'+repo+'/actions/workflows/'+encodeURIComponent(file)+'/runs?per_page=1';
+    var H={Accept:'application/vnd.github+json', Authorization:'Bearer '+localStorage.getItem('igc-pat')};
+    return Promise.all(['in_progress','queued'].map(function(st){
+      return fetch(base+'&status='+st,{headers:H,cache:'no-store'})
+        .then(function(r){ return r.ok? r.json() : null; })
+        .then(function(d){ var x=d&&d.workflow_runs&&d.workflow_runs[0]; return x? {state:st,run:x} : null; })
+        .catch(function(){ return null; });
+    })).then(function(a){ return a.filter(Boolean)[0]||null; });
+  }
+  function dispatchWf(repo,file,inputs){
     if(!hasPat()) return Promise.reject({noPat:true});
-    return fetch('https://api.github.com/repos/'+OWNER+'/'+repo+'/actions/workflows/'+encodeURIComponent(file)+'/dispatches',
-      {method:'POST',
-       headers:{Accept:'application/vnd.github+json', Authorization:'Bearer '+localStorage.getItem('igc-pat'), 'Content-Type':'application/json'},
-       body:JSON.stringify({ref:'main'})})
-      .then(function(r){ if(r.status===204) return true; return ghErr(r).then(function(e){ throw e; }); });
+    return wfBusy(repo,file).then(function(busy){
+      if(busy) throw {busy:true,state:busy.state,run:busy.run};
+      var body={ref:'main'};
+      if(inputs&&Object.keys(inputs).length) body.inputs=inputs;
+      return fetch('https://api.github.com/repos/'+OWNER+'/'+repo+'/actions/workflows/'+encodeURIComponent(file)+'/dispatches',
+        {method:'POST',
+         headers:{Accept:'application/vnd.github+json', Authorization:'Bearer '+localStorage.getItem('igc-pat'), 'Content-Type':'application/json'},
+         body:JSON.stringify(body)})
+        .then(function(r){ if(r.status===204) return true; return ghErr(r).then(function(e){ throw e; }); });
+    });
   }
   function createIssue(repo,title,body){
     if(!hasPat()) return Promise.reject({noPat:true});
@@ -6291,6 +6983,7 @@ refresh(false);
   }
   function writeErr(e,kind){
     if(e&&e.noPat) return 'ما فيه توكن GitHub مربوط في اللوحة — اضغط «ربط التوكن» أول. التشغيل وفتح Issue يحتاجان توكنك (Actions: write / Issues: write).';
+    if(e&&e.busy) return 'فيه تشغيل '+e.state+' لنفس الـworkflow الآن'+((e.run&&e.run.run_number)? ' (#'+e.run.run_number+')':'')+' — انتظره يخلص أو ألغه من GitHub قبل ما تشغّل مرة ثانية، عشان ما يتكرر التشغيل أو ينلغي.';
     var st=e&&e.status, m=(e&&e.msg)||'';
     if(st===403) return 'GitHub رفض العملية (403): التوكن ما عنده الصلاحية المطلوبة'+(kind==='issue'? ' (Issues: write)':' (Actions: write)')+' — '+m;
     if(st===404) return 'ما لقينا المسار (404) — قد يكون اسم الملف أو المستودع غلط. '+m;
@@ -6299,12 +6992,13 @@ refresh(false);
     return 'ما قدرنا ننفّذ: '+m;
   }
   function confirmRun(a){
-    push({role:'a',at:Date.now(),acts:[{t:'runGo',repo:a.repo,file:a.file,label:a.label},{t:'cancel'}],
-      text:'أشغّل **'+a.label+'** على `'+a.repo+'` (ملف `'+a.file+'`)؟\nهذا يبدأ دورة جديدة على الفرع main — ما يعدّل كود، بس يشغّل الوركفلو.'});
+    var extra=a.inputs? '\nالقسم: `'+(a.inputs.section||'—')+'`' : '';
+    push({role:'a',at:Date.now(),acts:[{t:'runGo',repo:a.repo,file:a.file,label:a.label,inputs:a.inputs},{t:'cancel'}],
+      text:'أشغّل **'+a.label+'** على `'+a.repo+'` (ملف `'+a.file+'`)؟'+extra+'\nهذا يبدأ دورة جديدة على الفرع main — ما يعدّل كود، بس يشغّل الوركفلو. أتحقق أولًا من عدم وجود تشغيل جارٍ لنفس الوركفلو.'});
   }
   function doRun(a){
     push({role:'a',at:Date.now(),text:'… جاري إرسال طلب التشغيل إلى GitHub'});
-    dispatchWf(a.repo,a.file).then(function(){
+    dispatchWf(a.repo,a.file,a.inputs).then(function(){
       push({role:'a',at:Date.now(),
         text:'تم ✓ — بدأ تشغيل «'+a.label+'» على '+a.repo+'. تابع الدورة من صفحة Actions.',
         acts:[{t:'open',url:'https://github.com/'+OWNER+'/'+a.repo+'/actions',label:'افتح Actions'}]});
@@ -7150,13 +7844,9 @@ refresh(false);
   var acCfg=$('acCfg');
   if(acCfg) acCfg.onclick=function(){ if(typeof window.openAssist==='function') window.openAssist(); else if(typeof openAssist==='function') openAssist(); };
   var chips=$('acChips');
-  if(chips){
-    CHIPS.forEach(function(q){
-      var b=document.createElement('button'); b.type='button'; b.textContent=q;
-      b.onclick=function(){ if(!CHAT.classList.contains('on')) openChat(); ask(q); };
-      chips.appendChild(b);
-    });
-  }
+  if(chips){ hyRenderChips(); }
+  var lgBtn=$('acLang');
+  if(lgBtn) lgBtn.onclick=function(){ hySetLang(hyEn()? 'ar':'en').then(function(m){ push(m); }); };
   if(IN){
     IN.addEventListener('input',autoGrow);
     IN.addEventListener('keydown',function(e){
@@ -7170,10 +7860,37 @@ refresh(false);
   window.__dashCloseChat=closeChat;
   window.__dashAssistStatus=statusLine;
 
+  /* ---------- v51 · حقل توكن GitHub داخل إعدادات المساعد (localStorage فقط) ---------- */
+  function hyPaintPatCfg(){
+    var st=$('dashPatStat');
+    var pi=patInfo();
+    if(st) st.textContent=pi.has
+      ? (hyEn()? 'Linked ':'مربوط ')+'('+pi.tail+') — '+(hyEn()?'re-run and Issue enabled':'إعادة التشغيل وفتح Issue مفعّلة')
+      : (hyEn()? 'Not linked — public limit 60/hour, ready links only':'غير مربوط — حد عام 60/ساعة وروابط جاهزة');
+    var inp=$('dashPat'); if(inp) inp.value='';
+  }
+  window.__dashPatUI=hyPaintPatCfg;
+  if($('dashPatSave')) $('dashPatSave').onclick=function(){
+    var v=($('dashPat')&&$('dashPat').value||'').trim();
+    if(!v){ toast(hyEn()?'Paste a token first':'الصق التوكن أول',true); return; }
+    try{ localStorage.setItem('igc-pat',v); }catch(e){ toast('ما قدرنا نحفظ التوكن',true); return; }
+    hyPaintPatCfg();
+    try{ if(typeof renderLinkPills==='function') renderLinkPills(); }catch(e){}
+    toast(hyEn()?'GitHub token saved in this browser':'حُفظ توكن GitHub في متصفحك');
+  };
+  if($('dashPatClear')) $('dashPatClear').onclick=function(){
+    try{ localStorage.removeItem('igc-pat'); }catch(e){}
+    hyPaintPatCfg();
+    try{ if(typeof renderLinkPills==='function') renderLinkPills(); }catch(e){}
+    toast(hyEn()?'Token removed':'انحذف التوكن');
+  };
+  hyPaintPatCfg();
+
   loadHist();
   greet();
   renderAll();
   statusLine();
+  hyPaintUI();
 })();
 </script>
 
