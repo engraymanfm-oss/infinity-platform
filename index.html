@@ -14539,6 +14539,8 @@ window.InfinitySSO = (function(){
   }
   function boot(){
     bind(); paint();
+    /* v54 · رابط مشاهدة جاهز للمشاركة: ?guest=1 يفتح كمشاهد بلا نافذة الدخول (نفس زر «المتابعة كمشاهد») */
+    try{ if(/[?&]guest=1(?:&|$|#)/.test(location.search+'#')) SSO.setGuest(true); }catch(e){}
     if (wantAuth()) { open(); return; }
     if (SSO.session()) { validateSession(); return; }
     if (SSO.isGuest()) return;
