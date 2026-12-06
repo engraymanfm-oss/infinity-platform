@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="ar" dir="rtl" data-theme="dark">
+<html lang="ar" dir="rtl" data-theme="dark" data-palette="royal">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
@@ -7,6 +7,20 @@
 <link rel="apple-touch-icon" href="assets/dashboard-logo.png">
 <meta name="description" content="لوحة قيادة تنفيذية حيّة لمستودعات إنفينيتي على GitHub: تحديثات، بناء، أخطاء، وإجراءات تشغيل.">
 <meta name="theme-color" content="#04070E">
+<script>/* v55 · الثيم قبل أول رسم — لا وميض ألوان عند فتح اللوحة بثيم غير الافتراضي
+   القيم القديمة dark/light تُترجم إلى royal/paper، و?theme=paper يفتح الثيم مباشرة */
+(function(){try{
+  var h=document.documentElement, t=localStorage.getItem('igc-theme')||'';
+  var q=(location.search.match(/[?&]theme=(royal|midnight|paper|emerald)/)||[])[1];
+  if(q){ t=q; try{ localStorage.setItem('igc-theme', q); }catch(e){} }
+  if(t==='light') t='paper'; else if(t==='dark'||!t) t='royal';
+  if(['royal','midnight','paper','emerald'].indexOf(t)<0) t='royal';
+  h.setAttribute('data-palette',t);
+  h.setAttribute('data-theme', t==='paper'?'light':'dark');
+  var bg={royal:'#04070E',midnight:'#070A10',paper:'#F4EDE1',emerald:'#04100C'};
+  var m=document.querySelector('meta[name="theme-color"]'); if(m) m.setAttribute('content',bg[t]);
+}catch(e){}})();
+</script>
 <!-- v51 · التقاط أخطاء التشغيل للتدقيق المحلي في المساعد الهجين (خفيف: مصفوفة بحد 25 عنصر) -->
 <script>
 window.__DASH_ERR=window.__DASH_ERR||[];(function(){
@@ -148,6 +162,9 @@ window.__DASH_ERR=window.__DASH_ERR||[];(function(){
   --gold:#F0E1C4;--cream:#DED6C2;--ink:#050506;--white:#FFFFFF;
   --ok:#4CC38A;--warn:#E5B45B;--bad:#E56553;
   --r:16px;
+  /* v55 · ألوان خلفية اللوحة تتبع الثيم (تُعاد صياغتها في كل لوحة أدناه) */
+  --glowA:rgba(11,60,122,.42);--glowB:rgba(56,117,176,.18);--glowC:rgba(240,225,196,.07);
+  --grid:rgba(127,178,229,.045);
 }
 [data-theme="dark"]{
   --bg:#04070E;--bg2:#001026;
@@ -175,6 +192,62 @@ window.__DASH_ERR=window.__DASH_ERR||[];(function(){
   --thead:rgba(11,60,122,.05);
   --track:rgba(11,60,122,.12);
 }
+/* ---------- v55 · الثيمات الثلاثة غير الافتراضية (الملكي يبقى [data-theme="dark"]) ---------- */
+/* 2 · الليلي الزجاجي — داكن هادئ بتباين عالٍ (نفس لوحة منصة إنفينيتي) */
+html[data-palette="midnight"]{
+  color-scheme:dark;
+  --bg:#070A10;--bg2:#0F1A29;
+  --panel:linear-gradient(158deg,rgba(31,44,63,.66),rgba(13,22,35,.90));
+  --panel-2:rgba(27,38,55,.62);
+  --line:rgba(150,180,220,.17);--line2:rgba(150,180,220,.30);
+  --fg:#F3F6FB;--dim:rgba(203,211,224,.82);--faint:rgba(203,211,224,.55);
+  --num:#D9C58E;--numGlow:0 0 30px rgba(217,197,142,.18);
+  --gold:#D9C58E;--goldLine:rgba(217,197,142,.44);
+  --chip:rgba(150,180,220,.09);--chipOn:rgba(217,197,142,.10);
+  --shadow:0 22px 60px rgba(0,0,0,.60);
+  --thead:rgba(150,180,220,.06);--track:rgba(150,180,220,.14);
+  --navy:#0F1A29;--deep:#182A44;--mid:#4E7FB8;--blue:#4E7FB8;--sky:#9CC0EC;
+  --cream:#C9CFDA;--ink:#070A10;--white:#FFFFFF;
+  --ok:#8FD2B4;--warn:#E5C77A;--bad:#D9A0A0;
+  --glowA:rgba(30,50,80,.42);--glowB:rgba(16,26,42,.72);--glowC:rgba(217,197,142,.06);--grid:rgba(150,180,220,.04);
+}
+/* 3 · الورقي الدافئ — فاتح مريح بحبر كحلي وذهبي (التباين مضمون على كل الأسطح) */
+html[data-palette="paper"]{
+  color-scheme:light;
+  --bg:#F4EDE1;--bg2:#EADCC2;
+  --panel:linear-gradient(158deg,rgba(255,254,250,.97),rgba(249,241,229,.98));
+  --panel-2:rgba(240,230,213,.86);
+  --line:rgba(107,84,48,.18);--line2:rgba(107,84,48,.32);
+  --fg:#1E2430;--dim:rgba(58,64,78,.86);--faint:rgba(58,64,78,.62);
+  --num:#16324A;--numGlow:none;
+  --gold:#8A6526;--goldLine:rgba(138,101,38,.42);
+  --chip:rgba(138,101,38,.07);--chipOn:rgba(138,101,38,.10);
+  --shadow:0 16px 40px rgba(84,62,30,.10);
+  --thead:rgba(107,84,48,.06);--track:rgba(107,84,48,.16);
+  --navy:#24455F;--deep:#2C4A5F;--mid:#3A5C74;--blue:#3E6E96;--sky:#3F6E9E;
+  --cream:#5E5647;--ink:#1E2430;--white:#1E2430;
+  --ok:#2F7A56;--warn:#94661A;--bad:#9C4A3C;
+  --glowA:rgba(255,250,240,.95);--glowB:rgba(234,220,196,.85);--glowC:rgba(138,101,38,.05);--grid:rgba(107,84,48,.05);
+}
+html[data-palette="paper"]{background:#F4EDE1}
+/* 4 · الزمردي العميق — أخضر داكن وذهبي */
+html[data-palette="emerald"]{
+  color-scheme:dark;
+  --bg:#04100C;--bg2:#07271D;
+  --panel:linear-gradient(158deg,rgba(13,58,44,.66),rgba(6,32,24,.90));
+  --panel-2:rgba(13,58,44,.58);
+  --line:rgba(126,199,166,.19);--line2:rgba(126,199,166,.34);
+  --fg:#F2FBF6;--dim:rgba(206,232,219,.82);--faint:rgba(206,232,219,.55);
+  --num:#E7D8A8;--numGlow:0 0 30px rgba(231,216,168,.18);
+  --gold:#E7D8A8;--goldLine:rgba(231,216,168,.46);
+  --chip:rgba(126,199,166,.09);--chipOn:rgba(231,216,168,.10);
+  --shadow:0 22px 60px rgba(0,0,0,.55);
+  --thead:rgba(126,199,166,.06);--track:rgba(126,199,166,.14);
+  --navy:#07271D;--deep:#0E4C38;--mid:#3E9B77;--blue:#3E9B77;--sky:#8FD9B8;
+  --cream:#CFE4D9;--ink:#04100C;--white:#FFFFFF;
+  --ok:#7FE0B4;--warn:#D8C07A;--bad:#D9A0A0;
+  --glowA:rgba(16,74,54,.46);--glowB:rgba(6,34,26,.74);--glowC:rgba(231,216,168,.06);--grid:rgba(126,199,166,.04);
+}
 *{margin:0;padding:0;box-sizing:border-box}
 html{-webkit-text-size-adjust:100%}
 body{
@@ -185,14 +258,14 @@ body{
 body::before{
   content:"";position:fixed;inset:0;z-index:0;pointer-events:none;
   background:
-    radial-gradient(1100px 620px at 82% -12%,rgba(11,60,122,.42),transparent 62%),
-    radial-gradient(900px 560px at 8% 6%,rgba(56,117,176,.18),transparent 60%),
-    radial-gradient(760px 520px at 50% 108%,rgba(240,225,196,.07),transparent 60%),
+    radial-gradient(1100px 620px at 82% -12%,var(--glowA),transparent 62%),
+    radial-gradient(900px 560px at 8% 6%,var(--glowB),transparent 60%),
+    radial-gradient(760px 520px at 50% 108%,var(--glowC),transparent 60%),
     linear-gradient(168deg,var(--bg) 0%,var(--bg2) 128%);
 }
 body::after{
   content:"";position:fixed;inset:0;z-index:0;pointer-events:none;opacity:.55;
-  background-image:linear-gradient(rgba(127,178,229,.045) 1px,transparent 1px),linear-gradient(90deg,rgba(127,178,229,.045) 1px,transparent 1px);
+  background-image:linear-gradient(var(--grid) 1px,transparent 1px),linear-gradient(90deg,var(--grid) 1px,transparent 1px);
   background-size:56px 56px;
   -webkit-mask-image:radial-gradient(ellipse at 50% 0%,#000 25%,transparent 78%);
   mask-image:radial-gradient(ellipse at 50% 0%,#000 25%,transparent 78%);
@@ -384,7 +457,7 @@ a,[role="button"],summary{-webkit-tap-highlight-color:transparent}
 .kpis{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin-bottom:14px}
 .kpi{position:relative;border-radius:var(--r);border:1px solid var(--line);background:var(--panel);
   box-shadow:var(--shadow);overflow:hidden;display:flex;flex-direction:column;min-height:172px;
-  animation:cardIn .6s cubic-bezier(.2,.8,.2,1) both;transition:transform .3s,border-color .3s}
+  transition:transform .3s,border-color .3s,box-shadow .3s}
 .kpi:hover{transform:translateY(-3px);border-color:var(--goldLine)}
 @keyframes cardIn{from{opacity:0;transform:translateY(16px)}to{opacity:1;transform:none}}
 .kpi::before{content:"";position:absolute;inset:0;pointer-events:none;
@@ -1257,12 +1330,13 @@ body.ac-open #assistFab{opacity:0;pointer-events:none;transform:scale(.85)}
 .pcard-nm em{font-style:normal;font-size:9.5px;color:var(--faint);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .pcard-row{display:flex;align-items:baseline;justify-content:space-between;gap:6px}
 .pnum{font-size:23px;font-weight:800;letter-spacing:-.02em;color:var(--num);font-variant-numeric:tabular-nums;line-height:1}
+.pnum .pv{display:inline-block;min-width:2.2ch;text-align:start;font-weight:inherit}
 .pnum i{font-size:9.5px;font-style:normal;color:var(--faint);font-weight:600;margin-inline-start:1px}
 .pst{display:inline-flex;align-items:center;gap:5px;font-size:9.5px;font-weight:700;white-space:nowrap}
 .pst i{width:6px;height:6px;border-radius:50%;background:currentColor}
 .pst.ok{color:var(--ok)} .pst.warn{color:var(--gold)} .pst.bad{color:var(--bad)} .pst.unk{color:var(--faint)}
-.pbar{height:4px;border-radius:4px;background:rgba(127,178,229,.16);overflow:hidden}
-.pbar i{display:block;height:100%;border-radius:4px;background:linear-gradient(90deg,#7FB2E5,#F0E1C4);transition:width .45s cubic-bezier(.2,.8,.2,1)}
+.pbar{height:4px;border-radius:4px;background:var(--track);overflow:hidden}
+.pbar i{display:block;height:100%;border-radius:4px;background:linear-gradient(90deg,var(--blue),var(--num));transition:width .45s cubic-bezier(.2,.8,.2,1)}
 .pcard.st-bad .pbar i{background:linear-gradient(90deg,#7FB2E5,#E56553)}
 .pcard.st-warn .pbar i{background:linear-gradient(90deg,#7FB2E5,#E5B45B)}
 .pcard.st-unk .pbar i{background:rgba(127,178,229,.35)}
@@ -1293,7 +1367,7 @@ body.ac-open #assistFab{opacity:0;pointer-events:none;transform:scale(.85)}
 .pd-acts .pd-link:hover{border-color:var(--goldLine);color:var(--num)}
 .pd-empty{font-size:10px;color:var(--faint);padding:6px 0}
 #tlStrip{display:flex;gap:2px;height:24px;margin:4px 0 2px}
-#tlStrip span{flex:1 1 0;border-radius:2px;background:rgba(127,178,229,.16);min-width:1px;cursor:pointer;
+#tlStrip span{flex:1 1 0;border-radius:2px;background:var(--track);min-width:1px;cursor:pointer;
   transition:transform .12s ease,filter .12s ease,background .12s ease}
 #tlStrip span:hover{transform:scaleY(1.16);filter:brightness(1.25)}
 #tlStrip span:focus-visible{outline:2px solid var(--gold);outline-offset:1px}
@@ -1498,6 +1572,69 @@ body.ac-open #assistFab{opacity:0;pointer-events:none;transform:scale(.85)}
   .lvc,.lvc:hover{transform:none}
   .lv-why{animation:none}
 }
+</style>
+<style id="v55css">
+/* ============================================================
+   v55 · المظهر (أربعة ثيمات) + حركة دخول ناعمة + عدّادات أرقام
+   كل الحركة على translate/opacity فقط (بلا layout)، وتُلغى مع
+   prefers-reduced-motion ومع وضع التسريع [data-lite="1"].
+   ============================================================ */
+
+/* ---------- 1 · مبدّل المظهر في شريط الأدوات ---------- */
+.thBtn{padding:9px 11px;gap:8px}
+.thBtn .thDot{width:15px;height:15px;border-radius:50%;flex:none;
+  background:conic-gradient(from 210deg,#0B3C7A,#3875B0,#F0E1C4,#0B3C7A);
+  box-shadow:0 0 0 1px var(--goldLine),inset 0 0 0 2px rgba(0,0,0,.16)}
+html[data-palette="midnight"] .thBtn .thDot{background:conic-gradient(from 210deg,#0F1A29,#4E7FB8,#D9C58E,#0F1A29)}
+html[data-palette="paper"] .thBtn .thDot{background:conic-gradient(from 210deg,#F4EDE1,#C9B79A,#8A6526,#F4EDE1)}
+html[data-palette="emerald"] .thBtn .thDot{background:conic-gradient(from 210deg,#07271D,#3E9B77,#E7D8A8,#07271D)}
+.thBtn .tx{font-size:12.5px}
+@media(max-width:900px){.thBtn .tx{display:none}.tools .thBtn{flex:0 0 auto}}
+.thPop{position:fixed;z-index:900;width:302px;max-width:calc(100vw - 20px);padding:12px;border-radius:16px;
+  background:var(--panel);border:1px solid var(--goldLine);box-shadow:0 24px 60px rgba(3,6,12,.42);
+  opacity:0;transform:translateY(-8px) scale(.98);visibility:hidden;pointer-events:none;
+  transition:opacity .18s ease,transform .18s ease,visibility .18s;
+  -webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px)}
+.thPop.on{opacity:1;transform:none;visibility:visible;pointer-events:auto}
+.thHead{display:flex;align-items:baseline;gap:8px;padding:2px 4px 9px;border-bottom:1px solid var(--line);margin-bottom:9px}
+.thHead b{color:var(--num);font-size:13px}
+.thHead small{color:var(--faint);font-size:10px;margin-inline-start:auto}
+.thOpts{display:grid;gap:6px}
+.thOpt{display:flex;align-items:center;gap:10px;width:100%;text-align:start;padding:8px 9px;border-radius:11px;
+  border:1px solid transparent;background:transparent;cursor:pointer;font:inherit;transition:background .16s,border-color .16s}
+.thOpt:hover{background:var(--chip);border-color:var(--line)}
+.thOpt:focus-visible{outline:2px solid var(--gold);outline-offset:1px}
+.thOpt.on{background:var(--chipOn);border-color:var(--goldLine)}
+.thSw{display:flex;gap:2px;flex:none;width:34px;height:22px;border-radius:7px;overflow:hidden;border:1px solid var(--line2)}
+.thSw i{flex:1}
+.thTxt{display:flex;flex-direction:column;gap:1px;min-width:0}
+.thTxt b{font-size:12px;font-weight:600;color:var(--fg)}
+.thTxt small{font-size:9.5px;color:var(--faint)}
+.thCk{width:16px;height:16px;margin-inline-start:auto;color:var(--num);opacity:0;flex:none}
+.thOpt.on .thCk{opacity:1}
+.thFoot{font-size:9px;color:var(--faint);line-height:1.8;margin-top:9px;padding-top:8px;border-top:1px solid var(--line)}
+/* انتقال هادئ عند تبديل الثيم — opacity فقط */
+html.thFade body{animation:thFade .34s ease}
+@keyframes thFade{from{opacity:.74}to{opacity:1}}
+
+/* ---------- 2 · دخول متدرج ناعم للبطاقات والأقسام ---------- */
+.rv{opacity:0;translate:0 12px;
+  transition:opacity .52s cubic-bezier(.22,.8,.2,1),translate .52s cubic-bezier(.22,.8,.2,1);
+  transition-delay:var(--rvd,0ms)}
+.rv.in{opacity:1;translate:0 0}
+/* العدّادات: أرقام ثابتة العرض كي لا يقفز النص أثناء الحركة */
+[data-cnt]{font-variant-numeric:tabular-nums}
+.lvc-num{min-width:1.4ch;display:inline-block;text-align:start}
+.lvc-chip b{font-weight:600}
+/* الثيم الورقي: تلميح الرسم وسجل المحادثة يحتاجان حبرًا داكنًا على سطح فاتح */
+[data-theme="light"] #aTip{background:rgba(255,253,247,.98);color:#16324A;border-color:rgba(107,84,48,.28);box-shadow:0 14px 34px rgba(84,62,30,.16)}
+[data-theme="light"] #aTip .tt{color:rgba(30,36,48,.60)}
+[data-theme="light"] .acm code{background:rgba(11,60,122,.05);border-color:var(--line)}
+@media (prefers-reduced-motion: reduce){
+  .rv{opacity:1;translate:none;transition:none}
+  html.thFade body{animation:none}
+}
+[data-lite="1"] .rv{opacity:1;translate:none;transition:none}
 </style>
 </head>
 <body>
@@ -2317,8 +2454,9 @@ window.InfinitySSO = (function(){
       <kbd>/</kbd>
     </label>
     <div class="tools">
-      <button class="btn icon" id="themeBtn" title="الوضع الفاتح / الداكن" aria-label="تبديل الوضع">
-        <svg id="themeIcon" viewBox="0 0 24 24"><path d="M21 12.8A8.5 8.5 0 1 1 11.2 3a6.6 6.6 0 0 0 9.8 9.8z"/></svg>
+      <button class="btn thBtn" id="themeBtn" title="المظهر — أربعة ثيمات" aria-label="المظهر — أربعة ثيمات" aria-haspopup="dialog" aria-expanded="false" aria-controls="thPop">
+        <span class="thDot" aria-hidden="true"></span>
+        <span class="tx">المظهر</span>
       </button>
       <button class="btn" id="assistBtn" title="إعدادات المساعد الشخصي" aria-label="إعدادات المساعد الشخصي" aria-haspopup="dialog" aria-controls="assistModal">
         <img class="btn-logo" src="assets/logo-platform.png" alt="">
@@ -2338,6 +2476,34 @@ window.InfinitySSO = (function(){
         <span>تحديث</span>
       </button>
     </div>
+  </div>
+
+  <!-- v55 · نافذة اختيار الثيم — تُفتح من زر «المظهر» -->
+  <div class="thPop" id="thPop" role="dialog" aria-label="المظهر — أربعة ثيمات">
+    <div class="thHead"><b>المظهر</b><small>يُحفظ على جهازك</small></div>
+    <div class="thOpts" role="radiogroup" aria-label="اختر الثيم">
+      <button type="button" class="thOpt" data-th="royal" role="radio" aria-checked="false">
+        <span class="thSw" aria-hidden="true"><i style="background:#0B3C7A"></i><i style="background:#F0E1C4"></i></span>
+        <span class="thTxt"><b>الملكي الأزرق</b><small>أزرق ملكي وذهبي · الافتراضي</small></span>
+        <svg class="thCk" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2.4" aria-hidden="true"><path d="M4 10.5l4 4 8-8.5"/></svg>
+      </button>
+      <button type="button" class="thOpt" data-th="midnight" role="radio" aria-checked="false">
+        <span class="thSw" aria-hidden="true"><i style="background:#0F1A29"></i><i style="background:#D9C58E"></i></span>
+        <span class="thTxt"><b>الليلي الزجاجي</b><small>داكن هادئ عالي التباين</small></span>
+        <svg class="thCk" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2.4" aria-hidden="true"><path d="M4 10.5l4 4 8-8.5"/></svg>
+      </button>
+      <button type="button" class="thOpt" data-th="paper" role="radio" aria-checked="false">
+        <span class="thSw" aria-hidden="true"><i style="background:#F4EDE1"></i><i style="background:#8A6526"></i></span>
+        <span class="thTxt"><b>الورقي الدافئ</b><small>فاتح مريح للعين</small></span>
+        <svg class="thCk" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2.4" aria-hidden="true"><path d="M4 10.5l4 4 8-8.5"/></svg>
+      </button>
+      <button type="button" class="thOpt" data-th="emerald" role="radio" aria-checked="false">
+        <span class="thSw" aria-hidden="true"><i style="background:#07271D"></i><i style="background:#E7D8A8"></i></span>
+        <span class="thTxt"><b>الزمردي العميق</b><small>أخضر داكن وذهبي</small></span>
+        <svg class="thCk" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2.4" aria-hidden="true"><path d="M4 10.5l4 4 8-8.5"/></svg>
+      </button>
+    </div>
+    <div class="thFoot">يُحفظ الاختيار على هذا الجهاز، ويُزامن مع إعداداتك السحابية عند تسجيل الدخول.</div>
   </div>
 
   <div class="meta-line">
@@ -2730,7 +2896,7 @@ const REPOS = [
    desc:"شجرة عائلة إنفينيتي — توثيق الأجيال وربط أفراد العائلة"}
 ];
 function logoOf(r) {
-  return (document.documentElement.dataset.theme === "light" && r.logoLight) ? r.logoLight : r.logo;
+  return (themeIsLight() && r.logoLight) ? r.logoLight : r.logo;
 }
 const WORKFLOWS = [
   {file:"update-news.yml", ar:"تحديث الأخبار", en:"Update News", icon:"news"},
@@ -2738,9 +2904,14 @@ const WORKFLOWS = [
   {file:"preflight.yml",   ar:"فحص مسبق",      en:"Preflight",   icon:"check"},
   {file:"build-apk.yml",   ar:"بناء APK",      en:"Build APK",   icon:"android"}
 ];
-const LIGHT_MAP = {"#F0E1C4":"#A9762F","#7FB2E5":"#2C6BA8","#4CC38A":"#1B8558","#E5B45B":"#94661A","#DED6C2":"#7E7461","#3875B0":"#0B3C7A","#E56553":"#B33A28"};
+/* v55 · خريطة ألوان الرسوم لكل ثيم — تُطبَّق عند إعادة الرسم بعد التبديل */
+const LIGHT_MAP = {"#F0E1C4":"#8A6526","#7FB2E5":"#2C6BA8","#4CC38A":"#2F7A56","#E5B45B":"#94661A","#DED6C2":"#7E7461","#3875B0":"#24455F","#E56553":"#9C4A3C"};
+const MIDNIGHT_MAP = {"#F0E1C4":"#D9C58E","#7FB2E5":"#9CC0EC","#4CC38A":"#8FD2B4","#E5B45B":"#E5C77A","#DED6C2":"#C9CFDA","#3875B0":"#4E7FB8","#E56553":"#D9A0A0"};
+const EMERALD_MAP = {"#F0E1C4":"#E7D8A8","#7FB2E5":"#8FD9B8","#4CC38A":"#7FE0B4","#E5B45B":"#D8C07A","#DED6C2":"#CFE4D9","#3875B0":"#3E9B77","#E56553":"#D9A0A0"};
 function C(hex) {
-  return document.documentElement.dataset.theme === "light" ? (LIGHT_MAP[String(hex || "").toUpperCase()] || hex) : hex;
+  const p = pal();
+  const m = p === "paper" ? LIGHT_MAP : (p === "midnight" ? MIDNIGHT_MAP : (p === "emerald" ? EMERALD_MAP : null));
+  return m ? (m[String(hex || "").toUpperCase()] || hex) : hex;
 }
 const SEV_AR = {critical:"حرج", warning:"تحذير", info:"معلومات"};
 const SEV_RANK = {critical:0, warning:1, info:2};
@@ -3011,6 +3182,7 @@ function apply(fromCache) {
   applyRoleUI();
   /* v52 · تحديث الأقسام الجديدة بعد كل جلب بيانات */
   try{ if(window.__dashOps){ window.__dashOps.health(); window.__dashOps.timeline(); window.__dashOps.audit && window.__dashOps.audit(); } }catch(e){}
+  try{ observeReveals(document); }catch(e){}
 }
 
 function activeRepos() { return state.sel === "all" ? REPOS : REPOS.filter(r => r.id === state.sel); }
@@ -3243,15 +3415,96 @@ function sparkline(values, color, opts) {
 }
 
 /* ===================== البطاقات ===================== */
-function animNum(el, target, dec, suffix) {
-  const start = performance.now(), dur = 850;
+/* ===================== العدّادات الناعمة =====================
+   requestAnimationFrame + أرقام إنجليزية (0-9) دائمًا، من القيمة السابقة
+   إلى الجديدة بلا قفز؛ تُلغى الحركة مع prefers-reduced-motion. */
+const CNT_PREV = Object.create(null);
+function reduceMotion() {
+  try { return window.matchMedia("(prefers-reduced-motion: reduce)").matches; } catch (e) { return false; }
+}
+function fmtNum(v, dec, suffix) {
+  const d = dec | 0;
+  const n = Number(v);
+  if (!isFinite(n)) return "—";
+  const s = d ? n.toFixed(d) : String(Math.round(n));
+  const p = s.split(".");
+  p[0] = Number(p[0]).toLocaleString("en-US");
+  return p.join(".") + (suffix || "");
+}
+function animNum(el, target, dec, suffix, key) {
+  if (!el) return;
+  const to = Number(target) || 0, k = key || "";
+  if (el._cntRaf) { cancelAnimationFrame(el._cntRaf); el._cntRaf = 0; }
+  const from = (k && CNT_PREV[k] != null) ? CNT_PREV[k] : 0;
+  if (k) CNT_PREV[k] = to;
+  if (reduceMotion() || from === to) { el.textContent = fmtNum(to, dec, suffix); return; }
+  const dur = 820, start = performance.now();
   function step(t) {
     const p = Math.min(1, (t - start) / dur), e = 1 - Math.pow(1 - p, 3);
-    const v = target * e;
-    el.textContent = (dec ? v.toFixed(dec) : nf(Math.round(v))) + (suffix || "");
-    if (p < 1) requestAnimationFrame(step);
+    el.textContent = fmtNum(from + (to - from) * e, dec, suffix);
+    if (p < 1) el._cntRaf = requestAnimationFrame(step);
+    else { el._cntRaf = 0; el.textContent = fmtNum(to, dec, suffix); }
   }
-  requestAnimationFrame(step);
+  el._cntRaf = requestAnimationFrame(step);
+}
+function paintCounters(root) {
+  (root || document).querySelectorAll("[data-cnt]").forEach(function (el) {
+    animNum(el, +el.getAttribute("data-cnt"), +(el.getAttribute("data-cnt-dec") || 0),
+      el.getAttribute("data-cnt-suf") || "", el.getAttribute("data-ck") || "");
+  });
+}
+
+/* ===================== دخول متدرج ناعم =====================
+   IntersectionObserver + translate/opacity فقط. المرّة الأولى فقط لكل
+   حاوية: إعادة رسم البيانات لا تعيد الحركة (تبقى هادئة). */
+const RV_SEL = ".wrap > section.panel, .charts > .panel, .kpis > .kpi, #pcGrid > .pcard, .actgrid > .act, .lvgrid > .lvc";
+let RV_IO = null;
+/* وضع علامة rv فورًا (حتى داخل شاشة الانترو) كي يبدأ الانتقال من حالة مرئية
+   عندما يُضاف .in بعد اختفاء الشاشة — بلا إعادة رسم ثانية. */
+function markReveals(root) {
+  const list = Array.prototype.slice.call((root || document).querySelectorAll(RV_SEL));
+  const groups = new Map();
+  list.forEach(function (el) {
+    if (el.__rvDone) return;
+    el.__rvDone = 1;
+    const p = el.parentElement;
+    if (p && p.__rvSeen) { el.classList.add("rv", "in"); return; }
+    el.classList.add("rv");
+    const arr = groups.get(p) || [];
+    arr.push(el); groups.set(p, arr);
+  });
+  groups.forEach(function (arr) {
+    arr.forEach(function (el, i) { el.style.setProperty("--rvd", Math.min(i, 8) * 55 + "ms"); });
+  });
+}
+function observeReveals(root) {
+  markReveals(root);
+  if (!RV_IO) return;
+  (root || document).querySelectorAll(".rv:not(.in)").forEach(function (el) { RV_IO.observe(el); });
+}
+function startReveals() {
+  const pending = function () { return document.querySelectorAll(".rv:not(.in)"); };
+  if (reduceMotion() || !("IntersectionObserver" in window)) {
+    pending().forEach(function (el) { el.classList.add("in"); });
+    return;
+  }
+  RV_IO = new IntersectionObserver(function (entries) {
+    entries.forEach(function (e) {
+      if (!e.isIntersecting) return;
+      e.target.classList.add("in");
+      if (e.target.parentElement) e.target.parentElement.__rvSeen = 1;
+      RV_IO.unobserve(e.target);
+    });
+  }, { threshold: 0.05, rootMargin: "0px 0px -4% 0px" });
+  const arm = function () { pending().forEach(function (el) { RV_IO.observe(el); }); };
+  /* شاشة الانترو تغطي اللوحة — ننتظر اختفاءها حتى تُرى الحركة فعلاً */
+  const sp = document.getElementById("splash");
+  if (sp && !window.__infDashSplashDone) {
+    const t = setInterval(function () {
+      if (window.__infDashSplashDone || !document.getElementById("splash")) { clearInterval(t); setTimeout(arm, 300); }
+    }, 160);
+    setTimeout(function () { clearInterval(t); arm(); }, 9000);
+  } else setTimeout(arm, 60);
 }
 function renderKPIs() {
   const s = stats();
@@ -3310,8 +3563,8 @@ function renderKPIs() {
     }
     const valueHtml = k.txt
       ? '<div class="kpi-v">' + esc(k.value == null ? "—" : (k.dec ? Number(k.value).toFixed(k.dec) : k.value)) + (k.value != null && k.suffix ? esc(k.suffix) : "") + "</div>"
-      : '<div class="kpi-v" data-to="' + (k.value || 0) + '" data-dec="' + (k.dec || 0) + '" data-suffix="' + esc(k.suffix || "") + '">0</div>';
-    return '<article class="kpi" data-k="' + k.k + '" role="button" tabindex="0" title="اضغط للتفاصيل" style="animation-delay:' + (i * 80) + 'ms">' +
+      : '<div class="kpi-v" data-to="' + (k.value || 0) + '" data-dec="' + (k.dec || 0) + '" data-suffix="' + esc(k.suffix || "") + '" data-ck="kpi:' + esc(k.k) + '">0</div>';
+    return '<article class="kpi" data-k="' + k.k + '" role="button" tabindex="0" title="اضغط للتفاصيل">' +
       '<div class="kpi-h"><h3>' + esc(k.label) + '</h3><span class="tag">' + esc(k.tag) + "</span></div>" +
       valueHtml + dHtml +
       '<div style="margin-top:auto">' + sparkline(k.spark, k.color, k.sparkOpt) + "</div>" +
@@ -3319,11 +3572,12 @@ function renderKPIs() {
       "</article>";
   }).join("");
 
-  $$("#kpis .kpi-v[data-to]").forEach(el => animNum(el, +el.dataset.to, +el.dataset.dec, el.dataset.suffix));
+  $$("#kpis .kpi-v[data-to]").forEach(el => animNum(el, +el.dataset.to, +el.dataset.dec, el.dataset.suffix, el.dataset.ck));
   $$("#kpis .kpi").forEach(el => {
     el.onclick = () => openKpi(el.dataset.k);
     el.onkeydown = e => { if (e.key === "Enter" || e.key === " ") { e.preventDefault(); openKpi(el.dataset.k); } };
   });
+  observeReveals($("#kpis"));
 }
 
 /* ===================== الرسم المساحي ===================== */
@@ -3425,7 +3679,7 @@ function bindAreaHover() {
     hover.style.opacity = "1";
     const ln = hover.querySelector("line");
     ln.setAttribute("x1", gx); ln.setAttribute("x2", gx);
-    dots.innerHTML = AREA.series.map(s => '<circle cx="' + gx.toFixed(1) + '" cy="' + AREA.y(s.vals[i]).toFixed(1) + '" r="3.4" fill="' + s.color + '" stroke="#04070E" stroke-width="1.5"/>').join("");
+    dots.innerHTML = AREA.series.map(s => '<circle cx="' + gx.toFixed(1) + '" cy="' + AREA.y(s.vals[i]).toFixed(1) + '" r="3.4" fill="' + s.color + '" stroke="' + themeDef(pal()).bg + '" stroke-width="1.5"/>').join("");
     const total = AREA.series.reduce((a, s) => a + s.vals[i], 0);
     tip.innerHTML = '<div class="tt">' + dateShort(AREA.days[i]) + " · " + nf(total) + " تحديث</div>" +
       AREA.series.map(s => '<div class="tr"><span style="display:flex;align-items:center;gap:6px"><i style="background:' + s.color + '"></i>' + esc(s.id) + "</span><b>" + nf(s.vals[i]) + "</b></div>").join("");
@@ -3490,7 +3744,8 @@ function renderDonut() {
       '<circle cx="' + CX + '" cy="' + CY + '" r="' + R + '" fill="none" stroke="rgba(127,178,229,.10)" stroke-width="' + SW + '"/>' +
       '<g id="dArcs">' + arcs + "</g>" +
     "</svg>" +
-    '<div class="donut-center"><div><div class="dv">' + nf(total) + '</div><div class="dl">' + (single ? "إجمالي الدورات" : "إجمالي التحديثات") + "</div></div></div>";
+    '<div class="donut-center"><div><div class="dv" data-cnt="' + total + '" data-ck="donut">0</div><div class="dl">' + (single ? "إجمالي الدورات" : "إجمالي التحديثات") + "</div></div></div>";
+  try { paintCounters($("#donutWrap")); } catch (e) {}
 
   $("#donutLegend").innerHTML = segs.map((s, i) =>
     '<span class="li" data-i="' + i + '" style="color:' + s.color + '"><span style="display:flex;align-items:center;gap:7px"><i style="background:' + s.color + '"></i><span style="color:var(--dim);font-size:11px">' + esc(s.label) + '</span></span><span class="vv">' + ((s.value / total) * 100).toFixed(1) + "%</span></span>"
@@ -4245,25 +4500,93 @@ document.addEventListener("keydown", e => {
   if (e.key === "/" && document.activeElement !== $("#q") && !modalOn) { e.preventDefault(); $("#q").focus(); }
   if (e.key === "Escape") {
     /* v53.2 · Escape يغلق كل طبقة مفتوحة، بما فيها Supabase وJSON وكلمة المرور والمساعد */
-    closeToken(); closeSheet(); closeFounder(); closeAccounts(); closeAssist();
+    closeThPop(); closeToken(); closeSheet(); closeFounder(); closeAccounts(); closeAssist();
     try { closeCloud(); } catch (e2) {}
     ["#jsonModal", "#ssoPwModal"].forEach(sel => { const m = $(sel); if (m) m.classList.remove("on"); });
     if (window.__dashCloseChat) { try { window.__dashCloseChat(); } catch (e3) {} }
   }
 });
 
-/* ===================== الوضع ===================== */
-function setTheme(t) {
-  document.documentElement.dataset.theme = t;
-  localStorage.setItem(THEME_KEY, t);
-  if (SESS && IDB_READY) { STORE.settings.theme = t; saveStore(); }
-  $("#themeIcon").innerHTML = t === "dark"
-    ? '<path d="M21 12.8A8.5 8.5 0 1 1 11.2 3a6.6 6.6 0 0 0 9.8 9.8z"/>'
-    : '<circle cx="12" cy="12" r="4.2"/><path d="M12 3v2.4M12 18.6V21M3 12h2.4M18.6 12H21M5.6 5.6l1.7 1.7M16.7 16.7l1.7 1.7M18.3 5.6l-1.7 1.7M7.3 16.7l-1.7 1.7"/>';
-  document.querySelector('meta[name="theme-color"]').setAttribute("content", t === "dark" ? "#04070E" : "#F7F5EF");
+/* ===================== المظهر · أربعة ثيمات ===================== */
+/* الملكي الأزرق (افتراضي) · الليلي الزجاجي · الورقي الدافئ · الزمردي العميق
+   المتغيرات في CSS فقط (data-palette) والرسوم تتبعها عبر C() عند إعادة الرسم. */
+const THEME_DEFS = [
+  { id: "royal",    ar: "الملكي الأزرق",   en: "Royal Blue",     bg: "#04070E" },
+  { id: "midnight", ar: "الليلي الزجاجي", en: "Midnight Glass", bg: "#070A10" },
+  { id: "paper",    ar: "الورقي الدافئ",  en: "Warm Paper",     bg: "#F4EDE1" },
+  { id: "emerald",  ar: "الزمردي العميق", en: "Deep Emerald",   bg: "#04100C" }
+];
+const THEME_IDS = THEME_DEFS.map(t => t.id);
+function normTheme(t) {
+  t = String(t || "").toLowerCase();
+  if (t === "light") return "paper";
+  if (t === "dark" || !t) return "royal";
+  return THEME_IDS.indexOf(t) < 0 ? "royal" : t;
+}
+function pal() { return document.documentElement.getAttribute("data-palette") || "royal"; }
+function themeIsLight() { return pal() === "paper"; }
+function themeDef(id) { const k = normTheme(id); return THEME_DEFS.filter(t => t.id === k)[0] || THEME_DEFS[0]; }
+function paintThemeBtn() {
+  const cur = pal();
+  $$("#thPop .thOpt").forEach(b => {
+    const on = b.dataset.th === cur;
+    b.classList.toggle("on", on);
+    b.setAttribute("aria-checked", on ? "true" : "false");
+  });
+  const b = $("#themeBtn");
+  if (b) b.title = "المظهر — " + themeDef(cur).ar;
+}
+function setTheme(t, silent) {
+  t = normTheme(t);
+  const h = document.documentElement, def = themeDef(t);
+  h.setAttribute("data-palette", t);
+  h.setAttribute("data-theme", t === "paper" ? "light" : "dark");
+  try { localStorage.setItem(THEME_KEY, t); } catch (e) {}
+  try { if (SESS && IDB_READY) { STORE.settings.theme = t; saveStore(); } } catch (e) {}
+  const meta = document.querySelector('meta[name="theme-color"]');
+  if (meta) meta.setAttribute("content", def.bg);
+  paintThemeBtn();
+  if (!silent && !reduceMotion()) {
+    h.classList.add("thFade");
+    setTimeout(() => { try { h.classList.remove("thFade"); } catch (e) {} }, 380);
+  }
   if (Object.keys(DATA).length) apply(FROM_CACHE);
 }
-$("#themeBtn").onclick = () => setTheme(document.documentElement.dataset.theme === "dark" ? "light" : "dark");
+function openThPop() {
+  const p = $("#thPop"), b = $("#themeBtn");
+  if (!p || !b) return;
+  paintThemeBtn();
+  const r = b.getBoundingClientRect();
+  p.style.top = (r.bottom + 8) + "px";
+  p.style.left = "auto";
+  p.style.right = Math.max(8, Math.min(window.innerWidth - r.right, window.innerWidth - 312)) + "px";
+  p.classList.add("on");
+  b.setAttribute("aria-expanded", "true");
+  const on = p.querySelector(".thOpt.on") || p.querySelector(".thOpt");
+  if (on) { try { on.focus({ preventScroll: true }); } catch (e) {} }
+}
+function closeThPop() {
+  const p = $("#thPop"), b = $("#themeBtn");
+  if (p) p.classList.remove("on");
+  if (b) b.setAttribute("aria-expanded", "false");
+}
+if ($("#themeBtn")) $("#themeBtn").onclick = e => {
+  e.stopPropagation();
+  const p = $("#thPop");
+  if (p && p.classList.contains("on")) closeThPop(); else openThPop();
+};
+if ($("#thPop")) $("#thPop").addEventListener("click", e => {
+  const o = e.target.closest("[data-th]");
+  if (!o) return;
+  setTheme(o.dataset.th);
+  closeThPop();
+});
+document.addEventListener("click", e => {
+  const p = $("#thPop");
+  if (!p || !p.classList.contains("on")) return;
+  if (e.target.closest("#thPop") || e.target.closest("#themeBtn")) return;
+  closeThPop();
+}, true);
 
 /* ===================== التوكن ===================== */
 /* v52.3 · حقل التوكن انتقل إلى «إعدادات المساعد» وحدها. أي زر أو دالة تنادي openToken
@@ -4949,7 +5272,7 @@ async function idbLoad() {
     setSyncState("ok", "جاهز — أول حفظ ينشئ السجل السحابي");
   }
   if (STORE.owner) STORE.owner.email = normMail(STORE.owner.email || OWNER_MAIL);
-  if (STORE.settings && STORE.settings.theme) setTheme(STORE.settings.theme === "light" ? "light" : "dark");
+  if (STORE.settings && STORE.settings.theme) setTheme(STORE.settings.theme, true);
   if (STORE.settings && STORE.settings.lite) document.documentElement.dataset.lite = "1";
 }
 
@@ -5651,7 +5974,9 @@ if ($("#jsonCancel")) $("#jsonCancel").onclick = () => $("#jsonModal").classList
 CLOUD_AT = 0;
 
 /* ===================== بدء ===================== */
-setTheme(localStorage.getItem(THEME_KEY) || "dark");
+setTheme(localStorage.getItem(THEME_KEY) || "royal", true);
+observeReveals(document);
+startReveals();
 document.documentElement.dataset.lite = localStorage.getItem(LITE_KEY) === "1" ? "1" : "0";
 const HERO_SVG = $("#heroSvg");
 if (document.documentElement.dataset.lite === "1" && HERO_SVG && HERO_SVG.pauseAnimations) HERO_SVG.pauseAnimations();
@@ -6613,7 +6938,8 @@ refresh(false);
   function info(k){ return PLAT[k]||{en:k,ar:k,logo:''}; }
   /* فلترة المنصة المختارة من أعلى اللوحة: تُقدَّم البطاقة وتُبرز، بلا إخفاء للبقية */
   function selKey(){ try{ if(typeof state!=='undefined'&&state&&SEL[state.sel]) return SEL[state.sel]; }catch(e){} return ''; }
-  function set(h){ if(h===LAST) return; LAST=h; box.innerHTML=h; }
+  function set(h){ if(h===LAST) return; LAST=h; box.innerHTML=h;
+    try{ paintCounters(box); observeReveals(box); }catch(e){} }
 
   /* المنصات الثلاث تُعرض دائمًا جنبًا إلى جنب (حتى بصفر أونلاين) — الحضور يملأ الأرقام، ولا يُخفي بطاقة. */
   var BASE=['inf','aroma','tree'];
@@ -6638,9 +6964,9 @@ refresh(false);
           '</span>'+
           '<div class="lvc-nm"><b dir="auto">'+tx(p.en)+'</b><em>'+tx(p.ar)+'</em></div>'+
         '</div>'+
-        '<div class="lvc-main"><span class="lvc-num">'+num(a.online)+'</span><span class="lbl">أونلاين الآن</span></div>'+
+        '<div class="lvc-main"><span class="lvc-num" data-cnt="'+(a.online||0)+'" data-ck="live:'+esc(k)+':on">0</span><span class="lbl">أونلاين الآن</span></div>'+
         '<div class="lvc-chips">'+
-          '<span class="lvc-chip"><i></i>اليوم: '+num(a.today)+'</span>'+
+          '<span class="lvc-chip"><i></i>اليوم: <b data-cnt="'+(a.today||0)+'" data-ck="live:'+esc(k)+':today">0</b></span>'+
           '<span class="lvc-chip quiet">آخر ظهور: '+tx(lastTxt)+'</span>'+
         '</div>'+
       '</div>';
@@ -6793,7 +7119,7 @@ refresh(false);
       '<div class="pcard-top">'+(c.logo?'<img class="plogo" src="'+esc(c.logo)+'" alt="" loading="lazy">':'')+
         '<div class="pcard-nm"><b>'+esc(c.name)+'</b><em>'+esc(c.ar)+'</em></div>'+
         (c.site?'<a class="popen" href="'+esc(c.site)+'" target="_blank" rel="noopener" title="فتح الموقع الحي" aria-label="فتح الموقع الحي"><svg viewBox="0 0 24 24"><path d="M14 4h6v6"/><path d="M20 4l-8.5 8.5"/><path d="M19 14v5a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1V6a1 1 0 0 1 1-1h5"/></svg></a>':'')+'</div>'+
-      '<div class="pcard-row"><span class="pnum">'+(c.score==null? '—' : nf(c.score)+'<i>%</i>')+'</span><span class="pst '+c.st.k+'"><i></i>'+esc(c.st.t)+'</span></div>'+
+      '<div class="pcard-row"><span class="pnum">'+(c.score==null? '—' : '<b class="pv" data-cnt="'+c.score+'" data-cnt-dec="'+(Number.isInteger(+c.score)?0:1)+'" data-ck="plat:'+esc(c.id)+'">0</b><i>%</i>')+'</span><span class="pst '+c.st.k+'"><i></i>'+esc(c.st.t)+'</span></div>'+
       '<div class="pbar"><i style="width:'+(c.score==null?0:c.score)+'%"></i></div>'+
       '<div class="pcard-foot"><span>'+(c.sel?'فلترة + تفاصيل':'تفاصيل')+'</span><span class="pchev">⌄</span></div>'+
     '</div>';
@@ -6853,6 +7179,7 @@ refresh(false);
       c.selOn = !!(c.sel && sel===c.id);
       return cardHtml(c);
     }).join('');
+    try{ paintCounters(g); observeReveals(g); }catch(e){}
     var box=$('pdetail');
     if(box){
       var c=null;
@@ -7377,8 +7704,8 @@ refresh(false);
   }
   function hySetTheme(t){
     try{ if(typeof setTheme==='function') setTheme(t); }catch(e){}
-    var en=hyEn(), light=t==='light';
-    return Promise.resolve(hyMsg(en? (light?'Done — light theme is on.':'Done — dark theme is on.') : (light?'تم — الوضع الفاتح مفعّل.':'تم — الوضع الداكن مفعّل.')));
+    var en=hyEn(), def=(typeof themeDef==='function')? themeDef(t) : {ar:'الملكي الأزرق',en:'Royal Blue'};
+    return Promise.resolve(hyMsg(en? ('Done — the '+def.en+' theme is on.') : ('تم — ثيم '+def.ar+' مفعّل.')));
   }
 
   /* ---------- أقسام اللوحة الفعلية للتنقّل ---------- */
@@ -7918,7 +8245,10 @@ refresh(false);
     /* المظهر */
     if(/(فاتح|نهاري|light)/.test(s) && !/(عطر|perfume)/.test(s)) return hySetTheme('light');
     if(/(داكن|ليلي|dark)/.test(s)) return hySetTheme('dark');
-    if(/(المظهر|الوضع|الثيم|theme|mode)/.test(s) && /(بدل|غير|حول|switch|toggle|change)/.test(s)) return hySetTheme(document.documentElement.dataset.theme==='dark'?'light':'dark');
+    if(/(المظهر|الوضع|الثيم|theme|mode)/.test(s) && /(بدل|غير|حول|switch|toggle|change)/.test(s)){
+      var want = /ورق|paper|فاتح|light/.test(s) ? 'paper' : (/زمرد|emerald|اخضر|أخضر/.test(s) ? 'emerald' : (/ليل|midnight|زجاج/.test(s) ? 'midnight' : (/ملكي|royal/.test(s) ? 'royal' : (pal()==='paper'? 'royal' : 'paper'))));
+      return hySetTheme(want);
+    }
     /* الإعدادات */
     if(/(اعدادات المساعد|اعدادات|settings)/.test(s) && !/(حاله|status)/.test(s)){
       try{ if(typeof openAssist==='function') openAssist(); }catch(e){}
