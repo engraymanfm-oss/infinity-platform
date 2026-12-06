@@ -2788,6 +2788,8 @@ function apply(fromCache) {
   renderFeed();
   renderPerf();
   applyRoleUI();
+  /* v52 · تحديث الأقسام الجديدة بعد كل جلب بيانات */
+  try{ if(window.__dashOps){ window.__dashOps.health(); window.__dashOps.timeline(); window.__dashOps.audit && window.__dashOps.audit(); } }catch(e){}
 }
 
 function activeRepos() { return state.sel === "all" ? REPOS : REPOS.filter(r => r.id === state.sel); }
@@ -6126,7 +6128,7 @@ refresh(false);
       var d=(typeof DATA!=='undefined')?DATA[r.id]:null;
       var l=live[r.id]||null;
       var sj=(STATUS.json&&STATUS.json.platforms&&STATUS.json.platforms[r.id])||null;
-      var age=d&&d.info? Date.now()-new Date(d.info.pushed_at).getTime() : (STAMP? Date.now()-STAMP : Infinity);
+      var age=(typeof STAMP!=='undefined'&&STAMP)? Date.now()-STAMP : 0;
       var score=d&&d.info? safe(function(){ return healthOf(r); },null) : (sj&&typeof sj.health==='number'? sj.health : null);
       var src = (sj && sj.checked_at)? 'status.json' : ((typeof STAMP!=='undefined'&&STAMP)? (FROM_CACHE?'لقطة محفوظة':'فحص مباشر') : (d&&d.info?'فحص مباشر':'—'));
       var pages=d?newestRun(d,function(x){ return /pages/i.test((x.name||'')+(x.path||'')); }):null;
@@ -6319,7 +6321,7 @@ refresh(false);
     renderHealth(); renderTimeline(); renderAuditLog();
     loadStatus();
   }
-  window.__dashOps={health:renderHealth,timeline:renderTimeline,incidents:renderIncidents,log:opLog,readLog:readLog,clearLog:clearLog,status:STATUS,sanitize:sanitize,report:incReport};
+  window.__dashOps={health:renderHealth,timeline:renderTimeline,incidents:renderIncidents,audit:renderAuditLog,log:opLog,readLog:readLog,clearLog:clearLog,status:STATUS,sanitize:sanitize,report:incReport};
   if(document.readyState==='loading') document.addEventListener('DOMContentLoaded',boot); else boot();
 })();
 </script>
@@ -6748,11 +6750,16 @@ refresh(false);
       return Promise.resolve();
     };
     return Promise.all([needLive(),hyReleases(),hyDataFiles(),hyPerfData(),hyFamilyData()]).then(function(res){
-      var rel=res[1], dfAll=res[2], perf=res[3], fam=res[4], C=collect(), Lc=(scope==='all')? hyLocal():null;
+      var rel=res[1], dfAll=res[2], perf=res[3], fam=res[4], C=collect();
+      var only=(scope!=='all'&&scope!=='repos')? scope : null;
+      var Lc=(scope==='all')? hyLocal():null;
+      var plats=only? C.platforms.filter(function(p){ return p.id===only; }) : C.platforms;
       var out=[], bad=0, warn=0, acts=[];
-      out.push(scope==='repos'
-        ? (en? ('**Repo status** · '+hyStamp(C.now)) : ('**حالة المستودعات** · '+hyStamp(C.now)))
-        : (en? ('**Four-platform audit** · '+hyStamp(C.now)) : ('**تدقيق المنصات الأربع** · '+hyStamp(C.now))));
+      out.push(only
+        ? (en? ('**Audit: '+hyEnName(only)+'** · '+hyStamp(C.now)) : ('**تدقيق '+hyEnName(only)+'** · '+hyStamp(C.now)))
+        : (scope==='repos'
+            ? (en? ('**Repo status** · '+hyStamp(C.now)) : ('**حالة المستودعات** · '+hyStamp(C.now)))
+            : (en? ('**Four-platform audit** · '+hyStamp(C.now)) : ('**تدقيق المنصات الأربع** · '+hyStamp(C.now)))));
       out.push(scope==='repos'
         ? (en? '_Repos, workflows, live sites, data files, issues/PRs and releases._' : '_المستودعات والدورات والمواقع وملفات البيانات والإشارات/PRs والإصدارات._')
         : (en? '_Local engine first: page, then GitHub API, live sites, workflows, issues/PRs and releases._' : '_المحرّك المحلي أولًا: الصفحة، ثم GitHub API، والمواقع الحية، والدورات، والإشارات وطلبات الدمج، والإصدارات._'));
@@ -6779,6 +6786,7 @@ refresh(false);
       }
 
       C.platforms.forEach(function(p,i){
+        if(only && p.id!==only) return;
         var n=i+(Lc?2:1), L=[];
         var issN=(p.issues&&p.issues.length)||0, prN=(p.prs&&p.prs.length)||0, pb=[], pw=[];
         L.push('**'+n+') '+hyPlatName(p)+'**');
@@ -6857,7 +6865,7 @@ refresh(false);
         acts.push({t:'open',url:p.site,label:'🌐 '+hyEnName(p.id)});
       });
 
-      var platN=C.platforms.length+(Lc?1:0);
+      var platN=plats.length+(Lc?1:0);
       out.push((en?'**Summary:** ':'**الخلاصة:** ')+platN+(en?' platforms · ':' منصات · ')+(bad? bad+(en?' blocking':' حرج') : (en?'0 blocking':'0 حرج'))+' · '+warn+(en?' notes':' ملاحظة')+' · '+(en?'live sites probed from this browser':'المواقع الحية مفحوصة من هذا المتصفح'));
       if(scope==='all') out.push(en?'_Code fixes and PRs stay with your Pickle assistant; this engine only detects, heals local state and prepares the report._'
                                 : '_إصلاح الكود وفتح/دمج PR يتولاه مساعد Pickle؛ هذا المحرّك يكشف، يعالج الحالة المحلية، ويجهّز التقرير._');
@@ -7094,6 +7102,9 @@ refresh(false);
     }
     /* تشغيل/إعادة تشغيل — قبل التدقيق حتى «شغّل فحص المنصة» ينفّذ verify بدل ما يدقّق الكل */
     if(/(شغل|شغّل|ابدأ|run|start)/.test(s) && /(اخبار|news|football|كوره|الكوره|apps|تطبيقات|العاب|ai|ذكاء|boxoffice|تذاكر|anime|انمي|افلام|devices|اجهزه|library|مكتبه|notes|نوتات|verify|فحص المنصه|refresh|تحديث المنصه|تحديث الشجره|tests|فحوصات|sync|مزامنه|all|full|كل الاقسام)/.test(s)) return hyRunCmd(s);
+    /* تدقيق منصة واحدة بالاسم («افحص العطور» / «check perfumes») */
+    var rp=hyFindRepo(s);
+    if(rp && rp.id!=='dash' && /(افحص|فحص|تدقيق|دقق|check|audit)/.test(s)) return hyAudit(rp.id);
     /* التدقيق */
     if(/(تدقيق|دقق|افحص|فحص|تحقق|راجع|audit|health check|check)/.test(s) && /(المنصات|المنصه|المواقع|جميع|platforms|sites|everything|four|اربع)/.test(s)) return hyAudit('all');
     /* حالة المستودعات */
