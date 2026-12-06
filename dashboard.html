@@ -6424,7 +6424,8 @@ refresh(false);
     if(!o.rr) o.rr=o.keys[0].id;
     save(o); render(); toggleBulk(false);
     var by={}; added.forEach(function(P){ var n=P.sn||P.n; by[n]=(by[n]||0)+1; });
-    var parts=Object.keys(by).map(function(n){ return by[n]+' '+n; }).join(' · ');
+    /* عزل اتجاهي: الأرقام والأسماء اللاتينية تبقى بترتيبها داخل جملة عربية */
+    var parts='\u2066'+Object.keys(by).map(function(n){ return by[n]+' '+n; }).join(' · ')+'\u2069';
     var msg='✓ تم إضافة '+added.length+' مفاتيح ('+parts+')'+(dup? ' · تخطّيت '+dup+' مكرر':'')+(unknown? ' · '+unknown+' غير معروف':'');
     vs(msg + ' · التبديل التلقائي الدائري مفعّل (يبدأ من #1 ويلف بعد #N).');
     toast(msg);
