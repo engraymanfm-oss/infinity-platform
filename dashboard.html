@@ -2254,7 +2254,7 @@ window.InfinitySSO = (function(){
           <input id="dashSpeed" type="range" min="0.7" max="1.4" step="0.05" value="1" aria-label="سرعة القراءة">
         </div>
         <label class="chk"><input type="checkbox" id="dashEnDigits" checked> قراءة ونطق الأرقام بالإنجليزية دائمًا (0-9)</label>
-        <div class="note">مفعّل افتراضيًا: يحوّل أي رقم عربي ٠١٢٣٤٥٦٧٨٩ في رد المساعد إلى 0 1 2 3 4 5 6 7 8 9 قبل العرض وقبل النطق، ويُزامن مع بقية الإعدادات.</div>
+        <div class="note">مفعّل افتراضيًا: يحوّل أي رقم عربي ٠١٢٣٤٥٦٧٨٩ في رد المساعد إلى 0 1 2 3 4 5 6 7 8 9 قبل العرض، ويُزامن مع بقية الإعدادات. وفي النطق الصوتي تُقرأ الأرقام كلمات إنجليزية (712 ← seven hundred twelve · 96% ← ninety-six percent) حتى لا ينطقها محرك الصوت بالعربية.</div>
         <div class="acts">
           <button class="btn primary" id="dashVoiceSave" type="button">حفظ الصوت</button>
           <button class="btn" id="dashVoiceTest" type="button">اختبار الصوت</button>
@@ -6623,7 +6623,7 @@ refresh(false);
     var c=collectVoice();
     vSave(c);
     fillVoiceUI();
-    toast(c.enDigits? 'الأرقام ستُقرأ وتُنطق بالإنجليزية (0-9)' : 'وقفنا تحويل الأرقام — المساعد يكتبها كما تأتي');
+    toast(c.enDigits? 'الأرقام ستُنطق كلمات إنجليزية (24 ← twenty-four) والنص يبقى 0-9' : 'وقفنا تحويل الأرقام — المساعد يكتبها كما تأتي');
   });
   if($('dashVoiceSave')) $('dashVoiceSave').addEventListener('click', function(){
     var c=collectVoice();
