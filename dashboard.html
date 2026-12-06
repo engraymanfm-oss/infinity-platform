@@ -1052,6 +1052,38 @@ html[data-ro="1"] #assistChat,html[data-ro="1"] .askinf{display:none!important}
 #assistBody .fld input[type=range]:focus{box-shadow:none}
 #assistBody #dashElBox,#assistBody #dashGqBox{margin-top:2px}
 #assistBody #dashVoiceStat{min-height:16px}
+/* v51 · مستودع مفاتيح API — قائمة المفاتيح وحالة كل مفتاح */
+#assistBody .vsum{font-size:11.5px;color:var(--dim);margin:2px 0 0;line-height:1.8}
+#assistBody .vsum b{color:var(--num);font-weight:700}
+#assistBody .vlist{margin-top:7px}
+#assistBody .vrow{display:block;border:1px solid var(--line);border-radius:9px;padding:8px 10px;margin-top:6px;background:rgba(127,178,229,.05)}
+#assistBody .vrow.act{border-color:var(--goldLine);background:linear-gradient(140deg,rgba(240,225,196,.09),rgba(127,178,229,.04))}
+#assistBody .vrow.off{opacity:.62}
+#assistBody .vtop{display:flex;align-items:center;gap:7px;flex-wrap:wrap;font-size:12px;color:var(--num)}
+#assistBody .vname{font-weight:700}
+#assistBody .vprov{font-size:10px;color:var(--sky);border:1px solid var(--line);border-radius:999px;padding:1px 7px;white-space:nowrap}
+#assistBody .vmask{font-family:ui-monospace,'STC Forward',monospace;font-size:10.5px;color:var(--faint)}
+#assistBody .vst{font-size:10px;border-radius:999px;padding:1px 7px;border:1px solid var(--line);white-space:nowrap}
+#assistBody .vst.ready{color:var(--ok);border-color:rgba(76,195,138,.4)}
+#assistBody .vst.limit{color:var(--warn);border-color:rgba(229,180,91,.45)}
+#assistBody .vst.error{color:var(--bad);border-color:rgba(229,101,83,.45)}
+#assistBody .vst.untested{color:var(--dim)}
+#assistBody .vst.off{color:var(--faint)}
+#assistBody .vtag{font-size:9.5px;color:var(--gold);border:1px solid var(--goldLine);border-radius:999px;padding:1px 6px;white-space:nowrap}
+#assistBody .vmeta{font-size:10px;color:var(--faint);margin-top:4px;line-height:1.7}
+#assistBody .vmeta.vbase{overflow-wrap:anywhere;color:var(--faint);opacity:.85;margin-top:1px}
+#assistBody .vbtns{display:flex;gap:6px;flex-wrap:wrap;margin-top:7px}
+#assistBody .vbtns button{font:inherit;font-size:10.5px;padding:4px 9px;border-radius:7px;border:1px solid var(--line);background:transparent;color:var(--dim);cursor:pointer;transition:.15s}
+#assistBody .vbtns button:hover{border-color:var(--goldLine);color:var(--num)}
+#assistBody .vbtns button.del:hover{border-color:rgba(229,101,83,.5);color:var(--bad)}
+#assistBody .vbtns button:disabled{opacity:.4;cursor:default}
+#assistBody .vadd{margin-top:8px}
+#assistBody .vadd summary{cursor:pointer;font-size:11.5px;color:var(--sky);list-style:none}
+#assistBody .vadd summary::-webkit-details-marker{display:none}
+#assistBody .vadd[open] summary{color:var(--num)}
+#assistBody .vadd .fld:first-of-type{margin-top:8px}
+#assistBody .vstat{font-size:11px;color:var(--faint);margin-top:8px;line-height:1.75;min-height:16px}
+#assistBody .vstat.bad{color:var(--bad)}
 .btn-logo{width:18px;height:18px;object-fit:contain;flex:none}
 #amTitle .am-logo{width:26px;height:26px;object-fit:contain;flex:none}
 @media(max-width:560px){#assistBtn{padding:9px 13px;flex:0 0 auto}#assistBtn .lbl-lg{display:none}#assistBtn .lbl-sm{display:inline}#assistBtn span{white-space:nowrap}}
@@ -2254,6 +2286,31 @@ window.InfinitySSO = (function(){
         <div class="note" id="dashStatus">بلا مفتاح — المساعد يجاوب من بيانات اللوحة</div>
       </div>
 
+      <!-- v51 · مستودع مفاتيح API: أكثر من مفتاح لكل مزوّد + تبديل تلقائي عند وصول المفتاح للحد -->
+      <div class="block" id="vaultBlock">
+        <div class="bt">مستودع مفاتيح API — تبديل تلقائي بين المزوّدين</div>
+        <div class="vsum" id="vaultSum">…</div>
+        <div class="vlist" id="vaultList"></div>
+        <label class="chk"><input type="checkbox" id="vaultAuto" checked> تبديل تلقائي عند 429 (حد) أو 401/402 (مفتاح مرفوض أو رصيد صفر)</label>
+        <details class="vadd" id="vaultAdd">
+          <summary>+ إضافة مفتاح للمستودع</summary>
+          <div class="fld"><select id="vaultProv" aria-label="مزوّد المفتاح"></select></div>
+          <div class="fld"><input id="vaultName" type="text" placeholder="اسم وصفي (اختياري) — مثل: Groq أساسي" maxlength="48" autocomplete="off"></div>
+          <div class="fld"><input id="vaultBase" type="text" dir="ltr" placeholder="Base URL" spellcheck="false" autocomplete="off"></div>
+          <div class="fld"><input id="vaultModel" type="text" dir="ltr" placeholder="Model" spellcheck="false" autocomplete="off"></div>
+          <div class="fld"><input id="vaultKey" type="password" dir="ltr" placeholder="API Key" spellcheck="false" autocomplete="off"></div>
+          <div class="fld"><input id="vaultPri" type="number" min="1" max="99" step="1" dir="ltr" placeholder="الأولوية — 1 يُجرّب أولًا" inputmode="numeric"></div>
+          <div class="acts">
+            <button class="btn primary" id="vaultAddBtn" type="button">أضف للمستودع</button>
+            <button class="btn ghost" id="vaultClear" type="button">تفريغ الحقول</button>
+          </div>
+        </details>
+        <div class="acts">
+          <button class="btn" id="vaultPush" type="button">حفظ مشفّر في Supabase</button>
+        </div>
+        <div class="vstat" id="vaultStat">المفاتيح تبقى في هذا المتصفح، وتُرفع مشفّرة (AES-GCM) مع إعدادات المساعد — لا يقرأها الزوار ولا تخزّنها السحابة مكشوفة.</div>
+      </div>
+
       <div class="block">
         <div class="bt">GitHub Token (PAT) — اختياري</div>
         <div class="note" style="margin:0 0 7px">للمساعد الهجين: بوجوده يفتح Issue بتقرير الخطأ ويعيد تشغيل أي workflow فاشل من داخل اللوحة مباشرة، ويرفع حد طلبات GitHub من 60 إلى 5000/ساعة. يُحفظ في متصفحك (localStorage) فقط، ولا يُرسل إلى أي جهة غير api.github.com.</div>
@@ -2669,7 +2726,13 @@ function patInfo() {
 function aiInfo() {
   let k = "";
   try { k = (JSON.parse(localStorage.getItem("inf_ai_cfg") || "{}") || {}).key || ""; } catch (e) {}
-  return { has: !!String(k).trim() };
+  /* v51 · مفتاح المستودع المفعّل يكفي ليُعلن الربط — ولو ما فيه مفتاح في الإعداد القديم */
+  let v = false;
+  try {
+    const V = JSON.parse(localStorage.getItem("inf_api_vault") || "{}") || {};
+    v = !!(V && Array.isArray(V.keys) && V.keys.some(x => x && x.on !== false && String(x.key || "").trim()));
+  } catch (e) {}
+  return { has: !!String(k).trim() || v };
 }
 function renderLinkPills() {
   const pp = $("#patPill"), ap = $("#aiPill");
@@ -3921,7 +3984,7 @@ function openAssist() {
   if (window.__dashVoiceUI) { try { window.__dashVoiceUI(); } catch (e) {} }
   if (window.__dashTrUI) { try { window.__dashTrUI(); } catch (e) {} }
   if (window.__dashPatUI) { try { window.__dashPatUI(); } catch (e) {} }
-  setTimeout(() => { const s = $("#dashProv"); if (s) try { s.focus(); } catch (e) {} }, 80);
+  if (window.__dashVaultUI) { try { window.__dashVaultUI(); } catch (e) {} }  setTimeout(() => { const s = $("#dashProv"); if (s) try { s.focus(); } catch (e) {} }, 80);
 }
 function closeAssist() {
   const m = $("#assistModal");
@@ -3929,6 +3992,8 @@ function closeAssist() {
   m.classList.remove("on");
   const k = $("#dashKey");
   if (k) k.value = "";   /* المفتاح لا يبقى في الحقل بعد الإغلاق */
+  const vk = $("#vaultKey");
+  if (vk) vk.value = ""; /* وكذلك مفتاح المستودع */
 }
 $("#assistBtn").onclick = () => openAssist();
 $("#assistClose").onclick = closeAssist;
@@ -5313,6 +5378,9 @@ refresh(false);
   /* فتح النافذة يحدّث سطر الحالة من الإعداد المحفوظ */
   window.__dashRefreshCfg = function(){
     if(!$('dashStatus')) return;
+    /* v51 · لو فيه مستودع مفاتيح فهو المصدر: المساعد يبدأ من المفتاح النشط ويتنقل تلقائيًا */
+    var V=window.__dashAIVault;
+    if(V && V.ready()){ stat('مستودع المفاتيح مفعّل — المساعد يبدأ من المفتاح النشط ('+V.label()+')'); return; }
     var c=cfg();
     if(c.key) stat('محفوظ · '+(c.pid||'gemini')+' · '+(c.model||''));
     else stat('بلا مفتاح — المساعد يجاوب من بيانات اللوحة');
@@ -5349,16 +5417,13 @@ refresh(false);
     }
   });
 
-  $('dashSyncPush') && $('dashSyncPush').addEventListener('click', function(){
-    var pw=$('dashSyncPw').value.trim();
-    if(pw.length<8){ syncStat('الباسوورد لازم 8 أحرف على الأقل'); return; }
-    var t=targets(); if(!t.length){ syncStat('اختر منصة واحدة على الأقل'); return; }
+  /* v51 · الرفع صار دالة قابلة لإعادة الاستخدام حتى يرفع مستودع المفاتيح الحزمة نفسها بنفس التشفير */
+  function pushAll(pw, t){
     var payload={};
     var obj={src:'dash', savedAt:new Date().toISOString(), targets:t,
       settings:{ai_cfg:ls('inf_ai_cfg')||'', voice_cfg:ls('inf_voice_cfg')||'', tr_ai_v1:(ls('inf_tr_ai_v1')==null? '1' : ls('inf_tr_ai_v1')),
-        en_digits:(vcfg().enDigits? '1':'0')}};
-    syncStat('... جاري الرفع');
-    seal(obj, pw).then(function(p){
+        en_digits:(vcfg().enDigits? '1':'0'), vault:ls('inf_api_vault')||''}};
+    return seal(obj, pw).then(function(p){
       payload=p;
       return sb('?workspace_key=eq.'+encodeURIComponent(ROW), {method:'PATCH', headers:{'Prefer':'return=representation'}, body:JSON.stringify({payload:payload})});
     }).then(function(r){
@@ -5371,7 +5436,22 @@ refresh(false);
       });
     }).then(function(){
       ls(PWLS, pw); ls(ATLS, new Date().toISOString());
-      syncStat('تم الرفع ✓ — المنصات: '+t.join(' · ')+' — '+lastSync());
+      return t.join(' · ');
+    });
+  }
+  /* يستخدمه زر «حفظ مشفّر في Supabase» داخل مستودع المفاتيح: يرفع الحزمة كاملة كما هي */
+  window.__dashSyncPushNow = function(pw){
+    var t=targets(); if(!t.length) t=['dash'];
+    return pushAll(pw, t);
+  };
+
+  $('dashSyncPush') && $('dashSyncPush').addEventListener('click', function(){
+    var pw=$('dashSyncPw').value.trim();
+    if(pw.length<8){ syncStat('الباسوورد لازم 8 أحرف على الأقل'); return; }
+    var t=targets(); if(!t.length){ syncStat('اختر منصة واحدة على الأقل'); return; }
+    syncStat('... جاري الرفع');
+    pushAll(pw, t).then(function(list){
+      syncStat('تم الرفع ✓ — المنصات: '+list+' — '+lastSync());
     }).catch(function(e){ syncStat('ما قدرنا نرفع: '+e.message); });
   });
 
@@ -5392,6 +5472,8 @@ refresh(false);
         if(s.tr_ai_v1!=null){ ls('inf_tr_ai_v1', String(s.tr_ai_v1)); n++; }
         /* v1.3 · مفتاح الأرقام الإنجليزية كان يُرفع منفردًا مع الحزمة: يُطبَّق لو ما وصل داخل voice_cfg */
         if(s.en_digits!=null){ var _v=vcfg(); _v.enDigits=(String(s.en_digits)!=='0'); setVcfg(_v); }
+        /* v51 · مستودع مفاتيح API يوصل داخل الحزمة المشفّرة نفسها */
+        if(s.vault){ ls('inf_api_vault', s.vault); n++; }
         ls(PWLS, pw); ls(ATLS, new Date().toISOString());
         syncStat('تم الجلب ✓ — '+n+' إعداد · '+lastSync());
         setTimeout(function(){ location.reload(); }, 800);
@@ -5404,6 +5486,395 @@ refresh(false);
     if($('dashSyncPw')) $('dashSyncPw').value='';
     syncStat('انمسح الباسوورد من هذا الجهاز — النسخة المشفّرة باقية');
   });
+})();
+</script>
+
+<script>
+/* v51 · مستودع مفاتيح API في اللوحة
+   أكثر من مفتاح لأي مزوّد: اسم وصفي، أولوية، تفعيل/إيقاف، اختبار، وحالة (جاهز · وصل للحد · خطأ)،
+   وتبديل تلقائي عند 429/401/402 أو أي فشل: يعلّم المفتاح cool-down وينتقل للتالي بدون ما ينقطع المستخدم.
+   التخزين المحلي inf_api_vault، والرفع مشفّر مع إعدادات المساعد (نفس seal/AES-GCM في v44).
+   الإعداد القديم inf_ai_cfg يبقى ويعمل — ويُرحّل مرة واحدة تلقائيًا اذا المستودع فاضي. */
+(function(){
+  'use strict';
+  var LS='inf_api_vault', LEG='inf_ai_cfg';
+  /* مزوّدات المستودع: الثلاثة المطلوبة أولًا ثم المكمّلة ثم مزوّد مخصّص (OpenAI-compatible) */
+  var VPROV=[
+    {id:'groq',n:'Groq',kind:'openai',base:'https://api.groq.com/openai/v1',model:'openai/gpt-oss-120b'},
+    {id:'gemini',n:'Google Gemini',kind:'gemini',base:'https://generativelanguage.googleapis.com/v1beta',model:'gemini-3.8-flash'},
+    {id:'cerebras',n:'Cerebras',kind:'openai',base:'https://api.cerebras.ai/v1',model:'gpt-oss-120b'},
+    {id:'openrouter',n:'OpenRouter',kind:'openai',base:'https://openrouter.ai/api/v1',model:'openrouter/free'},
+    {id:'mistral',n:'Mistral',kind:'openai',base:'https://api.mistral.ai/v1',model:'mistral-small-latest'},
+    {id:'github',n:'GitHub Models',kind:'openai',base:'https://models.github.ai/inference',model:'openai/gpt-4.1-mini'},
+    {id:'custom',n:'مزوّد مخصّص (OpenAI-compatible)',kind:'openai',base:'',model:''}
+  ];
+  var STL={ready:'جاهز',limit:'وصل للحد',error:'خطأ',untested:'لم يُختبر',off:'موقوف'};
+
+  function $(id){ return document.getElementById(id); }
+  function lsGet(k){ try{ return localStorage.getItem(k); }catch(e){ return null; } }
+  function lsSet(k,v){ try{ localStorage.setItem(k,v); }catch(e){} }
+  function now(){ return Date.now(); }
+  function esc(s){ return String(s==null?'':s).replace(/[&<>"']/g,function(c){ return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]; }); }
+  function nid(){ return 'k'+Math.random().toString(36).slice(2,8)+String(now()).slice(-3); }
+  function prov(id){ var p=null; for(var i=0;i<VPROV.length;i++){ if(VPROV[i].id===id) p=VPROV[i]; } return p||VPROV[VPROV.length-1]; }
+  function find(o,id){ for(var i=0;i<o.keys.length;i++){ if(o.keys[i].id===id) return o.keys[i]; } return null; }
+  function cmp(a,b){ return (Number(a.pri)||99)-(Number(b.pri)||99); }
+  function mask(k){ var s=String(k||''); return s.length<=4? '••••' : '••••••'+s.slice(-4); }
+  function left(ts){ var m=Math.ceil((ts-now())/60000); return m<=1? 'دقيقة' : (m<60? m+' دقيقة' : Math.round(m/60)+' ساعة'); }
+
+  function norm(k){
+    return { id:String(k.id||''), name:String(k.name||'مفتاح'), pid:String(k.pid||'custom'), kind:String(k.kind||'openai'),
+      base:String(k.base||''), model:String(k.model||''), key:String(k.key||''),
+      pri:Number(k.pri)||1, on:k.on!==false, status:String(k.status||'untested'),
+      cool:Number(k.cool)||0, err:String(k.err||''), okAt:Number(k.okAt)||0, use:Number(k.use)||0 };
+  }
+  function load(){
+    var o={}; try{ o=JSON.parse(lsGet(LS)||'{}')||{}; }catch(e){ o={}; }
+    if(!Array.isArray(o.keys)) o.keys=[];
+    o.keys=o.keys.filter(function(k){ return k && k.id && k.pid; }).map(norm);
+    o.auto=(o.auto!==false);
+    if(!o.active || !find(o,o.active)){ var f=o.keys.slice().sort(cmp)[0]; o.active=f?f.id:''; }
+    return o;
+  }
+  function save(o){ lsSet(LS, JSON.stringify({v:1, auto:o.auto!==false, active:o.active||'', keys:o.keys})); }
+  function normPri(o){
+    var arr=o.keys.slice().sort(cmp);
+    arr.forEach(function(k,i){ k.pri=i+1; });
+    return arr;
+  }
+  /* ترحيل مرة واحدة: مفتاح الإعداد القديم يدخل المستودع باسم واضح ولا ينمسح من مكانه */
+  function migrate(){
+    var o=load();
+    if(o.keys.length) return o;
+    var c={}; try{ c=JSON.parse(lsGet(LEG)||'{}')||{}; }catch(e){ c={}; }
+    var key=String(c.key||'').trim();
+    if(!key) return o;
+    var P=prov(c.pid||'gemini');
+    o.keys=[norm({id:nid(), name:'المفتاح الأساسي (من الإعداد القديم)', pid:P.id, kind:P.kind,
+      base:c.base||P.base, model:c.model||P.model, key:key, pri:1, on:true, status:'untested'})];
+    o.active=o.keys[0].id;
+    save(o);
+    return o;
+  }
+  function ready(){ return load().keys.some(function(k){ return k.on!==false && String(k.key||'').trim(); }); }
+  function activeKey(o){ var a=find(o,o.active); if(a && a.on!==false && a.key) return a; var on=o.keys.filter(function(k){return k.on!==false&&k.key;}).sort(cmp); return on[0]||null; }
+  function label(){
+    var o=load(), on=o.keys.filter(function(k){ return k.on!==false&&k.key; }), a=activeKey(o);
+    return 'مستودع · '+on.length+' مفتاح'+(a? ' · '+prov(a.pid).n : '');
+  }
+
+  function stInfo(k){
+    if(k.on===false) return {cls:'off', txt:'موقوف'};
+    var c=STL[k.status]? k.status : 'untested';
+    if((c==='limit'||c==='error') && k.cool && k.cool>now()) return {cls:c, txt:STL[c]+' · '+left(k.cool)};
+    return {cls:c, txt:STL[c]};
+  }
+  function errLine(e){
+    var s=(e&&e.status? 'HTTP '+e.status+' · ' : '');
+    s+=String((e&&(e.msg||e.message))||'تعذّر الوصول للمزوّد');
+    return s.length>150? s.slice(0,149)+'…' : s;
+  }
+  function coolMs(e){
+    var st=e&&e.status, ra=Number(e&&e.ra)||0;
+    if(st===429) return Math.max(ra*1000, 60*1000);
+    if(st===402) return 30*60*1000;
+    if(st===401||st===403) return 30*60*1000;
+    if(st===404) return 10*60*1000;
+    return 30*1000;
+  }
+
+  /* ---------- الواجهة ---------- */
+  function vs(msg,bad){ var e=$('vaultStat'); if(e){ e.textContent=msg; e.className='vstat'+(bad?' bad':''); } }
+
+  function render(){
+    var o=load(), L=$('vaultList'), S=$('vaultSum');
+    if(!L) return;
+    var on=o.keys.filter(function(k){ return k.on!==false&&k.key; }), a=activeKey(o);
+    if(S){
+      S.innerHTML = on.length
+        ? ('<b>'+on.length+'</b> مفتاح مفعّل'+(o.keys.length>on.length? ' من '+o.keys.length:'')+
+           ' · النشط: <b>'+esc(a? a.name : '—')+'</b> · '+(o.auto? 'التبديل التلقائي مفعّل':'التبديل التلقائي موقوف'))
+        : 'المستودع فاضي — أضف مفتاحًا من الأسفل، أو احفظ مفتاحك في «الذكاء الحي (API)» أعلاه وسيُرحّل تلقائيًا هنا.';
+    }
+    if($('vaultAuto')) $('vaultAuto').checked=!!o.auto;
+    if(!o.keys.length){ L.innerHTML=''; return; }
+    var arr=normPriSilent(o);
+    L.innerHTML=arr.map(function(k,idx){
+      var st=stInfo(k), isAct=(a && k.id===a.id);
+      var P=prov(k.pid);
+      var model=String(k.model||P.model), base=String(k.base||P.base);
+      return '<div class="vrow'+(isAct?' act':'')+(k.on===false?' off':'')+'" data-id="'+esc(k.id)+'">'+
+        '<div class="vtop">'+
+          '<span class="vname">'+esc(k.name)+'</span>'+
+          '<span class="vprov">'+esc(P.n)+'</span>'+
+          '<span class="vmask" dir="ltr">'+esc(mask(k.key))+'</span>'+
+          '<span class="vst '+st.cls+'">'+esc(st.txt)+'</span>'+
+          (isAct? '<span class="vtag">النشط</span>':'')+
+          '<span class="vtag">الأولوية '+k.pri+'</span>'+
+        '</div>'+
+        '<div class="vmeta" dir="ltr">'+esc(model)+'</div>'+
+        '<div class="vmeta vbase" dir="ltr">'+esc(base)+'</div>'+
+        (k.err? '<div class="vmeta">'+esc(k.err)+'</div>':'')+
+        '<div class="vbtns">'+
+          '<button type="button" data-a="test">اختبر</button>'+
+          '<button type="button" data-a="up"'+(idx===0?' disabled':'')+' title="رفع الأولوية">↑</button>'+
+          '<button type="button" data-a="down"'+(idx===arr.length-1?' disabled':'')+' title="خفض الأولوية">↓</button>'+
+          '<button type="button" data-a="toggle">'+(k.on===false? 'تفعيل':'إيقاف')+'</button>'+
+          '<button type="button" data-a="del" class="del">حذف</button>'+
+        '</div>'+
+      '</div>';
+    }).join('');
+  }
+  function normPriSilent(o){ return o.keys.slice().sort(cmp); }
+
+  /* ---------- الحفظ على المزوّد ---------- */
+  function reqOf(k,q,maxTok){
+    var P=prov(k.pid), base=String(k.base||P.base).replace(/\/+$/,''), model=String(k.model||P.model);
+    var h={'Content-Type':'application/json'}, url, body;
+    var kind=k.kind||P.kind;
+    var mt=Number(maxTok)||32;
+    if(kind==='gemini'){
+      url=base+'/models/'+encodeURIComponent(model)+':generateContent?key='+encodeURIComponent(k.key);
+      body={contents:[{role:'user',parts:[{text:q}]}],generationConfig:{temperature:0.35,maxOutputTokens:mt}};
+    } else {
+      url=base+'/chat/completions';
+      h.Authorization='Bearer '+k.key;
+      body={model:model,temperature:0.35,max_tokens:mt,messages:[{role:'user',content:q}]};
+    }
+    return {url:url,headers:h,body:body,kind:kind,model:model};
+  }
+  /* نداء مباشر من المستودع — شبكة أمان لو تغيّرت طبقة الذكاء في المساعد (v46: __dashAICall) */
+  function post(k,q,maxTok){
+    var r=reqOf(k,q,maxTok);
+    return fetch(r.url,{method:'POST',headers:r.headers,body:JSON.stringify(r.body)}).then(function(res){
+      return res.text().then(function(txt){
+        var d=null; try{ d=JSON.parse(txt); }catch(e){}
+        var ra=0; try{ ra=Number(res.headers.get('retry-after'))||0; }catch(e){}
+        if(!res.ok){
+          var m=(d&&((d.error&&(d.error.message||d.error))||d.message))||txt||('HTTP '+res.status);
+          throw {status:res.status, msg:String(m).slice(0,220), ra:ra};
+        }
+        var out='';
+        if(r.kind==='gemini'){
+          var c=d&&(d.candidates||[])[0];
+          out=(c&&c.content&&c.content.parts)? c.content.parts.map(function(p){return p.text||'';}).join('') : '';
+        } else {
+          out=(d&&d.choices&&d.choices[0]&&d.choices[0].message&&d.choices[0].message.content)||'';
+        }
+        if(!String(out).trim()) throw {code:'empty', msg:'رد فاضي من المزوّد'+(d&&d.promptFeedback&&d.promptFeedback.blockReason? ' ('+d.promptFeedback.blockReason+')':'')};
+        return String(out).trim();
+      });
+    });
+  }
+  function ping(k){ return post(k,'قول: تم',32).then(function(){ return true; }); }
+  function askDirect(k,q,ctx){
+    var prompt=(ctx&&ctx.text? '=== لقطة البيانات الحية ===\n'+ctx.text+'\n\n' : '')+q;
+    return post(k,prompt,1200);
+  }
+
+  function testKey(id,quiet){
+    var o=load(), k=find(o,id); if(!k) return Promise.resolve(null);
+    k.status='untested'; k.err=''; save(o); render();
+    if(!quiet) vs('... جاري اختبار «'+k.name+'»');
+    return ping(k).then(function(){
+      var o2=load(), k2=find(o2,id); if(!k2) return null;
+      k2.status='ready'; k2.cool=0; k2.err=''; k2.okAt=now(); save(o2); render();
+      vs('✓ «'+k2.name+'» يعمل — '+(k2.model||prov(k2.pid).model));
+      return true;
+    }).catch(function(e){
+      var o2=load(), k2=find(o2,id); if(!k2) return null;
+      var hit=(e&&(e.status===429||e.status===402));
+      k2.status=hit? 'limit':'error'; k2.cool=now()+coolMs(e); k2.err=errLine(e); save(o2); render();
+      vs('✗ «'+k2.name+'»: '+errLine(e), true);
+      return false;
+    });
+  }
+
+  function syncLegacy(k){
+    try{
+      var c=JSON.parse(lsGet(LEG)||'{}')||{};
+      var P=prov(k.pid), base=k.base||P.base, model=k.model||P.model;
+      if(c.key===k.key && c.pid===k.pid && c.base===base && c.model===model) return;
+      c.pid=k.pid; c.base=base; c.model=model; c.key=k.key;
+      lsSet(LEG, JSON.stringify(c));
+      if(window.__dashLinkPills){ try{ window.__dashLinkPills(); }catch(e){} }
+      if(window.__dashRefreshCfg){ try{ window.__dashRefreshCfg(); }catch(e){} }
+    }catch(e){}
+  }
+  function markOk(id){
+    var o=load(), k=find(o,id); if(!k) return;
+    k.status='ready'; k.cool=0; k.err=''; k.okAt=now(); k.use=(Number(k.use)||0)+1; o.active=k.id;
+    save(o); render(); syncLegacy(k);
+  }
+  function markFail(id,e){
+    var o=load(), k=find(o,id); if(!k) return;
+    var st=e&&e.status;
+    k.status=(st===429||st===402)? 'limit':'error';
+    k.cool=now()+coolMs(e); k.err=errLine(e);
+    save(o); render();
+  }
+
+  /* ---------- التبديل التلقائي ---------- */
+  function ask(q,ctx){
+    var o=load();
+    var list=o.keys.filter(function(k){ return k.on!==false && String(k.key||'').trim(); });
+    if(!list.length) return Promise.reject({code:'nokey'});
+    var arr=list.slice().sort(cmp);
+    if(o.auto===false){
+      var a=activeKey(o);
+      arr=a? [a] : [arr[0]];
+    } else {
+      var idx=-1;
+      for(var i=0;i<arr.length;i++){ if(arr[i].id===o.active){ idx=i; break; } }
+      if(idx>0) arr=arr.slice(idx).concat(arr.slice(0,idx));
+    }
+    var warm=[], cold=[];
+    arr.forEach(function(k){ ((k.cool&&k.cool>now())? cold : warm).push(k); });
+    cold.sort(function(x,y){ return (x.cool||0)-(y.cool||0); });
+    var order=warm.concat(cold), errs=[], tried=[];
+    function step(i){
+      if(i>=order.length) return Promise.reject({code:'allfail', items:errs});
+      var k=order[i], P=prov(k.pid);
+      var cred={pid:k.pid, kind:k.kind||P.kind, base:k.base||P.base, model:k.model||P.model, key:k.key};
+      var call=(typeof window.__dashAICall==='function')? window.__dashAICall(cred,q,ctx) : askDirect(k,q,ctx);
+      return call.then(function(txt){
+        markOk(k.id);
+        return {text:txt, key:{id:k.id,name:k.name,prov:P.n}, switched:tried.length>0, from:tried.length? String(tried[0].code):''};
+      }).catch(function(e){
+        var code=(e&&e.status)? e.status : ((e&&e.code==='empty')? 'empty' : 'net');
+        markFail(k.id,e);
+        errs.push({name:k.name, prov:P.n, code:code, msg:String((e&&(e.msg||e.message))||'')});
+        tried.push({name:k.name, code:code});
+        return step(i+1);
+      });
+    }
+    return step(0);
+  }
+
+  function errText(e){
+    if(!e) return 'ما قدر المساعد يجاوب الآن — جرّب مرة ثانية.';
+    if(e.code==='nokey') return 'مستودع المفاتيح فاضي. أضف مفتاح API في «إعدادات المساعد» وأنا أجاوب على أي سؤال — أو اسألني بالخيارات الجاهزة وأنا أجاوب من بيانات اللوحة.';
+    if(e.code!=='allfail') return 'صار خطأ والمستودع يجرّب: '+(e.msg||'')+' — راجع «مستودع مفاتيح API».';
+    var L=e.items||[];
+    var rate=L.filter(function(x){ return x.code===429||x.code===402; }).length;
+    var auth=L.filter(function(x){ return x.code===401||x.code===403; }).length;
+    var head='جرّبت '+L.length+' مفتاح ولا واحد نجح.';
+    if(L.length && auth===L.length) head='كل مفاتيح المستودع مرفوضة (401/403) — راجع المفتاح والموديل وBase URL.';
+    else if(L.length && rate===L.length) head='كل مفاتيح المستودع وصلت للحد أو رصيدها خلص — أضف مفتاح احتياطي أو انتظر انتهاء المهلة.';
+    var lines=L.slice(0,3).map(function(x){ return '· '+x.name+' ('+x.prov+'): '+x.code+(x.msg? ' — '+String(x.msg).slice(0,80):''); });
+    return head+(lines.length? '\n'+lines.join('\n') : '')+
+      '\n_المفاتيح الموقوفة ترجع تلقائيًا بعد المهلة، أو اختبرها من الإعدادات._';
+  }
+
+  /* ---------- أوامر القائمة ---------- */
+  function addKey(){
+    var pid=$('vaultProv')? $('vaultProv').value : 'groq';
+    var P=prov(pid);
+    var key=String(($('vaultKey')&&$('vaultKey').value)||'').trim();
+    if(!key) return vs('الصق المفتاح أولًا', true);
+    var base=String((($('vaultBase')&&$('vaultBase').value)||'').trim() || P.base);
+    var model=String((($('vaultModel')&&$('vaultModel').value)||'').trim() || P.model);
+    if(!base || !model) return vs('المزوّد المخصّص يحتاج Base URL وModel', true);
+    var o=load();
+    var same=o.keys.filter(function(x){ return x.pid===pid; }).length;
+    var name=String((($('vaultName')&&$('vaultName').value)||'').trim()) || (P.n+(same? ' #'+(same+1):''));
+    var pri=Number(($('vaultPri')&&$('vaultPri').value)) || (o.keys.length+1);
+    var rec=norm({id:nid(), name:name, pid:pid, kind:P.kind, base:base, model:model, key:key, pri:pri, on:true, status:'untested'});
+    o.keys.push(rec);
+    if(!o.active) o.active=rec.id;
+    save(o);
+    if($('vaultKey')) $('vaultKey').value='';
+    if($('vaultName')) $('vaultName').value='';
+    if($('vaultPri')) $('vaultPri').value='';
+    render();
+    vs('أُضيف «'+name+'» — أختبره الآن.');
+    testKey(rec.id,true);
+  }
+  function move(id,dir){
+    var o=load(); var arr=normPri(o);
+    var i=-1; for(var n=0;n<arr.length;n++){ if(arr[n].id===id){ i=n; break; } }
+    var j=i+dir; if(i<0||j<0||j>=arr.length) return;
+    var a=arr[i], b=arr[j], t=a.pri; a.pri=b.pri; b.pri=t;
+    save(o); render();
+    vs('ترتيب «'+a.name+'» صار '+a.pri);
+  }
+  function toggle(id){
+    var o=load(), k=find(o,id); if(!k) return;
+    k.on=(k.on===false);
+    if(k.on===false && o.active===id){
+      var nx=o.keys.filter(function(x){ return x.id!==id && x.on!==false; })[0];
+      o.active=nx? nx.id : '';
+    }
+    save(o); render();
+    vs((k.on!==false? 'فُعّل «':'أُوقف «')+k.name+'»');
+  }
+  function del(id){
+    var o=load(), k=find(o,id); if(!k) return;
+    if(typeof confirm==='function' && !confirm('تحذف «'+k.name+'» من المستودع؟ المفتاح نفسه عند المزوّد لا يُمسح.')) return;
+    o.keys=o.keys.filter(function(x){ return x.id!==id; });
+    if(o.active===id) o.active=(o.keys.slice().sort(cmp)[0]||{}).id||'';
+    save(o); render();
+    vs('انحذف «'+k.name+'» من المستودع');
+  }
+
+  /* ---------- الربط ---------- */
+  var sel=$('vaultProv');
+  if(sel){
+    sel.innerHTML=VPROV.map(function(p){ return '<option value="'+p.id+'">'+esc(p.n)+'</option>'; }).join('');
+    sel.value='groq';
+    var fill=function(){ var P=prov(sel.value); if($('vaultBase')) $('vaultBase').value=P.base; if($('vaultModel')) $('vaultModel').value=P.model; };
+    fill();
+    sel.addEventListener('change', fill);
+  }
+  if($('vaultAddBtn')) $('vaultAddBtn').addEventListener('click', addKey);
+  if($('vaultClear')) $('vaultClear').addEventListener('click', function(){
+    if($('vaultName')) $('vaultName').value='';
+    if($('vaultKey')) $('vaultKey').value='';
+    if($('vaultPri')) $('vaultPri').value='';
+    var P=prov(sel? sel.value : 'groq');
+    if($('vaultBase')) $('vaultBase').value=P.base;
+    if($('vaultModel')) $('vaultModel').value=P.model;
+  });
+  if($('vaultAuto')) $('vaultAuto').addEventListener('change', function(){
+    var o=load(); o.auto=!!this.checked; save(o); render();
+    vs(o.auto? 'التبديل التلقائي مفعّل — يبدأ من المفتاح النشط وينتقل عند الحد أو الخطأ' : 'التبديل التلقائي موقوف — يستخدم المفتاح النشط فقط');
+  });
+  var vlist=$('vaultList');
+  if(vlist) vlist.addEventListener('click', function(ev){
+    var t=ev.target, b=null;
+    while(t && t!==vlist){ if(t.getAttribute && t.getAttribute('data-a')){ b=t; break; } t=t.parentNode; }
+    if(!b) return;
+    var row=b.parentNode; while(row && !(row.getAttribute && row.getAttribute('data-id'))){ row=row.parentNode; }
+    var id=row&&row.getAttribute('data-id'); if(!id) return;
+    var a=b.getAttribute('data-a');
+    if(a==='test') testKey(id);
+    else if(a==='up') move(id,-1);
+    else if(a==='down') move(id,1);
+    else if(a==='toggle') toggle(id);
+    else if(a==='del') del(id);
+  });
+  if($('vaultPush')) $('vaultPush').addEventListener('click', function(){
+    var pw=String(($('dashSyncPw')&&$('dashSyncPw').value)||'').trim();
+    if(pw.length<8) return vs('اكتب باسوورد المزامنة (8 أحرف) في «المزامنة إلى منصاتي» تحت، ثم اضغط مرة ثانية.', true);
+    if(typeof window.__dashSyncPushNow!=='function') return vs('المزامنة غير جاهزة — أعد تحميل الصفحة.', true);
+    vs('... جاري التشفير والرفع إلى Supabase');
+    window.__dashSyncPushNow(pw).then(function(list){
+      vs('✓ حُفظ المستودع مشفّرًا في Supabase — المنصات: '+list);
+    }).catch(function(e){ vs('تعذّر الحفظ المشفّر: '+((e&&e.message)||e), true); });
+  });
+
+  window.__dashVaultUI=render;
+  window.__dashAIVault={
+    ready:ready,
+    ask:ask,
+    label:label,
+    errText:errText,
+    keys:function(){ return load().keys.slice(); },
+    test:testKey
+  };
+
+  migrate();
+  render();
 })();
 </script>
 
@@ -6362,7 +6833,7 @@ refresh(false);
     L.push('');
     L.push('[لوحة القيادة — هذه الصفحة]');
     L.push('• الملف: dashboard.html داخل infinity-platform · آخر جلب من GitHub: '+(C.meta.stamp? new Date(C.meta.stamp).toLocaleString('ar-SA'):'—')+(C.meta.cache?' (كاش)':''));
-    L.push('• محرك المساعد: '+(aiCfg().key? ('مفتاح حي · '+provOf(aiCfg().pid||'gemini').n) : 'بلا مفتاح — تحليل محلي من بيانات اللوحة'));
+    L.push('• محرك المساعد: '+(window.__dashAIVault && window.__dashAIVault.ready()? ('مستودع مفاتيح · '+window.__dashAIVault.label()) : (aiCfg().key? ('مفتاح حي · '+provOf(aiCfg().pid||'gemini').n) : 'بلا مفتاح — تحليل محلي من بيانات اللوحة')));
     var cst=document.getElementById('cloudState'), ss=document.getElementById('ssoCount'), wss=document.getElementById('wsCount');
     L.push('• Supabase: '+(cst?cst.textContent:'لم يُجلب')+' · مستخدمون '+((ss&&ss.textContent)||'—')+' · سطور '+((wss&&wss.textContent)||'—'));
     var sy=ls('dash_sync_at'); L.push('• آخر مزامنة إعدادات: '+(sy? new Date(sy).toLocaleString('ar-SA'):'لم تتم بعد'));
@@ -6657,10 +7128,12 @@ refresh(false);
     return 'ما قدر المزوّد يجاوب'+(st? ' ('+st+')':'')+(msg? ': '+cut(msg,140):'')+'.';
   }
 
-  function callAI(q,ctx){
-    var c=aiCfg();
-    if(!c.key) return Promise.reject({code:'nokey'});
+  function callAI(q,ctx){ return callAIWith(aiCfg(), q, ctx); }
+  /* v51 · نفس النداء لكن بمفتاح محدد — يستخدمه مستودع المفاتيح للتبديل التلقائي */
+  function callAIWith(c,q,ctx){
+    if(!c || !String(c.key||'').trim()) return Promise.reject({code:'nokey'});
     var P=provOf(c.pid||'gemini');
+    var kind=c.kind||P.kind;
     var base=String(c.base||P.base).replace(/\/+$/,''), model=String(c.model||P.model);
     var sys=sysPrompt()+'\n\n=== لقطة البيانات الحية ===\n'+ctx.text;
     var hist=MSGS.filter(function(m){ return m.role==='u'||m.role==='a'; }).slice(-9,-1).map(function(m){
@@ -6668,7 +7141,7 @@ refresh(false);
     });
     hist=hist.filter(function(m){ return m.text && m.text.length<4000; });
     var url, body, headers={'Content-Type':'application/json'};
-    if(P.kind==='gemini'){
+    if(kind==='gemini'){
       url=base+'/models/'+encodeURIComponent(model)+':generateContent?key='+encodeURIComponent(c.key);
       body={ systemInstruction:{parts:[{text:sys}]},
         contents: hist.map(function(m){ return {role:m.role==='user'?'user':'model',parts:[{text:m.text}]}; }).concat([{role:'user',parts:[{text:q}]}]),
@@ -6684,11 +7157,12 @@ refresh(false);
         var d=null; try{ d=JSON.parse(txt); }catch(e){}
         if(!r.ok){
           var m=(d&&((d.error&&(d.error.message||d.error))||d.message))||txt||('HTTP '+r.status);
-          throw {status:r.status,msg:String(m).slice(0,300)};
+          var ra=0; try{ ra=Number(r.headers.get('retry-after'))||0; }catch(e){}
+          throw {status:r.status,msg:String(m).slice(0,300),ra:ra};
         }
         if(!d) throw {status:r.status,msg:'رد غير مفهوم من المزوّد'};
         var out='';
-        if(P.kind==='gemini'){
+        if(kind==='gemini'){
           var cand=(d.candidates&&d.candidates[0])||null;
           if(cand&&cand.content&&cand.content.parts) out=cand.content.parts.map(function(p){return p.text||'';}).join('');
           if(!out) throw {code:'empty',msg:(d.promptFeedback&&d.promptFeedback.blockReason)||'candidates فاضية'};
@@ -6700,6 +7174,8 @@ refresh(false);
       });
     });
   }
+  /* يُصدَّر لمستودع المفاتيح: ينادي أي مفتاح بهوية مزوّده */
+  window.__dashAICall = callAIWith;
 
   /* ---------- الواجهة ---------- */
   var LOG=$('acLog'), IN=$('acIn'), SEND=$('acSend'), CHAT=$('assistChat'), FAB=$('assistFab'), META=$('acMeta');
@@ -6828,6 +7304,12 @@ refresh(false);
 
   function statusLine(){
     if(!META) return;
+    var V=window.__dashAIVault;
+    if(V && V.ready()){
+      META.textContent=V.label();
+      var dv=FAB&&FAB.querySelector('.af-dot'); if(dv) dv.classList.add('key');
+      return;
+    }
     var c=aiCfg();
     if(c.key){
       META.textContent=(hyEn()?'Live · ':'حي · ')+provOf(c.pid||'gemini').n+' · '+(c.model||provOf(c.pid).model);
@@ -6859,6 +7341,17 @@ refresh(false);
         var C=a[0],P=a[1],R=a[2]||[];
         return {C:C,P:P,R:R,text:snapText(C,P,R)};
       }).then(function(ctx){
+        /* v51 · مستودع مفاتيح API: يبدأ من المفتاح النشط وينتقل تلقائيًا عند الحد أو الرفض */
+        var V=window.__dashAIVault;
+        if(V && V.ready()){
+          return V.ask(q,ctx).then(function(res){
+            var txt=res.text;
+            if(res.switched) txt+='\n\n_بدّلت تلقائيًا إلى «'+res.key.name+'» ('+res.key.prov+') بعد أن رجّع المفتاح السابق '+res.from+'._';
+            return {role:'a',text:txt,at:Date.now(),src:'ai',acts:extraActs&&extraActs.length? extraActs.slice():undefined};
+          }).catch(function(e){
+            return {role:'a',kind:'error',text:V.errText(e),at:Date.now(),src:'ai',acts:['cfg']};
+          });
+        }
         var c=aiCfg();
         if(c.key){
           return callAI(q,ctx).then(function(txt){ return {role:'a',text:txt,at:Date.now(),src:'ai',acts:extraActs&&extraActs.length? extraActs.slice():undefined}; })
