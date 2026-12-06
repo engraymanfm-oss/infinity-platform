@@ -3002,6 +3002,12 @@ html[data-theme="paper"] .aiVisit{border-color:var(--gold2);color:var(--gold);ba
 /* أرقام وأسماء على أسطح فاتحة كانت بيضاء ثابتة */
 html[data-theme="paper"] :where(.knum,.tlNm,.boSum,.sumBig,.mvNm,.apNm,.fxNm,.ylNm){color:var(--txt)}
 html[data-theme="paper"] :where(.lv,.x.live,.liveDot,.fxLv){color:#8A6526}
+/* قواعد داخلية أعلى أولوية من :where — نلزمها بالحبر الكحلي */
+html[data-theme="paper"] .knum,html[data-theme="paper"] .tlNm,html[data-theme="paper"] .boT b,
+html[data-theme="paper"] .appTx b,html[data-theme="paper"] .spotTx b,html[data-theme="paper"] .smartStep b,
+html[data-theme="paper"] .vsCol .vname b,html[data-theme="paper"] .aiK b,html[data-theme="paper"] .kpiBox .knum{
+  color:var(--txt) !important}
+html[data-theme="paper"] .x.live,html[data-theme="paper"] .lv{color:#8A6526 !important}
 /* غلاف الرئيسية يبقى لوحة داكنة مقصودة على الورق */
 html[data-theme="paper"] .infHero{background:linear-gradient(180deg,rgba(11,36,58,.96),rgba(5,18,30,.98));
   border-color:rgba(138,101,38,.28)}
