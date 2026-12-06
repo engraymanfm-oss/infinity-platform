@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <!-- v39 · سياسة أمان المحتوى: GitHub Pages لا يسمح بترويسات HTTP، فالقائمة المغلقة هنا تحمي مفاتيح المستخدم من الإرسال لنطاق غير معلن -->
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline' https://cdn.jsdelivr.net https://accounts.google.com https://www.gstatic.com; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; img-src 'self' data: blob: https:; font-src 'self' data: https://fonts.gstatic.com; media-src 'self' blob: data:; connect-src 'self' https://gyufbddujnllmmahysdz.supabase.co https://api.rss2json.com https://api.codetabs.com https://api.allorigins.win https://api.cors.lol https://www.thesportsdb.com https://www.skynewsarabia.com https://arabic.cnn.com https://feeds.ign.com https://ajel.sa https://en.wikipedia.org https://ar.wikipedia.org https://api.duckduckgo.com https://api.piped.private.coffee https://pipedapi.adminforge.de https://clients5.google.com https://translate.googleapis.com https://graphql.anilist.co https://generativelanguage.googleapis.com https://api.groq.com https://api.elevenlabs.io https://openrouter.ai https://api.cohere.com https://api.cerebras.ai https://api.mistral.ai https://api.cloudflare.com https://models.github.ai https://open.bigmodel.cn https://api.axforge.ai https://proxy.gonkabroker.com https://integrate.api.nvidia.com https://api.kilo.ai https://oai.endpoints.kepler.ai.cloud.ovh.net https://api-inference.modelscope.cn https://api.runcrate.ai https://api.siliconflow.cn https://api.aionlabs.ai https://api.llm7.io https://accounts.google.com https://oauth2.googleapis.com; frame-src 'self' https://www.youtube-nocookie.com https://accounts.google.com; worker-src 'self' blob:; object-src 'none'; base-uri 'self'; form-action 'self'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline' https://cdn.jsdelivr.net https://accounts.google.com https://www.gstatic.com; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; img-src 'self' data: blob: https:; font-src 'self' data: https://fonts.gstatic.com; media-src 'self' blob: data:; connect-src 'self' https://gyufbddujnllmmahysdz.supabase.co https://api.rss2json.com https://api.codetabs.com https://api.allorigins.win https://api.cors.lol https://www.thesportsdb.com https://www.skynewsarabia.com https://arabic.cnn.com https://feeds.ign.com https://ajel.sa https://en.wikipedia.org https://ar.wikipedia.org https://api.duckduckgo.com https://api.piped.private.coffee https://pipedapi.adminforge.de https://clients5.google.com https://translate.googleapis.com https://graphql.anilist.co https://generativelanguage.googleapis.com https://api.groq.com https://api.elevenlabs.io https://openrouter.ai https://api.cohere.com https://api.cerebras.ai https://api.mistral.ai https://api.cloudflare.com https://open.bigmodel.cn https://api.axforge.ai https://proxy.gonkabroker.com https://integrate.api.nvidia.com https://api.kilo.ai https://oai.endpoints.kepler.ai.cloud.ovh.net https://api-inference.modelscope.cn https://api.runcrate.ai https://api.siliconflow.cn https://api.aionlabs.ai https://api.llm7.io https://api.z.ai https://api.deepseek.com https://api.moonshot.ai https://dashscope-intl.aliyuncs.com https://api.opentyphoon.ai https://router.requesty.ai https://api.sambanova.ai https://accounts.google.com https://oauth2.googleapis.com; frame-src 'self' https://www.youtube-nocookie.com https://accounts.google.com; worker-src 'self' blob:; object-src 'none'; base-uri 'self'; form-action 'self'">
 <meta name="referrer" content="strict-origin-when-cross-origin">
 <script>/* v36 · اللغة قبل أول رسم: يمنع وميض الاتجاه عند الوضع الإنجليزي */
 (function(){try{if(localStorage.getItem('inf_lang_v1')==='en'){var h=document.documentElement;h.lang='en';h.dir='ltr';h.className+=' langEn';}}catch(e){}})();
@@ -6964,26 +6964,52 @@ const GEMINI_LS='inf_gemini_key';
    كل الإعدادات تبقى في localStorage على جهاز المستخدم فقط.
    ============================================================ */
 const AI_PROVIDERS=[
-  {id:'gemini',n:'Google Gemini',kind:'gemini',base:'https://generativelanguage.googleapis.com/v1beta',model:'gemini-3.5-flash',key:'https://aistudio.google.com/apikey',free:'مفتاح مجاني بلا بطاقة',note:'Native API · يقرأ الموديلات المتاحة لمفتاحك تلقائيًا.'},
-  {id:'groq',n:'Groq',kind:'openai',base:'https://api.groq.com/openai/v1',model:'openai/gpt-oss-120b',key:'https://console.groq.com/keys',free:'طبقة مجانية بلا بطاقة',note:'استدلال فائق السرعة (LPU).'},
-  {id:'openrouter',n:'OpenRouter',kind:'openai',base:'https://openrouter.ai/api/v1',model:'google/gemma-4-31b-it:free',key:'https://openrouter.ai/keys',free:'موديلات :free مجانية',note:'بوابة واحدة لعشرات الموديلات — أبقِ لاحقة :free.'},
-  {id:'cohere',n:'Cohere',kind:'cohere',base:'https://api.cohere.com/v2',model:'command-a-03-2025',key:'https://dashboard.cohere.com/api-keys',free:'مفتاح Trial · 1000 طلب شهريًا',note:'Native /v2/chat — مناسب للعربية.'},
-  {id:'cerebras',n:'Cerebras',kind:'openai',base:'https://api.cerebras.ai/v1',model:'llama-3.3-70b',key:'https://cloud.cerebras.ai/',free:'طبقة مجانية بلا بطاقة',note:'أسرع استدلال للنماذج المفتوحة.'},
-  {id:'mistral',n:'Mistral',kind:'openai',base:'https://api.mistral.ai/v1',model:'mistral-small-latest',key:'https://console.mistral.ai/api-keys/',free:'طبقة مجانية للتجربة',note:'موديلات أوروبية سريعة.'},
-  {id:'cloudflare',n:'Cloudflare Workers AI',kind:'openai',base:'https://api.cloudflare.com/client/v4/accounts/{account_id}/ai/v1',model:'@cf/meta/llama-3.3-70b-instruct-fp8-fast',key:'https://dash.cloudflare.com/profile/api-tokens',free:'10,000 Neurons يوميًا',noBrowser:true,note:'يحتاج Account ID — وCloudflare يمنع الاتصال المباشر من المتصفح (CORS)، فاستخدمه من خادم لا من الصفحة.'},
-  {id:'github',n:'GitHub Models',kind:'openai',base:'https://models.github.ai/inference',model:'openai/gpt-4o-mini',key:'https://github.com/settings/tokens',free:'مجاني بحساب GitHub',noBrowser:true,note:'Personal Access Token — لكن GitHub يمنع الاتصال المباشر من المتصفح (CORS)، فالاختبار سيفشل هنا. اختر Gemini أو Groq للاستخدام من الصفحة.'},
-  {id:'zai',n:'Z AI (Zhipu)',kind:'openai',base:'https://open.bigmodel.cn/api/paas/v4',model:'glm-4.7-flash',key:'https://open.bigmodel.cn/usercenter/apikeys',free:'موديلات مجانية دائمة',note:'GLM مجاني بلا بطاقة.'},
-  {id:'axforge',n:'AxForge',kind:'openai',base:'https://api.axforge.ai/v1',model:'qwen3.8-27b',key:'https://console.axforge.ai/',free:'3 ملايين توكن / 30 يومًا',note:'نماذج مفتوحة مستضافة في أوروبا.'},
-  {id:'gonka',n:'Gonka Broker',kind:'openai',base:'https://proxy.gonkabroker.com/v1',model:'MiniMaxAI/MiniMax-M2.7',key:'https://app.gonkabroker.com/signup',free:'~1 مليون توكن شهريًا',note:'قائمة الموديلات تتغيّر — حدّثها من /v1/models.'},
-  {id:'nvidia',n:'NVIDIA NIM',kind:'openai',base:'https://integrate.api.nvidia.com/v1',model:'nvidia/nemotron-3-ultra-550b-a55b',key:'https://build.nvidia.com/explore/discover',free:'مجاني بعضوية المطوّرين',noBrowser:true,note:'المفتاح يعمل (تحقّقنا منه في 2026-12-05) لكن NVIDIA لا ترسل ترويسة CORS، فيرفض المتصفح الطلب قبل وصوله — تحتاج وسيطًا (Cloudflare Worker) لتعمل من الصفحة.'},
-  {id:'kilo',n:'Kilo Code',kind:'openai',base:'https://api.kilo.ai/api/gateway',model:'kilo-auto/free',key:'https://app.kilo.ai/profile',free:'موديلات مجانية بلا مفتاح',note:'kilo-auto/free يوجّه تلقائيًا للمجاني.'},
-  {id:'ovh',n:'OVHcloud AI Endpoints',kind:'openai',base:'https://oai.endpoints.kepler.ai.cloud.ovh.net/v1',model:'gpt-oss-120b',key:'https://www.ovhcloud.com/en/public-cloud/ai-endpoints/catalog/',free:'طبقة مجهولة بلا مفتاح',note:'يمكن تركه بلا مفتاح (حدّثه في الحقل إن وضعت).'},
-  {id:'modelscope',n:'ModelScope',kind:'openai',base:'https://api-inference.modelscope.cn/v1',model:'Qwen/Qwen3.5-27B',key:'https://modelscope.cn/my/myaccesstoken',free:'استدلال مجاني للمسجّلين',note:'يتطلب ربط Alibaba Cloud.'},
-  {id:'runcrate',n:'Runcrate',kind:'openai',base:'https://api.runcrate.ai/v1',model:'openai/gpt-oss-120b',key:'https://www.runcrate.ai/dashboard/api-keys',free:'مجاني بدخول GitHub',note:'حصة أسبوعية لكل حساب GitHub.'},
-  {id:'siliconflow',n:'SiliconFlow',kind:'openai',base:'https://api.siliconflow.cn/v1',model:'XingChenAGI/Xing4.0-29B',key:'https://cloud.siliconflow.cn/account/ak',free:'موديلات مجانية دائمة',note:'يتطلب تحقق هوية.'},
-  {id:'aion',n:'Aion Labs',kind:'openai',base:'https://api.aionlabs.ai/v1',model:'aion-labs/aion-2.0',key:'https://www.aionlabs.ai/app/api-keys/',free:'15 طلب/دقيقة مجانًا',note:'متخصص في السرد ورواية القصص.'},
-  {id:'llm7',n:'LLM7.io',kind:'openai',base:'https://api.llm7.io/v1',model:'gpt-oss:20b',key:'https://token.llm7.io',free:'بلا مفتاح أصلًا',note:'مزاج متغيّر — قد يتوقف بلا إشعار.'}
+  /* v50 · tier: free = مجاني بلا بطاقة · card = مجاني بعد تفعيل بطاقة/تحقق · paid = يتطلب اشتراكًا أو رصيدًا مدفوعًا
+     تحقّق من كل مزوّد في 2026-12-06: حالة الطبقة المجانية، Base URL الرسمي، اسم موديل صالح، ورابط لوحة المفاتيح،
+     وفحص CORS فعلي (OPTIONS/POST من أصل https://engraymanfm-oss.github.io) — من لا يرسل ترويسة CORS عليه noBrowser. */
+  /* ===== مجاني بلا بطاقة ===== */
+  {id:'gemini',n:'Google Gemini',kind:'gemini',base:'https://generativelanguage.googleapis.com/v1beta',model:'gemini-3.8-flash',key:'https://aistudio.google.com/apikey',tier:'free',free:'مفتاح مجاني بلا بطاقة',note:'Native API · يقرأ الموديلات المتاحة لمفتاحك تلقائيًا. موديلات Flash (gemini-3.8-flash) مجانية على الطبقة المجانية.'},
+  {id:'groq',n:'Groq',kind:'openai',base:'https://api.groq.com/openai/v1',model:'openai/gpt-oss-120b',key:'https://console.groq.com/keys',tier:'free',free:'طبقة مجانية بلا بطاقة · 30 طلبًا/دقيقة و1000/يوم',note:'أسرع استدلال (LPU) بنماذج مفتوحة.'},
+  {id:'openrouter',n:'OpenRouter',kind:'openai',base:'https://openrouter.ai/api/v1',model:'openrouter/free',key:'https://openrouter.ai/keys',tier:'free',free:'موديلات :free مجانية · 20/دقيقة و50/يوم',note:'بوابة واحدة لمئات الموديلات — openrouter/free يختار موديلًا مجانيًا تلقائيًا، أو استخدم أي معرّف ينتهي بـ :free.'},
+  {id:'cohere',n:'Cohere',kind:'cohere',base:'https://api.cohere.com/v2',model:'command-a-03-2025',key:'https://dashboard.cohere.com/api-keys',tier:'free',free:'مفتاح Trial مجاني · 1000 طلب شهريًا',note:'Native /v2/chat — مناسب للعربية.'},
+  {id:'zai',n:'Z AI (Zhipu · GLM)',kind:'openai',base:'https://api.z.ai/api/paas/v4',model:'glm-4.7-flash',key:'https://z.ai/manage-apikey/apikey-list',tier:'free',free:'موديلات Flash بسعر صفر دائمًا',note:'GLM-4.7-Flash وGLM-4.5-Flash و4.6V-Flash مسعّرة صفرًا في السعر الرسمي — بلا بطاقة.'},
+  {id:'modelscope',n:'ModelScope',kind:'openai',base:'https://api-inference.modelscope.cn/v1',model:'Qwen/Qwen3.5-27B',key:'https://modelscope.cn/my/myaccesstoken',tier:'free',free:'استدلال مجاني يومي للمسجّلين (Magicubes)',note:'حصة يومية ~250 Magicube بعد ربط حساب Alibaba Cloud.'},
+  {id:'runcrate',n:'Runcrate',kind:'openai',base:'https://api.runcrate.ai/v1',model:'openai/gpt-oss-120b',key:'https://www.runcrate.ai/dashboard/api-keys',tier:'free',free:'مجاني بدخول GitHub (بلا بطاقة) · حصة أسبوعية',note:'موديلات مجانية: gpt-oss-120b وDeepSeek V4.1 Flash وGLM 5.3 وQwen3.8 Flash — لحساب GitHub عمره 30 يومًا+.'},
+  {id:'siliconflow',n:'SiliconFlow',kind:'openai',base:'https://api.siliconflow.cn/v1',model:'XingChenAGI/Xing4.0-29B',key:'https://cloud.siliconflow.cn/account/ak',tier:'free',free:'موديلات مجانية دائمة',note:'يتطلب تحقق هوية/جوال.'},
+  {id:'llm7',n:'LLM7.io',kind:'openai',base:'https://api.llm7.io/v1',model:'gpt-oss:20b',key:'https://token.llm7.io',tier:'free',free:'بلا مفتاح أصلًا · بلا حدود معلنة',note:'مجاني بلا حساب على موديلات turbo، لكن الحصة غير معلنة وقد تتوقف بلا إشعار.'},
+  {id:'typhoon',n:'Typhoon (SCB 10X)',kind:'openai',base:'https://api.opentyphoon.ai/v1',model:'typhoon-v2.5-30b-a3b-instruct',key:'https://playground.opentyphoon.ai/',tier:'free',free:'كل الموديلات مجانية · 200 طلب/دقيقة',note:'واجهة بحثية مجانية لموديلات تايلاندية/آسيوية.'},
+  {id:'requesty',n:'Requesty',kind:'openai',base:'https://router.requesty.ai/v1',model:'nvidia/nemotron-3-super-120b-a12b',key:'https://app.requesty.ai/',tier:'free',free:'موديلات مجانية · 200 طلب/يوم بلا بطاقة',note:'بوابة بموديلات مجانية معلنة (Nemotron وGemma) — نفس المفتاح يفتح المدفوع لاحقًا.'},
+  {id:'ovh',n:'OVHcloud AI Endpoints',kind:'openai',base:'https://oai.endpoints.kepler.ai.cloud.ovh.net/v1',model:'Olala-v1.0-mini-7A1B',key:'https://www.ovhcloud.com/en/public-cloud/ai-endpoints/catalog/',tier:'free',free:'موديلات Olala مجانية (بلا مفتاح)',note:'اتركه بلا مفتاح · طلبان/دقيقة لكل IP. الموديلات الكبيرة مثل gpt-oss-120b تحتاج مفتاحًا ورصيدًا.'},
+  {id:'gonka',n:'Gonka Broker',kind:'openai',base:'https://proxy.gonkabroker.com/v1',model:'MiniMaxAI/MiniMax-M2.7',key:'https://app.gonkabroker.com/signup',tier:'free',free:'~1 مليون توكن شهريًا (بعد تسجيل الجوال)',note:'قائمة الموديلات تتغيّر — حدّثها من /v1/models.'},
+  /* ===== مجاني بعد تفعيل بطاقة/تحقق ===== */
+  {id:'cerebras',n:'Cerebras',kind:'openai',base:'https://api.cerebras.ai/v1',model:'gpt-oss-120b',key:'https://cloud.cerebras.ai/',tier:'card',free:'5$ رصيد تجربة 30 يومًا بعد بطاقة',note:'الطبقة المجانية الدائمة أُلغيت في يوليو 2026 — الآن 5 دولارات لـ30 يومًا تُفتح بعد التحقق ببطاقة (بلا خصم).'},
+  {id:'axforge',n:'AxForge',kind:'openai',base:'https://api.axforge.ai/v1',model:'qwen3.8-27b',key:'https://console.axforge.ai/',tier:'card',free:'3 ملايين توكن مجانية كل 30 يومًا',note:'تُفتح بعد فحص بطاقة (بلا خصم) · نماذج مفتوحة مستضافة في أوروبا.'},
+  {id:'aion',n:'Aion Labs',kind:'openai',base:'https://api.aionlabs.ai/v1',model:'aion-labs/aion-2.0',key:'https://www.aionlabs.ai/app/api-keys/',tier:'card',free:'20 ألف توكن يوميًا مجانًا · 15 طلبًا/دقيقة',note:'المفتاح يُفعّل بعد التحقق ببطاقة (بلا خصم).'},
+  {id:'qwen',n:'Qwen (Alibaba Model Studio)',kind:'openai',base:'https://dashscope-intl.aliyuncs.com/compatible-mode/v1',model:'qwen3.8-flash',key:'https://modelstudio.console.alibabacloud.com/',tier:'card',free:'حصة مجانية ~1 مليون توكن لكل موديل (90 يومًا)',note:'منطقة سنغافورة فقط وبعد تفعيل الحساب — شغّل "Free Quota Only" في الكونسول حتى لا يُخصم شيء بعد نفاد الحصة.'},
+  /* ===== مجاني لكن لا يعمل من المتصفح (CORS) ===== */
+  {id:'cloudflare',n:'Cloudflare Workers AI',kind:'openai',base:'https://api.cloudflare.com/client/v4/accounts/{account_id}/ai/v1',model:'@cf/meta/llama-3.3-70b-instruct-fp8-fast',key:'https://dash.cloudflare.com/profile/api-tokens',tier:'free',free:'10,000 Neurons يوميًا',noBrowser:true,note:'يحتاج Account ID — وCloudflare يمنع الاتصال المباشر من المتصفح (CORS)، فاستخدمه من خادم لا من الصفحة.'},
+  {id:'nvidia',n:'NVIDIA NIM',kind:'openai',base:'https://integrate.api.nvidia.com/v1',model:'nvidia/nemotron-3-ultra-550b-a55b',key:'https://build.nvidia.com/explore/discover',tier:'free',free:'رصيد مجاني بعضوية المطوّرين',noBrowser:true,note:'NVIDIA لا ترسل ترويسة CORS (تحققنا 2026-12-06) — المفتاح يعمل لكن الصفحة لا تستطيع الاتصال به، تحتاج وسيطًا.'},
+  {id:'sambanova',n:'SambaNova Cloud',kind:'openai',base:'https://api.sambanova.ai/v1',model:'gpt-oss-120b',key:'https://cloud.sambanova.ai/apis',tier:'free',free:'طبقة مجانية بلا بطاقة · 20 طلبًا يوميًا',noBrowser:true,note:'لا ترسل ترويسة CORS (تحققنا 2026-12-06) — تعمل من خادم أو تطبيق سطح مكتب فقط.'},
+  {id:'kilo',n:'Kilo Code',kind:'openai',base:'https://api.kilo.ai/api/gateway',model:'kilo-auto/free',key:'https://app.kilo.ai/profile',tier:'free',free:'موديلات مجانية :free',noBrowser:true,note:'بوابة Kilo لا ترسل ترويسة CORS (تحققنا 2026-12-06) — تعمل من وكيل برمجة أو خادم، لا من الصفحة.'},
+  /* ===== يتطلب اشتراكًا أو رصيدًا مدفوعًا ===== */
+  {id:'deepseek',n:'DeepSeek',kind:'openai',base:'https://api.deepseek.com/v1',model:'deepseek-flash',key:'https://platform.deepseek.com/api_keys',tier:'paid',free:'لا طبقة مجانية · رصيد مسبق الدفع',note:'الـAPI مدفوع بالرصيد (أرخص السوق) والتطبيق مجاني. لموديلات DeepSeek مجانًا استخدم OpenRouter أو NVIDIA أو Runcrate.'},
+  {id:'kimi',n:'Kimi (Moonshot AI)',kind:'openai',base:'https://api.moonshot.ai/v1',model:'kimi-k3.1-pro',key:'https://platform.kimi.ai/console/api-keys',tier:'paid',free:'لا طبقة مجانية · شحن دولار على الأقل',note:'شحن $1 قبل أول طلب وقسيمة $5 بعد تراكم $5 · سياق مليون رمز.'},
+  {id:'mistral',n:'Mistral',kind:'openai',base:'https://api.mistral.ai/v1',model:'mistral-small-latest',key:'https://console.mistral.ai/api-keys/',tier:'paid',free:'الـAPI يحتاج تفعيل فاتورة (منذ نوفمبر 2026)',note:'خطة Free تغطي تطبيق Vibe وStudio لا الـAPI — الاستخدام يشحن مسبقًا.'}
 ];
+const AI_TIER={free:{ar:'مجاني',btn:'خذ مفتاح مجاني ↗',grp:'🟢 مجاني بلا بطاقة'},card:{ar:'يتطلب بطاقة',btn:'احصل على مفتاح (يتطلب بطاقة) ↗',grp:'🟡 مجاني بعد تفعيل بطاقة/تحقق'},paid:{ar:'يتطلب اشتراك',btn:'احصل على مفتاح (يتطلب اشتراك) ↗',grp:'🔴 يتطلب اشتراكًا أو رصيدًا مدفوعًا'}};
+function aiTierOf(p){ return AI_TIER[(p&&p.tier)||'free'] || AI_TIER.free; }
+function aiProviderOption(p,sel){
+  const T=aiTierOf(p);
+  return '<option value="'+p.id+'"'+(sel?' selected':'')+'>'+escHtml(p.n)+' — '+escHtml(T.ar)+(p.noBrowser?' · لا يعمل من الصفحة':'')+'</option>';
+}
+function aiProviderOptions(pid){
+  const order=['free','card','paid'];
+  return order.map(t=>{
+    const list=AI_PROVIDERS.filter(p=>(p.tier||'free')===t);
+    if(!list.length) return '';
+    return '<optgroup label="'+escHtml(AI_TIER[t].grp)+'">'+list.map(p=>aiProviderOption(p,p.id===pid)).join('')+'</optgroup>';
+  }).join('');
+}
 const AICFG_LS='inf_ai_cfg';
 function aiCfg(){
   let o={}; try{ o=JSON.parse(localStorage.getItem(AICFG_LS)||'{}')||{}; }catch(e){ o={}; }
@@ -7228,7 +7254,7 @@ function platformContext(){
   return parts.join('\n');
 }
 
-const GEMINI_MODELS=['gemini-3.5-flash','gemini-flash-latest','gemini-3.5-flash-lite','gemini-3.1-flash-lite'];/* احتياط بلا شبكة — الأول هو العامل حاليًا مع المفاتيح المجانية */
+const GEMINI_MODELS=['gemini-3.8-flash','gemini-flash-latest','gemini-3.8-flash-lite','gemini-3.5-flash-lite'];/* احتياط بلا شبكة — الأول هو العامل حاليًا مع المفاتيح المجانية */
 let GEMINI_LIVE_MODELS=null;
 /* v18: نسأل Google نفسها عن الموديلات المتاحة لهذا المفتاح — لا نخمّن اسم موديل */
 async function geminiModels(key){
@@ -7275,8 +7301,8 @@ function aiErrAr(e, P){
   const m = String((e && e.message) || e || '');
   if(typeof navigator!=='undefined' && navigator.onLine===false) return 'لا يوجد اتصال بالإنترنت';
   if(/API key not valid|API_KEY_INVALID|invalid api key|invalid_api_key|Incorrect API key|unauthor|401/i.test(m)) return 'مفتاح '+nm+' غير صالح أو منتهي — تأكّد منه أو خذ مفتاحًا جديدًا';
-  if(/no longer available to new users|is no longer available/i.test(m)) return 'الموديل «'+String((P&&P.model)||'')+'» تقاعد عند '+nm+' وما تعطيه Google للمفاتيح الجديدة — اختر موديلًا أحدث مثل gemini-3.5-flash من القائمة أو اضغط «اختبار» ليُختار تلقائيًا';
-  if(/exceeded your current quota/i.test(m) && /limit: 0|free_tier|billing/i.test(m)) return 'هذا الموديل غير مشمول بالخطة المجانية لمفتاح '+nm+' — اختر موديل Flash العادي (مثل gemini-3.5-flash)';
+  if(/no longer available to new users|is no longer available/i.test(m)) return 'الموديل «'+String((P&&P.model)||'')+'» تقاعد عند '+nm+' وما تعطيه Google للمفاتيح الجديدة — اختر موديلًا أحدث مثل gemini-3.8-flash من القائمة أو اضغط «اختبار» ليُختار تلقائيًا';
+  if(/exceeded your current quota/i.test(m) && /limit: 0|free_tier|billing/i.test(m)) return 'هذا الموديل غير مشمول بالخطة المجانية لمفتاح '+nm+' — اختر موديل Flash العادي (مثل gemini-3.8-flash)';
   if(/429|quota|RESOURCE_EXHAUSTED|rate limit|too many request/i.test(m)) return 'تجاوز حدّ الاستخدام المجاني عند '+nm+' الآن — أعد المحاولة بعد دقيقة، أو جرّب مزوّدًا آخر';
   if(/403|PERMISSION_DENIED|forbidden/i.test(m)) return 'المفتاح ما عنده صلاحية على هذا الموديل عند '+nm;
   if(/404|not found|not supported|not available/i.test(m)) return 'الموديل «'+String((P&&P.model)||'')+'» غير متاح لحسابك عند '+nm;
@@ -7889,11 +7915,13 @@ function aiSetBuild(){
   const box=document.getElementById('aiSet'); if(!box || box.dataset.built) return;
   box.dataset.built='1';
   const c=aiCfg();
-  const opts=AI_PROVIDERS.map(p=>'<option value="'+p.id+'"'+(p.id===c.pid?' selected':'')+'>'+escHtml(p.n)+'</option>').join('');
+  const opts=aiProviderOptions(c.pid);
+  const cntT=t=>AI_PROVIDERS.filter(p=>(p.tier||'free')===t).length;
   box.innerHTML='<div class="infSec" id="infSec-api">'
     +'<h3>🤖 الذكاء الحي والـAPI <span class="vTag">Providers</span></h3>'
-    +'<p>مساعد Infinity يشتغل فورًا بلا مفتاح من بيانات المنصة. ولو تبي إجابات حيّة أعمق وترجمة إنجليزية احترافية لوضع E، اختر أي مزوّد من القائمة (كلهم بمفاتيح مجانية). كل شيء يُحفظ في متصفحك فقط ولا يُرسل لأي مكان غير المزوّد نفسه.</p>'
+    +'<p>مساعد Infinity يشتغل فورًا بلا مفتاح من بيانات المنصة. ولو تبي إجابات حيّة أعمق وترجمة إنجليزية احترافية لوضع E، اختر مزوّدًا من القائمة: المجاني بلا بطاقة أولًا 🟢، ثم ما يُفتح بعد تفعيل بطاقة 🟡، ثم ما يتطلب اشتراكًا أو رصيدًا مدفوعًا 🔴. المزوّد الذي لا يعمل من الصفحة (CORS) مكتوب بجانبه. كل شيء يُحفظ في متصفحك فقط ولا يُرسل لأي مكان غير المزوّد نفسه.</p>'
     +'<label for="aiProv">المزوّد</label><select id="aiProv" class="aiSel">'+opts+'</select>'
+    +'<div class="aiHint" id="aiProvSum">'+AI_PROVIDERS.length+' مزوّدًا · '+cntT('free')+' مجاني بلا بطاقة · '+cntT('card')+' بعد تفعيل بطاقة · '+cntT('paid')+' يتطلب اشتراكًا</div>'
     +'<div class="aiHint" id="aiProvNote"></div>'
     +'<label for="aiBase">Base URL</label><input id="aiBase" type="text" dir="ltr" spellcheck="false" autocomplete="off" placeholder="https://api.example.com/v1">'
     +'<label for="aiModel">الموديل</label><input id="aiModel" type="text" dir="ltr" spellcheck="false" autocomplete="off" placeholder="model-name">'
@@ -7954,12 +7982,14 @@ function aiSetBuild(){
     $id('aiModel').value=c2.model||P.model||'';
     $id('aiKey').value='';
     $id('aiAcct').value=c2.acct||'';
-    $id('aiProvNote').textContent=(P.free?P.free+' · ':'')+(P.note||'');
+    const T=aiTierOf(P);
+    $id('aiProvNote').textContent=((P.tier&&P.tier!=='free')?T.ar+' · ':'')+(P.free?P.free+' · ':'')+(P.note||'');
     $id('aiProvNote').className='aiHint'+(P.noBrowser?' bad':'');
     const kf=$id('aiKeyFail');
     if(kf){ kf.textContent=P.noBrowser?'⚠ هذا المزوّد لا يعمل من داخل الصفحة (CORS). للاستخدام الآن اختر Google Gemini أو Groq — مفاتيحهما مجانية.':''; kf.style.display=P.noBrowser?'':'none'; kf.className='aiHint bad'; }
     if(window.__infAiLegacyNote){ $id('aiProvNote').textContent=AI_LEGACY_NOTE; $id('aiProvNote').className='aiHint bad'; }
     $id('aiKeyLink').href=P.key||'#';
+    $id('aiKeyLink').textContent=T.btn;
     const needsAcct=/cloudflare/.test(P.id);
     $id('aiAcct').style.display=needsAcct?'':'none';
     $id('aiAcctLbl').style.display=needsAcct?'':'none';

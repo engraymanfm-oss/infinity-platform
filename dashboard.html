@@ -5130,14 +5130,31 @@ refresh(false);
 (function(){
   var SB='https://gyufbddujnllmmahysdz.supabase.co', SBK='sb_publishable_8s14niKbonh-czes1Ey4tQ_Cbyg4x5d';
   var ROW='settings:assistant', PWLS='dash_sync_pw', ATLS='dash_sync_at';
+  /* v50 · نفس قائمة مزوّدي index.html (المعرّفات مطابقة) — المجاني أولًا ثم ما يحتاج بطاقة ثم المدفوع */
   var PROV=[
-    {id:'gemini',n:'Google Gemini',kind:'gemini',base:'https://generativelanguage.googleapis.com/v1beta',model:'gemini-3.5-flash'},
-    {id:'groq',n:'Groq',kind:'openai',base:'https://api.groq.com/openai/v1',model:'openai/gpt-oss-120b'},
-    {id:'openrouter',n:'OpenRouter',kind:'openai',base:'https://openrouter.ai/api/v1',model:'google/gemma-4-31b-it:free'},
-    {id:'cerebras',n:'Cerebras',kind:'openai',base:'https://api.cerebras.ai/v1',model:'llama-3.3-70b'},
-    {id:'mistral',n:'Mistral',kind:'openai',base:'https://api.mistral.ai/v1',model:'mistral-small-latest'},
-    {id:'nvidia',n:'NVIDIA NIM (محجوب عن المتصفح)',kind:'openai',base:'https://integrate.api.nvidia.com/v1',model:'nvidia/nemotron-3-ultra-550b-a55b'},
-    {id:'llm7',n:'LLM7.io (بلا مفتاح)',kind:'openai',base:'https://api.llm7.io/v1',model:'gpt-oss:20b'}
+    {id:'gemini',n:'Google Gemini — مجاني',kind:'gemini',base:'https://generativelanguage.googleapis.com/v1beta',model:'gemini-3.8-flash'},
+    {id:'groq',n:'Groq — مجاني',kind:'openai',base:'https://api.groq.com/openai/v1',model:'openai/gpt-oss-120b'},
+    {id:'openrouter',n:'OpenRouter — مجاني',kind:'openai',base:'https://openrouter.ai/api/v1',model:'openrouter/free'},
+    {id:'zai',n:'Z AI (Zhipu · GLM) — مجاني',kind:'openai',base:'https://api.z.ai/api/paas/v4',model:'glm-4.7-flash'},
+    {id:'modelscope',n:'ModelScope — مجاني',kind:'openai',base:'https://api-inference.modelscope.cn/v1',model:'Qwen/Qwen3.5-27B'},
+    {id:'runcrate',n:'Runcrate — مجاني',kind:'openai',base:'https://api.runcrate.ai/v1',model:'openai/gpt-oss-120b'},
+    {id:'siliconflow',n:'SiliconFlow — مجاني',kind:'openai',base:'https://api.siliconflow.cn/v1',model:'XingChenAGI/Xing4.0-29B'},
+    {id:'llm7',n:'LLM7.io (بلا مفتاح) — مجاني',kind:'openai',base:'https://api.llm7.io/v1',model:'gpt-oss:20b'},
+    {id:'typhoon',n:'Typhoon (SCB 10X) — مجاني',kind:'openai',base:'https://api.opentyphoon.ai/v1',model:'typhoon-v2.5-30b-a3b-instruct'},
+    {id:'requesty',n:'Requesty — مجاني',kind:'openai',base:'https://router.requesty.ai/v1',model:'nvidia/nemotron-3-super-120b-a12b'},
+    {id:'ovh',n:'OVHcloud AI Endpoints — مجاني',kind:'openai',base:'https://oai.endpoints.kepler.ai.cloud.ovh.net/v1',model:'Olala-v1.0-mini-7A1B'},
+    {id:'gonka',n:'Gonka Broker — مجاني',kind:'openai',base:'https://proxy.gonkabroker.com/v1',model:'MiniMaxAI/MiniMax-M2.7'},
+    {id:'cerebras',n:'Cerebras — يتطلب بطاقة',kind:'openai',base:'https://api.cerebras.ai/v1',model:'gpt-oss-120b'},
+    {id:'axforge',n:'AxForge — يتطلب بطاقة',kind:'openai',base:'https://api.axforge.ai/v1',model:'qwen3.8-27b'},
+    {id:'aion',n:'Aion Labs — يتطلب بطاقة',kind:'openai',base:'https://api.aionlabs.ai/v1',model:'aion-labs/aion-2.0'},
+    {id:'qwen',n:'Qwen (Alibaba Model Studio) — يتطلب بطاقة',kind:'openai',base:'https://dashscope-intl.aliyuncs.com/compatible-mode/v1',model:'qwen3.8-flash'},
+    {id:'cloudflare',n:'Cloudflare Workers AI — مجاني · لا يعمل من الصفحة',kind:'openai',base:'https://api.cloudflare.com/client/v4/accounts/{account_id}/ai/v1',model:'@cf/meta/llama-3.3-70b-instruct-fp8-fast'},
+    {id:'nvidia',n:'NVIDIA NIM — مجاني · لا يعمل من الصفحة',kind:'openai',base:'https://integrate.api.nvidia.com/v1',model:'nvidia/nemotron-3-ultra-550b-a55b'},
+    {id:'sambanova',n:'SambaNova Cloud — مجاني · لا يعمل من الصفحة',kind:'openai',base:'https://api.sambanova.ai/v1',model:'gpt-oss-120b'},
+    {id:'kilo',n:'Kilo Code — مجاني · لا يعمل من الصفحة',kind:'openai',base:'https://api.kilo.ai/api/gateway',model:'kilo-auto/free'},
+    {id:'deepseek',n:'DeepSeek — يتطلب اشتراك',kind:'openai',base:'https://api.deepseek.com/v1',model:'deepseek-flash'},
+    {id:'kimi',n:'Kimi (Moonshot AI) — يتطلب اشتراك',kind:'openai',base:'https://api.moonshot.ai/v1',model:'kimi-k3.1-pro'},
+    {id:'mistral',n:'Mistral — يتطلب اشتراك',kind:'openai',base:'https://api.mistral.ai/v1',model:'mistral-small-latest'}
   ];
   function $(id){ return document.getElementById(id); }
   function ls(k,v){ try{ if(v===undefined) return localStorage.getItem(k); localStorage.setItem(k,v); }catch(e){ return null; } }
@@ -5441,14 +5458,31 @@ refresh(false);
   function platformList(){
     try{ return (typeof REPOS!=='undefined'? REPOS:[]).map(function(r){ return r.ar; }).join('، '); }catch(e){ return ''; }
   }
+  /* v50 · نفس قائمة مزوّدي index.html (المعرّفات مطابقة) — المجاني أولًا ثم ما يحتاج بطاقة ثم المدفوع */
   var PROV=[
-    {id:'gemini',n:'Google Gemini',kind:'gemini',base:'https://generativelanguage.googleapis.com/v1beta',model:'gemini-3.5-flash'},
-    {id:'groq',n:'Groq',kind:'openai',base:'https://api.groq.com/openai/v1',model:'openai/gpt-oss-120b'},
-    {id:'openrouter',n:'OpenRouter',kind:'openai',base:'https://openrouter.ai/api/v1',model:'google/gemma-4-31b-it:free'},
-    {id:'cerebras',n:'Cerebras',kind:'openai',base:'https://api.cerebras.ai/v1',model:'llama-3.3-70b'},
-    {id:'mistral',n:'Mistral',kind:'openai',base:'https://api.mistral.ai/v1',model:'mistral-small-latest'},
-    {id:'nvidia',n:'NVIDIA NIM (محجوب عن المتصفح)',kind:'openai',base:'https://integrate.api.nvidia.com/v1',model:'nvidia/nemotron-3-ultra-550b-a55b'},
-    {id:'llm7',n:'LLM7.io (بلا مفتاح)',kind:'openai',base:'https://api.llm7.io/v1',model:'gpt-oss:20b'}
+    {id:'gemini',n:'Google Gemini — مجاني',kind:'gemini',base:'https://generativelanguage.googleapis.com/v1beta',model:'gemini-3.8-flash'},
+    {id:'groq',n:'Groq — مجاني',kind:'openai',base:'https://api.groq.com/openai/v1',model:'openai/gpt-oss-120b'},
+    {id:'openrouter',n:'OpenRouter — مجاني',kind:'openai',base:'https://openrouter.ai/api/v1',model:'openrouter/free'},
+    {id:'zai',n:'Z AI (Zhipu · GLM) — مجاني',kind:'openai',base:'https://api.z.ai/api/paas/v4',model:'glm-4.7-flash'},
+    {id:'modelscope',n:'ModelScope — مجاني',kind:'openai',base:'https://api-inference.modelscope.cn/v1',model:'Qwen/Qwen3.5-27B'},
+    {id:'runcrate',n:'Runcrate — مجاني',kind:'openai',base:'https://api.runcrate.ai/v1',model:'openai/gpt-oss-120b'},
+    {id:'siliconflow',n:'SiliconFlow — مجاني',kind:'openai',base:'https://api.siliconflow.cn/v1',model:'XingChenAGI/Xing4.0-29B'},
+    {id:'llm7',n:'LLM7.io (بلا مفتاح) — مجاني',kind:'openai',base:'https://api.llm7.io/v1',model:'gpt-oss:20b'},
+    {id:'typhoon',n:'Typhoon (SCB 10X) — مجاني',kind:'openai',base:'https://api.opentyphoon.ai/v1',model:'typhoon-v2.5-30b-a3b-instruct'},
+    {id:'requesty',n:'Requesty — مجاني',kind:'openai',base:'https://router.requesty.ai/v1',model:'nvidia/nemotron-3-super-120b-a12b'},
+    {id:'ovh',n:'OVHcloud AI Endpoints — مجاني',kind:'openai',base:'https://oai.endpoints.kepler.ai.cloud.ovh.net/v1',model:'Olala-v1.0-mini-7A1B'},
+    {id:'gonka',n:'Gonka Broker — مجاني',kind:'openai',base:'https://proxy.gonkabroker.com/v1',model:'MiniMaxAI/MiniMax-M2.7'},
+    {id:'cerebras',n:'Cerebras — يتطلب بطاقة',kind:'openai',base:'https://api.cerebras.ai/v1',model:'gpt-oss-120b'},
+    {id:'axforge',n:'AxForge — يتطلب بطاقة',kind:'openai',base:'https://api.axforge.ai/v1',model:'qwen3.8-27b'},
+    {id:'aion',n:'Aion Labs — يتطلب بطاقة',kind:'openai',base:'https://api.aionlabs.ai/v1',model:'aion-labs/aion-2.0'},
+    {id:'qwen',n:'Qwen (Alibaba Model Studio) — يتطلب بطاقة',kind:'openai',base:'https://dashscope-intl.aliyuncs.com/compatible-mode/v1',model:'qwen3.8-flash'},
+    {id:'cloudflare',n:'Cloudflare Workers AI — مجاني · لا يعمل من الصفحة',kind:'openai',base:'https://api.cloudflare.com/client/v4/accounts/{account_id}/ai/v1',model:'@cf/meta/llama-3.3-70b-instruct-fp8-fast'},
+    {id:'nvidia',n:'NVIDIA NIM — مجاني · لا يعمل من الصفحة',kind:'openai',base:'https://integrate.api.nvidia.com/v1',model:'nvidia/nemotron-3-ultra-550b-a55b'},
+    {id:'sambanova',n:'SambaNova Cloud — مجاني · لا يعمل من الصفحة',kind:'openai',base:'https://api.sambanova.ai/v1',model:'gpt-oss-120b'},
+    {id:'kilo',n:'Kilo Code — مجاني · لا يعمل من الصفحة',kind:'openai',base:'https://api.kilo.ai/api/gateway',model:'kilo-auto/free'},
+    {id:'deepseek',n:'DeepSeek — يتطلب اشتراك',kind:'openai',base:'https://api.deepseek.com/v1',model:'deepseek-flash'},
+    {id:'kimi',n:'Kimi (Moonshot AI) — يتطلب اشتراك',kind:'openai',base:'https://api.moonshot.ai/v1',model:'kimi-k3.1-pro'},
+    {id:'mistral',n:'Mistral — يتطلب اشتراك',kind:'openai',base:'https://api.mistral.ai/v1',model:'mistral-small-latest'}
   ];
   var CHIPS=[
     'ايش الأخطاء الحالية؟',
