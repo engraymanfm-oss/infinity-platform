@@ -199,7 +199,8 @@ body::after{
 }
 ::selection{background:rgba(240,225,196,.28);color:var(--fg)}
 a{color:inherit;text-decoration:none}
-button{font:inherit;color:inherit}
+button{font:inherit;color:inherit;-webkit-tap-highlight-color:transparent}
+a,[role="button"],summary{-webkit-tap-highlight-color:transparent}
 .wrap{position:relative;z-index:2;max-width:1480px;margin:0 auto;padding:18px 24px 10px}
 
 /* ============ الترويسة ============ */
@@ -591,6 +592,16 @@ button{font:inherit;color:inherit}
   background:rgba(2,6,14,.72);backdrop-filter:blur(6px)}
 .modal.on{display:grid;animation:fadeIn .2s both}
 @keyframes fadeIn{from{opacity:0}to{opacity:1}}
+/* v53.2 · سلامة النوافذ: لا تتجاوز الشاشة أبدًا، وتمرير داخلي ناعم لا يسحب الخلفية */
+html.lg-lock,html.lg-lock body{overflow:hidden!important;overscroll-behavior:none}
+.modal{overscroll-behavior:contain}
+.modal>.card{max-height:calc(100vh - 36px);max-height:calc(100dvh - 36px);overflow-y:auto;overflow-x:hidden;
+  overscroll-behavior:contain;-webkit-overflow-scrolling:touch}
+/* نوافذ تنفتح من داخل نافذة Supabase (JSON وكلمة مرور المستخدم) تبقى فوقها */
+#jsonModal,#ssoPwModal{z-index:62}
+/* رسالة المؤسس: الرأس والتوقيع ثابتان والجسم وحده يمرّر داخل الشاشة القصيرة */
+#founderModal .card{display:flex;flex-direction:column;max-height:calc(100vh - 36px);max-height:calc(100dvh - 36px)}
+#founderModal .fnd-body{overflow-y:auto;overscroll-behavior:contain;-webkit-overflow-scrolling:touch;min-height:0}
 .card{width:100%;max-width:470px;border-radius:18px;border:1px solid var(--line2);background:var(--panel);
   box-shadow:0 30px 80px rgba(0,0,0,.55);padding:20px;animation:pop .28s cubic-bezier(.2,.9,.3,1.2) both}
 @keyframes pop{from{opacity:0;transform:translateY(14px) scale(.97)}to{opacity:1;transform:none}}
@@ -670,7 +681,7 @@ button{font:inherit;color:inherit}
 .xbtn{width:30px;height:30px;border-radius:8px;border:1px solid var(--line);background:transparent;cursor:pointer;display:grid;place-items:center;flex:none}
 .xbtn svg{width:14px;height:14px;stroke:var(--dim);fill:none;stroke-width:2}
 .xbtn:hover{border-color:var(--goldLine)}
-.ibody{max-height:60vh;overflow:auto;margin-top:14px;padding-inline-end:4px;padding-bottom:10px;scrollbar-gutter:stable}
+.ibody{max-height:60vh;overflow:auto;overscroll-behavior:contain;-webkit-overflow-scrolling:touch;margin-top:14px;padding-inline-end:4px;padding-bottom:10px;scrollbar-gutter:stable}
 .ibody::-webkit-scrollbar{width:8px}
 .ibody::-webkit-scrollbar-thumb{background:rgba(127,178,229,.25);border-radius:8px}
 .ibody h4{font-size:12px;color:var(--dim);font-weight:600;margin:16px 0 8px}
@@ -805,6 +816,13 @@ button{font:inherit;color:inherit}
 .fnd-logo{display:flex;flex-direction:column;align-items:center;gap:6px;padding:12px 22px 2px}
 .fnd-logo img{width:66px;height:66px;border-radius:50%;border:1px solid var(--goldLine);box-shadow:0 0 26px rgba(240,225,196,.22);background:#0B3C7A}
 .fnd-logo span{font-size:10px;letter-spacing:3.4px;color:var(--faint);text-transform:uppercase}
+/* v53.2 · الشاشات القصيرة: نعطي جسم الرسالة مساحة أكبر ونجعل التوقيع غير المصوّر هو الباقي */
+@media (max-height:560px){
+  #founderModal .fnd-hero{padding:12px 18px 10px}
+  #founderModal .fnd-top img{width:38px;height:38px}
+  #founderModal .fnd-logo{display:none}
+  #founderModal .fnd-body{padding:0 18px}
+}
 
 /* ============ v43 · شاشة الدخول الموحّدة (نفس القالب في المنصات الأربع) ============ */
 /* ===== Infinity SSO · القالب الموحّد لواجهة الدخول — نفس الشكل في المنصات الأربع =====
@@ -1022,6 +1040,10 @@ html[data-ro="1"] #assistChat,html[data-ro="1"] .askinf{display:none!important}
 #assistBtn .lbl-sm{display:none}
 #assistBody{max-height:min(68vh,640px);overflow:auto;overscroll-behavior:contain;margin-top:14px;
   padding-inline-end:4px;padding-bottom:4px;scrollbar-gutter:stable}
+/* v53.2 · في الشاشات القصيرة (الجوال أفقيًا) يبقى الرأس وزر الإغلاق ظاهرين وجسم الإعدادات وحده يمرّر */
+#assistModal .card{display:flex;flex-direction:column}
+#assistModal>.card>#assistBody{flex:1 1 auto;min-height:0}
+#assistModal>.card>.sheet-head,#assistModal>.card>.sub,#assistModal>.card>.acts{flex:0 0 auto}
 #assistBody::-webkit-scrollbar{width:8px}
 #assistBody::-webkit-scrollbar-thumb{background:rgba(127,178,229,.25);border-radius:8px}
 #assistBody .block{margin-top:0}
@@ -2231,9 +2253,7 @@ window.InfinitySSO = (function(){
         <span class="phead-r"><span class="hint" id="areaHint">آخر 14 يومًا</span><button class="askinf" type="button" data-ask="area">اسأل Infinity</button></span>
       </div>
       <div class="legend" id="areaLegend"></div>
-      <div class="chartwrap" id="areaWrap">
-        <div id="aTip"></div>
-      </div>
+      <div class="chartwrap" id="areaWrap"></div>
     </div>
 
     <div class="panel chart-donut">
@@ -2522,7 +2542,7 @@ window.InfinitySSO = (function(){
 
       <div class="block">
         <div class="bt">المزامنة إلى منصاتي</div>
-        <div class="note">إعدادات هذا القسم (وما فوقه) تُحفظ دائمًا في متصفحك، وتُرفع مشفّرة تلقائيًا إلى حسابك المرتبط ببريدك — ما تحتاج تضغط شي عشان تبقى. هذا الزر لنقلها إلى بقية المنصات: ١) اختر المنصات · ٢) اكتب باسوورد · ٣) «تأكيد ومزامنة». المنصة تستقبلها لما تكتب نفس الباسوورد هناك وتضغط «تأكيد ومزامنة».</div>
+        <div class="note">إعدادات هذا القسم (وما فوقه) تُحفظ دائمًا في متصفحك، وتُرفع مشفّرة تلقائيًا إلى حسابك المرتبط ببريدك — ما تحتاج تضغط شي عشان تبقى. هذا الزر لنقلها إلى بقية المنصات: 1) اختر المنصات · 2) اكتب باسوورد · 3) «تأكيد ومزامنة». المنصة تستقبلها لما تكتب نفس الباسوورد هناك وتضغط «تأكيد ومزامنة».</div>
         <label class="chk"><input type="checkbox" id="tgtDash" checked> Infinity Dashboard (هذه اللوحة — المصدر)</label>
         <label class="chk"><input type="checkbox" id="tgtInf" checked> Infinity Platform</label>
         <label class="chk"><input type="checkbox" id="tgtAroma" checked> مختبر العطور (Aroma Lab)</label>
@@ -3265,9 +3285,11 @@ function bindAreaHover() {
   const wrap = $("#areaWrap"), svg = wrap.querySelector("svg"), tip = $("#aTip");
   if (!svg || !AREA) return;
   const hover = svg.querySelector("#aHover"), dots = svg.querySelector("#aDots");
-  const move = ev => {
+  /* v53.2 · رسم التلميح مرة واحدة في الإطار بدل كل حركة إصبع/ماوس (بلا تكتّل ولا إعادة بناء DOM متكررة) */
+  let raf = 0, lastPt = null;
+  const paint = pt => {
     const rect = svg.getBoundingClientRect();
-    const cx = (ev.touches ? ev.touches[0].clientX : ev.clientX) - rect.left;
+    const cx = pt.x - rect.left;
     const vx = (cx / rect.width) * AREA.W;
     const step = (AREA.W - AREA.PL - AREA.PR) / Math.max(1, AREA.days.length - 1);
     let i = Math.round((vx - AREA.PL) / step);
@@ -3283,9 +3305,19 @@ function bindAreaHover() {
     tip.style.opacity = "1";
     const px = (gx / AREA.W) * rect.width;
     tip.style.left = Math.max(70, Math.min(rect.width - 70, px)) + "px";
-    tip.style.top = Math.max(56, (ev.touches ? ev.touches[0].clientY : ev.clientY) - rect.top) + "px";
+    tip.style.top = Math.max(56, pt.y - rect.top) + "px";
   };
-  const leave = () => { hover.style.opacity = "0"; tip.style.opacity = "0"; };
+  const move = ev => {
+    const t = ev.touches && ev.touches[0];
+    lastPt = t ? { x: t.clientX, y: t.clientY } : { x: ev.clientX, y: ev.clientY };
+    if (raf) return;
+    raf = requestAnimationFrame(() => { raf = 0; if (lastPt) paint(lastPt); });
+  };
+  const leave = () => {
+    if (raf) { cancelAnimationFrame(raf); raf = 0; }
+    lastPt = null;
+    hover.style.opacity = "0"; tip.style.opacity = "0";
+  };
   svg.addEventListener("pointermove", move);
   svg.addEventListener("pointerleave", leave);
   svg.addEventListener("touchmove", move, { passive: true });
@@ -4082,9 +4114,15 @@ $("#q").addEventListener("input", e => {
   qTimer = setTimeout(() => { renderErrors(); renderFeed(); }, 120);
 });
 document.addEventListener("keydown", e => {
-  const modalOn = $("#accModal").classList.contains("on") || $("#assistModal").classList.contains("on");
+  const modalOn = !!document.querySelector(".modal.on");
   if (e.key === "/" && document.activeElement !== $("#q") && !modalOn) { e.preventDefault(); $("#q").focus(); }
-  if (e.key === "Escape") { closeToken(); closeSheet(); closeFounder(); closeAccounts(); closeAssist(); }
+  if (e.key === "Escape") {
+    /* v53.2 · Escape يغلق كل طبقة مفتوحة، بما فيها Supabase وJSON وكلمة المرور والمساعد */
+    closeToken(); closeSheet(); closeFounder(); closeAccounts(); closeAssist();
+    try { closeCloud(); } catch (e2) {}
+    ["#jsonModal", "#ssoPwModal"].forEach(sel => { const m = $(sel); if (m) m.classList.remove("on"); });
+    if (window.__dashCloseChat) { try { window.__dashCloseChat(); } catch (e3) {} }
+  }
 });
 
 /* ===================== الوضع ===================== */
@@ -4187,6 +4225,24 @@ if ($("#aiPill")) $("#aiPill").onclick = () => {
 };
 $("#refreshBtn").onclick = () => { hideBanner(); refresh(true); };
 
+/* ===================== v53.2 · قفل تمرير الخلفية تحت أي نافذة أو مساعد مفتوح
+   الغرض: على الجوال لا تتحرك الصفحة تحت النافذة ولا يضيع مكان القارئ بعد إغلاقها.
+   مراقب واحد يزامن الحالة مع كل نافذة تُفتح أو تُغلق (بما فيها التي تُفتح من سكربت آخر). */
+let LG_LOCK_REQ = 0;
+function syncLock() {
+  const on = !!document.querySelector(".modal.on, #assistChat.on, #authScr.on");
+  const root = document.documentElement;
+  if (on !== root.classList.contains("lg-lock")) root.classList.toggle("lg-lock", on);
+}
+function queueLock() {
+  if (LG_LOCK_REQ) return;
+  LG_LOCK_REQ = requestAnimationFrame(() => { LG_LOCK_REQ = 0; syncLock(); });
+}
+try {
+  new MutationObserver(queueLock).observe(document.body, { attributes: true, attributeFilter: ["class"], subtree: true });
+} catch (e) {}
+syncLock();
+
 /* ===================== v52.3 · حفظ/إزالة توكن GitHub =====================
    قرار أيمن: التوكن في «إعدادات المساعد» فقط، محفوظ دائمًا في localStorage
    ومشفّرًا (AES-GCM) في حسابه داخل family_workspaces، ولا يُمسح إلا بيده.
@@ -4261,6 +4317,8 @@ $("#sheetClose").onclick = closeSheet;
 $("#sheetModal").onclick = e => { if (e.target.id === "sheetModal") closeSheet(); };
 
 const BOLT = '<svg viewBox="0 0 24 24" style="width:15px;height:15px;stroke:currentColor;fill:none;stroke-width:1.8"><path d="M13 2L5 13h5l-1 9 8-11h-5l1-9z"/></svg>';
+/* زر إغلاق واحد يُعاد استخدامه في كل نافذة تفاصيل — معرّف واحد في الصفحة */
+const SHEET_CLOSE = '<button class="btn" id="closeSheetBtn2">إغلاق</button>';
 
 function runCell(r) {
   const map = { success: ["ok", "ناجحة"], failure: ["bad", "فاشلة"], cancelled: ["wrn", "ملغاة"], timed_out: ["bad", "تجاوزت الوقت"], action_required: ["wrn", "تنتظر إجراء"], skipped: ["", "متجاوزة"] };
@@ -4299,7 +4357,7 @@ function openKpi(kind) {
       "</div>" +
       "<h4>التوزيع حسب المنصة</h4><table class=\"dtable\"><thead><tr><th>المستودع</th><th>7 أيام</th><th>14 يومًا</th><th>آخر كوميت</th></tr></thead><tbody>" + rows + "</tbody></table>" +
       "<h4>أحدث الكوميتات</h4><table class=\"dtable\"><thead><tr><th>المستودع</th><th>الرسالة</th><th>الوقت</th></tr></thead><tbody>" + (latest || '<tr><td colspan="3">لا كوميتات</td></tr>') + "</tbody></table>",
-      '<button class="btn infask" type="button" data-askcard="kpi:commits">🤖 اسأل Infinity</button><button class="btn" id="closeSheetBtn2">إغلاق</button>');
+      '<button class="btn infask" type="button" data-askcard="kpi:commits">🤖 اسأل Infinity</button>' + SHEET_CLOSE);
   } else if (kind === "build") {
     const done = s.done.slice().sort((a, b) => new Date(b.updated_at || b.created_at) - new Date(a.updated_at || a.created_at)).slice(0, 30);
     const rows = done.map(r => '<tr><td>' + esc(r._repo) + "</td><td>" + esc(r.name || "—") + "</td><td>" + runCell(r) + "</td><td>" + dateShort(new Date(r.updated_at || r.created_at).getTime()) + " " + clock(new Date(r.updated_at || r.created_at).getTime()) + "</td><td>" + runDur(r) + '</td><td><a class="rlink" href="' + esc(r.html_url || "#") + '" target="_blank" rel="noopener">فتح</a></td></tr>').join("");
@@ -4316,7 +4374,7 @@ function openKpi(kind) {
       "</div>" +
       (s.rate24 != null && s.rate48 != null ? '<div class="block"><div class="bt">التغير الفعلي</div><div class="bc">آخر 24 ساعة: ' + s.rate24.toFixed(1) + '% · الـ24 ساعة السابقة: ' + s.rate48.toFixed(1) + '% · الفرق: ' + (s.rate24 - s.rate48).toFixed(1) + " نقطة</div></div>" : "") +
       "<h4>الدورات المكتملة (الأحدث أولاً)</h4><table class=\"dtable\"><thead><tr><th>المستودع</th><th>الدورة</th><th>الحالة</th><th>الوقت</th><th>المدة</th><th></th></tr></thead><tbody>" + rows + "</tbody></table>",
-      '<button class="btn infask" type="button" data-askcard="kpi:build">🤖 اسأل Infinity</button><button class="btn" id="closeSheetBtn2">إغلاق</button>');
+      '<button class="btn infask" type="button" data-askcard="kpi:build">🤖 اسأل Infinity</button>' + SHEET_CLOSE);
   } else if (kind === "dur") {
     const runs = s.done.filter(r => r.run_started_at && r.updated_at).map(r => ({ r, sec: (new Date(r.updated_at) - new Date(r.run_started_at)) / 1000 })).filter(x => x.sec > 0).sort((a, b) => a.sec - b.sec);
     const fast = runs[0], slow = runs[runs.length - 1];
@@ -4330,7 +4388,7 @@ function openKpi(kind) {
       "</div>" +
       (fast ? '<div class="block"><div class="bt">أسرع دورة</div><div class="bc">' + esc(fast.r._repo) + " · " + esc(fast.r.name || "—") + " · " + mmss(fast.sec) + "</div></div>" : "") +
       "<h4>مدة كل دورة (الأحدث أولاً)</h4><table class=\"dtable\"><thead><tr><th>المستودع</th><th>الدورة</th><th>المدة</th><th>الوقت</th><th></th></tr></thead><tbody>" + (rows || '<tr><td colspan="5">لا دورات مكتملة بعد</td></tr>') + "</tbody></table>",
-      '<button class="btn infask" type="button" data-askcard="kpi:dur">🤖 اسأل Infinity</button><button class="btn" id="closeSheetBtn2">إغلاق</button>');
+      '<button class="btn infask" type="button" data-askcard="kpi:dur">🤖 اسأل Infinity</button>' + SHEET_CLOSE);
   }
   const cb = $("#closeSheetBtn2");
   if (cb) cb.onclick = closeSheet;
@@ -4398,7 +4456,7 @@ function openError(idx, list) {
     (fix ? '<button class="btn gold" id="fixBtn">' + BOLT + " " + esc(fix.label) + " <span style=\"font-size:10px;opacity:.65;font-weight:400\">(" + esc(fix.hint) + ")</span></button>" : "") +
     '<button class="btn" id="copyErr">نسخ للـAI</button>' +
     (e.link ? '<a class="btn" href="' + esc(e.link) + '" target="_blank" rel="noopener">فتح في GitHub ↗</a>' : "") +
-    '<button class="btn" id="closeSheetBtn2">إغلاق</button>';
+    SHEET_CLOSE;
   openSheet('<code>' + esc(e.code) + "</code> " + SEV_AR[e.sev], body, foot);
   $("#closeSheetBtn2").onclick = closeSheet;
   $("#copyErr").onclick = async () => {
@@ -5030,7 +5088,6 @@ async function doSignup() {
     if (!own) toast("أُنشئ حسابك — مشاهدة فقط حتى يمنحك المالك صلاحية");
   } finally { btn.disabled = false; btn.textContent = old; }
 }
-function touchLogin(acc) {}
 function touchLogin(acc) {
   const a = STORE.accounts.find(x => x.id === acc.id);
   if (!a) return;
@@ -6694,7 +6751,7 @@ refresh(false);
   }
   function opFix(id){
     var now=Date.now(); FIXES=FIXES.filter(function(t){ return now-t<5*60000; });
-    if(FIXES.length>=3){ toast('توقفت: ٣ إصلاحات في ٥ دقائق — عشان ما يصير حلقة إصلاح.',true); opLog(id==='dash'?'Infinity Dashboard':nm(id).en,'إصلاح آمن','موقوف (حلقة)'); return; }
+    if(FIXES.length>=3){ toast('توقفت: 3 إصلاحات في 5 دقائق — عشان ما يصير حلقة إصلاح.',true); opLog(id==='dash'?'Infinity Dashboard':nm(id).en,'إصلاح آمن','موقوف (حلقة)'); return; }
     var plan='سيُنفّذ إصلاح آمن فقط:\n• إخفاء الصور المكسورة\n• حذف الكاش التالف (بلا مسّ مفاتيح API/التوكن/تفضيلاتك)\n• إعادة فحص المواقع والبيانات\n\nالمتابعة؟';
     if(!window.confirm(plan)) return;
     FIXES.push(now);
