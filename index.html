@@ -9,6 +9,8 @@
    v54 · والثيم كذلك قبل أول رسم: يمنع وميض الألوان عند الثيم غير الافتراضي */
 (function(){try{
   var h=document.documentElement, th=localStorage.getItem('inf_theme_v1');
+  var q=(location.search.match(/[?&]theme=(royal|midnight|paper|emerald)/)||[])[1];
+  if(q){ th=q; try{ localStorage.setItem('inf_theme_v1', q==='royal'?'':q); }catch(e){} }
   if(th && th!=='royal') h.setAttribute('data-theme',th);
   if(localStorage.getItem('inf_lang_v1')==='en'){h.lang='en';h.dir='ltr';h.className+=' langEn';}
 }catch(e){}})();
@@ -2995,6 +2997,8 @@ html[data-theme="paper"] .sideTools button:hover{background:var(--panel2);color:
 html[data-theme="paper"] .aiRank{background:rgba(255,252,245,.9);color:var(--gold)}
 html[data-theme="paper"] .aiBar i{background:rgba(107,84,48,.18);border-color:rgba(107,84,48,.2)}
 html[data-theme="paper"] .brStage{background:#F4EDE1}
+html[data-theme="paper"] .prNo{background:linear-gradient(135deg,#F7EDDA,#EADCC2);color:#5C451C;border:1px solid var(--gold2)}
+html[data-theme="paper"] .aiVisit{border-color:var(--gold2);color:var(--gold);background:rgba(255,253,247,.9)}
 /* غلاف الرئيسية يبقى لوحة داكنة مقصودة على الورق */
 html[data-theme="paper"] .infHero{background:linear-gradient(180deg,rgba(11,36,58,.96),rgba(5,18,30,.98));
   border-color:rgba(138,101,38,.28)}
