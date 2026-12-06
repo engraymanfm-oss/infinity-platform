@@ -1298,6 +1298,73 @@ body.ac-open #assistFab{opacity:0;pointer-events:none;transform:scale(.85)}
   #acIn{font-size:16px}
 }
 </style>
+<style id="liveCss">
+/* ===== v53 · «من يستخدم المنصات الآن»: بطاقات مصغّرة بهوية اللوحة (Royal Blue / Gold) ===== */
+#livePanel .sec-head{padding:15px 18px 0;margin-bottom:11px}
+#livePanel .sec-head .seclast{gap:7px}
+#livePanel .sec-head .seclast i{transition:background .25s ease}
+#liveBox{padding:0 18px 14px}
+.lvgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(176px,1fr));gap:10px;max-width:860px}
+.lvc{position:relative;display:flex;flex-direction:column;gap:9px;padding:11px 12px 10px;border-radius:13px;
+  border:1px solid var(--line2);background:var(--panel-2);min-width:0;
+  transition:border-color .18s ease,transform .18s ease;will-change:transform}
+.lvc:hover{border-color:var(--goldLine);transform:translateY(-1px)}
+.lvc.on{border-color:var(--goldLine);background:linear-gradient(140deg,rgba(240,225,196,.14),rgba(240,225,196,.03));
+  box-shadow:0 0 0 1px rgba(240,225,196,.10) inset}
+.lvc-top{display:flex;align-items:center;gap:9px;min-width:0}
+.lvc-logo{width:30px;height:30px;border-radius:9px;object-fit:contain;flex:none;padding:2px;
+  border:1px solid var(--line);background:rgba(4,12,26,.42)}
+[data-theme="light"] .lvc-logo{background:#fff}
+.lvc-nm{min-width:0;flex:1;display:flex;flex-direction:column;gap:1px}
+.lvc-nm b{font-size:11.5px;font-weight:600;color:var(--num);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.lvc-nm em{font-style:normal;font-size:9.5px;color:var(--faint);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.lvc-st{position:relative;width:8px;height:8px;border-radius:50%;flex:none;background:rgba(127,178,229,.40)}
+.lvc-st.live{background:var(--ok);box-shadow:0 0 7px rgba(76,195,138,.60)}
+.lvc-st.live::after{content:"";position:absolute;inset:-3px;border-radius:50%;border:1.4px solid rgba(76,195,138,.55);
+  animation:lvcPulse 2.4s cubic-bezier(.22,.7,.3,1) infinite;will-change:transform,opacity}
+@keyframes lvcPulse{0%{transform:scale(.72);opacity:.85}70%,100%{transform:scale(2);opacity:0}}
+.lvc-main{display:flex;align-items:baseline;gap:6px;min-width:0}
+.lvc-num{font-size:26px;font-weight:800;line-height:1;letter-spacing:-.02em;color:var(--num);
+  font-variant-numeric:tabular-nums;text-shadow:var(--numGlow)}
+.lvc-main .lbl{font-size:9.5px;font-weight:600;color:var(--faint);white-space:nowrap}
+.lvc-chips{display:flex;align-items:center;gap:4px;flex-wrap:wrap;min-width:0}
+.lvc-chip{display:inline-flex;align-items:center;gap:4px;font-size:9px;font-weight:500;color:var(--dim);
+  border:1px solid var(--line);background:var(--chip);border-radius:999px;padding:2px 7px;
+  white-space:nowrap;font-variant-numeric:tabular-nums}
+.lvc-chip i{width:4px;height:4px;border-radius:50%;background:var(--sky);flex:none}
+.lvc-chip.quiet{color:var(--faint)}
+.lv-foot{display:flex;align-items:center;gap:7px;flex-wrap:wrap;margin-top:11px}
+.lv-lock{display:inline-flex;align-items:center;gap:6px;font-size:9.5px;color:var(--faint);
+  border:1px solid var(--line);border-radius:999px;padding:3px 9px;background:var(--chip)}
+.lv-lock svg{width:11px;height:11px;flex:none;fill:none;stroke:currentColor;stroke-width:1.8;
+  stroke-linecap:round;stroke-linejoin:round}
+.lv-q{width:19px;height:19px;flex:none;border-radius:50%;border:1px solid var(--line2);background:transparent;
+  color:var(--faint);font:inherit;font-size:10px;font-weight:700;line-height:1;cursor:pointer;
+  display:grid;place-items:center;transition:border-color .18s ease,color .18s ease,background .18s ease}
+.lv-q:hover,.lv-q[aria-expanded="true"]{border-color:var(--goldLine);color:var(--num);background:rgba(240,225,196,.08)}
+.lv-why{font-size:9.5px;color:var(--faint);line-height:1.9;margin-top:6px;max-width:620px;animation:lvWhy .18s ease both}
+@keyframes lvWhy{from{opacity:0;transform:translateY(-3px)}to{opacity:1;transform:none}}
+.lv-empty{font-size:11px;color:var(--faint);line-height:1.85}
+@media(max-width:640px){
+  #livePanel .sec-head{padding:13px 12px 0;margin-bottom:10px}
+  #liveBox{padding:0 12px 12px}
+  .lvgrid{grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+  .lvc{padding:9px 10px;gap:7px}
+  .lvc-logo{width:26px;height:26px;border-radius:8px}
+  .lvc-nm b{font-size:10.5px}
+  .lvc-nm em{display:none}
+  .lvc-num{font-size:22px}
+  .lvc-main{gap:5px}
+  .lvc-main .lbl{font-size:8.5px}
+  .lvc-chip{font-size:8.5px;padding:2px 6px}
+}
+@media(max-width:380px){.lvgrid{grid-template-columns:minmax(0,1fr)}}
+@media(prefers-reduced-motion:reduce){
+  .lvc-st.live::after{animation:none;opacity:0}
+  .lvc,.lvc:hover{transform:none}
+  .lv-why{animation:none}
+}
+</style>
 </head>
 <body>
 <!-- v41 · شاشة الانترو: أول عنصر في <body> — الشعار والصوت يبدآن فورًا قبل بناء اللوحة.
@@ -2218,9 +2285,10 @@ window.InfinitySSO = (function(){
   </section>
 
   <!-- v44 · المساعد الشخصي: إعدادات موحّدة + مزامنة إلى منصات مختارة -->
+  <!-- v53 · قسم «من يستخدم المنصات الآن»: بطاقات مصغّرة بهوية اللوحة (تُرسم من سكربت v53) -->
 <section class="panel" id="livePanel" aria-label="من يستخدم المنصات الآن">
-  <div class="sec-head"><b>من يستخدم المنصات الآن</b><span class="seclast"><i class="ok"></i><span id="liveAt">—</span></span><button class="askinf" type="button" data-ask="live">اسأل Infinity</button></div>
-  <div id="liveBox" class="note">جاري القراءة…</div>
+  <div class="sec-head"><b>من يستخدم المنصات الآن</b><span class="seclast"><i class="ok"></i><span id="liveAt" title="وقت آخر قراءة للحضور">—</span></span><button class="askinf" type="button" data-ask="live">اسأل Infinity</button></div>
+  <div id="liveBox"><div class="lv-empty">جاري القراءة…</div></div>
 </section>
 
 
@@ -6039,50 +6107,124 @@ refresh(false);
 </script>
 
 <script>
-/* v45 · بطاقة «من يستخدم المنصات الآن» — تقرأ نبضات الحضور المجهولة */
+/* v53 · قسم «من يستخدم المنصات الآن» — بطاقات مصغّرة بهوية اللوحة (Royal Blue / Gold).
+   لا تغيير في منطق جمع الحضور: نفس استعلام Supabase ونفس قواعد العد
+   (أونلاين = نبضة خلال آخر 5 دقائق · اليوم = نبضات يوم UTC الحالي).
+   كل الأرقام لاتينية 0-9 دائمًا، والصياغة العربية للجمع صحيحة. */
 (function(){
   var SB='https://gyufbddujnllmmahysdz.supabase.co', K='sb_publishable_8s14niKbonh-czes1Ey4tQ_Cbyg4x5d';
-  var NAMES={inf:'Infinity Platform', aroma:'مختبر العطور', dash:'لوحة القيادة', tree:'شجرة العائلة'};
+  var PLAT={
+    inf:  {en:'Infinity Platform',  ar:'منصة إنفينيتي', logo:'icons/icon-192.png'},
+    aroma:{en:'Infinity Perfume',   ar:'مختبر العطور',  logo:'https://engraymanfm-oss.github.io/infinity-perfume-lab/icons/icon-192.png'},
+    tree: {en:'Infinity Family',    ar:'شجرة العائلة',  logo:'https://engraymanfm-oss.github.io/family-tree/assets/icon-192.png'},
+    dash: {en:'Infinity Dashboard', ar:'لوحة القيادة',  logo:'assets/dashboard-icon-192.png'}
+  };
+  var SEL={'infinity-platform':'inf','infinity-perfume-lab':'aroma','family-tree':'tree'};
+  var LOCK='<svg viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="11" width="14" height="9" rx="2.4"/><path d="M8.5 11V8a3.5 3.5 0 0 1 7 0v3"/></svg>';
   var box=document.getElementById('liveBox'), at=document.getElementById('liveAt');
   if(!box) return;
+  var dot=(at&&at.parentNode)?at.parentNode.querySelector('i'):null;
+  var AGG=null, WHY=false, LAST='';
+
+  function tx(s){ return String(s==null?'':s).replace(/[&<>"']/g,function(c){ return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]; }); }
+  function pad(n){ return (n<10?'0':'')+n; }
+  /* أرقام لاتينية صريحة مهما كانت بيئة المتصفح */
+  function num(n){ return String(Math.max(0,Math.round(+(n||0)))); }
+  function clock(){ var d=new Date(), h=d.getHours(), ap=(h<12?'ص':'م'); h=h%12||12; return h+':'+pad(d.getMinutes())+':'+pad(d.getSeconds())+' '+ap; }
+  /* صياغة الجمع العربي: دقيقة · دقيقتين · 5 دقائق · 15 دقيقة */
+  function plural(n,one,two,few,many){ if(n===1) return one; if(n===2) return two; if(n>=3&&n<=10) return n+' '+few; return n+' '+many; }
   function ago(t){
     var m=Math.round((Date.now()-t)/60000);
-    if(m<1) return 'الآن'; if(m<60) return m+' دقيقة'; var h=Math.round(m/60); return h+' ساعة';
+    if(m<1) return 'الآن';
+    if(m<60) return 'قبل '+plural(m,'دقيقة','دقيقتين','دقائق','دقيقة');
+    var h=Math.round(m/60); if(h<24) return 'قبل '+plural(h,'ساعة','ساعتين','ساعات','ساعة');
+    var d=Math.round(h/24); return 'قبل '+plural(d,'يوم','يومين','أيام','يوم');
   }
+  function info(k){ return PLAT[k]||{en:k,ar:k,logo:''}; }
+  /* فلترة المنصة المختارة من أعلى اللوحة: تُقدَّم البطاقة وتُبرز، بلا إخفاء للبقية */
+  function selKey(){ try{ if(typeof state!=='undefined'&&state&&SEL[state.sel]) return SEL[state.sel]; }catch(e){} return ''; }
+  function set(h){ if(h===LAST) return; LAST=h; box.innerHTML=h; }
+
+  function render(){
+    if(!AGG) return;
+    var keys=Object.keys(AGG);
+    if(!keys.length){
+      set('<div class="lv-empty">ما وصلت نبضة بعد — البطاقة تتحرك أول ما يدخل أحد أي منصة (وتحتاج تحديث الصفحات الثلاث).</div>');
+      return;
+    }
+    var sel=selKey();
+    keys.sort(function(a,b){
+      if(a===sel) return -1; if(b===sel) return 1;
+      var x=AGG[a]||{}, y=AGG[b]||{};
+      return ((y.online||0)-(x.online||0))||((y.last||0)-(x.last||0))||String(info(a).en).localeCompare(String(info(b).en));
+    });
+    var h='<div class="lvgrid">';
+    keys.forEach(function(k){
+      var a=AGG[k]||{online:0,today:0,last:0}, p=info(k), live=(a.online||0)>0, lastTxt=(a.last?ago(a.last):'—');
+      h+='<div class="lvc'+(k===sel?' on':'')+'" role="group" aria-label="'+tx(p.en)+': '+num(a.online)+' أونلاين الآن، اليوم '+num(a.today)+' جلسة، آخر ظهور '+tx(lastTxt)+'" title="'+tx(p.en)+' — الجلسات النشطة في آخر 5 دقائق · عدّ مجهول الهوية بلا كوكيز ولا IP">'+
+        '<div class="lvc-top">'+
+          (p.logo?'<img class="lvc-logo" src="'+tx(p.logo)+'" alt="" loading="lazy" decoding="async">':'')+
+          '<div class="lvc-nm"><b dir="auto">'+tx(p.en)+'</b><em>'+tx(p.ar)+'</em></div>'+
+          '<span class="lvc-st'+(live?' live':'')+'" aria-hidden="true"></span>'+
+        '</div>'+
+        '<div class="lvc-main"><span class="lvc-num">'+num(a.online)+'</span><span class="lbl">أونلاين الآن</span></div>'+
+        '<div class="lvc-chips">'+
+          '<span class="lvc-chip"><i></i>اليوم: '+num(a.today)+'</span>'+
+          '<span class="lvc-chip quiet">آخر ظهور: '+tx(lastTxt)+'</span>'+
+        '</div>'+
+      '</div>';
+    });
+    h+='</div>'+
+      '<div class="lv-foot">'+
+        '<span class="lv-lock">'+LOCK+'<span>عدّ جلسات مجهولة الهوية</span></span>'+
+        '<button class="lv-q" id="lvWhyBtn" type="button" aria-expanded="'+(WHY?'true':'false')+'" aria-controls="lvWhy" title="وش يعني «مجهولة الهوية»؟">؟</button>'+
+      '</div>'+
+      '<div class="lv-why" id="lvWhy"'+(WHY?'':' hidden')+'>العدّ جلسات متصفح مجهولة (رقم عشوائي للتبويب، بلا كوكيز تعريف ولا IP) — الأسماء ما تنعرف إلا لمن يسجل دخول.</div>';
+    set(h);
+  }
+
   function load(){
     var day=new Date().toISOString().slice(0,10);
     fetch(SB+'/rest/v1/family_workspaces?select=workspace_key,payload&workspace_key=like.'+encodeURIComponent('presence:*'),{headers:{apikey:K,Authorization:'Bearer '+K},cache:'no-store'})
-      .then(function(r){ return r.json(); })
+      .then(function(r){ if(!r.ok) throw new Error('HTTP '+r.status); return r.json(); })
       .then(function(rows){
         var agg={};
         (rows||[]).forEach(function(row){
           var parts=String(row.workspace_key).split(':'), p=parts[1]||'?', d=parts[2]||'';
           var list=(row.payload&&row.payload.list)||{};
           var now=Date.now();
-          agg[p]=agg[p]||{online:0,today:0,last:0,todaySessions:0};
+          agg[p]=agg[p]||{online:0,today:0,last:0};
           Object.keys(list).forEach(function(sid){
-            var t=list[sid];
-            if(d===day) agg[p].todaySessions++;
+            var t=+list[sid]||0;
+            if(d===day) agg[p].today++;
             if(now-t<=5*60000) agg[p].online++;
             if(t>agg[p].last) agg[p].last=t;
           });
-          if(d===day) agg[p].today = agg[p].todaySessions;
         });
-        var keys=Object.keys(agg).sort();
-        if(!keys.length){ box.innerHTML='<div class="note">ما وصلت نبضة بعد — البطاقة تتحرك أول ما يدخل أحد أي منصة (وتحتاج تحديث الصفحات الثلاث).</div>'; return; }
-        var html='<div class="bt">آخر ٥ دقائق · جلسات اليوم</div>';
-        keys.forEach(function(p){
-          var a=agg[p];
-          html+='<div style="display:flex;justify-content:space-between;gap:10px;padding:6px 0;border-bottom:1px solid var(--line)">'+
-                '<span>'+(NAMES[p]||p)+'</span>'+
-                '<span style="font-variant-numeric:tabular-nums">'+a.online+' أونلاين · '+a.today+' اليوم · آخر ظهور '+(a.last?ago(a.last):'—')+'</span></div>';
-        });
-        html+='<div class="note">العدّ جلسات متصفح مجهولة (رقم عشوائي للتبويب، بلا كوكيز تعريف ولا IP) — الأسماء ما تنعرف إلا لمن يسجل دخول.</div>';
-        box.innerHTML=html;
+        AGG=agg; render();
+        if(dot) dot.className='ok';
       })
-      .catch(function(){ box.innerHTML='<div class="note">ما قدرنا نقرأ الحضور الآن.</div>'; });
-    if(at) at.textContent=new Date().toLocaleTimeString('ar-SA');
+      .catch(function(){
+        if(!AGG) set('<div class="lv-empty">ما قدرنا نقرأ الحضور الآن — نحاول بعد دقيقة.</div>');
+        if(dot) dot.className='bad';
+      });
+    if(at) at.textContent=clock();
   }
+
+  /* «؟» تفتح التفصيل المختصر — والرسم يحفظ حالة الفتح */
+  box.addEventListener('click',function(e){
+    var b=(e.target&&e.target.closest)?e.target.closest('#lvWhyBtn'):null;
+    if(!b) return;
+    WHY=!WHY; render();
+    var q=box.querySelector('#lvWhyBtn'); if(q) q.focus();
+  });
+
+  /* مزامنة الفلترة مع بطاقات المنصات أعلى اللوحة (بلا استعلام جديد) */
+  document.addEventListener('click',function(e){
+    var t=e.target; if(!t||!t.closest) return;
+    if(t.closest('#pcGrid .pcard')||t.closest('#pcAll')) setTimeout(render,80);
+  });
+
   load(); setInterval(load, 60000);
 })();
 </script>
