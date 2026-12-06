@@ -1,5 +1,80 @@
 [
 {
+"n": "Brawl Stars",
+"pkg": "com.supercell.brawlstars",
+"i": "https://play-lh.googleusercontent.com/c0hXyphuxh-gpnhSJGZV1I0IpWbq9IdEc1pautS7SmHlXNBrCff7bMqK-u63pJdfP3KJoxamG7W1dRMKr7ZzWKs",
+"dev": "Supercell",
+"price": "مجاني · مشتريات داخلية",
+"note": "الحركة · 4.5★ · 500 مليون+ تنزيل",
+"l": "https://play.google.com/store/apps/details?id=com.supercell.brawlstars",
+"ad": "2026-12-06",
+"src": "Google Play SA",
+"b3": [
+"Supercell · الحركة على Google Play، تقييمها 4.5 من 5.",
+"500 مليون+ تنزيل · مجاني · مشتريات داخلية · متجر السعودية."
+]
+},
+{
+"n": "PUBG MOBILE FLASH",
+"pkg": "com.tencent.igfit",
+"i": "https://play-lh.googleusercontent.com/4qaNVoTDU9SwTGFSOlENhnKWQ44dVmdu6N6cAgg6rgXkX0Em_4xqGbs0naQqhZz2HVsKUs1jABcWPC7ByBiGvA",
+"dev": "Level Infinite",
+"price": "مجاني · مشتريات داخلية",
+"note": "الحركة · 4.5★ · 10 مليون+ تنزيل",
+"l": "https://play.google.com/store/apps/details?id=com.tencent.igfit",
+"ad": "2026-12-06",
+"src": "Google Play SA",
+"b3": [
+"Level Infinite · الحركة على Google Play، تقييمها 4.5 من 5.",
+"10 مليون+ تنزيل · مجاني · مشتريات داخلية · متجر السعودية."
+]
+},
+{
+"n": "Soccer Manager 2027",
+"pkg": "com.invinciblesstudioltd.soccermanager2025",
+"i": "https://play-lh.googleusercontent.com/nx5zgQM8jG6JZwhHVFbyFFl9zt52uk7Y_QGaEUImaQILY5XUEaIsvb2s1cpt799ZlTcUsWZIscjynhCSZ9lZvIk",
+"dev": "Invincibles Studio Ltd",
+"price": "مجاني · مشتريات داخلية",
+"note": "رياضة · 4.4★ · 10 مليون+ تنزيل",
+"l": "https://play.google.com/store/apps/details?id=com.invinciblesstudioltd.soccermanager2025",
+"ad": "2026-12-06",
+"src": "Google Play SA",
+"b3": [
+"Invincibles Studio Ltd · رياضة على Google Play، تقييمها 4.4 من 5.",
+"10 مليون+ تنزيل · مجاني · مشتريات داخلية · متجر السعودية."
+]
+},
+{
+"n": "Gardenscapes",
+"pkg": "com.playrix.gardenscapes",
+"i": "https://play-lh.googleusercontent.com/C5Yp55qwwU8zJAkfO9DQTtHauJcmQgMM59HH8odxPM6KlHiqO6WY9jZsWnIN1k3pfgwo2o3e3ygiizwHSIPbY-w",
+"dev": "Playrix",
+"price": "مجاني · مشتريات داخلية",
+"note": "بسيطة · 4.7★ · 500 مليون+ تنزيل",
+"l": "https://play.google.com/store/apps/details?id=com.playrix.gardenscapes",
+"ad": "2026-12-06",
+"src": "Google Play SA",
+"b3": [
+"Playrix · بسيطة على Google Play، تقييمها 4.7 من 5.",
+"500 مليون+ تنزيل · مجاني · مشتريات داخلية · متجر السعودية."
+]
+},
+{
+"n": "Hill Climb Racing 2",
+"pkg": "com.fingersoft.hcr2",
+"i": "https://play-lh.googleusercontent.com/txB7-bJOtbijarGbXMB4hMmwFM3Xp_zyR3esLFMBco2wIGsrodNow8_HZSjKNgHT3GhPdBunMf6Fu_kJmwe57g",
+"dev": "Fingersoft",
+"price": "مجاني · مشتريات داخلية",
+"note": "سباق · 4.3★ · 100 مليون+ تنزيل",
+"l": "https://play.google.com/store/apps/details?id=com.fingersoft.hcr2",
+"ad": "2026-12-06",
+"src": "Google Play SA",
+"b3": [
+"Fingersoft · سباق على Google Play، تقييمها 4.3 من 5.",
+"100 مليون+ تنزيل · مجاني · مشتريات داخلية · متجر السعودية."
+]
+},
+{
 "n": "Modern Combat 5: eSports FPS",
 "pkg": "com.gameloft.android.ANMP.GloftM5HM",
 "i": "https://play-lh.googleusercontent.com/MedXjRImtdS3zHe5MrKuiSeEO5V2QDzlJT8FUblIOM_sIqFSMtqobLdnQwGpo5YRBmhNj4ckp6B9femCz-p9",
