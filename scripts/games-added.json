@@ -1,5 +1,80 @@
 [
 {
+"n": "Sonic Dash Run",
+"pkg": "com.sega.sonicdash",
+"i": "https://play-lh.googleusercontent.com/md4-yvFzx3x2znVr7afQIHSLwDvaYFAeGcapuOGGgVZGqITy06ewUt0VUzZQ7PIXMCaPLHhAPkUYNs8Hbwesgg",
+"dev": "SEGA",
+"price": "مجاني · مشتريات داخلية",
+"note": "كلاسيكية · 4.4★ · 500 مليون+ تنزيل",
+"l": "https://play.google.com/store/apps/details?id=com.sega.sonicdash",
+"ad": "2026-12-06",
+"src": "Google Play SA",
+"b3": [
+"SEGA · كلاسيكية على Google Play، تقييمها 4.4 من 5.",
+"500 مليون+ تنزيل · مجاني · مشتريات داخلية · متجر السعودية."
+]
+},
+{
+"n": "Super Bear Adventure",
+"pkg": "com.Earthkwak.Platformer",
+"i": "https://play-lh.googleusercontent.com/e8EqoEJMdQpFVNmDSi5dSmf2EZx_93y66qayc3y5FxbiGOSp38Sww6wtvlI5oZyXD6hamJ9Vtw3pEb_SaWd8LIU",
+"dev": "Earthkwak Games",
+"price": "مجاني · مشتريات داخلية",
+"note": "المغامرات · 4.5★ · 100 مليون+ تنزيل",
+"l": "https://play.google.com/store/apps/details?id=com.Earthkwak.Platformer",
+"ad": "2026-12-06",
+"src": "Google Play SA",
+"b3": [
+"Earthkwak Games · المغامرات على Google Play، تقييمها 4.5 من 5.",
+"100 مليون+ تنزيل · مجاني · مشتريات داخلية · متجر السعودية."
+]
+},
+{
+"n": "حرب  الأبراج (Tower War)",
+"pkg": "games.vaveda.militaryoverturn",
+"i": "https://play-lh.googleusercontent.com/swDn_qXROSs8TXzo_hi1gVod61shlQxFNSJ5CPVr6h9Q1OYhteaWIo8_VHS-2CPxTtmy70B9OhMcRiUcUYHlsds",
+"dev": "SayGames Ltd",
+"price": "مجاني · مشتريات داخلية",
+"note": "كلاسيكية · 4.4★ · 100 مليون+ تنزيل",
+"l": "https://play.google.com/store/apps/details?id=games.vaveda.militaryoverturn",
+"ad": "2026-12-06",
+"src": "Google Play SA",
+"b3": [
+"SayGames Ltd · كلاسيكية على Google Play، تقييمها 4.4 من 5.",
+"100 مليون+ تنزيل · مجاني · مشتريات داخلية · متجر السعودية."
+]
+},
+{
+"n": "Dan the Man: ألعاب حركة وقتال",
+"pkg": "com.halfbrick.dantheman",
+"i": "https://play-lh.googleusercontent.com/UZOlyfb43PPDa2u6xY7OKFWUwdC3i9jf94U8JVzmynkCRz_-cfKe1snSOrMSCWptEmZS3ohHlvaSZxwwYDzLbr4",
+"dev": "Halfbrick Studios",
+"price": "مجاني · مشتريات داخلية",
+"note": "كلاسيكية · 4.7★ · 100 مليون+ تنزيل",
+"l": "https://play.google.com/store/apps/details?id=com.halfbrick.dantheman",
+"ad": "2026-12-06",
+"src": "Google Play SA",
+"b3": [
+"Halfbrick Studios · كلاسيكية على Google Play، تقييمها 4.7 من 5.",
+"100 مليون+ تنزيل · مجاني · مشتريات داخلية · متجر السعودية."
+]
+},
+{
+"n": "Head Ball 2 - Online Football",
+"pkg": "com.masomo.headball2",
+"i": "https://play-lh.googleusercontent.com/qcOHb920H3NXA8rwWIp33-pE6znygEvByo1udeB52fVN2tszYtWQqdFASxYXM1nfIFUYu-Lv2fOWyA-brLZqjg",
+"dev": "Masomo Gaming",
+"price": "مجاني · مشتريات داخلية",
+"note": "رياضة · 4.5★ · 100 مليون+ تنزيل",
+"l": "https://play.google.com/store/apps/details?id=com.masomo.headball2",
+"ad": "2026-12-06",
+"src": "Google Play SA",
+"b3": [
+"Masomo Gaming · رياضة على Google Play، تقييمها 4.5 من 5.",
+"100 مليون+ تنزيل · مجاني · مشتريات داخلية · متجر السعودية."
+]
+},
+{
 "n": "Robbery Bob - لعبة الحرامي بوب",
 "pkg": "com.chillingo.robberybobfree.android.row",
 "i": "https://play-lh.googleusercontent.com/E-6y9LioDyHmW6_ghLfauJ8AvA36eWTQyYy-tXP_eSqH3cgCChQt8_X2sZOPWSyg_TmJ50waFTbt42054gIMZQ",
