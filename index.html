@@ -15084,8 +15084,8 @@ A findings table (severity, location, fix, effort) followed by the diffs.`
       +  '<a class="prTry" id="prClaude" href="#" target="_blank" rel="noopener noreferrer">Claude ↗</a>'
       +  '<a class="prTry" id="prGPT" href="#" target="_blank" rel="noopener noreferrer">ChatGPT ↗</a>'
       +  '<span class="prCount" id="prCount">1 / 8</span>'
-      +  '<button type="button" class="prNav prev" id="prPrev" aria-label="'+esc(T('السابق','Previous'))+'">‹</button>'
-      +  '<button type="button" class="prNav next" id="prNext" aria-label="'+esc(T('التالي','Next'))+'">›</button>'
+      +  '<button type="button" class="prNav prev" id="prPrev" aria-label="'+esc(T('السابق','Previous'))+'">'+(isEN()?'‹':'›')+'</button>'
+      +  '<button type="button" class="prNav next" id="prNext" aria-label="'+esc(T('التالي','Next'))+'">'+(isEN()?'›':'‹')+'</button>'
       +'</div></div>';
     D.body.appendChild(w);
     w.addEventListener('click', function(e){
@@ -15158,8 +15158,8 @@ A findings table (severity, location, fix, effort) followed by the diffs.`
     if(c && (e.key==='Enter'||e.key===' ')){ e.preventDefault(); prOpen(+c.getAttribute('data-pr')); return; }
     if(!PR.open) return;
     if(e.key==='Escape'){ prClose(); return; }
-    if(e.key==='ArrowLeft'){ prGo(isEN()?1:-1); }
-    else if(e.key==='ArrowRight'){ prGo(isEN()?-1:1); }
+    if(e.key==='ArrowLeft'){ prGo(isEN()?-1:1); }
+    else if(e.key==='ArrowRight'){ prGo(isEN()?1:-1); }
   });
 
   /* ==========================================================
@@ -15411,9 +15411,9 @@ A findings table (severity, location, fix, effort) followed by the diffs.`
     var multi=SH.seq.length>1;
     if(!D.getElementById('shBar')){
       var bar=D.createElement('div'); bar.id='shBar'; bar.className='shBar';
-      bar.innerHTML='<button type="button" id="shPrev" aria-label="'+esc(T('السابق','Previous'))+'">‹</button>'
+      bar.innerHTML='<button type="button" id="shPrev" aria-label="'+esc(T('السابق','Previous'))+'">'+(isEN()?'‹':'›')+'</button>'
         +'<span id="shPos">1 / 1</span>'
-        +'<button type="button" id="shNext" aria-label="'+esc(T('التالي','Next'))+'">›</button>';
+        +'<button type="button" id="shNext" aria-label="'+esc(T('التالي','Next'))+'">'+(isEN()?'›':'‹')+'</button>';
       wrap.appendChild(bar);
       bar.addEventListener('click', function(e){
         if(e.target.closest('#shPrev')){ e.preventDefault(); shGo(-1); }
@@ -15453,8 +15453,8 @@ A findings table (severity, location, fix, effort) followed by the diffs.`
   D.addEventListener('keydown', function(e){
     var wrap=D.getElementById('sheetWrap');
     if(!wrap || !wrap.classList.contains('on')) return;
-    if(e.key==='ArrowLeft'){ e.preventDefault(); shGo(isEN()?1:-1); }
-    else if(e.key==='ArrowRight'){ e.preventDefault(); shGo(isEN()?-1:1); }
+    if(e.key==='ArrowLeft'){ e.preventDefault(); shGo(isEN()?-1:1); }
+    else if(e.key==='ArrowRight'){ e.preventDefault(); shGo(isEN()?1:-1); }
   });
 
   /* ==========================================================
