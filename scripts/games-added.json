@@ -1,5 +1,80 @@
 [
 {
+"n": "eFootball™",
+"pkg": "jp.konami.pesam",
+"i": "https://play-lh.googleusercontent.com/jn-jaGEFUPiu0dBP9O6PjiRk-BCwFFLm0RdeOjLH-qLYjhHJlzNBMgl3Sah24htajj67_fdve-DzGsqmMUx1tqQ",
+"dev": "KONAMI",
+"price": "مجاني · مشتريات داخلية",
+"note": "رياضة · 4.5★ · 100 مليون+ تنزيل",
+"l": "https://play.google.com/store/apps/details?id=jp.konami.pesam",
+"ad": "2026-12-06",
+"src": "Google Play SA",
+"b3": [
+"KONAMI · رياضة على Google Play، تقييمها 4.5 من 5.",
+"100 مليون+ تنزيل · مجاني · مشتريات داخلية · متجر السعودية."
+]
+},
+{
+"n": "Royal Match",
+"pkg": "com.dreamgames.royalmatch",
+"i": "https://play-lh.googleusercontent.com/lUzqBD356bdUuhqH0S6THgftTXyqDXW76fstJX1fQbdd0mpxL4oHjI38vrpzsnGQ_-qmBOIkf0uOGaNWFFbmC-A",
+"dev": "Dream Games, Ltd.",
+"price": "مجاني · مشتريات داخلية",
+"note": "ألغاز · 4.7★ · 100 مليون+ تنزيل",
+"l": "https://play.google.com/store/apps/details?id=com.dreamgames.royalmatch",
+"ad": "2026-12-06",
+"src": "Google Play SA",
+"b3": [
+"Dream Games, Ltd. · ألغاز على Google Play، تقييمها 4.7 من 5.",
+"100 مليون+ تنزيل · مجاني · مشتريات داخلية · متجر السعودية."
+]
+},
+{
+"n": "Drift Max Pro-لعبة سباق سيارات",
+"pkg": "com.tiramisu.driftmax2",
+"i": "https://play-lh.googleusercontent.com/0674BGYV6M_d32EANFI_uSJWQpl0Y0kAj4R4BC_7okQWsNmwEB0YfWdWYY8Y6N9wPEJfaJeRm8kLDgXABwlA",
+"dev": "Tiramisu",
+"price": "مجاني · مشتريات داخلية",
+"note": "سباق · 4.7★ · 100 مليون+ تنزيل",
+"l": "https://play.google.com/store/apps/details?id=com.tiramisu.driftmax2",
+"ad": "2026-12-06",
+"src": "Google Play SA",
+"b3": [
+"Tiramisu · سباق على Google Play، تقييمها 4.7 من 5.",
+"100 مليون+ تنزيل · مجاني · مشتريات داخلية · متجر السعودية."
+]
+},
+{
+"n": "Merge Adventure: العاب سفر",
+"pkg": "puzzle.merge.adventure",
+"i": "https://play-lh.googleusercontent.com/EneEQ-pdCWrg03vTBxcc7MAJbgc_yZgbZgCUv3tHC0wdi6vLDu5avaHN8zY4IuTl2mxbLu_-62EwDVI4SZ_J1A",
+"dev": "Moon Active",
+"price": "مجاني · مشتريات داخلية",
+"note": "بسيطة · 4.6★ · 1 مليون+ تنزيل",
+"l": "https://play.google.com/store/apps/details?id=puzzle.merge.adventure",
+"ad": "2026-12-06",
+"src": "Google Play SA",
+"b3": [
+"Moon Active · بسيطة على Google Play، تقييمها 4.6 من 5.",
+"1 مليون+ تنزيل · مجاني · مشتريات داخلية · متجر السعودية."
+]
+},
+{
+"n": "Clash of Clans",
+"pkg": "com.supercell.clashofclans",
+"i": "https://play-lh.googleusercontent.com/gX_sXesdzLc9C4tancLSiJKZom_gLi7Uc5cMfaC-zaY0gvFbXV_DTRZFNqlVx6USMWkqglYgr-k0NeaUq5zE",
+"dev": "Supercell",
+"price": "مجاني · مشتريات داخلية",
+"note": "استراتيجية · 4.6★ · 500 مليون+ تنزيل",
+"l": "https://play.google.com/store/apps/details?id=com.supercell.clashofclans",
+"ad": "2026-12-06",
+"src": "Google Play SA",
+"b3": [
+"Supercell · استراتيجية على Google Play، تقييمها 4.6 من 5.",
+"500 مليون+ تنزيل · مجاني · مشتريات داخلية · متجر السعودية."
+]
+},
+{
 "n": "Jigsaw Family: ألعاب ألغاز",
 "pkg": "linkdesks.jigsaw.family",
 "i": "https://play-lh.googleusercontent.com/Wgh3Iv5AtZzb-hYvt7FWYhugf5UePPt4F-hCKRVftXwgImqFj1_EPuA_MmlCcsRVTBhckMpNYQL9E9rv9zP8E7Q",
