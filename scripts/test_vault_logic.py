@@ -44,7 +44,7 @@ window.fetch=function(url,opt){
   var h=(opt&&opt.headers)||{};
   var auth=String(h.Authorization||'');
   var k=auth.replace(/^Bearer /,'')|| (String(url).match(/[?&]key=([^&]+)/)||[])[1]||'';
-  window.__calls.push({url:String(url),key:k});
+  window.__calls.push({url:String(url),key:k,body:(opt&&opt.body)||''});
   var m=window.MOCK[k]||{status:200,text:'تم'};
   var body={choices:[{message:{content:m.text||'تم'}}]};
   return Promise.resolve({
@@ -120,6 +120,26 @@ with sync_playwright() as p:
     # الاختبار التلقائي بعد الإضافة يضبط الحالة ready
     check("حالة المفتاح بعد الإضافة جاهز", all(k["status"] == "ready" for k in page.evaluate("()=>JSON.parse(localStorage.getItem('inf_api_vault')).keys")))
 
+    # ---------- 1.5) اختبار المفتاح: max_tokens 256 + رد تفكير بلا content ----------
+    page.evaluate("""()=>{ window.MOCK={'gsk_REASON_0001':{status:200,raw:JSON.stringify({choices:[{message:{content:'',reasoning:'تم'},finish_reason:'stop'}]})}}; window.__calls=[]; }""")
+    target = page.evaluate("()=>window.__dashAIVault.keys()[0].id")
+    orig_key = page.evaluate("()=>window.__dashAIVault.keys()[0].key")
+    page.evaluate("""(id)=>{ var o=JSON.parse(localStorage.getItem('inf_api_vault'));
+      o.keys[0].key='gsk_REASON_0001'; o.keys[0].pid='groq'; o.keys[0].kind='openai';
+      o.keys[0].base='https://api.groq.com/openai/v1'; o.keys[0].model='openai/gpt-oss-120b';
+      o.active=o.keys[0].id; localStorage.setItem('inf_api_vault', JSON.stringify(o)); window.__dashVaultUI(); }""", target)
+    okr = page.evaluate("(id)=>window.__dashAIVault.test(id).then(r=>r).catch(()=>false)", target)
+    calls = page.evaluate("()=>window.__calls")
+    body = json.loads(calls[-1]["body"]) if calls and calls[-1].get("body") else {}
+    check("ping يبعث max_tokens: 256", body.get("max_tokens") == 256, body)
+    check("رد التفكير بلا content يُعدّ نجاحًا", okr is True, okr)
+    st = page.evaluate("()=>JSON.parse(localStorage.getItem('inf_api_vault'))")
+    check("حالة المفتاح جاهز بعد رد التفكير", [k for k in st["keys"] if k["id"] == target][0]["status"] == "ready", st["keys"][0])
+    # إرجاع المفتاح الأصلي حتى لا تتأثر الاختبارات التالية
+    page.evaluate("""(k)=>{ var o=JSON.parse(localStorage.getItem('inf_api_vault'));
+      o.keys[0].key=k; o.keys[0].status='ready'; o.keys[0].cool=0;
+      localStorage.setItem('inf_api_vault', JSON.stringify(o)); window.__dashVaultUI(); }""", orig_key)
+
     # ---------- 2) التبديل التلقائي عند 429 ----------
     page.evaluate("()=>{ window.MOCK={'gsk_SECRET_AAAA1111':{status:429,msg:'quota',ra:2},'gsk_SECRET_BBBB2222':{status:200,text:'تم'}}; window.__calls=[]; }")
     res = page.evaluate("()=>window.__dashAIVault.ask('مرحبا',{text:'ctx'}).then(r=>r).catch(e=>({err:e}))")
@@ -173,6 +193,31 @@ with sync_playwright() as p:
     after = len(page.evaluate("()=>JSON.parse(localStorage.getItem('inf_api_vault')).keys"))
     check("زر الحذف ينقص المفاتيح", after == before - 1, (before, after))
     ctx.close()
+
+    # ---------- 10) بادئة المفتاح تختار المزوّد ----------
+    ctx3, page3 = new_page(browser)
+    page3.select_option("#vaultProv", "gemini")
+    page3.dispatch_event("#vaultProv", "change")
+    check("الافتراضي بعد اختيار Gemini عنوانه Gemini", "generativelanguage" in page3.input_value("#vaultBase"), page3.input_value("#vaultBase"))
+    page3.fill("#vaultKey", "gsk_PREFIXTEST9999")
+    page3.wait_for_timeout(150)
+    check("لصق gsk_ يحوّل المزوّد إلى Groq", page3.input_value("#vaultProv") == "groq", page3.input_value("#vaultProv"))
+    check("ويلوّن Base URL إلى Groq", "api.groq.com" in page3.input_value("#vaultBase"), page3.input_value("#vaultBase"))
+    check("رسالة توضّح التحويل التلقائي", "Groq" in page3.inner_text("#vaultStat"), page3.inner_text("#vaultStat"))
+    page3.click("#vaultAddBtn")
+    st = page3.evaluate("()=>JSON.parse(localStorage.getItem('inf_api_vault'))")
+    check("المفتاح أُضيف تحت Groq", st and st["keys"][0]["pid"] == "groq" and st["keys"][0]["kind"] == "openai", st and st["keys"][0])
+    # عنوان مخصّص صريح: لا نبدّل المزوّد، بل ننبّه
+    page3.fill("#vaultBase", "https://my-proxy.local/v1")
+    page3.select_option("#vaultProv", "gemini")
+    page3.fill("#vaultBase", "https://my-proxy.local/v1")
+    page3.fill("#vaultKey", "gsk_PREFIXTEST7777")
+    page3.wait_for_timeout(150)
+    page3.click("#vaultAddBtn")
+    page3.wait_for_timeout(400)
+    check("تنبيه عند تعارض المزوّد مع عنوان مخصّص", "تنبيه" in page3.inner_text("#vaultStat"), page3.inner_text("#vaultStat"))
+    check("المفتاح المخصّص لم يُحوّل مزوّده", page3.input_value("#vaultProv") == "gemini", page3.input_value("#vaultProv"))
+    ctx3.close()
 
     # ---------- 9) الترحيل من inf_ai_cfg ----------
     legacy = json.dumps({"pid": "gemini", "base": "https://generativelanguage.googleapis.com/v1beta",

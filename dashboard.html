@@ -5623,7 +5623,7 @@ refresh(false);
     if(P.kind==='gemini'){
       var url=(c.base||P.base).replace(/\/+$/,'')+'/models/'+(c.model||P.model)+':generateContent?key='+encodeURIComponent(c.key);
       var go = function(withTools){
-        var body={contents:[{parts:[{text:'قول: تم'}]}], generationConfig:{maxOutputTokens:40}};
+        var body={contents:[{parts:[{text:'قول: تم'}]}], generationConfig:{maxOutputTokens:256}};
         if(withTools) body.tools=[{googleSearch:{}}];
         return fetch(url,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(body)}).then(function(r){
           return r.json().catch(function(){return {};}).then(function(d){
@@ -5638,9 +5638,13 @@ refresh(false);
     } else {
       fetch((c.base||P.base).replace(/\/+$/,'')+'/chat/completions',{method:'POST',
         headers:{'Content-Type':'application/json','Authorization':'Bearer '+c.key},
-        body:JSON.stringify({model:c.model||P.model, messages:[{role:'user',content:'قول تم'}], max_tokens:40})
+        body:JSON.stringify({model:c.model||P.model, messages:[{role:'user',content:'قول تم'}], max_tokens:256})
       }).then(function(r){ return r.json().catch(function(){return {};}).then(function(d){
-        if(r.ok) return done('الاتصال يعمل ✓ — '+(c.model||P.model));
+        if(r.ok){
+          var msg=d&&d.choices&&d.choices[0]&&d.choices[0].message;
+          var got=msg&&((msg.content||'')+(msg.reasoning_content||msg.reasoning||''));
+          return done(got? 'الاتصال يعمل ✓ — '+(c.model||P.model) : 'استجاب المزوّد لكن بلا نص — جرّب موديلًا آخر', !got);
+        }
         done('فشل: '+String((d&&d.error&&(d.error.message||d.error))||('HTTP '+r.status)).slice(0,90), true);
       }); }).catch(function(e){ done('تعذّر الوصول (CORS؟): '+e.message, true); });
     }
@@ -5746,6 +5750,28 @@ refresh(false);
   function esc(s){ return String(s==null?'':s).replace(/[&<>"']/g,function(c){ return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]; }); }
   function nid(){ return 'k'+Math.random().toString(36).slice(2,8)+String(now()).slice(-3); }
   function prov(id){ var p=null; for(var i=0;i<VPROV.length;i++){ if(VPROV[i].id===id) p=VPROV[i]; } return p||VPROV[VPROV.length-1]; }
+  /* v53.1 · تعرّف على مزوّد المفتاح من بادئته — يمنع لصق مفتاح Groq والمزوّد مختار Gemini */
+  var KPREF=[
+    {re:/^gsk_/, pid:'groq'},
+    {re:/^sk-or-/, pid:'openrouter'},
+    {re:/^github_pat_/, pid:'github'},
+    {re:/^ghp_[A-Za-z0-9]{20,}/, pid:'github'},
+    {re:/^AIza[0-9A-Za-z_\-]{10,}/, pid:'gemini'},
+    {re:/^AQ\./, pid:'gemini'},
+    {re:/^csk-/, pid:'cerebras'},
+    {re:/^cfut_/, pid:'cloudflare', n:'Cloudflare'},
+    {re:/^sk-ant-/, pid:'anthropic', n:'Anthropic'},
+    {re:/^sk-proj-/, pid:'openai', n:'OpenAI'},
+    {re:/^xai-/, pid:'xai', n:'xAI'}
+  ];
+  function detect(key){
+    var s=String(key||'').trim(); if(!s) return null;
+    for(var i=0;i<KPREF.length;i++){ if(KPREF[i].re.test(s)) return {pid:KPREF[i].pid, n:KPREF[i].n||prov(KPREF[i].pid).n, tag:s.slice(0,4)}; }
+    return null;
+  }
+  function inVault(id){ for(var i=0;i<VPROV.length;i++){ if(VPROV[i].id===id) return true; } return false; }
+  function isBaseDefault(pid,val){ var b=String(val||'').trim().replace(/\/+$/,''), d=String(prov(pid).base||'').replace(/\/+$/,''); return !b || b===d; }
+  function isModelDefault(pid,val){ var m=String(val||'').trim(); return !m || m===prov(pid).model; }
   function find(o,id){ for(var i=0;i<o.keys.length;i++){ if(o.keys[i].id===id) return o.keys[i]; } return null; }
   function cmp(a,b){ return (Number(a.pri)||99)-(Number(b.pri)||99); }
   function mask(k){ var s=String(k||''); return s.length<=4? '••••' : '••••••'+s.slice(-4); }
@@ -5863,8 +5889,9 @@ refresh(false);
     var kind=k.kind||P.kind;
     var mt=Number(maxTok)||32;
     if(kind==='gemini'){
+      /* v53.1 · موديلات Gemini 2.5/3.x تصرف جزءًا من الحد في التفكير؛ أقل حد 128 يمنع «رد فاضي» في الاختبارات القصيرة */
       url=base+'/models/'+encodeURIComponent(model)+':generateContent?key='+encodeURIComponent(k.key);
-      body={contents:[{role:'user',parts:[{text:q}]}],generationConfig:{temperature:0.35,maxOutputTokens:mt}};
+      body={contents:[{role:'user',parts:[{text:q}]}],generationConfig:{temperature:0.35,maxOutputTokens:Math.max(mt,128)}};
     } else {
       url=base+'/chat/completions';
       h.Authorization='Bearer '+k.key;
@@ -5888,14 +5915,28 @@ refresh(false);
           var c=d&&(d.candidates||[])[0];
           out=(c&&c.content&&c.content.parts)? c.content.parts.map(function(p){return p.text||'';}).join('') : '';
         } else {
-          out=(d&&d.choices&&d.choices[0]&&d.choices[0].message&&d.choices[0].message.content)||'';
+          /* المزوّدات المتوافقة مع OpenAI: content أولًا، وإن جاء فاضيًا نقرأ حقل التفكير
+             (reasoning وreasoning_content في gpt-oss وo-series) — موديلات التفكير قد تصرف
+             كل الرموز في التفكير ويبقى content "". */
+          var msg=d&&d.choices&&d.choices[0]&&d.choices[0].message;
+          out=(msg&&msg.content)||'';
+          if(!String(out).trim() && msg){
+            out=msg.reasoning_content||msg.reasoning||'';
+            if(!out && d.choices[0].text) out=d.choices[0].text;
+          }
+          if(!String(out).trim()){
+            var fr=d&&d.choices&&d.choices[0]&&d.choices[0].finish_reason;
+            throw {code:'empty', msg:'رد فاضي من المزوّد'+(fr? ' (finish_reason: '+fr+')':'')+(d&&d.promptFeedback&&d.promptFeedback.blockReason? ' ('+d.promptFeedback.blockReason+')':'')};
+          }
         }
         if(!String(out).trim()) throw {code:'empty', msg:'رد فاضي من المزوّد'+(d&&d.promptFeedback&&d.promptFeedback.blockReason? ' ('+d.promptFeedback.blockReason+')':'')};
         return String(out).trim();
       });
     });
   }
-  function ping(k){ return post(k,'قول: تم',32).then(function(){ return true; }); }
+  /* 256 لا 32: موديلات التفكير (مثل openai/gpt-oss-120b) تصرف رموز التفكير أولًا،
+     وبحد 32/40 يبقى content فاضيًا فيظهر خطأ كاذب «رد فاضي من المزوّد». */
+  function ping(k){ return post(k,'قول: تم',256).then(function(){ return true; }); }
   function askDirect(k,q,ctx){
     var prompt=(ctx&&ctx.text? '=== لقطة البيانات الحية ===\n'+ctx.text+'\n\n' : '')+q;
     return post(k,prompt,1200);
@@ -5903,6 +5944,13 @@ refresh(false);
 
   function testKey(id,quiet){
     var o=load(), k=find(o,id); if(!k) return Promise.resolve(null);
+    /* تصحيح تلقائي لمفتاح أُضيف سابقًا بمزوّد غير مطابق لبادئته (مثال: gsk_ تحت Gemini) */
+    var det=detect(k.key);
+    if(det && det.pid!==k.pid && inVault(det.pid) && isBaseDefault(k.pid,k.base) && isModelDefault(k.pid,k.model)){
+      var Pn=prov(det.pid);
+      k.pid=det.pid; k.kind=Pn.kind; k.base=Pn.base; k.model=Pn.model;
+      if(!quiet) vs('المفتاح يبدأ بـ«'+det.tag+'» — صحّحت المزوّد إلى '+Pn.n+' قبل الاختبار.');
+    }
     k.status='untested'; k.err=''; save(o); render();
     if(!quiet) vs('... جاري اختبار «'+k.name+'»');
     return ping(k).then(function(){
@@ -5996,13 +6044,34 @@ refresh(false);
   }
 
   /* ---------- أوامر القائمة ---------- */
+  function setProv(pid){
+    var P=prov(pid);
+    if($('vaultProv')) $('vaultProv').value=pid;
+    if($('vaultBase')) $('vaultBase').value=P.base;
+    if($('vaultModel')) $('vaultModel').value=P.model;
+    return P;
+  }
   function addKey(){
     var pid=$('vaultProv')? $('vaultProv').value : 'groq';
-    var P=prov(pid);
+    var P=prov(pid), note='';
     var key=String(($('vaultKey')&&$('vaultKey').value)||'').trim();
     if(!key) return vs('الصق المفتاح أولًا', true);
-    var base=String((($('vaultBase')&&$('vaultBase').value)||'').trim() || P.base);
-    var model=String((($('vaultModel')&&$('vaultModel').value)||'').trim() || P.model);
+    var baseRaw=String(($('vaultBase')&&$('vaultBase').value)||'').trim();
+    var modelRaw=String(($('vaultModel')&&$('vaultModel').value)||'').trim();
+    /* v53.1 · بادئة المفتاح تحدد المزوّد — إن كان الحقلان على الافتراضي نبدّل المزوّد أنفسنا،
+       وإن كان عنوانًا مخصّصًا صريحًا نتركه ونوضّح التنبيه بدل تخمينه */
+    var det=detect(key);
+    if(det && det.pid!==pid){
+      if(!inVault(det.pid)) return vs('المفتاح يبدو لمزوّد «'+det.n+'» غير المدرج في المستودع — اختر «مزوّد مخصّص» وأدخل Base URL وModel.', true);
+      if(isBaseDefault(pid, baseRaw) && isModelDefault(pid, modelRaw)){
+        pid=det.pid; P=setProv(pid); baseRaw=P.base; modelRaw=P.model;
+        vs('المفتاح يبدأ بـ«'+det.tag+'» لمزوّد '+P.n+' — اخترت المزوّد تلقائيًا.');
+      } else {
+        note=' · تنبيه: المفتاح يبدو لـ'+det.n+' لكن '+P.n+' بعنوان/موديل مخصّص — تأكد منهما.';
+      }
+    }
+    var base=String(baseRaw || P.base);
+    var model=String(modelRaw || P.model);
     if(!base || !model) return vs('المزوّد المخصّص يحتاج Base URL وModel', true);
     var o=load();
     var same=o.keys.filter(function(x){ return x.pid===pid; }).length;
@@ -6016,8 +6085,10 @@ refresh(false);
     if($('vaultName')) $('vaultName').value='';
     if($('vaultPri')) $('vaultPri').value='';
     render();
-    vs('أُضيف «'+name+'» — أختبره الآن.');
-    testKey(rec.id,true);
+    vs('أُضيف «'+name+'» — أختبره الآن.'+note, !!note);
+    var tp=testKey(rec.id,true);
+    /* نتيجة الاختبار تستبدل السطر؛ نُبقي التنبيه ملحوقًا بها ليراه المستخدم */
+    if(note && tp && typeof tp.then==='function') tp.then(function(){ var e=$('vaultStat'); if(e && e.textContent.indexOf(note)<0) e.textContent+=note; });
   }
   function move(id,dir){
     var o=load(); var arr=normPri(o);
@@ -6056,6 +6127,15 @@ refresh(false);
     sel.addEventListener('change', fill);
   }
   if($('vaultAddBtn')) $('vaultAddBtn').addEventListener('click', addKey);
+  /* اللصق يستدعي input: نبدّل المزوّد لحظيًا إذا كانت البادئة معروفة والحقول على الافتراضي */
+  if($('vaultKey')) $('vaultKey').addEventListener('input', function(){
+    var det=detect(this.value); if(!det) return;
+    var cur=($('vaultProv')&&$('vaultProv').value)||'groq';
+    if(det.pid===cur || !inVault(det.pid)) return;
+    if(!isBaseDefault(cur, $('vaultBase')&&$('vaultBase').value) || !isModelDefault(cur, $('vaultModel')&&$('vaultModel').value)) return;
+    var P=setProv(det.pid);
+    vs('المفتاح يبدأ بـ«'+det.tag+'» — حوّلت المزوّد إلى '+P.n+' تلقائيًا. اضغط «أضف للمستودع».');
+  });
   if($('vaultClear')) $('vaultClear').addEventListener('click', function(){
     if($('vaultName')) $('vaultName').value='';
     if($('vaultKey')) $('vaultKey').value='';
@@ -8000,8 +8080,11 @@ refresh(false);
           if(cand&&cand.content&&cand.content.parts) out=cand.content.parts.map(function(p){return p.text||'';}).join('');
           if(!out) throw {code:'empty',msg:(d.promptFeedback&&d.promptFeedback.blockReason)||'candidates فاضية'};
         } else {
-          out=(d.choices&&d.choices[0]&&d.choices[0].message&&d.choices[0].message.content)||'';
-          if(!out) throw {code:'empty',msg:(d.error&&d.error.message)||''};
+          var amsg=(d.choices&&d.choices[0]&&d.choices[0].message)||null;
+          out=(amsg&&amsg.content)||'';
+          /* موديلات التفكير (gpt-oss وo-series): قد يبقى content فاضيًا والنص في حقل التفكير */
+          if(!String(out).trim() && amsg) out=amsg.reasoning_content||amsg.reasoning||'';
+          if(!String(out).trim()) throw {code:'empty',msg:(d.error&&d.error.message)||(((d.choices&&d.choices[0]&&d.choices[0].finish_reason)||''))};
         }
         return String(out).trim();
       });
