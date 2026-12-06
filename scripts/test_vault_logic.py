@@ -194,6 +194,61 @@ with sync_playwright() as p:
     check("زر الحذف ينقص المفاتيح", after == before - 1, (before, after))
     ctx.close()
 
+    # ---------- 9) التبديل الدائري #1 → #2 → #3 → #1 ----------
+    ctx4, page4 = new_page(browser)
+    page4.evaluate("""()=>{
+      window.__acalls=[];
+      window.__dashAICall=function(cred,q,ctx){
+        window.__acalls.push({key:cred.key,pid:cred.pid,kind:cred.kind,model:cred.model});
+        var m=window.MOCK[cred.key]||{status:200,text:'رد من '+cred.key};
+        return new Promise(function(ok,bad){
+          if((m.status||200)>=400) bad({status:m.status,msg:'mock '+m.status,ra:m.ra||0});
+          else ok('رد من '+cred.key);
+        });
+      };
+    }""")
+    def add4(name, keyv):
+        page4.select_option("#vaultProv", "groq")
+        page4.fill("#vaultName", name)
+        page4.fill("#vaultKey", keyv)
+        page4.click("#vaultAddBtn")
+        page4.wait_for_timeout(350)
+    add4("Groq #1", "gsk_RR_1111")
+    add4("Groq #2", "gsk_RR_2222")
+    add4("Groq #3", "gsk_RR_3333")
+    page4.wait_for_function("()=>JSON.parse(localStorage.getItem('inf_api_vault')).keys.every(k=>k.status==='ready')", timeout=6000)
+    page4.evaluate("()=>{ window.MOCK={}; window.__acalls=[]; }")
+    seq = []
+    for _ in range(4):
+        page4.evaluate("()=>window.__dashAIVault.ask('س',{text:''}).then(()=>0).catch(()=>0)")
+        seq.append(page4.evaluate("()=>window.__acalls[window.__acalls.length-1].key"))
+    check("الدورة الدائرية تلف #1→#2→#3→#1", seq == ["gsk_RR_1111", "gsk_RR_2222", "gsk_RR_3333", "gsk_RR_1111"], seq)
+
+    # فشل المفتاح الأخير يلف فورًا للأول في نفس الطلب
+    ids4 = page4.evaluate("()=>{const o=JSON.parse(localStorage.getItem('inf_api_vault')); return o.keys.slice().sort((a,b)=>a.pri-b.pri).map(k=>k.id);}")
+    page4.evaluate("""(id)=>{const o=JSON.parse(localStorage.getItem('inf_api_vault')); o.rr=id;
+      o.keys.forEach(k=>{k.cool=0;k.status='ready';}); localStorage.setItem('inf_api_vault',JSON.stringify(o)); window.__dashVaultUI(); }""", ids4[2])
+    page4.evaluate("()=>{ window.MOCK={'gsk_RR_3333':{status:429,msg:'quota',ra:1}}; window.__acalls=[]; }")
+    res4 = page4.evaluate("()=>window.__dashAIVault.ask('س',{text:''}).then(r=>({ok:1,txt:r.text,sw:r.switched})).catch(e=>({err:e.code}))")
+    calls4 = page4.evaluate("()=>window.__acalls.map(c=>c.key)")
+    check("فشل #3 يلف للدور إلى #1 في نفس الطلب", calls4 == ["gsk_RR_3333", "gsk_RR_1111"], calls4)
+    check("الرد جاء من #1 بعد اللف", isinstance(res4, dict) and res4.get("ok") == 1 and res4.get("sw") is True, res4)
+
+    # المفتاح المتبرد يرجع للدورة بعد انتهاء المهلة
+    page4.evaluate("""()=>{const o=JSON.parse(localStorage.getItem('inf_api_vault'));
+      o.keys.forEach(k=>{k.cool=Date.now()-1000; k.status='ready';});
+      o.rr=o.keys.slice().sort((a,b)=>a.pri-b.pri)[2].id;
+      localStorage.setItem('inf_api_vault',JSON.stringify(o)); window.__dashVaultUI(); }""")
+    page4.evaluate("()=>{ window.MOCK={}; window.__acalls=[]; }")
+    page4.evaluate("()=>window.__dashAIVault.ask('س',{text:''}).then(()=>0).catch(()=>0)")
+    check("المفتاح بعد انتهاء المهلة يرجع للدورة", page4.evaluate("()=>window.__acalls[0].key") == "gsk_RR_3333", page4.evaluate("()=>window.__acalls"))
+
+    # الإضافة تُشغّل التبديل التلقائي حتى لو كان موقوفًا
+    page4.evaluate("()=>{const o=JSON.parse(localStorage.getItem('inf_api_vault')); o.auto=false; localStorage.setItem('inf_api_vault',JSON.stringify(o)); window.__dashVaultUI(); }")
+    add4("Groq #4", "gsk_RR_4444")
+    check("الإضافة تُشغّل التبديل التلقائي تلقائيًا", page4.evaluate("()=>JSON.parse(localStorage.getItem('inf_api_vault')).auto") is True)
+    ctx4.close()
+
     # ---------- 10) بادئة المفتاح تختار المزوّد ----------
     ctx3, page3 = new_page(browser)
     page3.select_option("#vaultProv", "gemini")

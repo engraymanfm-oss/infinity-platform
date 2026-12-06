@@ -1057,6 +1057,7 @@ html[data-ro="1"] #assistChat,html[data-ro="1"] .askinf{display:none!important}
 #assistBody .acts{display:flex;gap:8px;flex-wrap:wrap;margin-top:10px}
 #assistBody .acts .btn{flex:0 0 auto}
 #assistBody .chk{display:flex;align-items:center;gap:8px;font-size:12.5px;margin:5px 0;color:var(--num);cursor:pointer}
+#assistBody .chk span{min-width:0;line-height:1.6}
 #assistBody .chk input{width:15px;height:15px;padding:0;flex:none;accent-color:var(--gold)}
 #assistBody .note{font-size:11px;color:var(--faint);margin-top:8px;line-height:1.75}
 #assistBody .spd{display:flex;justify-content:space-between;align-items:center;font-size:11px;color:var(--dim);margin-bottom:6px}
@@ -1088,6 +1089,111 @@ html[data-ro="1"] #assistChat,html[data-ro="1"] .askinf{display:none!important}
 #assistBody .vbtns{display:flex;gap:6px;flex-wrap:wrap;margin-top:7px}
 #assistBody .vbtns button{font:inherit;font-size:10.5px;padding:4px 9px;border-radius:7px;border:1px solid var(--line);background:transparent;color:var(--dim);cursor:pointer;transition:.15s}
 #assistBody .vbtns button:hover{border-color:var(--goldLine);color:var(--num)}
+
+/* ===== v54 · واجهة المستودع المعتمدة: سطح واحد، رأس مضغوط، وبطاقات مفاتيح نظيفة ===== */
+#assistBody .apiSec,#assistBody .vaultSec{margin-top:2px}
+#assistBody .apiSec{margin-top:0}
+#assistBody .sech{display:flex;align-items:center;gap:8px;flex-wrap:wrap;min-width:0}
+#assistBody .apiSec .sech .tag{display:none}
+@media(min-width:521px){#assistBody .apiSec .sech .tag{display:inline-flex}}
+#assistBody .sech .dot{width:5px;height:5px;border-radius:50%;background:var(--gold);flex:none;box-shadow:0 0 7px rgba(240,225,196,.6)}
+#assistBody .sech h2{font-size:11.8px;font-weight:700;color:var(--gold);white-space:nowrap}
+#assistBody .sech .tag{margin-inline-start:auto;font-size:8.8px;letter-spacing:.6px;color:rgba(127,178,229,.9);border:1px solid var(--line);border-radius:999px;padding:1px 7px;white-space:nowrap}
+#assistBody .apiSec .form{margin-top:9px;display:flex;flex-direction:column;gap:7px}
+#assistBody .apiSec .f label{display:block;font-size:9.2px;letter-spacing:.4px;color:var(--faint);margin-bottom:4px;padding-inline-start:2px}
+#assistBody .apiSec .fld{margin:0}
+#assistBody .apiSec .fld input,#assistBody .apiSec .fld select{height:37px;border-radius:10px;background:rgba(127,178,229,.055);border-color:var(--line);font-size:12px;color:var(--fg)}
+#assistBody{overflow-x:hidden}
+#assistBody .apiSec .fld input::placeholder{color:rgba(244,241,232,.28)}
+#assistBody .apiActs{display:flex;gap:7px;margin-top:9px;flex-wrap:nowrap}
+#assistBody .apiActs+.apiActs{margin-top:7px}
+#assistBody .apiActs .btn{flex:1;height:36px;padding:0 8px;font-size:10.8px;justify-content:center;border-radius:10px}
+#assistBody .apiActs .btn.solid{border-color:var(--gold);background:linear-gradient(160deg,#F7EEDA,#E8D8B6);color:#00224B;font-weight:800}
+#assistBody .apiActs .btn.solid:hover{box-shadow:0 8px 22px rgba(240,225,196,.18)}
+#assistBody .hr{height:1px;background:linear-gradient(90deg,transparent,var(--line) 18%,var(--line) 82%,transparent);margin:15px 0 0}
+#assistBody .vhead{display:flex;align-items:center;gap:6px;margin-top:12px;flex-wrap:wrap}
+#assistBody .vhead h2{font-size:12.4px;font-weight:800;color:var(--fg);white-space:nowrap}
+#assistBody .vpill{margin-inline-start:auto;display:inline-flex;align-items:center;gap:5px;height:22px;padding:0 9px;
+  border-radius:999px;border:1px solid rgba(240,225,196,.26);background:rgba(240,225,196,.07);font-size:9.2px;color:var(--gold);white-space:nowrap;font-weight:500}
+#assistBody .vpill b{font-weight:800;font-variant-numeric:tabular-nums}
+#assistBody .vpill i{width:1px;height:9px;background:rgba(240,225,196,.28);display:block}
+#assistBody .vpill .ok{color:#8FD9B4;display:inline-flex;align-items:center;gap:2px;font-weight:700}
+#assistBody .vpill .ok svg{width:8.5px;height:8.5px;stroke:currentColor;fill:none;stroke-width:3;stroke-linecap:round;stroke-linejoin:round}
+#assistBody .vbtn{display:inline-flex;align-items:center;gap:4px;height:22px;padding:0 8px;border-radius:999px;
+  border:1px solid var(--line);background:transparent;color:var(--dim);font-family:inherit;font-size:9.2px;white-space:nowrap;cursor:pointer}
+#assistBody .vbtn:hover{border-color:var(--goldLine);color:var(--num)}
+#assistBody .vbtn svg{width:9.5px;height:9.5px;stroke:currentColor;fill:none;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+#assistBody .vbtn.imp{border-color:rgba(240,225,196,.30);background:rgba(240,225,196,.06);color:var(--gold)}
+#assistBody .vacts{display:flex;gap:6px;margin-top:7px;flex-wrap:wrap}
+#assistBody .vacts .vbtn{height:26px;padding:0 10px;font-size:9.6px}
+#assistBody .vempty{font-size:11px;color:var(--faint);line-height:1.75;margin-top:10px;border:1px dashed var(--line);border-radius:10px;padding:10px 11px}
+#assistBody .kc{position:relative;border:1px solid rgba(127,178,229,.16);border-radius:12px;overflow:hidden;
+  background:linear-gradient(150deg,rgba(127,178,229,.06),rgba(127,178,229,.014));padding:9px 12px 0;margin-top:7px}
+#assistBody .kc.act{border-color:rgba(240,225,196,.46);background:linear-gradient(152deg,rgba(240,225,196,.105),rgba(127,178,229,.035));box-shadow:0 8px 22px rgba(0,0,0,.28)}
+#assistBody .kc.act::after{content:'';position:absolute;top:8px;bottom:8px;inset-inline-start:0;width:2.5px;border-radius:0 3px 3px 0;background:linear-gradient(180deg,#F5EADA,rgba(240,225,196,.18))}
+#assistBody .kc.err{border-color:rgba(229,101,83,.34);background:linear-gradient(150deg,rgba(229,101,83,.075),rgba(127,178,229,.02))}
+#assistBody .kc.off{opacity:.68}
+#assistBody .kh{display:flex;align-items:center;gap:6px;min-width:0}
+#assistBody .rk{flex:none;width:24px;height:24px;border-radius:7px;display:grid;place-items:center;font-size:10px;font-weight:800;
+  color:var(--gold);background:rgba(240,225,196,.09);border:1px solid rgba(240,225,196,.24);font-variant-numeric:tabular-nums}
+#assistBody .kc.act .rk{background:rgba(240,225,196,.18);border-color:rgba(240,225,196,.45)}
+#assistBody .kn{font-size:11.8px;font-weight:700;color:var(--fg);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;min-width:0;flex:0 1 auto}
+#assistBody .kn em{font-style:normal;font-weight:400;color:var(--faint);font-size:10.2px}
+#assistBody .km{font-family:ui-monospace,'STC Forward',monospace;font-size:9px;letter-spacing:.3px;color:var(--faint);white-space:nowrap;flex:none;direction:ltr;unicode-bidi:isolate}
+#assistBody .kp{margin-inline-start:auto;flex:none;display:inline-flex;align-items:center;gap:4px;height:20px;padding:0 8px;border-radius:999px;
+  font-size:9.2px;font-weight:500;white-space:nowrap;border:1px solid}
+#assistBody .kp.on{color:var(--gold);border-color:rgba(240,225,196,.38);background:rgba(240,225,196,.10);font-weight:700}
+#assistBody .kp.on b{width:4.5px;height:4.5px;border-radius:50%;background:#F0E1C4;box-shadow:0 0 6px rgba(240,225,196,.8);display:block}
+#assistBody .kp.rdy{color:#93DDB9;border-color:rgba(76,195,138,.34);background:rgba(76,195,138,.09)}
+#assistBody .kp.rdy svg,#assistBody .kp.bad svg{width:8.5px;height:8.5px;stroke:currentColor;fill:none;stroke-width:3;stroke-linecap:round;stroke-linejoin:round}
+#assistBody .kp.bad{color:#F0A090;border-color:rgba(229,101,83,.36);background:rgba(229,101,83,.10)}
+#assistBody .kp.off{color:var(--faint);border-color:var(--line);background:transparent}
+#assistBody .ks{display:flex;align-items:center;gap:6px;margin-top:6px;min-width:0}
+#assistBody .mc{display:inline-flex;align-items:center;max-width:190px;height:19px;padding:0 6px;border-radius:5px;border:1px solid rgba(127,178,229,.16);
+  background:rgba(127,178,229,.055);font-family:ui-monospace,'STC Forward',monospace;font-size:8.9px;color:rgba(168,203,238,.92);
+  direction:ltr;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;flex:0 1 auto}
+#assistBody .ke{margin-inline-start:auto;display:inline-flex;align-items:center;gap:4px;max-width:175px;height:19px;padding:0 6px;border-radius:5px;
+  border:1px solid rgba(229,101,83,.30);background:rgba(229,101,83,.09);font-size:8.9px;color:#F0A090;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;direction:ltr;flex:0 1 auto}
+#assistBody .ke svg{width:8px;height:8px;stroke:currentColor;fill:none;stroke-width:2.6;stroke-linecap:round;flex:none}
+#assistBody .ka{display:flex;align-items:center;height:31px;margin:9px -12px 0;border-top:1px solid rgba(127,178,229,.10);background:rgba(3,10,21,.20)}
+#assistBody .ka .a{flex:1;height:100%;display:flex;align-items:center;justify-content:center;gap:4px;font:inherit;font-size:9.8px;
+  color:rgba(244,241,232,.66);white-space:nowrap;background:transparent;border:0;cursor:pointer}
+#assistBody .ka .a:hover{color:var(--num);background:rgba(240,225,196,.06)}
+#assistBody .ka .a:disabled{opacity:.32;cursor:default}
+#assistBody .ka .a svg{width:10px;height:10px;stroke:currentColor;fill:none;stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round;flex:none}
+#assistBody .ka .a.del{color:rgba(240,160,144,.92)}
+#assistBody .ka .sp{width:1px;height:11px;background:rgba(127,178,229,.11);flex:none}
+#assistBody .kc.act .ka{background:rgba(240,225,196,.05);border-top-color:rgba(240,225,196,.16)}
+#assistBody .vbulk{margin-top:9px;border:1px solid var(--line);border-radius:11px;padding:9px;background:rgba(127,178,229,.04)}
+#assistBody .vbulk textarea{width:100%;box-sizing:border-box;min-height:86px;resize:vertical;border-radius:9px;border:1px solid var(--line);
+  background:rgba(4,12,26,.45);color:var(--fg);padding:9px 10px;font:inherit;font-size:11px;line-height:1.7;outline:0;direction:ltr}
+#assistBody .vbulk textarea:focus{border-color:var(--goldLine);box-shadow:0 0 0 3px rgba(240,225,196,.10)}
+#assistBody .vbulk .bn{font-size:9.6px;color:var(--faint);line-height:1.7;margin-top:6px}
+#assistBody .vbulk .bn b{color:var(--dim);font-weight:700}
+[data-theme="light"] #assistBody .apiSec .fld input,[data-theme="light"] #assistBody .apiSec .fld select{background:#fff}
+[data-theme="light"] #assistBody .kc{background:linear-gradient(150deg,rgba(11,60,122,.05),rgba(11,60,122,.01))}
+[data-theme="light"] #assistBody .vbulk textarea{background:#fff}
+/* ===== Light theme · تباين البطاقات والأزرار والمؤشرات ===== */
+[data-theme="light"] #assistBody .kc.act{background:linear-gradient(152deg,rgba(240,225,196,.42),rgba(11,60,122,.03));border-color:rgba(11,60,122,.34)}
+[data-theme="light"] #assistBody .ka{background:rgba(11,60,122,.035);border-top-color:rgba(11,60,122,.12)}
+[data-theme="light"] #assistBody .kc.act .ka{background:rgba(11,60,122,.06);border-top-color:rgba(11,60,122,.16)}
+[data-theme="light"] #assistBody .ka .a{color:rgba(0,34,75,.72)}
+[data-theme="light"] #assistBody .ka .a:hover{color:#083B71;background:rgba(11,60,122,.06)}
+[data-theme="light"] #assistBody .ka .a.del{color:#B33A2A}
+[data-theme="light"] #assistBody .ka .sp{background:rgba(11,60,122,.14)}
+[data-theme="light"] #assistBody .mc{color:#083B71;border-color:rgba(11,60,122,.18);background:rgba(11,60,122,.05)}
+[data-theme="light"] #assistBody .rk{color:#0B3C7A;background:rgba(11,60,122,.06);border-color:rgba(11,60,122,.22)}
+[data-theme="light"] #assistBody .kc.act .rk{background:rgba(11,60,122,.12);border-color:rgba(11,60,122,.35)}
+[data-theme="light"] #assistBody .kp.on{color:#0B3C7A;border-color:rgba(11,60,122,.35);background:rgba(11,60,122,.08)}
+[data-theme="light"] #assistBody .kp.on b{background:#0B3C7A;box-shadow:none}
+[data-theme="light"] #assistBody .kp.rdy{color:#1F7A4C;border-color:rgba(31,122,76,.35);background:rgba(31,122,76,.08)}
+[data-theme="light"] #assistBody .kp.bad{color:#B33A2A;border-color:rgba(179,58,42,.35);background:rgba(179,58,42,.08)}
+[data-theme="light"] #assistBody .kc.err{border-color:rgba(179,58,42,.3);background:linear-gradient(150deg,rgba(179,58,42,.07),rgba(11,60,122,.02))}
+[data-theme="light"] #assistBody .ke{color:#B33A2A;border-color:rgba(179,58,42,.3);background:rgba(179,58,42,.07)}
+[data-theme="light"] #assistBody .vpill{color:#0B3C7A;border-color:rgba(11,60,122,.25);background:rgba(11,60,122,.06)}
+[data-theme="light"] #assistBody .vpill .ok{color:#1F7A4C}
+[data-theme="light"] #assistBody .vbtn:hover{color:#083B71}
+[data-theme="light"] #assistBody .vbtn.imp{background:rgba(11,60,122,.05);border-color:rgba(11,60,122,.22);color:#0B3C7A}
 #assistBody .vbtns button.del:hover{border-color:rgba(229,101,83,.5);color:var(--bad)}
 #assistBody .vbtns button:disabled{opacity:.4;cursor:default}
 #assistBody .vadd{margin-top:8px}
@@ -2452,43 +2558,63 @@ window.InfinitySSO = (function(){
     </div>
     <p class="sub">المصدر الرئيسي لكل المنصات — ومنه يقرأ مساعد هذه اللوحة نفسه: احفظ الإعداد هنا مرة وحدة، واختر من يستقبله بالمزامنة.</p>
     <div class="ibody" id="assistBody">
-      <div class="block">
-        <div class="bt">الذكاء الحي (API) — المصدر الرئيسي</div>
-        <div class="fld"><select id="dashProv" aria-label="المزوّد"></select></div>
-        <div class="fld"><input id="dashBase" type="text" dir="ltr" placeholder="Base URL" spellcheck="false"></div>
-        <div class="fld"><input id="dashModel" type="text" dir="ltr" placeholder="model" spellcheck="false"></div>
-        <div class="fld"><input id="dashKey" type="password" dir="ltr" placeholder="API Key" spellcheck="false" autocomplete="off"></div>
-        <div class="acts">
+      <section class="apiSec" id="apiSec">
+        <div class="sech"><span class="dot"></span><h2>الذكاء الحي (API) — المصدر الرئيسي</h2></div>
+        <div class="form">
+          <div class="f"><label for="dashProv">المزوّد</label><div class="fld"><select id="dashProv" aria-label="المزوّد"></select></div></div>
+          <div class="f"><label for="dashBase">Base URL</label><div class="fld"><input id="dashBase" type="text" dir="ltr" placeholder="https://api…/v1" spellcheck="false" autocomplete="off"></div></div>
+          <div class="f"><label for="dashModel">Model</label><div class="fld"><input id="dashModel" type="text" dir="ltr" placeholder="model-name" spellcheck="false" autocomplete="off"></div></div>
+          <div class="f"><label for="dashKey">API Key</label><div class="fld"><input id="dashKey" type="password" dir="ltr" placeholder="gsk_… · AIza… · sk-or-…" spellcheck="false" autocomplete="off"></div></div>
+        </div>
+        <div class="apiActs">
           <button class="btn primary" id="dashSave" type="button">حفظ الإعداد</button>
           <button class="btn" id="dashTest" type="button">اختبر الاتصال</button>
         </div>
-        <div class="note" id="dashStatus">بلا مفتاح — المساعد يجاوب من بيانات اللوحة</div>
-      </div>
-
-      <!-- v51 · مستودع مفاتيح API: أكثر من مفتاح لكل مزوّد + تبديل تلقائي عند وصول المفتاح للحد -->
-      <div class="block" id="vaultBlock">
-        <div class="bt">مستودع مفاتيح API — تبديل تلقائي بين المزوّدين</div>
-        <div class="vsum" id="vaultSum">…</div>
-        <div class="vlist" id="vaultList"></div>
-        <label class="chk"><input type="checkbox" id="vaultAuto" checked> تبديل تلقائي عند 429 (حد) أو 401/402 (مفتاح مرفوض أو رصيد صفر)</label>
-        <details class="vadd" id="vaultAdd">
-          <summary>+ إضافة مفتاح للمستودع</summary>
-          <div class="fld"><select id="vaultProv" aria-label="مزوّد المفتاح"></select></div>
-          <div class="fld"><input id="vaultName" type="text" placeholder="اسم وصفي (اختياري) — مثل: Groq أساسي" maxlength="48" autocomplete="off"></div>
-          <div class="fld"><input id="vaultBase" type="text" dir="ltr" placeholder="Base URL" spellcheck="false" autocomplete="off"></div>
-          <div class="fld"><input id="vaultModel" type="text" dir="ltr" placeholder="Model" spellcheck="false" autocomplete="off"></div>
-          <div class="fld"><input id="vaultKey" type="password" dir="ltr" placeholder="API Key" spellcheck="false" autocomplete="off"></div>
-          <div class="fld"><input id="vaultPri" type="number" min="1" max="99" step="1" dir="ltr" placeholder="الأولوية — 1 يُجرّب أولًا" inputmode="numeric"></div>
-          <div class="acts">
-            <button class="btn primary" id="vaultAddBtn" type="button">أضف للمستودع</button>
-            <button class="btn ghost" id="vaultClear" type="button">تفريغ الحقول</button>
-          </div>
-        </details>
-        <div class="acts">
-          <button class="btn" id="vaultPush" type="button">حفظ مشفّر في Supabase</button>
+        <div class="apiActs">
+          <button class="btn solid" id="vaultQuickAdd" type="button">
+            <svg viewBox="0 0 24 24" style="width:12px;height:12px;stroke:currentColor;fill:none;stroke-width:2.2" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg>
+            إضافة للمستودع
+          </button>
+          <button class="btn" id="apiConsole" type="button">
+            <svg viewBox="0 0 24 24" style="width:12px;height:12px;stroke:currentColor;fill:none;stroke-width:1.9" aria-hidden="true"><path d="M14 4h6v6M20 4l-8.5 8.5M18 14v5.5a1.5 1.5 0 0 1-1.5 1.5H5.5A1.5 1.5 0 0 1 4 19.5V8a1.5 1.5 0 0 1 1.5-1.5H11"/></svg>
+            جلب API
+          </button>
         </div>
+        <div class="note" id="dashStatus">بلا مفتاح — المساعد يجاوب من بيانات اللوحة</div>
+      </section>
+
+      <div class="hr"></div>
+
+      <!-- v54 · مستودع مفاتيح API — الواجهة المعتمدة: رأس مضغوط وبطاقات مفاتيح وتبديل دائري -->
+      <section class="vaultSec" id="vaultBlock">
+        <div class="vhead">
+          <h2>مستودع مفاتيح API</h2>
+          <span class="vpill" id="vaultSum">…</span>
+        </div>
+        <div class="vacts">
+          <button class="vbtn" id="vaultTestAll" type="button">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 11a8 8 0 1 0-2.3 5.7M20 5v6h-6"/></svg>
+            اختبر الكل
+          </button>
+          <button class="vbtn imp" id="vaultBulkBtn" type="button">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4v11M8 11l4 4 4-4M5 19h14"/></svg>
+            استيراد دفعة
+          </button>
+        </div>
+        <div class="vbulk" id="vaultBulk" hidden>
+          <textarea id="vaultBulkText" rows="4" placeholder="الصق المفاتيح هنا — كل مفتاح في سطر، أو مفصولة بمسافة أو فاصلة" spellcheck="false" autocomplete="off" aria-label="مفاتيح API للاستيراد"></textarea>
+          <div class="apiActs" style="margin-top:8px">
+            <button class="btn primary" id="vaultBulkAdd" type="button">إضافة المفاتيح</button>
+            <button class="btn ghost" id="vaultBulkClose" type="button">إلغاء</button>
+          </div>
+          <div class="bn" id="vaultBulkNote">يُتعرّف على المزوّد من بادئة المفتاح، والمكرر يُتخطّى. الإضافة تُشغّل التبديل التلقائي الدائري.</div>
+        </div>
+        <div class="vlist" id="vaultList"></div>
+        <div class="vempty" id="vaultEmpty">المستودع فاضي — أضف مفتاحك الأول بزر «إضافة للمستودع» أعلاه، أو «استيراد دفعة» للصق عدة مفاتيح مرة واحدة.</div>
+        <label class="chk" style="margin-top:10px;font-size:11.4px;align-items:flex-start"><input type="checkbox" id="vaultAuto" checked style="margin-top:2px"> <span>تبديل تلقائي دائري بين المفاتيح (يبدأ من #1 ويلف بعد #N)</span></label>
+        <div class="apiActs" style="margin-top:8px"><button class="btn" id="vaultPush" type="button">حفظ مشفّر في Supabase</button></div>
         <div class="vstat" id="vaultStat">المفاتيح تبقى في هذا المتصفح، وتُرفع مشفّرة (AES-GCM) مع إعدادات المساعد — لا يقرأها الزوار ولا تخزّنها السحابة مكشوفة.</div>
-      </div>
+      </section>
 
       <div class="block" id="patBlock">
         <div class="bt">GitHub Token (PAT) — اختياري</div>
@@ -5795,14 +5921,43 @@ refresh(false);
   var LS='inf_api_vault', LEG='inf_ai_cfg';
   /* مزوّدات المستودع: الثلاثة المطلوبة أولًا ثم المكمّلة ثم مزوّد مخصّص (OpenAI-compatible) */
   var VPROV=[
-    {id:'groq',n:'Groq',kind:'openai',base:'https://api.groq.com/openai/v1',model:'openai/gpt-oss-120b'},
-    {id:'gemini',n:'Google Gemini',kind:'gemini',base:'https://generativelanguage.googleapis.com/v1beta',model:'gemini-3.8-flash'},
-    {id:'cerebras',n:'Cerebras',kind:'openai',base:'https://api.cerebras.ai/v1',model:'gpt-oss-120b'},
-    {id:'openrouter',n:'OpenRouter',kind:'openai',base:'https://openrouter.ai/api/v1',model:'openrouter/free'},
-    {id:'mistral',n:'Mistral',kind:'openai',base:'https://api.mistral.ai/v1',model:'mistral-small-latest'},
-    {id:'github',n:'GitHub Models',kind:'openai',base:'https://models.github.ai/inference',model:'openai/gpt-4.1-mini'},
-    {id:'custom',n:'مزوّد مخصّص (OpenAI-compatible)',kind:'openai',base:'',model:''}
+    {id:'groq',n:'Groq',sn:'Groq',kind:'openai',base:'https://api.groq.com/openai/v1',model:'openai/gpt-oss-120b'},
+    {id:'gemini',n:'Google Gemini',sn:'Gemini',kind:'gemini',base:'https://generativelanguage.googleapis.com/v1beta',model:'gemini-3.8-flash'},
+    {id:'cerebras',n:'Cerebras',sn:'Cerebras',kind:'openai',base:'https://api.cerebras.ai/v1',model:'gpt-oss-120b'},
+    {id:'openrouter',n:'OpenRouter',sn:'OpenRouter',kind:'openai',base:'https://openrouter.ai/api/v1',model:'openrouter/free'},
+    {id:'mistral',n:'Mistral',sn:'Mistral',kind:'openai',base:'https://api.mistral.ai/v1',model:'mistral-small-latest'},
+    {id:'github',n:'GitHub Models',sn:'GitHub',kind:'openai',base:'https://models.github.ai/inference',model:'openai/gpt-4.1-mini'},
+    {id:'cloudflare',n:'Cloudflare Workers AI',sn:'Cloudflare',kind:'openai',base:'https://api.cloudflare.com/client/v4/accounts/{account_id}/ai/v1',model:'@cf/meta/llama-3.3-70b-instruct-fp8-fast'},
+    {id:'nvidia',n:'NVIDIA NIM',sn:'NVIDIA',kind:'openai',base:'https://integrate.api.nvidia.com/v1',model:'nvidia/nemotron-3-ultra-550b-a55b'},
+    {id:'deepseek',n:'DeepSeek',sn:'DeepSeek',kind:'openai',base:'https://api.deepseek.com/v1',model:'deepseek-chat'},
+    {id:'openai',n:'OpenAI',sn:'OpenAI',kind:'openai',base:'https://api.openai.com/v1',model:'gpt-4.1-mini'},
+    {id:'xai',n:'xAI',sn:'xAI',kind:'openai',base:'https://api.x.ai/v1',model:'grok-4'},
+    {id:'custom',n:'مزوّد مخصّص (OpenAI-compatible)',sn:'مخصّص',kind:'openai',base:'',model:''}
   ];
+  /* روابط صفحات المفاتيح لكل مزوّد — زر «جلب API» يفتح صفحة المزوّد المختار */
+  var CONSOLE={
+    groq:'https://console.groq.com/keys',
+    gemini:'https://aistudio.google.com/apikey',
+    openrouter:'https://openrouter.ai/settings/keys',
+    cohere:'https://dashboard.cohere.com/api-keys',
+    cerebras:'https://cloud.cerebras.ai/',
+    mistral:'https://console.mistral.ai/api-keys',
+    github:'https://github.com/settings/tokens',
+    cloudflare:'https://dash.cloudflare.com/profile/api-tokens',
+    nvidia:'https://build.nvidia.com/settings/api-keys',
+    deepseek:'https://platform.deepseek.com/api_keys',
+    kimi:'https://platform.moonshot.ai/console/api-keys',
+    openai:'https://platform.openai.com/api-keys',
+    anthropic:'https://console.anthropic.com/settings/keys',
+    xai:'https://console.x.ai/',
+    qwen:'https://bailian.console.alibabacloud.com/?apiKey=1',
+    sambanova:'https://cloud.sambanova.ai/apis',
+    siliconflow:'https://cloud.siliconflow.cn/account/ak',
+    modelscope:'https://modelscope.cn/my/myaccesstoken',
+    zai:'https://z.ai/manage-apikey/apikey-list',
+    requesty:'https://app.requesty.ai/api-keys',
+    ovh:'https://endpoints.ai.cloud.ovh.net/'
+  };
   var STL={ready:'جاهز',limit:'وصل للحد',error:'خطأ',untested:'لم يُختبر',off:'موقوف'};
 
   function $(id){ return document.getElementById(id); }
@@ -5851,9 +6006,12 @@ refresh(false);
     o.keys=o.keys.filter(function(k){ return k && k.id && k.pid; }).map(norm);
     o.auto=(o.auto!==false);
     if(!o.active || !find(o,o.active)){ var f=o.keys.slice().sort(cmp)[0]; o.active=f?f.id:''; }
+    /* v54 · مؤشر التبديل الدائري: المفتاح التالي في الدور (#1 → #2 → … → #N → #1) */
+    o.rr=String(o.rr||'');
+    if(o.rr && !find(o,o.rr)) o.rr='';
     return o;
   }
-  function save(o){ lsSet(LS, JSON.stringify({v:1, auto:o.auto!==false, active:o.active||'', keys:o.keys})); if(window.__dashSyncAssist){ try{ window.__dashSyncAssist(); }catch(e){} } }
+  function save(o){ lsSet(LS, JSON.stringify({v:1, auto:o.auto!==false, active:o.active||'', rr:o.rr||'', keys:o.keys})); if(window.__dashSyncAssist){ try{ window.__dashSyncAssist(); }catch(e){} } }
   function normPri(o){
     var arr=o.keys.slice().sort(cmp);
     arr.forEach(function(k,i){ k.pri=i+1; });
@@ -5877,7 +6035,10 @@ refresh(false);
   function activeKey(o){ var a=find(o,o.active); if(a && a.on!==false && a.key) return a; var on=o.keys.filter(function(k){return k.on!==false&&k.key;}).sort(cmp); return on[0]||null; }
   function label(en){
     var o=load(), on=o.keys.filter(function(k){ return k.on!==false&&k.key; }), a=activeKey(o);
-    return (en? 'Vault · '+on.length+(on.length===1?' key':' keys') : 'مستودع · '+on.length+' مفتاح')+(a? ' · '+prov(a.pid).n : '');
+    /* نعرض آخر مفتاح نجح فعلًا لا مجرد مؤشر الدور التالي */
+    var last=null; o.keys.forEach(function(k){ if(k.status==='ready' && (!last || (Number(k.okAt)||0)>(Number(last.okAt)||0))) last=k; });
+    var show=last||a;
+    return (en? 'Vault · '+on.length+(on.length===1?' key':' keys') : 'مستودع · '+on.length+' مفتاح')+(show? ' · '+prov(show.pid).n : '');
   }
 
   function stInfo(k){
@@ -5904,40 +6065,61 @@ refresh(false);
   function vs(msg,bad){ var e=$('vaultStat'); if(e){ e.textContent=msg; e.className='vstat'+(bad?' bad':''); } }
 
   function render(){
-    var o=load(), L=$('vaultList'), S=$('vaultSum');
+    var o=load(), L=$('vaultList'), S=$('vaultSum'), E=$('vaultEmpty');
     if(!L) return;
     var on=o.keys.filter(function(k){ return k.on!==false&&k.key; }), a=activeKey(o);
     if(S){
-      S.innerHTML = on.length
-        ? ('<b>'+on.length+'</b> مفتاح مفعّل'+(o.keys.length>on.length? ' من '+o.keys.length:'')+
-           ' · النشط: <b>'+esc(a? a.name : '—')+'</b> · '+(o.auto? 'التبديل التلقائي مفعّل':'التبديل التلقائي موقوف'))
-        : 'المستودع فاضي — أضف مفتاحًا من الأسفل، أو احفظ مفتاحك في «الذكاء الحي (API)» أعلاه وسيُرحّل تلقائيًا هنا.';
+      S.innerHTML=on.length
+        ? ('<b>'+on.length+'</b> مفعّل <i></i> <span class="ok">'+(o.auto? 'تلقائي <svg viewBox="0 0 24 24"><path d="M4 12.5l5 5L20 6.5"/></svg>':'يدوي')+'</span>')
+        : '<b>0</b> مفتاح <i></i> <span class="ok">فاضي</span>';
     }
+    if(E) E.hidden = !!o.keys.length;
     if($('vaultAuto')) $('vaultAuto').checked=!!o.auto;
     if(!o.keys.length){ L.innerHTML=''; return; }
     var arr=normPriSilent(o);
+    var ico={
+      bolt:'<svg viewBox="0 0 24 24"><path d="M13 2L4.5 13.5H11l-1 8.5 8.5-11.5H12l1-8.5z"/></svg>',
+      up:'<svg viewBox="0 0 24 24"><path d="M6 15l6-6 6 6"/></svg>',
+      down:'<svg viewBox="0 0 24 24"><path d="M6 9l6 6 6-6"/></svg>',
+      pause:'<svg viewBox="0 0 24 24"><path d="M9 5v14M15 5v14"/></svg>',
+      play:'<svg viewBox="0 0 24 24"><path d="M7 4.5l12 7.5-12 7.5z"/></svg>',
+      trash:'<svg viewBox="0 0 24 24"><path d="M4 7h16M9 7V5h6v2M6 7l1 13h10l1-13"/></svg>',
+      check:'<svg viewBox="0 0 24 24"><path d="M4 12.5l5 5L20 6.5"/></svg>',
+      x:'<svg viewBox="0 0 24 24"><path d="M7 7l10 10M17 7L7 17"/></svg>'
+    };
     L.innerHTML=arr.map(function(k,idx){
-      var st=stInfo(k), isAct=(a && k.id===a.id);
-      var P=prov(k.pid);
+      var isAct=(a && k.id===a.id);
+      var P=prov(k.pid), sn=P.sn||P.n;
       var model=String(k.model||P.model), base=String(k.base||P.base);
-      return '<div class="vrow'+(isAct?' act':'')+(k.on===false?' off':'')+'" data-id="'+esc(k.id)+'">'+
-        '<div class="vtop">'+
-          '<span class="vname">'+esc(k.name)+'</span>'+
-          '<span class="vprov">'+esc(P.n)+'</span>'+
-          '<span class="vmask" dir="ltr">'+esc(mask(k.key))+'</span>'+
-          '<span class="vst '+st.cls+'">'+esc(st.txt)+'</span>'+
-          (isAct? '<span class="vtag">النشط</span>':'')+
-          '<span class="vtag">الأولوية '+k.pri+'</span>'+
+      var bad=(k.on!==false && (k.status==='limit'||k.status==='error'));
+      var pill = k.on===false
+        ? '<span class="kp off">موقوف</span>'
+        : isAct ? '<span class="kp on"><b></b>نشط</span>'
+        : k.status==='ready' ? '<span class="kp rdy">'+ico.check+'جاهز</span>'
+        : bad ? '<span class="kp bad">'+ico.x+'خطأ</span>'
+        : '<span class="kp off">لم يُختبر</span>';
+      var err='';
+      if(bad && k.err) err='<span class="ke" title="'+esc(k.err)+'">'+ico.x+esc(String(k.err).slice(0,80))+'</span>';
+      else if(bad && k.cool && k.cool>now()) err='<span class="ke">'+ico.x+'مهلة '+esc(left(k.cool))+'</span>';
+      var nameHasProv=String(k.name).toLowerCase().indexOf(String(P.n).toLowerCase())===0 || String(k.name).toLowerCase().indexOf(String(sn).toLowerCase())===0;
+      return '<div class="vrow kc'+(isAct?' act':'')+(k.on===false?' off':'')+(bad?' err':'')+'" data-id="'+esc(k.id)+'">'+
+        '<div class="kh">'+
+          '<span class="rk">#'+(idx+1)+'</span>'+
+          '<span class="kn">'+esc(k.name)+(nameHasProv? '':' <em>· '+esc(sn)+'</em>')+'</span>'+
+          '<span class="km" dir="ltr">'+esc(mask(k.key))+'</span>'+
+          pill+
         '</div>'+
-        '<div class="vmeta" dir="ltr">'+esc(model)+'</div>'+
-        '<div class="vmeta vbase" dir="ltr">'+esc(base)+'</div>'+
-        (k.err? '<div class="vmeta">'+esc(k.err)+'</div>':'')+
-        '<div class="vbtns">'+
-          '<button type="button" data-a="test">اختبر</button>'+
-          '<button type="button" data-a="up"'+(idx===0?' disabled':'')+' title="رفع الأولوية">↑</button>'+
-          '<button type="button" data-a="down"'+(idx===arr.length-1?' disabled':'')+' title="خفض الأولوية">↓</button>'+
-          '<button type="button" data-a="toggle">'+(k.on===false? 'تفعيل':'إيقاف')+'</button>'+
-          '<button type="button" data-a="del" class="del">حذف</button>'+
+        '<div class="ks">'+
+          (model? '<span class="mc" title="'+esc(model)+'">'+esc(model)+'</span>':'')+
+          (base && base!==P.base? '<span class="mc" title="'+esc(base)+'">'+esc(base)+'</span>':'')+
+          err+
+        '</div>'+
+        '<div class="ka">'+
+          '<button class="a" type="button" data-a="test">'+ico.bolt+'اختبر</button><span class="sp"></span>'+
+          '<button class="a" type="button" data-a="up"'+(idx===0?' disabled':'')+' aria-label="رفع الأولوية" title="رفع الأولوية">'+ico.up+'</button><span class="sp"></span>'+
+          '<button class="a" type="button" data-a="down"'+(idx===arr.length-1?' disabled':'')+' aria-label="خفض الأولوية" title="خفض الأولوية">'+ico.down+'</button><span class="sp"></span>'+
+          '<button class="a" type="button" data-a="toggle">'+(k.on===false? ico.play+'تشغيل' : ico.pause+'إيقاف')+'</button><span class="sp"></span>'+
+          '<button class="a del" type="button" data-a="del">'+ico.trash+'حذف</button>'+
         '</div>'+
       '</div>';
     }).join('');
@@ -6040,9 +6222,28 @@ refresh(false);
       if(window.__dashRefreshCfg){ try{ window.__dashRefreshCfg(); }catch(e){} }
     }catch(e){}
   }
+  function nextId(o,id){
+    var arr=o.keys.filter(function(k){ return k.on!==false && String(k.key||'').trim(); }).sort(cmp);
+    if(!arr.length) return '';
+    var i=-1; for(var j=0;j<arr.length;j++){ if(arr[j].id===id){ i=j; break; } }
+    if(i<0) return arr[0].id;
+    return arr[(i+1)%arr.length].id;   /* الدورة تلف: من الأخير #N ترجع للأول #1 */
+  }
+  function rotOrder(o,startId){
+    var arr=o.keys.filter(function(k){ return k.on!==false && String(k.key||'').trim(); }).sort(cmp);
+    if(!arr.length) return [];
+    var i=0;
+    if(startId){ for(var j=0;j<arr.length;j++){ if(arr[j].id===startId){ i=j; break; } } }
+    var rot=arr.slice(i).concat(arr.slice(0,i));
+    var warm=[], cold=[];
+    rot.forEach(function(k){ ((k.cool && k.cool>now())? cold : warm).push(k); });
+    cold.sort(function(x,y){ return (x.cool||0)-(y.cool||0); });
+    return warm.concat(cold);
+  }
   function markOk(id){
     var o=load(), k=find(o,id); if(!k) return;
-    k.status='ready'; k.cool=0; k.err=''; k.okAt=now(); k.use=(Number(k.use)||0)+1; o.active=k.id;
+    k.status='ready'; k.cool=0; k.err=''; k.okAt=now(); k.use=(Number(k.use)||0)+1;
+    if(o.auto!==false){ o.active=k.id; o.rr=nextId(o,k.id); }   /* الدور ينتقل للمفتاح التالي دائريًا */
     save(o); render(); syncLegacy(k);
   }
   function markFail(id,e){
@@ -6050,27 +6251,23 @@ refresh(false);
     var st=e&&e.status;
     k.status=(st===429||st===402)? 'limit':'error';
     k.cool=now()+coolMs(e); k.err=errLine(e);
+    if(o.auto!==false) o.rr=nextId(o,k.id);   /* نتجاوز المفتاح المتعطل في الدورة */
     save(o); render();
   }
 
-  /* ---------- التبديل التلقائي ---------- */
+  /* ---------- التبديل التلقائي الدائري ---------- */
   function ask(q,ctx){
     var o=load();
-    var list=o.keys.filter(function(k){ return k.on!==false && String(k.key||'').trim(); });
-    if(!list.length) return Promise.reject({code:'nokey'});
-    var arr=list.slice().sort(cmp);
+    var order;
     if(o.auto===false){
       var a=activeKey(o);
-      arr=a? [a] : [arr[0]];
+      order=a? [a] : [];
     } else {
-      var idx=-1;
-      for(var i=0;i<arr.length;i++){ if(arr[i].id===o.active){ idx=i; break; } }
-      if(idx>0) arr=arr.slice(idx).concat(arr.slice(0,idx));
+      /* الدورة تبدأ من المفتاح التالي (o.rr) وتلف #1→#2→…→#N→#1، والمبرّد يُجرَّب آخر الدورة */
+      order=rotOrder(o, o.rr || o.active);
     }
-    var warm=[], cold=[];
-    arr.forEach(function(k){ ((k.cool&&k.cool>now())? cold : warm).push(k); });
-    cold.sort(function(x,y){ return (x.cool||0)-(y.cool||0); });
-    var order=warm.concat(cold), errs=[], tried=[];
+    if(!order.length) return Promise.reject({code:'nokey'});
+    var errs=[], tried=[];
     function step(i){
       if(i>=order.length) return Promise.reject({code:'allfail', items:errs});
       var k=order[i], P=prov(k.pid);
@@ -6113,20 +6310,30 @@ refresh(false);
     if($('vaultModel')) $('vaultModel').value=P.model;
     return P;
   }
-  function addKey(){
-    var pid=$('vaultProv')? $('vaultProv').value : 'groq';
-    var P=prov(pid), note='';
-    var key=String(($('vaultKey')&&$('vaultKey').value)||'').trim();
+  /* اسم متسلسل لكل مزوّد: Groq #1 · Groq #2 · Gemini #1 … */
+  function nameFor(o,P){
+    var sn=P.sn||P.n, n=1;
+    o.keys.forEach(function(x){ if(x.pid===P.id) n++; });
+    var name=sn+' #'+n, guard=0;
+    while(o.keys.some(function(x){ return x.name===name; }) && guard<99){ n++; name=sn+' #'+n; guard++; }
+    return name;
+  }
+  /* إضافة مفتاح من أي حقل: v={pid,name,base,model,key,pri} */
+  function addKeyFrom(v){
+    var o=load();
+    var pid=v.pid||'groq', P=prov(pid), note='';
+    var key=String(v.key||'').trim();
     if(!key) return vs('الصق المفتاح أولًا', true);
-    var baseRaw=String(($('vaultBase')&&$('vaultBase').value)||'').trim();
-    var modelRaw=String(($('vaultModel')&&$('vaultModel').value)||'').trim();
-    /* v53.1 · بادئة المفتاح تحدد المزوّد — إن كان الحقلان على الافتراضي نبدّل المزوّد أنفسنا،
-       وإن كان عنوانًا مخصّصًا صريحًا نتركه ونوضّح التنبيه بدل تخمينه */
+    if(o.keys.some(function(x){ return x.key===key; })) return vs('هذا المفتاح موجود أصلًا في المستودع — المكرر يُتخطّى', true);
+    var baseRaw=String(v.base||'').trim();
+    var modelRaw=String(v.model||'').trim();
+    /* v53.1 · بادئة المفتاح تحدد المزوّد — إن كان الحقلان على الافتراضي نبدّل المزوّد أنفسنا */
     var det=detect(key);
     if(det && det.pid!==pid){
       if(!inVault(det.pid)) return vs('المفتاح يبدو لمزوّد «'+det.n+'» غير المدرج في المستودع — اختر «مزوّد مخصّص» وأدخل Base URL وModel.', true);
       if(isBaseDefault(pid, baseRaw) && isModelDefault(pid, modelRaw)){
-        pid=det.pid; P=setProv(pid); baseRaw=P.base; modelRaw=P.model;
+        pid=det.pid; P=prov(pid); baseRaw=P.base; modelRaw=P.model;
+        if(!v.name) note=' · المزوّد '+P.n+' (من بادئة المفتاح)';
         vs('المفتاح يبدأ بـ«'+det.tag+'» لمزوّد '+P.n+' — اخترت المزوّد تلقائيًا.');
       } else {
         note=' · تنبيه: المفتاح يبدو لـ'+det.n+' لكن '+P.n+' بعنوان/موديل مخصّص — تأكد منهما.';
@@ -6135,22 +6342,117 @@ refresh(false);
     var base=String(baseRaw || P.base);
     var model=String(modelRaw || P.model);
     if(!base || !model) return vs('المزوّد المخصّص يحتاج Base URL وModel', true);
-    var o=load();
-    var same=o.keys.filter(function(x){ return x.pid===pid; }).length;
-    var name=String((($('vaultName')&&$('vaultName').value)||'').trim()) || (P.n+(same? ' #'+(same+1):''));
-    var pri=Number(($('vaultPri')&&$('vaultPri').value)) || (o.keys.length+1);
+    var name=String(v.name||'').trim() || nameFor(o,P);
+    var pri=Number(v.pri) || (o.keys.length+1);
     var rec=norm({id:nid(), name:name, pid:pid, kind:P.kind, base:base, model:model, key:key, pri:pri, on:true, status:'untested'});
     o.keys.push(rec);
     if(!o.active) o.active=rec.id;
+    if(!o.rr) o.rr=rec.id;
+    o.auto=true;   /* الإضافة تُشغّل التبديل التلقائي الدائري */
     save(o);
-    if($('vaultKey')) $('vaultKey').value='';
-    if($('vaultName')) $('vaultName').value='';
-    if($('vaultPri')) $('vaultPri').value='';
     render();
-    vs('أُضيف «'+name+'» — أختبره الآن.'+note, !!note);
+    vs('أُضيف «'+name+'» — التبديل التلقائي مفعّل، والدورة تلف بين كل المفاتيح.'+note, !!note);
     var tp=testKey(rec.id,true);
-    /* نتيجة الاختبار تستبدل السطر؛ نُبقي التنبيه ملحوقًا بها ليراه المستخدم */
     if(note && tp && typeof tp.then==='function') tp.then(function(){ var e=$('vaultStat'); if(e && e.textContent.indexOf(note)<0) e.textContent+=note; });
+    return rec;
+  }
+  /* إضافة سريعة من حقول «الذكاء الحي (API)» أعلاه */
+  function quickAdd(){
+    var keyEl=$('dashKey'), key=keyEl? String(keyEl.value||'').trim():'';
+    if(!key){
+      vs('الصق المفتاح في حقل API Key أعلاه، ثم اضغط «إضافة للمستودع»', true);
+      try{ if(keyEl) keyEl.focus(); }catch(e){}
+      return;
+    }
+    var pid=($('dashProv')&&$('dashProv').value)||'groq';
+    var rec=addKeyFrom({pid:pid, base:($('dashBase')&&$('dashBase').value)||'', model:($('dashModel')&&$('dashModel').value)||'', key:key, pri:0});
+    if(rec && keyEl) keyEl.value='';
+    if(rec && window.__dashRefreshCfg){ try{ window.__dashRefreshCfg(); }catch(e){} }
+  }
+  /* الإضافة اليدوية القديمة (تفضي إلى نفس المسار؛ تبقى للاختبارات ولأي واجهة سابقة) */
+  function addKey(){
+    if(!$('vaultKey')) return;
+    var rec=addKeyFrom({
+      pid:$('vaultProv')? $('vaultProv').value : 'groq',
+      name:($('vaultName')&&$('vaultName').value)||'',
+      base:($('vaultBase')&&$('vaultBase').value)||'',
+      model:($('vaultModel')&&$('vaultModel').value)||'',
+      key:($('vaultKey')&&$('vaultKey').value)||'',
+      pri:Number(($('vaultPri')&&$('vaultPri').value))||0
+    });
+    if(rec){
+      if($('vaultKey')) $('vaultKey').value='';
+      if($('vaultName')) $('vaultName').value='';
+      if($('vaultPri')) $('vaultPri').value='';
+    }
+  }
+  /* ---------- استيراد دفعة ---------- */
+  var BULK_OPEN=false;
+  function toggleBulk(force){
+    var p=$('vaultBulk'); if(!p) return;
+    BULK_OPEN=(force===undefined)? !BULK_OPEN : !!force;
+    p.hidden=!BULK_OPEN;
+    if(BULK_OPEN){ try{ $('vaultBulkText').focus(); }catch(e){} }
+    else { var t=$('vaultBulkText'); if(t) t.value=''; }
+  }
+  function toksOf(s){
+    return String(s||'').split(/[\s,;،؛]+/).map(function(t){
+      return t.replace(/^[\s'"“”‘’()\[\]<>]+|[\s'"“”‘’()\[\]<>]+$/g,'');
+    }).filter(function(t){ return t && t.length>=6 && /^[A-Za-z0-9._\-]+$/.test(t); });
+  }
+  function bulkAdd(){
+    var ta=$('vaultBulkText'); if(!ta) return;
+    var tk=toksOf(ta.value);
+    if(!tk.length){ vs('ما لقيت مفاتيح في النص — الصقها مفتاحًا في كل سطر أو مفصولة بمسافة.', true); return; }
+    var o=load();
+    var have={}; o.keys.forEach(function(k){ if(k.key) have[k.key]=1; });
+    var added=[], dup=0, unknown=0;
+    tk.forEach(function(s){
+      if(have[s]){ dup++; return; }
+      var det=detect(s);
+      if(!det || !inVault(det.pid)){ unknown++; return; }
+      var P=prov(det.pid);
+      o.keys.push(norm({id:nid(), name:nameFor(o,P), pid:P.id, kind:P.kind, base:P.base, model:P.model, key:s, pri:o.keys.length+1, on:true, status:'untested'}));
+      have[s]=1; added.push(P);
+    });
+    if(!added.length){
+      var msg0='ما أُضيف مفتاح جديد'+(dup? ' — '+dup+' مكرر موجود':'')+(unknown? ' — '+unknown+' غير معروف':'')+'.';
+      vs(msg0, true); toast(msg0, true); return;
+    }
+    o.auto=true;
+    if(!o.active) o.active=o.keys[0].id;
+    if(!o.rr) o.rr=o.keys[0].id;
+    save(o); render(); toggleBulk(false);
+    var by={}; added.forEach(function(P){ var n=P.sn||P.n; by[n]=(by[n]||0)+1; });
+    var parts=Object.keys(by).map(function(n){ return by[n]+' '+n; }).join(' · ');
+    var msg='✓ تم إضافة '+added.length+' مفاتيح ('+parts+')'+(dup? ' · تخطّيت '+dup+' مكرر':'')+(unknown? ' · '+unknown+' غير معروف':'');
+    vs(msg + ' · التبديل التلقائي الدائري مفعّل (يبدأ من #1 ويلف بعد #N).');
+    toast(msg);
+  }
+  /* ---------- اختبر الكل ---------- */
+  function testAll(){
+    var o=load();
+    var ids=normPriSilent(o).filter(function(k){ return k.on!==false; }).map(function(k){ return k.id; });
+    if(!ids.length) return vs('المستودع فاضي — أضف مفتاحًا أولًا', true);
+    var i=0, okN=0, badN=0;
+    vs('... جاري اختبار '+ids.length+' مفتاح');
+    (function step(){
+      if(i>=ids.length){ vs('✓ انتهى الاختبار: '+okN+' يعمل · '+badN+' يحتاج مراجعة', badN>0); render(); return; }
+      var id=ids[i++];
+      vs('... اختبار '+i+' من '+ids.length);
+      testKey(id,true).then(function(r){ r? okN++ : badN++; step(); }, function(){ badN++; step(); });
+    })();
+  }
+  /* ---------- جلب API: صفحة مفاتيح المزوّد المختار ---------- */
+  function openConsole(){
+    var sel=$('dashProv');
+    var pid=sel? sel.value : 'gemini';
+    var label=sel && sel.options && sel.selectedIndex>=0? sel.options[sel.selectedIndex].text : pid;
+    var url=CONSOLE[pid];
+    if(!url){ toast('ما عندي صفحة مفاتيح لهذا المزوّد — افتح موقعه الرسمي وسجّل دخولك', true); return; }
+    try{ window.open(url,'_blank','noopener'); }catch(e){ try{ location.href=url; }catch(e2){} }
+    if($('dashStatus')) $('dashStatus').textContent='فتحت صفحة مفاتيح '+String(label).replace(/\s*—.*$/,'')+' في تبويب جديد — انسخ المفتاح والصقه فوق ثم اضغط «إضافة للمستودع».';
+    vs('صفحة مفاتيح '+String(label).replace(/\s*—.*$/,'')+' انفتحت في تبويب جديد.');
   }
   function move(id,dir){
     var o=load(); var arr=normPri(o);
@@ -6167,6 +6469,7 @@ refresh(false);
       var nx=o.keys.filter(function(x){ return x.id!==id && x.on!==false; })[0];
       o.active=nx? nx.id : '';
     }
+    if(o.rr===id) o.rr=nextId(o,id)||'';   /* مؤشر الدورة لا يقف على مفتاح موقوف */
     save(o); render();
     vs((k.on!==false? 'فُعّل «':'أُوقف «')+k.name+'»');
   }
@@ -6175,6 +6478,7 @@ refresh(false);
     if(typeof confirm==='function' && !confirm('تحذف «'+k.name+'» من المستودع؟ المفتاح نفسه عند المزوّد لا يُمسح.')) return;
     o.keys=o.keys.filter(function(x){ return x.id!==id; });
     if(o.active===id) o.active=(o.keys.slice().sort(cmp)[0]||{}).id||'';
+    if(o.rr===id || !find(o,o.rr)) o.rr=nextId(o,id)||'';
     save(o); render();
     vs('انحذف «'+k.name+'» من المستودع');
   }
@@ -6189,6 +6493,15 @@ refresh(false);
     sel.addEventListener('change', fill);
   }
   if($('vaultAddBtn')) $('vaultAddBtn').addEventListener('click', addKey);
+  if($('vaultQuickAdd')) $('vaultQuickAdd').addEventListener('click', quickAdd);
+  if($('apiConsole')) $('apiConsole').addEventListener('click', openConsole);
+  if($('vaultTestAll')) $('vaultTestAll').addEventListener('click', testAll);
+  if($('vaultBulkBtn')) $('vaultBulkBtn').addEventListener('click', function(){ toggleBulk(); });
+  if($('vaultBulkClose')) $('vaultBulkClose').addEventListener('click', function(){ toggleBulk(false); });
+  if($('vaultBulkAdd')) $('vaultBulkAdd').addEventListener('click', bulkAdd);
+  if($('vaultBulkText')) $('vaultBulkText').addEventListener('keydown', function(ev){
+    if((ev.ctrlKey||ev.metaKey) && ev.key==='Enter'){ ev.preventDefault(); bulkAdd(); }
+  });
   /* اللصق يستدعي input: نبدّل المزوّد لحظيًا إذا كانت البادئة معروفة والحقول على الافتراضي */
   if($('vaultKey')) $('vaultKey').addEventListener('input', function(){
     var det=detect(this.value); if(!det) return;
@@ -6197,6 +6510,16 @@ refresh(false);
     if(!isBaseDefault(cur, $('vaultBase')&&$('vaultBase').value) || !isModelDefault(cur, $('vaultModel')&&$('vaultModel').value)) return;
     var P=setProv(det.pid);
     vs('المفتاح يبدأ بـ«'+det.tag+'» — حوّلت المزوّد إلى '+P.n+' تلقائيًا. اضغط «أضف للمستودع».');
+  });
+  /* v54 · لصق المفتاح في حقل API الرئيسي يبدّل المزوّد في النموذج فورًا (نفس قاعدة البادئة) */
+  if($('dashKey')) $('dashKey').addEventListener('input', function(){
+    var det=detect(this.value); if(!det) return;
+    var sel=$('dashProv'); if(!sel) return;
+    var opt=null; for(var i=0;i<sel.options.length;i++){ if(sel.options[i].value===det.pid){ opt=sel.options[i]; break; } }
+    if(!opt || sel.value===det.pid) return;
+    sel.value=det.pid;
+    try{ sel.dispatchEvent(new Event('change')); }catch(e){}
+    if($('dashStatus')) $('dashStatus').textContent='المفتاح يبدأ بـ«'+det.tag+'» — اخترت '+opt.text+' تلقائيًا. اضغط «إضافة للمستودع».';
   });
   if($('vaultClear')) $('vaultClear').addEventListener('click', function(){
     if($('vaultName')) $('vaultName').value='';
@@ -6235,12 +6558,15 @@ refresh(false);
   });
 
   window.__dashVaultUI=render;
+  window.__dashVaultBulk={add:bulkAdd,testAll:testAll,quickAdd:quickAdd,consoleUrl:function(pid){ return CONSOLE[pid]||''; }};
   window.__dashAIVault={
     ready:ready,
     ask:ask,
     label:label,
     errText:errText,
     keys:function(){ return load().keys.slice(); },
+    state:function(){ var o=load(); return {auto:o.auto,active:o.active,rr:o.rr,keys:o.keys.slice()}; },
+    next:function(id){ var o=load(); return nextId(o,id); },
     test:testKey
   };
 

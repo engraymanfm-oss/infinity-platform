@@ -100,20 +100,24 @@ with sync_playwright() as p:
     check("الواجهة تعرض المفتاح المرحّل", "المفتاح الأساسي" in page.inner_html("#vaultList"))
     check("مفتاح الإعداد القديم ما انمسح", page.evaluate("()=>!!JSON.parse(localStorage.getItem('inf_ai_cfg')).key"))
 
-    # إضافة مفتاح Groq عبر الواجهة
-    page.evaluate("()=>{ document.getElementById('assistModal').classList.add('on'); document.getElementById('vaultAdd').open=true; }")
+    # إضافة مفتاح Groq عبر الواجهة الجديدة: لصقه في حقل API والضغط على «إضافة للمستودع»
+    page.evaluate("()=>{ document.getElementById('assistModal').classList.add('on'); }")
     page.wait_for_timeout(300)
-    page.select_option("#vaultProv", "groq")
-    page.fill("#vaultName", "Groq أساسي")
-    page.fill("#vaultKey", "gsk_NEWKEY9988")
-    page.evaluate("()=>document.getElementById('vaultAddBtn').click()")
-    page.wait_for_timeout(1200)
+    page.fill("#dashKey", "gsk_NEWKEY9988")
+    page.wait_for_timeout(250)
+    check("لصق gsk_ يبدّل مزوّد النموذج إلى Groq", page.input_value("#dashProv") == "groq", page.input_value("#dashProv"))
+    page.evaluate("()=>document.getElementById('vaultQuickAdd').click()")
+    page.wait_for_timeout(1600)
     st = page.evaluate("()=>JSON.parse(localStorage.getItem('inf_api_vault'))")
     check("أُضيف المفتاح من الواجهة", len(st["keys"]) == 2, [k["name"] for k in st["keys"]])
     groq = [k for k in st["keys"] if k["key"] == "gsk_NEWKEY9988"][0]
     check("اختبار الإضافة التلقائي أعطى جاهز", groq["status"] == "ready", groq["status"])
     check("المفتاح مقنّع في الصفحة", "gsk_NEWKEY9988" not in page.inner_html("#vaultList"))
-    check("الملخص يذكر التبديل التلقائي", "التبديل التلقائي مفعّل" in page.inner_text("#vaultSum"))
+    check("الحقل انمسح بعد الإضافة", page.input_value("#dashKey") == "")
+    vs_txt = page.inner_text("#vaultSum")
+    check("الملخص يعرض مفعّل وتلقائي", "مفعّل" in vs_txt and "تلقائي" in vs_txt, vs_txt)
+    check("بطاقات المستودع الجديدة ظاهرة", page.evaluate("()=>document.querySelectorAll('#vaultList .kc').length") == 2)
+    check("زر إضافة للمستودع و جلب API موجودان", page.evaluate("()=>!!document.getElementById('vaultQuickAdd') && !!document.getElementById('apiConsole')"))
 
     # الرفع المشفّر
     page.evaluate("()=>{ document.getElementById('assistModal').classList.add('on'); document.getElementById('dashSyncPw').value='testpass123'; }")
@@ -146,7 +150,7 @@ with sync_playwright() as p:
       const V=JSON.parse(localStorage.getItem('inf_api_vault'));
       const g=V.keys.find(k=>k.pid==='groq'), m=V.keys.find(k=>k.pid==='gemini');
       m.pri=1; g.pri=2; m.status='untested'; m.cool=0; g.status='untested'; g.cool=0;
-      V.active=m.id; localStorage.setItem('inf_api_vault', JSON.stringify(V));
+      V.active=m.id; V.rr=m.id; localStorage.setItem('inf_api_vault', JSON.stringify(V));
     }""")
     page.wait_for_timeout(300)
     page.evaluate("()=>{ document.getElementById('acIn').value='اكتب جملة ترحيب قصيرة لضيف جديد'; document.getElementById('acForm').dispatchEvent(new Event('submit',{cancelable:true,bubbles:true})); }")
@@ -162,6 +166,45 @@ with sync_playwright() as p:
     leg = page.evaluate("()=>JSON.parse(localStorage.getItem('inf_ai_cfg'))")
     check("الإعداد القديم تزامن مع المفتاح الناجح", leg.get("key") == "gsk_NEWKEY9988" and leg.get("pid") == "groq", leg)
     check("سطر حالة المساعد يعرض المستودع", "مستودع" in page.inner_text("#acMeta"), page.inner_text("#acMeta"))
+
+    # ---------- v54 · «جلب API» يفتح صفحة مفاتيح المزوّد المختار ----------
+    page.evaluate("()=>{ window.__opened=[]; window.open=function(u){ window.__opened.push(String(u)); return null; }; }")
+    for pid, url in [("groq", "https://console.groq.com/keys"),
+                     ("gemini", "https://aistudio.google.com/apikey"),
+                     ("openrouter", "https://openrouter.ai/settings/keys"),
+                     ("cerebras", "https://cloud.cerebras.ai/")]:
+        page.evaluate("()=>{ document.getElementById('assistModal').classList.add('on'); }")
+        page.select_option("#dashProv", pid)
+        page.evaluate("()=>document.getElementById('apiConsole').click()")
+        page.wait_for_timeout(200)
+        opened = page.evaluate("()=>window.__opened[window.__opened.length-1]")
+        check("جلب API يفتح صفحة " + pid, opened == url, opened)
+
+    # ---------- v54 · استيراد دفعة ----------
+    page.evaluate("()=>{ const o=JSON.parse(localStorage.getItem('inf_api_vault')); o.auto=false; localStorage.setItem('inf_api_vault',JSON.stringify(o)); window.__dashVaultUI(); }")
+    page.evaluate("()=>{ document.getElementById('assistModal').classList.add('on'); document.getElementById('vaultBulkBtn').click(); }")
+    page.wait_for_timeout(250)
+    check("زر استيراد دفعة يفتح لوحة اللصق", page.evaluate("()=>!document.getElementById('vaultBulk').hidden"))
+    check("حقل اللصق يبدأ فارغًا", page.evaluate("()=>document.getElementById('vaultBulkText').value===''"))
+    page.fill("#vaultBulkText", "gsk_test1  AQ.test2,\nsk-or-test3\n gsk_test1 \nzzz-not-a-key")
+    page.evaluate("()=>document.getElementById('vaultBulkAdd').click()")
+    page.wait_for_timeout(700)
+    st = page.evaluate("()=>JSON.parse(localStorage.getItem('inf_api_vault'))")
+    names = [k["name"] for k in st["keys"]]
+    check("استورد 3 مفاتيح وتخطّى المكرر", len(st["keys"]) == 5, names)
+    check("الاستيراد يُشغّل التبديل التلقائي", st["auto"] is True, st["auto"])
+    check("أسماء متسلسلة لكل مزوّد", "Groq #2" in names and "Gemini #2" in names and "OpenRouter #1" in names, names)
+    summ = page.inner_text("#vaultStat")
+    check("ملخص الاستيراد يعدّ المزوّدين", ("تم إضافة 3 مفاتيح" in summ) and ("Groq" in summ) and ("Gemini" in summ) and ("OpenRouter" in summ), summ)
+    check("المكرر وغير المعروف مذكوران", "مكرر" in summ and "غير معروف" in summ, summ)
+    check("الحقل انمسح واللوحة انطوت", page.evaluate("()=>document.getElementById('vaultBulkText').value==='' && document.getElementById('vaultBulk').hidden"))
+    check("لا مفتاح خام في الصفحة", ("gsk_test1" not in page.inner_html("#vaultList")) and ("AQ.test2" not in page.inner_html("#vaultList")))
+    check("المفاتيح الجديدة ظاهرة كبطاقات", page.evaluate("()=>document.querySelectorAll('#vaultList .kc').length") == 5)
+
+    # ---------- v54 · اختبر الكل ----------
+    page.evaluate("()=>document.getElementById('vaultTestAll').click()")
+    page.wait_for_function("()=>/انتهى الاختبار/.test(document.getElementById('vaultStat').textContent||'')", timeout=20000)
+    check("اختبر الكل يفحص كل المفاتيح ويكتب الملخص", "انتهى الاختبار" in page.inner_text("#vaultStat"), page.inner_text("#vaultStat"))
 
     print("\nأخطاء JS في الصفحة:", len(page_errors))
     for e in page_errors[:6]:
