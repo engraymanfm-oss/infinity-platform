@@ -5945,7 +5945,8 @@ refresh(false);
         acts.push({t:'open',url:p.site,label:'🌐 '+hyEnName(p.id)});
       });
 
-      out.push((en?'**Summary:** ':'**الخلاصة:** ')+C.platforms.length+(en?' repos · ':' مستودعات · ')+(bad? bad+(en?' blocking':' حرج') : (en?'0 blocking':'0 حرج'))+' · '+warn+(en?' notes':' ملاحظة')+' · '+(en?'live sites probed from this browser':'المواقع الحية مفحوصة من هذا المتصفح'));
+      var platN=C.platforms.length+(Lc?1:0);
+      out.push((en?'**Summary:** ':'**الخلاصة:** ')+platN+(en?' platforms · ':' منصات · ')+(bad? bad+(en?' blocking':' حرج') : (en?'0 blocking':'0 حرج'))+' · '+warn+(en?' notes':' ملاحظة')+' · '+(en?'live sites probed from this browser':'المواقع الحية مفحوصة من هذا المتصفح'));
       if(scope==='all') out.push(en?'_Code fixes and PRs stay with your Pickle assistant; this engine only detects, heals local state and prepares the report._'
                                 : '_إصلاح الكود وفتح/دمج PR يتولاه مساعد Pickle؛ هذا المحرّك يكشف، يعالج الحالة المحلية، ويجهّز التقرير._');
       var text=out.join('\n\n');
