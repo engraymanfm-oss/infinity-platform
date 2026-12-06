@@ -9615,12 +9615,23 @@ function pickerMount(){
       out.sort((a, b) => (b.score - a.score) || (a.ix - b.ix));
       return out.slice(0, 3);
     };
-    /* لا نرجّع نتيجة فاضية أبدًا: نوسّع الشرط الأضيق أولًا ونبيّن ما وُسّع */
-    const relaxed = [];
-    let res = pick({});
-    if(!res.length && prioList){ res = pick({prio:true}); if(res.length) relaxed.push('الأولوية'); }
-    if(!res.length && budget.id !== 'any'){ res = pick({prio:true, budget:true}); if(res.length) relaxed.push('الميزانية'); }
-    if(!res.length){ res = pick({prio:true, budget:true, must:true}); if(res.length) relaxed.push('شرط الهدف'); }
+    /* نضمن ثلاث بطاقات دائمًا: نأخذ المطابق تمامًا أولًا، ثم نوسّع الشرط الأضيق
+       تدريجيًا حتى نكمل ثلاث، ونبيّن للمستخدم ما وُسّع */
+    const res = [], seen = {}, relaxed = [];
+    const take = (list, tag) => {
+      for(let k = 0; k < list.length; k++){
+        if(res.length >= 3) return;
+        const x = list[k];
+        if(seen[x.n]) continue;
+        seen[x.n] = 1; res.push(x);
+        if(tag && relaxed.indexOf(tag) < 0) relaxed.push(tag);
+      }
+    };
+    take(pick({}), '');
+    if(res.length < 3 && prioList) take(pick({prio:true}), 'الأولوية');
+    if(res.length < 3 && budget.id !== 'any') take(pick({prio:true, budget:true}), 'الميزانية');
+    if(res.length < 3) take(pick({prio:true, budget:true, must:true}), 'شرط الهدف');
+    res.sort((a, b) => (b.score - a.score) || (a.ix - b.ix));
 
     const head = sumHTML() + '<div class="apQ">4 · أفضل 3 تطبيقات <small>بترتيب التوافق مع اختيارك</small></div>';
     if(!res.length){
@@ -9641,7 +9652,7 @@ function pickerMount(){
         + '</article>';
     }).join('');
     const note = relaxed.length
-      ? 'وسّعنا الشرط تلقائيًا (' + relaxed.join(' · ') + ') لأن ما فيه أداة تجمع كل اختياراتك معًا — هذي أقرب ثلاث أدوات لطلبك في البيانات.'
+      ? 'بعض اختياراتك ما لقى لها ثلاث أدوات مطابقة، فوسّعنا (' + relaxed.join(' · ') + ') تدريجيًا حتى نكمل لك أفضل 3 — والترتيب بدرجة المحور نفسه.'
       : 'النسبة هي درجة المحور نفسه في «المقارن التفاعلي» — نفس المحور ونفس الأرقام ونفس الترتيب. الميزانية والأولوية تضيّق المرشحين فقط ولا تغيّر ترتيب الباقي.';
     paint(head + '<div class="apGrid">' + cards + '</div>'
       + '<div class="apNote">' + note + ' <button type="button" class="apBack" data-reset="1">↺ من جديد</button></div>');
