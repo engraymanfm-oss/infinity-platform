@@ -1,0 +1,222 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>سياسة الخصوصية · منصات Infinity</title>
+<meta name="description" content="سياسة الخصوصية لمنصات Infinity: Infinity Platform وInfinity Perfume وInfinity Family وInfinity Dashboard.">
+<link rel="icon" href="icons/favicon-64.png" type="image/png">
+<link rel="apple-touch-icon" href="icons/icon-192.png">
+<style>
+  @font-face{font-family:'STC Forward';font-style:normal;font-weight:300;font-display:swap;src:url('fonts/STCForward-Light.woff2') format('woff2')}
+  @font-face{font-family:'STC Forward';font-style:normal;font-weight:400;font-display:swap;src:url('fonts/STCForward-Regular.woff2') format('woff2')}
+  @font-face{font-family:'STC Forward';font-style:normal;font-weight:500;font-display:swap;src:url('fonts/STCForward-Medium.woff2') format('woff2')}
+  @font-face{font-family:'STC Forward';font-style:normal;font-weight:700;font-display:swap;src:url('fonts/STCForward-Bold.woff2') format('woff2')}
+  :root{
+    --cream:#DED6C2; --gold:#F0E1C4; --dim:#9FB0C6; --line:rgba(240,225,196,.18);
+    --blue:#7FB2E5; --mid:#3875B0; --deep:#0B3C7A; --ink:#00224B;
+  }
+  *{box-sizing:border-box}
+  html{scroll-behavior:smooth}
+  body{
+    margin:0; padding:0 18px 56px;
+    background:radial-gradient(120% 80% at 50% 0%, #0A2A52 0%, #00172F 55%, #000D1C 100%) fixed;
+    color:var(--cream);
+    font-family:'STC Forward', system-ui, -apple-system, 'Segoe UI', Tahoma, sans-serif;
+    font-weight:400; font-size:15px; line-height:1.95;
+    -webkit-font-smoothing:antialiased;
+  }
+  .wrap{max-width:820px; margin:0 auto}
+  header.hero{padding:44px 0 26px; text-align:center}
+  .mark{width:92px; height:56px; display:block; margin:0 auto 10px; filter:drop-shadow(0 0 14px rgba(127,178,229,.5))}
+  .brand{font-size:13px; letter-spacing:.32em; text-transform:uppercase; color:var(--blue); margin:0 0 4px}
+  h1{font-size:26px; line-height:1.4; margin:0 0 8px; color:var(--gold); font-weight:700}
+  .updated{font-size:12.5px; color:var(--dim); margin:0}
+  .rule{height:1px; background:linear-gradient(90deg, transparent, rgba(240,225,196,.35), transparent); margin:26px 0 8px; border:0}
+  nav.tabs{display:flex; gap:10px; justify-content:center; flex-wrap:wrap; margin:22px 0 30px}
+  nav.tabs a{
+    display:inline-block; padding:9px 20px; border-radius:999px; font-size:13.5px; font-weight:500;
+    text-decoration:none; color:var(--cream); border:1px solid rgba(127,178,229,.4);
+    background:rgba(11,60,122,.35); transition:background .2s, border-color .2s;
+  }
+  nav.tabs a:hover{background:rgba(11,60,122,.6)}
+  nav.tabs a.on{border-color:rgba(240,225,196,.65); background:rgba(240,225,196,.12); color:var(--gold)}
+  section.card{
+    border:1px solid var(--line); border-radius:20px; padding:26px 24px;
+    background:linear-gradient(180deg, rgba(11,60,122,.34), rgba(2,14,28,.62));
+    box-shadow:0 18px 44px rgba(0,0,0,.32);
+    margin-bottom:18px;
+  }
+  section.card > h2{
+    font-size:17.5px; font-weight:700; color:var(--gold); margin:0 0 12px;
+    display:flex; align-items:center; gap:10px;
+  }
+  section.card > h2 .n{
+    flex:0 0 auto; width:26px; height:26px; border-radius:50%; display:grid; place-items:center;
+    font-size:12px; font-weight:700; color:#08213C; background:linear-gradient(180deg,#F3E6CC,#D9C49A);
+  }
+  p{margin:0 0 12px}
+  p:last-child{margin-bottom:0}
+  ul{margin:0 0 12px; padding-inline-start:20px}
+  li{margin-bottom:7px}
+  strong{color:#F6EEDB; font-weight:500}
+  a{color:var(--blue)}
+  a:hover{color:var(--gold)}
+  .apps{display:flex; flex-wrap:wrap; gap:8px; margin:10px 0 14px; padding:0; list-style:none}
+  .apps li{
+    margin:0; padding:5px 13px; border-radius:999px; font-size:12.5px;
+    border:1px solid rgba(127,178,229,.32); background:rgba(8,59,113,.35); color:#CBD9E8;
+  }
+  .note{
+    border-inline-start:3px solid rgba(240,225,196,.55); padding:2px 14px 2px 0;
+    margin:14px 0 0; font-size:13.5px; color:#C9D5E3;
+  }
+  .en{direction:ltr; text-align:left; font-family:system-ui,-apple-system,'Segoe UI',Tahoma,sans-serif}
+  .en h2{color:#F0E1C4}
+  footer{text-align:center; padding:30px 0 0; font-size:12.5px; color:#7D8FA8}
+  footer .sig{display:inline-flex; align-items:center; gap:9px; color:#A9BBD0; margin-bottom:8px}
+  footer .sig b{font-weight:500; letter-spacing:.06em}
+  footer .infty{font-size:19px; color:var(--gold); line-height:1}
+  @media (max-width:520px){
+    body{font-size:14.5px; padding:0 14px 44px}
+    h1{font-size:22px}
+    section.card{padding:20px 17px; border-radius:16px}
+    header.hero{padding:32px 0 18px}
+  }
+  @media print{
+    body{background:#fff; color:#111}
+    section.card{box-shadow:none; border-color:#ccc; background:#fff}
+    h1,section.card>h2,strong{color:#000}
+    nav.tabs{display:none}
+  }
+</style>
+</head>
+<body>
+<div class="wrap">
+
+  <header class="hero">
+    <svg class="mark" viewBox="0 0 200 120" aria-hidden="true">
+      <defs><linearGradient id="g" x1="0" y1="0" x2="1" y2="1">
+        <stop offset="0" stop-color="#9FCBFF"/><stop offset=".5" stop-color="#3875B0"/><stop offset="1" stop-color="#F0E1C4"/>
+      </linearGradient></defs>
+      <path d="M100 60 C100 18 160 18 160 60 C160 102 100 102 100 60 C100 18 40 18 40 60 C40 102 100 102 100 60 Z"
+            fill="none" stroke="url(#g)" stroke-width="9" stroke-linecap="round"/>
+    </svg>
+    <p class="brand">Infinity</p>
+    <h1>سياسة الخصوصية</h1>
+    <p class="updated">آخر تحديث: 6 ديسمبر 2026</p>
+  </header>
+
+  <nav class="tabs" aria-label="صفحات المنصات">
+    <a href="index.html">المنصة</a>
+    <a class="on" href="privacy.html" aria-current="page">سياسة الخصوصية</a>
+    <a href="terms.html">شروط الاستخدام</a>
+  </nav>
+
+  <section class="card">
+    <h2><span class="n">1</span> نطاق هذه السياسة</h2>
+    <p>تنطبق هذه السياسة على تطبيقات ومنصات <strong>Infinity</strong> التي يقدّمها <strong>The ∞ Engineer</strong>:</p>
+    <ul class="apps">
+      <li>Infinity Platform</li>
+      <li>Infinity Perfume</li>
+      <li>Infinity Family</li>
+      <li>Infinity Dashboard</li>
+    </ul>
+    <p>وهي تشرح أي معلومات نجمعها عند استخدامك هذه المنصات، وكيف نحفظها ونستخدمها ونحميها، وما الخيارات المتاحة لك. استخدامك أيًّا من هذه المنصات يعني موافقتك على هذه السياسة.</p>
+  </section>
+
+  <section class="card">
+    <h2><span class="n">2</span> المعلومات التي نجمعها</h2>
+    <p><strong>ما تقدّمه أنت:</strong> ما تدخله في المنصات مثل بيانات أفراد شجرة العائلة، وخلطات العطور المفضلة، والملاحظات والتفضيلات والإعدادات.</p>
+    <p><strong>حساب قوقل عند الدخول:</strong> إذا اخترت «الدخول بحساب قوقل»، فإننا نستلم من قوقل بيانات الحساب الأساسية فقط: الاسم، والبريد الإلكتروني، وصورة الملف الشخصي، ومعرّف الحساب. لا نطلب ولا نصل إلى رسائلك، أو جهات اتصالك، أو ملفاتك، أو أي بيانات أخرى في حساب قوقل.</p>
+    <p><strong>بيانات تقنية محدودة:</strong> ما يحتاجه المتصفح لتشغيل الصفحة، مثل نوع الجهاز واللغة وإعدادات العرض، ولا نستخدمها لتتبّعك.</p>
+    <p>لا نجمع بيانات دفع أو أرقام بطاقات، ولا بيانات موقع دقيقة، ولا سجلات مكالمات أو رسائل.</p>
+  </section>
+
+  <section class="card">
+    <h2><span class="n">3</span> كيف نستخدم المعلومات</h2>
+    <ul>
+      <li>إنشاء حسابك والدخول إليه والتحقق من هويتك.</li>
+      <li>حفظ محتواك وربطه بحسابك ليبقى بين أجهزتك.</li>
+      <li>تشغيل مزايا المنصة كما اخترتها، مثل مزامنة شجرة العائلة أو حفظ خلطات العطور.</li>
+      <li>إصلاح الأعطال وتحسين الأداء والواجهة.</li>
+    </ul>
+    <p>لا نبيع معلوماتك، ولا نستخدمها للإعلانات، ولا نشاركها لأغراض تسويقية مع أي طرف.</p>
+  </section>
+
+  <section class="card">
+    <h2><span class="n">4</span> بيانات حساب قوقل</h2>
+    <p>استخدامنا للمعلومات الواردة من واجهات برمجة قوقل يتوافق مع <strong>سياسة بيانات مستخدمي خدمات Google API</strong>، بما فيها متطلبات الاستخدام المحدود (Limited Use). وتُستخدم هذه البيانات حصرًا لتسجيل دخولك وعرض اسمك وصورتك داخل المنصة، ولا تُستخدم للإعلانات ولا تُباع ولا تُنقل لأي طرف ثالث إلا بما يقتضيه تشغيل الخدمة أو يفرضه النظام.</p>
+    <p>يمكنك في أي وقت سحب صلاحية الوصول من حسابك في قوقل عبر صفحة «الأمان» ← «الأطراف الثالثة التي يمكنها الوصول إلى حسابك»، أو من صفحة <span class="en" style="display:inline">myaccount.google.com/permissions</span>.</p>
+  </section>
+
+  <section class="card">
+    <h2><span class="n">5</span> أين تُحفظ البيانات</h2>
+    <p><strong>على جهازك:</strong> معظم التفضيلات والمحتوى يُحفظ محليًا في المتصفح (التخزين المحلي) ليعمل التطبيق دون اتصال.</p>
+    <p><strong>في السحابة:</strong> إذا سجّلت الدخول وفعّلت المزامنة، تُحفظ بيانات حسابك ومحتواك في قاعدة بيانات سحابية (Supabase) مرتبطة بحسابك، لحماية المحتوى من الفقد ولإتاحته على أجهزتك.</p>
+    <p><strong>الاستضافة:</strong> تُستضاف الصفحات على GitHub Pages، وقد تُسجّل خدمة الاستضافة بيانات تقنية معتادة كعنوان الشبكة ونوع المتصفح لأغراض الأمان والتشغيل.</p>
+    <p><strong>الصوت:</strong> بعض مزايا النطق الصوتي ترسل النص المطلوب نطقه إلى مزوّد خدمة تحويل النص إلى كلام، ولا يُرسل إلا النص اللازم للنطق.</p>
+  </section>
+
+  <section class="card">
+    <h2><span class="n">6</span> ملفات تعريف الارتباط والتخزين المحلي</h2>
+    <p>لا نستخدم ملفات تعريف ارتباط إعلانية ولا أدوات تتبّع. نستخدم التخزين المحلي وجلسة تسجيل الدخول لتذكّر تفضيلاتك ولإبقائك مسجلًا حين تختار ذلك. يمكنك حذفها في أي وقت من إعدادات المتصفح، مع العلم أن ذلك قد يعيد ضبط تفضيلاتك ويسجّل خروجك.</p>
+  </section>
+
+  <section class="card">
+    <h2><span class="n">7</span> من يطّلع على البيانات</h2>
+    <p>لا نشارك معلوماتك مع أطراف أخرى إلا في هذه الحالات المحدودة:</p>
+    <ul>
+      <li><strong>مزوّدو البنية التقنية:</strong> قوقل (تسجيل الدخول والاستضافة) وSupabase (قاعدة البيانات)، وكلٌّ منهم يعالج ما يلزم لتقديم خدمته فقط.</li>
+      <li><strong>المشاركة التي تختارها أنت:</strong> مثل دعوة أفراد إلى شجرة العائلة أو مشاركة رابط؛ فأنت من يحدد ما يُشارك ومع من.</li>
+      <li><strong>الالتزام النظامي:</strong> إذا طُلب منّا ذلك بموجب نظام أو أمر قضائي.</li>
+    </ul>
+  </section>
+
+  <section class="card">
+    <h2><span class="n">8</span> الاحتفاظ والحذف</h2>
+    <p>نحفظ بياناتك ما دام حسابك قائمًا أو ما دامت لازمة لتقديم الخدمة. يمكنك حذف محتواك من داخل المنصة، أو طلب حذف حسابك وبياناته كاملة. وننفّذ طلب الحذف خلال مدة معقولة، ولا يبقى منه إلا ما يفرض النظام الاحتفاظ به.</p>
+  </section>
+
+  <section class="card">
+    <h2><span class="n">9</span> أمان المعلومات</h2>
+    <p>نستخدم اتصالًا مشفّرًا (HTTPS) وصلاحيات وصول محدودة، ونحفظ أسرار الدخول في خدمات موثوقة لا في الصفحة نفسها. ومع ذلك لا يمكن ضمان أمان أي نقل أو تخزين إلكتروني بنسبة 100%، وننصحك باستخدام كلمة مرور قوية لحساب قوقل وتفعيل التحقق بخطوتين.</p>
+  </section>
+
+  <section class="card">
+    <h2><span class="n">10</span> الأطفال</h2>
+    <p>هذه المنصات غير موجّهة للأطفال دون 13 عامًا، ولا نجمع بياناتهم عن قصد. وإذا وصلتنا بيانات طفل بهذا العمر سنحذفها عند العلم بها. بيانات أفراد العائلة في شجرة العائلة يدخلها صاحب الحساب، وهو المسؤول عن صحة إدخالها وموافقتهم.</p>
+  </section>
+
+  <section class="card">
+    <h2><span class="n">11</span> تحديثات السياسة</h2>
+    <p>قد نحدّث هذه السياسة عند إضافة مزايا أو تغيّر المتطلبات، ويظهر تاريخ آخر تحديث في أعلى الصفحة. استمرارك في استخدام المنصات بعد التحديث يعني موافقتك على النسخة المحدّثة.</p>
+  </section>
+
+  <section class="card">
+    <h2><span class="n">12</span> التواصل</h2>
+    <p>لأي سؤال عن الخصوصية أو لطلب الوصول إلى بياناتك أو حذفها، تواصل مع <strong>The ∞ Engineer</strong> عبر صفحة المطوّر على GitHub: <a href="https://github.com/engraymanfm-oss" target="_blank" rel="noopener">github.com/engraymanfm-oss</a>.</p>
+  </section>
+
+  <section class="card en" lang="en">
+    <h2>Privacy Policy — English summary</h2>
+    <p>This policy covers the Infinity apps (<strong>Infinity Platform</strong>, <strong>Infinity Perfume</strong>, <strong>Infinity Family</strong>, <strong>Infinity Dashboard</strong>), operated by <strong>The ∞ Engineer</strong>.</p>
+    <ul>
+      <li><strong>Google sign-in:</strong> we receive only your basic profile (name, email address, profile photo and account ID). We do not access Gmail, contacts, Drive or any other Google data.</li>
+      <li><strong>Your content:</strong> data you enter (family tree entries, perfume blends, settings) is stored locally on your device and, if you sign in and enable sync, in a Supabase database tied to your account.</li>
+      <li><strong>Use:</strong> we use this data solely to sign you in, save and sync your content, and keep the apps working. We never sell it or use it for advertising.</li>
+      <li><strong>Google API data:</strong> our use of information received from Google APIs adheres to the <a href="https://developers.google.com/terms/api-services-user-data-policy" target="_blank" rel="noopener">Google API Services User Data Policy</a>, including the Limited Use requirements.</li>
+      <li><strong>No ad cookies or trackers.</strong> Hosting is on GitHub Pages; speech features send only the text being read to a text-to-speech provider.</li>
+      <li><strong>Deletion and contact:</strong> you can delete your content in-app or request deletion of your account and data at <a href="https://github.com/engraymanfm-oss" target="_blank" rel="noopener">github.com/engraymanfm-oss</a>. Questions about this policy go to the same address.</li>
+    </ul>
+    <p style="margin-top:12px; font-size:13px; color:#9FB0C6">Last updated: 6 December 2026.</p>
+  </section>
+
+  <footer>
+    <div class="sig"><b>The</b> <span class="infty">∞</span> <b>Engineer</b></div>
+    <div>© 2026 Infinity · <a href="terms.html">شروط الاستخدام</a></div>
+  </footer>
+
+</div>
+</body>
+</html>
