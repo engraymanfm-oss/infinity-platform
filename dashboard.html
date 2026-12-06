@@ -5558,9 +5558,9 @@ refresh(false);
   }
   function ready(){ return load().keys.some(function(k){ return k.on!==false && String(k.key||'').trim(); }); }
   function activeKey(o){ var a=find(o,o.active); if(a && a.on!==false && a.key) return a; var on=o.keys.filter(function(k){return k.on!==false&&k.key;}).sort(cmp); return on[0]||null; }
-  function label(){
+  function label(en){
     var o=load(), on=o.keys.filter(function(k){ return k.on!==false&&k.key; }), a=activeKey(o);
-    return 'مستودع · '+on.length+' مفتاح'+(a? ' · '+prov(a.pid).n : '');
+    return (en? 'Vault · '+on.length+(on.length===1?' key':' keys') : 'مستودع · '+on.length+' مفتاح')+(a? ' · '+prov(a.pid).n : '');
   }
 
   function stInfo(k){
@@ -7306,7 +7306,7 @@ refresh(false);
     if(!META) return;
     var V=window.__dashAIVault;
     if(V && V.ready()){
-      META.textContent=V.label();
+      META.textContent=V.label(typeof hyEn==='function' && hyEn());
       var dv=FAB&&FAB.querySelector('.af-dot'); if(dv) dv.classList.add('key');
       return;
     }
