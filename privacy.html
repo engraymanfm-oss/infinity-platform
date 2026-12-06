@@ -12,6 +12,10 @@
   @font-face{font-family:'STC Forward';font-style:normal;font-weight:400;font-display:swap;src:url('fonts/STCForward-Regular.woff2') format('woff2')}
   @font-face{font-family:'STC Forward';font-style:normal;font-weight:500;font-display:swap;src:url('fonts/STCForward-Medium.woff2') format('woff2')}
   @font-face{font-family:'STC Forward';font-style:normal;font-weight:700;font-display:swap;src:url('fonts/STCForward-Bold.woff2') format('woff2')}
+  @font-face{font-family:'IBM Plex Sans Arabic';font-style:normal;font-weight:300;font-display:swap;src:url('fonts/plex-300-arabic.woff2') format('woff2');unicode-range:U+0600-06FF, U+0750-077F, U+0870-0891, U+0897-08E1, U+08E3-08FF, U+200C-200E, U+2010-2011, U+204F, U+2E41, U+FB50-FDFF, U+FE70-FE74, U+FE76-FEFC}
+  @font-face{font-family:'IBM Plex Sans Arabic';font-style:normal;font-weight:400;font-display:swap;src:url('fonts/plex-400-arabic.woff2') format('woff2');unicode-range:U+0600-06FF, U+0750-077F, U+0870-0891, U+0897-08E1, U+08E3-08FF, U+200C-200E, U+2010-2011, U+204F, U+2E41, U+FB50-FDFF, U+FE70-FE74, U+FE76-FEFC}
+  @font-face{font-family:'IBM Plex Sans Arabic';font-style:normal;font-weight:500;font-display:swap;src:url('fonts/plex-500-arabic.woff2') format('woff2');unicode-range:U+0600-06FF, U+0750-077F, U+0870-0891, U+0897-08E1, U+08E3-08FF, U+200C-200E, U+2010-2011, U+204F, U+2E41, U+FB50-FDFF, U+FE70-FE74, U+FE76-FEFC}
+  @font-face{font-family:'IBM Plex Sans Arabic';font-style:normal;font-weight:700;font-display:swap;src:url('fonts/plex-700-arabic.woff2') format('woff2');unicode-range:U+0600-06FF, U+0750-077F, U+0870-0891, U+0897-08E1, U+08E3-08FF, U+200C-200E, U+2010-2011, U+204F, U+2E41, U+FB50-FDFF, U+FE70-FE74, U+FE76-FEFC}
   :root{
     --cream:#DED6C2; --gold:#F0E1C4; --dim:#9FB0C6; --line:rgba(240,225,196,.18);
     --blue:#7FB2E5; --mid:#3875B0; --deep:#0B3C7A; --ink:#00224B;
@@ -22,7 +26,7 @@
     margin:0; padding:0 18px 56px;
     background:radial-gradient(120% 80% at 50% 0%, #0A2A52 0%, #00172F 55%, #000D1C 100%) fixed;
     color:var(--cream);
-    font-family:'STC Forward', system-ui, -apple-system, 'Segoe UI', Tahoma, sans-serif;
+    font-family:'STC Forward', 'IBM Plex Sans Arabic', system-ui, -apple-system, 'Segoe UI', Tahoma, sans-serif;
     font-weight:400; font-size:15px; line-height:1.95;
     -webkit-font-smoothing:antialiased;
   }
@@ -71,7 +75,7 @@
     border-inline-start:3px solid rgba(240,225,196,.55); padding:2px 14px 2px 0;
     margin:14px 0 0; font-size:13.5px; color:#C9D5E3;
   }
-  .en{direction:ltr; text-align:left; font-family:system-ui,-apple-system,'Segoe UI',Tahoma,sans-serif}
+  .en{direction:ltr; text-align:left; font-family:'STC Forward',system-ui,-apple-system,'Segoe UI',Tahoma,sans-serif}
   .en h2{color:#F0E1C4}
   footer{text-align:center; padding:30px 0 0; font-size:12.5px; color:#7D8FA8}
   footer .sig{display:inline-flex; align-items:center; gap:9px; color:#A9BBD0; margin-bottom:8px}
@@ -167,7 +171,7 @@
     <h2><span class="n">7</span> من يطّلع على البيانات</h2>
     <p>لا نشارك معلوماتك مع أطراف أخرى إلا في هذه الحالات المحدودة:</p>
     <ul>
-      <li><strong>مزوّدو البنية التقنية:</strong> قوقل (تسجيل الدخول والاستضافة) وSupabase (قاعدة البيانات)، وكلٌّ منهم يعالج ما يلزم لتقديم خدمته فقط.</li>
+      <li><strong>مزوّدو البنية التقنية:</strong> قوقل (تسجيل الدخول)، وGitHub Pages (استضافة الصفحات)، وSupabase (قاعدة البيانات)، وكلٌّ منهم يعالج ما يلزم لتقديم خدمته فقط.</li>
       <li><strong>المشاركة التي تختارها أنت:</strong> مثل دعوة أفراد إلى شجرة العائلة أو مشاركة رابط؛ فأنت من يحدد ما يُشارك ومع من.</li>
       <li><strong>الالتزام النظامي:</strong> إذا طُلب منّا ذلك بموجب نظام أو أمر قضائي.</li>
     </ul>
