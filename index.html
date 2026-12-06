@@ -9628,9 +9628,11 @@ function pickerMount(){
       }
     };
     take(pick({}), '');
-    if(res.length < 3 && prioList) take(pick({prio:true}), 'الأولوية');
-    if(res.length < 3 && budget.id !== 'any') take(pick({prio:true, budget:true}), 'الميزانية');
-    if(res.length < 3) take(pick({prio:true, budget:true, must:true}), 'شرط الهدف');
+    /* نوسّع الأقل إجبارًا أولًا: شرط الجودة التحريري، ثم الميزانية، ثم أولوية البيئة
+       (اختيار المستخدم هو آخر ما نتنازل عنه) */
+    if(res.length < 3) take(pick({must:true}), 'شرط الهدف');
+    if(res.length < 3 && budget.id !== 'any') take(pick({must:true, budget:true}), 'الميزانية');
+    if(res.length < 3) take(pick({must:true, budget:true, prio:true}), 'الأولوية');
     res.sort((a, b) => (b.score - a.score) || (a.ix - b.ix));
 
     const head = sumHTML() + '<div class="apQ">4 · أفضل 3 تطبيقات <small>بترتيب التوافق مع اختيارك</small></div>';
