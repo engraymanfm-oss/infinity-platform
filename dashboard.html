@@ -2321,32 +2321,10 @@ window.InfinitySSO = (function(){
   </div>
 </div>
 
-<div class="modal" id="tokenModal" role="dialog" aria-modal="true" aria-labelledby="tmTitle">
-  <div class="card">
-    <h3 id="tmTitle">
-      <svg viewBox="0 0 24 24"><circle cx="7.5" cy="15.5" r="3.5"/><path d="M10 13l9-9M16.5 6.5l2 2M14 9l2 2"/></svg>
-      ربط توكن GitHub
-    </h3>
-    <p class="sub">التوكن اختياري. بدون ربط تظهر البيانات الحيّة بحد 60 طلبًا في الساعة، وتُعرض أزرار التشغيل مع رابط مباشر إلى صفحة GitHub Actions. وبربط توكن خاص بك يرتفع الحد إلى 5000 طلب وتعمل أزرار التشغيل مباشرة.</p>
-    <div class="fld">
-      <input id="patInput" type="password" placeholder="ghp_… أو github_pat_…" autocomplete="off" spellcheck="false">
-      <button class="btn primary" id="patSave">حفظ</button>
-    </div>
-    <div class="state" id="patState">الحالة: غير مربوط</div>
-    <div class="alt" id="patAlt"></div>
-    <div class="note">
-      يُحفظ التوكن فورًا في متصفحك (<b>localStorage</b>) و<b>مشفّرًا (AES-GCM)</b> في حسابك داخل <b>family_workspaces</b>، فلا يُرسل إلى أي جهة غير <b>api.github.com</b>. يبقى مربوطًا بعد الخروج وإعادة التحميل ولا يُمسح إلا بزر «إزالة التوكن».
-      يحتاج صلاحية <b>Actions: read &amp; write</b> على مستودع <b>infinity-platform</b> لتشغيل الـWorkflows، و<b>Contents: read</b> لبقية القراءات.
-      <a class="link" href="https://github.com/settings/tokens/new?scopes=repo,workflow&amp;description=Infinity%20Dashboard" target="_blank" rel="noopener">إنشاء توكن جديد</a>
-    </div>
-    <div class="acts">
-      <button class="btn" id="patClear">إزالة التوكن</button>
-      <button class="btn ghost" id="patClose">إغلاق</button>
-    </div>
-  </div>
-</div>
+<!-- v52.3 · نافذة «ربط التوكن» المنفصلة حُذفت: حقل التوكن صار في «إعدادات المساعد» وحدها،
+     وكل زر كان يفتحها (الشريط العلوي وأزرار التشغيل) يُوجَّه الآن إلى إعدادات المساعد. -->
 
-<!-- v46 · إعدادات المساعد الشخصي في نافذة مثل «ربط التوكن» — نفس معرّفات v44 بلا تغيير -->
+<!-- v46 · إعدادات المساعد الشخصي — المكان الوحيد لحقل التوكن منذ v52.3 -->
 <div class="modal" id="assistModal" role="dialog" aria-modal="true" aria-labelledby="amTitle">
   <div class="card">
     <div class="sheet-head">
@@ -2398,15 +2376,17 @@ window.InfinitySSO = (function(){
         <div class="vstat" id="vaultStat">المفاتيح تبقى في هذا المتصفح، وتُرفع مشفّرة (AES-GCM) مع إعدادات المساعد — لا يقرأها الزوار ولا تخزّنها السحابة مكشوفة.</div>
       </div>
 
-      <div class="block">
+      <div class="block" id="patBlock">
         <div class="bt">GitHub Token (PAT) — اختياري</div>
-        <div class="note" style="margin:0 0 7px">للمساعد الهجين: بوجوده يفتح Issue بتقرير الخطأ ويعيد تشغيل أي workflow فاشل من داخل اللوحة مباشرة، ويرفع حد طلبات GitHub من 60 إلى 5000/ساعة. يُحفظ في <b>جلسة هذا التبويب فقط (sessionStorage)</b> ويُمسح بإغلاقه — لا يبقى على الجهاز — ولا يُرسل إلى أي جهة غير api.github.com.</div>
+        <div class="note" style="margin:0 0 7px">للمساعد الهجين: بوجوده يفتح Issue بتقرير الخطأ ويعيد تشغيل أي workflow فاشل من داخل اللوحة مباشرة، ويرفع حد طلبات GitHub من 60 إلى 5000/ساعة. يُحفظ <b>دائمًا في متصفحك (localStorage)</b> و<b>مشفّرًا (AES-GCM) في حسابك داخل family_workspaces</b> المرتبط ببريدك: لا يُمسح بإغلاق المتصفح ولا بالخروج ولا بإعادة التحميل، ولا ينحذف إلا بزر «إزالة» بيدك — ولا يُرسل إلى أي جهة غير api.github.com.</div>
         <div class="fld"><input id="dashPat" type="password" dir="ltr" placeholder="ghp_… أو github_pat_…" spellcheck="false" autocomplete="off"></div>
         <div class="acts">
           <button class="btn primary" id="dashPatSave" type="button">حفظ التوكن</button>
           <button class="btn" id="dashPatClear" type="button">إزالة</button>
         </div>
+        <div class="alt" id="dashPatAlt"></div>
         <div class="note" id="dashPatStat">غير مربوط — القراءة العامة والروابط الجاهزة فقط</div>
+        <div class="note" style="margin-top:7px">يحتاج صلاحية <b>Actions: read &amp; write</b> على مستودع <b>infinity-platform</b> لتشغيل الـWorkflows، و<b>Contents: read</b> لبقية القراءات. <a class="link" href="https://github.com/settings/tokens/new?scopes=repo,workflow&amp;description=Infinity%20Dashboard" target="_blank" rel="noopener">إنشاء توكن جديد</a></div>
       </div>
 
       <div class="block">
@@ -2449,7 +2429,7 @@ window.InfinitySSO = (function(){
 
       <div class="block">
         <div class="bt">المزامنة إلى منصاتي</div>
-        <div class="note">١) حط إعدادات المساعد هنا مرة وحدة · ٢) اختر المنصات · ٣) اكتب باسوورد · ٤) «تأكيد ومزامنة». الإعدادات تُشفَّر قبل الرفع (السحابة ما تشوف المفاتيح)، والمنصة تستقبلها لما تكتب نفس الباسوورد هناك وتضغط «تأكيد ومزامنة».</div>
+        <div class="note">إعدادات هذا القسم (وما فوقه) تُحفظ دائمًا في متصفحك، وتُرفع مشفّرة تلقائيًا إلى حسابك المرتبط ببريدك — ما تحتاج تضغط شي عشان تبقى. هذا الزر لنقلها إلى بقية المنصات: ١) اختر المنصات · ٢) اكتب باسوورد · ٣) «تأكيد ومزامنة». المنصة تستقبلها لما تكتب نفس الباسوورد هناك وتضغط «تأكيد ومزامنة».</div>
         <label class="chk"><input type="checkbox" id="tgtDash" checked> Infinity Dashboard (هذه اللوحة — المصدر)</label>
         <label class="chk"><input type="checkbox" id="tgtInf" checked> Infinity Platform</label>
         <label class="chk"><input type="checkbox" id="tgtAroma" checked> مختبر العطور (Aroma Lab)</label>
@@ -2490,11 +2470,12 @@ const OWNER = "engraymanfm-oss";
 const DAY = 86400000, WINDOW = 14, TTL = 5 * 60000;
 const PAT_KEY = "igc-pat", CACHE_KEY = "igc-cache-v3", THEME_KEY = "igc-theme", LITE_KEY = "igc-lite";
 const PAT_SESSION_KEY = "igc-pat-session";
-/* v52 · توكن GitHub: يفضّل توكن الجلسة (sessionStorage) على المتخزن الدائم في localStorage.
-   توكن الجلسة يُمسح بإغلاق التبويب ولا يبقى على الجهاز، حسب طلب أيمن. */
+/* v52.3 · توكن GitHub يُحفظ دائمًا في localStorage (يبقى بعد إغلاق المتصفح وإعادة التحميل)
+   من حقل واحد فقط داخل «إعدادات المساعد»، ولا يُمسح إلا بزر «إزالة» بيد المستخدم.
+   مفتاح الجلسة القديم يُقرأ كاحتياط لمن كان محفوظًا عنده قبل التحديث، ويُنقل للدائم عند أول حفظ. */
 function patToken(){
-  try{ var s=sessionStorage.getItem(PAT_SESSION_KEY); if(s) return s; }catch(e){}
-  try{ return localStorage.getItem(PAT_KEY)||""; }catch(e){ return ""; }
+  try{ var l=localStorage.getItem(PAT_KEY); if(l) return l; }catch(e){}
+  try{ return sessionStorage.getItem(PAT_SESSION_KEY)||""; }catch(e){ return ""; }
 }
 const MONTHS = ["يناير","فبراير","مارس","أبريل","مايو","يونيو","يوليو","أغسطس","سبتمبر","أكتوبر","نوفمبر","ديسمبر"];
 const REPOS = [
@@ -4032,7 +4013,7 @@ $("#q").addEventListener("input", e => {
   qTimer = setTimeout(() => { renderErrors(); renderFeed(); }, 120);
 });
 document.addEventListener("keydown", e => {
-  const modalOn = $("#tokenModal").classList.contains("on") || $("#accModal").classList.contains("on") || $("#assistModal").classList.contains("on");
+  const modalOn = $("#accModal").classList.contains("on") || $("#assistModal").classList.contains("on");
   if (e.key === "/" && document.activeElement !== $("#q") && !modalOn) { e.preventDefault(); $("#q").focus(); }
   if (e.key === "Escape") { closeToken(); closeSheet(); closeFounder(); closeAccounts(); closeAssist(); }
 });
@@ -4051,30 +4032,27 @@ function setTheme(t) {
 $("#themeBtn").onclick = () => setTheme(document.documentElement.dataset.theme === "dark" ? "light" : "dark");
 
 /* ===================== التوكن ===================== */
+/* v52.3 · حقل التوكن انتقل إلى «إعدادات المساعد» وحدها. أي زر أو دالة تنادي openToken
+   (الشريط العلوي، أزرار التشغيل، إعادة الدورات) تُفتح إعدادات المساعد وتُمرَّر إلى حقل التوكن
+   مع رابط GitHub Actions المناسب كبديل — فلا يوجد حقلان ولا نافذة ثانية. */
 function openToken(wfFile, repoId) {
   if (!canAct()) { toast("ربط توكن GitHub يحتاج صلاحية مشرف أو مالك", true); return; }
-  const t = patToken();
-  const alt = $("#patAlt");
   const repo = repoId || "infinity-platform";
+  let altHtml = "";
   if (wfFile) {
     const wf = WORKFLOWS.find(w => w.file === wfFile);
-    alt.innerHTML = 'أو <a href="https://github.com/' + OWNER + "/" + repo + '/actions/workflows/' + encodeURIComponent(wfFile) + '" target="_blank" rel="noopener">افتح صفحة ' + esc(wf ? wf.ar : wfFile) + ' في GitHub Actions ↗</a> <span class="rw">(ثم Run workflow)</span>';
+    altHtml = 'أو <a href="https://github.com/' + OWNER + "/" + repo + '/actions/workflows/' + encodeURIComponent(wfFile) + '" target="_blank" rel="noopener">افتح صفحة ' + esc(wf ? wf.ar : wfFile) + ' في GitHub Actions ↗</a> <span class="rw">(ثم Run workflow)</span>';
   } else {
-    alt.innerHTML = 'أو <a href="https://github.com/' + OWNER + "/" + repo + '" target="_blank" rel="noopener">تصفح دورات Actions في ' + esc(repo) + " ↗</a>";
+    altHtml = 'أو <a href="https://github.com/' + OWNER + "/" + repo + '" target="_blank" rel="noopener">تصفح دورات Actions في ' + esc(repo) + " ↗</a>";
   }
-  alt.classList.add("on");
-  $("#patState").textContent = t
-    ? "الحالة: مربوط · التوكن " + t.slice(0, 4) + "…" + t.slice(-4) + " · الحد حتى 5000 طلب/ساعة"
-    : (patInfo().sealed
-        ? "الحالة: مربوط في حسابك (مشفّر) — يُفكّ تلقائيًا عند دخول المالك"
-        : "الحالة: غير مربوط · الحد 60 طلب/ساعة");
-  $("#patInput").value = "";
-  $("#tokenModal").classList.add("on");
-  setTimeout(() => $("#patInput").focus(), 80);
+  openAssist("pat");
+  const alt = $("#dashPatAlt");
+  if (alt) { alt.innerHTML = altHtml; alt.classList.add("on"); }
+  toast("توكن GitHub صار في إعدادات المساعد — الصقه مرة واحدة ويبقى محفوظًا حتى تزيله");
 }
-function closeToken() { $("#tokenModal").classList.remove("on"); }
-/* v46 · إعدادات المساعد الشخصي: نافذة بنفس سلوك نافذة التوكن — للمالك فقط */
-function openAssist() {
+function closeToken() { const m = $("#tokenModal"); if (m) m.classList.remove("on"); }
+/* v46 · إعدادات المساعد الشخصي — للمالك فقط. focus='pat' ينزل مباشرة لحقل التوكن */
+function openAssist(focus) {
   if (typeof canManage === "function" && !canManage()) { toast("إعدادات المساعد للمالك فقط", true); return; }
   const m = $("#assistModal");
   if (!m) return;
@@ -4083,7 +4061,18 @@ function openAssist() {
   if (window.__dashVoiceUI) { try { window.__dashVoiceUI(); } catch (e) {} }
   if (window.__dashTrUI) { try { window.__dashTrUI(); } catch (e) {} }
   if (window.__dashPatUI) { try { window.__dashPatUI(); } catch (e) {} }
-  if (window.__dashVaultUI) { try { window.__dashVaultUI(); } catch (e) {} }  setTimeout(() => { const s = $("#dashProv"); if (s) try { s.focus(); } catch (e) {} }, 80);
+  if (window.__dashVaultUI) { try { window.__dashVaultUI(); } catch (e) {} }
+  const alt = $("#dashPatAlt");
+  if (alt && focus !== "pat") { alt.innerHTML = ""; alt.classList.remove("on"); }
+  if (focus === "pat") {
+    const blk = $("#patBlock");
+    setTimeout(() => {
+      try { if (blk && blk.scrollIntoView) blk.scrollIntoView({ block: "center", behavior: "smooth" }); } catch (e) {}
+      try { const i = $("#dashPat"); if (i) i.focus(); } catch (e) {}
+    }, 90);
+    return;
+  }
+  setTimeout(() => { const s = $("#dashProv"); if (s) try { s.focus(); } catch (e) {} }, 80);
 }
 function closeAssist() {
   const m = $("#assistModal");
@@ -4115,8 +4104,9 @@ $("#cloudBtn").onclick = openCloud;
 $("#cloudClose").onclick = closeCloud;
 $("#cloudModal").onclick = e => { if (e.target.id === "cloudModal") closeCloud(); };
 $("#tokenBtn").onclick = () => openToken();
-$("#patClose").onclick = closeToken;
-$("#tokenModal").onclick = e => { if (e.target.id === "tokenModal") closeToken(); };
+/* v52.3 · نافذة التوكن المنفصلة حُذفت — وهذه الحمايات تُبقي أي نداء قديم آمنًا */
+if ($("#patClose")) $("#patClose").onclick = closeToken;
+if ($("#tokenModal")) $("#tokenModal").onclick = e => { if (e.target.id === "tokenModal") closeToken(); };
 /* v49.4 · الشارتان الجديدتان في الشريط العلوي: كل واحدة تفتح نافذة الربط الخاصة بها */
 if ($("#patPill")) $("#patPill").onclick = () => {
   if (canAct()) openToken();
@@ -4126,21 +4116,29 @@ if ($("#aiPill")) $("#aiPill").onclick = () => {
   if (canManage()) openAssist();
   else { toast("إعدادات المساعد للمالك فقط", true); try { showAuth(); } catch (e) {} }
 };
-$("#patSave").onclick = async () => {
-  const v = $("#patInput").value.trim();
-  if (!v) { toast("الصق التوكن أولًا", true); return; }
-  $("#patState").textContent = "الحالة: جارٍ التحقق…";
+$("#refreshBtn").onclick = () => { hideBanner(); refresh(true); };
+
+/* ===================== v52.3 · حفظ/إزالة توكن GitHub =====================
+   قرار أيمن: التوكن في «إعدادات المساعد» فقط، محفوظ دائمًا في localStorage
+   ومشفّرًا (AES-GCM) في حسابه داخل family_workspaces، ولا يُمسح إلا بيده.
+   دالة واحدة يستخدمها حقل الإعدادات وكل من يناديها. */
+async function saveGithubPat(raw, onState) {
+  const v = String(raw || "").trim();
+  const say = typeof onState === "function" ? onState : function () {};
+  if (!v) { toast("الصق التوكن أولًا", true); return false; }
+  say("جارٍ التحقق…");
   try {
     const res = await fetch("https://api.github.com/rate_limit", { headers: { Accept: "application/vnd.github+json", Authorization: "Bearer " + v }, cache: "no-store" });
     if (!res.ok) throw new Error(res.status === 401 ? "التوكن غير صالح (401)" : "HTTP " + res.status);
     const body = await res.json();
-    localStorage.setItem(PAT_KEY, v);
-    RATE.limit = body.resources.core.limit; RATE.remaining = body.resources.core.remaining;
+    localStorage.setItem(PAT_KEY, v);                       /* دائم: يبقى بعد إغلاق المتصفح */
+    try { sessionStorage.removeItem(PAT_SESSION_KEY); } catch (e) {}   /* النسخة القديمة جلسةً انتهى دورها */
+    try { RATE.limit = body.resources.core.limit; RATE.remaining = body.resources.core.remaining; } catch (e) {}
     AUTH_BAD = false;
-    /* v49.4 · حفظ فوري: المتصفح الآن، والسحابة الآن بلا تأجيل — ولا يُمسح إلّا بزر «إزالة التوكن» */
+    /* نسخة مشفّرة في حسابه مرتبطًا ببريده — الآن وليس عند الخروج */
     let cloudOk = false;
     if (canManage()) {
-      $("#patState").textContent = "الحالة: جارٍ الحفظ المشفّر في حسابك…";
+      say("جارٍ الحفظ المشفّر في حسابك…");
       const sealed = await sealToken(v);
       if (sealed) {
         STORE.secrets = STORE.secrets || {};
@@ -4150,29 +4148,35 @@ $("#patSave").onclick = async () => {
         try { cloudOk = await sbPush(); } catch (e) { cloudOk = false; }
       }
     }
-    renderLinkPills();
-    $("#patState").textContent = "الحالة: مربوط · التوكن " + v.slice(0, 4) + "…" + v.slice(-4) + " · الحد حتى " + (RATE.limit || 5000) + " طلب/ساعة";
-    toast("✓ تم ربط التوكن — الحد " + RATE.limit + " طلب/ساعة" + (cloudOk ? " · محفوظ مشفّرًا في حسابك" : " · محفوظ في هذا المتصفح"));
-    closeToken();
-    refresh(true);
+    try { renderLinkPills(); } catch (e) {}
+    if (window.__dashPatUI) { try { window.__dashPatUI(); } catch (e) {} }
+    if (window.__dashOpLog) window.__dashOpLog("إعدادات المساعد", "حفظ توكن GitHub", cloudOk ? "دائم + مشفّر في الحساب" : "دائم في هذا المتصفح");
+    toast("✓ تم ربط التوكن — الحد " + (RATE.limit || 5000) + " طلب/ساعة" + (cloudOk ? " · محفوظ مشفّرًا في حسابك" : " · محفوظ في هذا المتصفح"));
+    say("");
+    try { refresh(true); } catch (e) {}
+    return true;
   } catch (e) {
     toast("لم يُحفظ: " + e.message, true);
-    $("#patState").textContent = "الحالة: التوكن لم يُقبل — تحقق من الصلاحيات";
+    say("التوكن لم يُقبل — تحقق من الصلاحيات");
+    return false;
   }
-};
-$("#patClear").onclick = async () => {
-  localStorage.removeItem(PAT_KEY);
-  localStorage.removeItem(CACHE_KEY);
-  if (STORE.secrets) { delete STORE.secrets.pat; }
-  STORE.updated_at = nowIso();
-  try { localStorage.setItem(IDB_STORE_KEY, JSON.stringify(STORE)); } catch (e) {}
-  $("#patState").textContent = "الحالة: غير مربوط · الحد 60 طلب/ساعة";
-  renderLinkPills();
-  toast("تمت إزالة التوكن");
-  closeToken();
+}
+async function clearGithubPat() {
+  let had = false;
+  try { if (localStorage.getItem(PAT_KEY)) { localStorage.removeItem(PAT_KEY); had = true; } } catch (e) {}
+  try { if (sessionStorage.getItem(PAT_SESSION_KEY)) { sessionStorage.removeItem(PAT_SESSION_KEY); had = true; } } catch (e) {}
+  try { localStorage.removeItem(CACHE_KEY); } catch (e) {}
+  try { if (STORE.secrets) { delete STORE.secrets.pat; STORE.updated_at = nowIso(); localStorage.setItem(IDB_STORE_KEY, JSON.stringify(STORE)); } } catch (e) {}
+  try { renderLinkPills(); } catch (e) {}
+  if (window.__dashPatUI) { try { window.__dashPatUI(); } catch (e) {} }
+  if (window.__dashOpLog) window.__dashOpLog("إعدادات المساعد", "إزالة توكن GitHub", had ? "تم" : "لا يوجد");
+  toast(had ? "انحذف التوكن — ما راح يرجع إلا إذا ألصقته من جديد" : "ما فيه توكن محفوظ");
   try { await sbPush(); } catch (e) {}   /* الحذف يُثبت في السحابة كي لا يعود عند الدخول */
-  refresh(true);
-};
+  try { refresh(true); } catch (e) {}
+  return had;
+}
+window.saveGithubPat = saveGithubPat;
+window.clearGithubPat = clearGithubPat;
 $("#refreshBtn").onclick = () => { hideBanner(); refresh(true); };
 
 /* ===================== نافذة التفاصيل ===================== */
@@ -4736,6 +4740,66 @@ async function restoreCloudToken() {
   return false;
 }
 
+/* ===================== v52.3 · إعدادات المساعد: محلي دائم + نسخة مشفّرة في حساب المالك =====================
+   قرار أيمن: كل الإعدادات (المزود والمفتاح، مستودع مفاتيح API، الصوت، الترجمة، اللغة) تبقى
+   محفوظة في localStorage إلى أن يمسحها بنفسه، ومعها نسخة مشفّرة (AES-GCM بنفس مفتاح التوكن)
+   داخل صف حسابه infinity-dashboard-v1 المرتبط ببريده، تُرفع تلقائيًا مع أي حفظ.
+   قاعدة الأمان: الإعداد المحلي لا يُستبدل أبدًا بنسخة السحابة — تُستعاد السحابة فقط
+   حين لا يوجد إعداد محلي أصلًا (جهاز/متصفح جديد). */
+const ASSIST_LS = ["inf_ai_cfg", "inf_api_vault", "inf_voice_cfg", "inf_tr_ai_v1", "dash_ac_lang"];
+let ASSIST_T = null;
+function assistLocalBundle() {
+  const o = {}; let any = false;
+  try { ASSIST_LS.forEach(k => { const v = localStorage.getItem(k); if (v != null) { o[k] = v; any = true; } }); } catch (e) {}
+  return any ? o : null;
+}
+function hasLocalAssist() { return !!assistLocalBundle(); }
+async function sealAssist(bundle) {
+  let sealed = null;
+  try { sealed = await sealToken(JSON.stringify(bundle)); } catch (e) { sealed = null; }
+  if (!sealed) return false;
+  STORE.secrets = STORE.secrets || {};
+  STORE.secrets.assist = sealed;
+  STORE.updated_at = nowIso();
+  try { localStorage.setItem(IDB_STORE_KEY, JSON.stringify(STORE)); } catch (e) {}
+  return true;
+}
+/* تُنادى بعد أي تعديل في إعدادات المساعد: التخزين المحلي تمّ عند الحفظ، وهذه ترفع النسخة المشفّرة */
+function syncAssist() {
+  if (typeof canManage !== "function" || !canManage()) return;
+  if (!IDB_READY) return;
+  clearTimeout(ASSIST_T);
+  ASSIST_T = setTimeout(() => {
+    const bundle = assistLocalBundle();
+    if (!bundle) return;
+    sealAssist(bundle).then(ok => { if (ok) { try { saveStore(); } catch (e) {} } }).catch(() => {});
+  }, 1200);
+}
+window.__dashSyncAssist = syncAssist;
+async function restoreCloudAssist() {
+  if (!SESS || SESS.role !== "owner") return false;
+  try { if (sessionStorage.getItem("dash_assist_restored") === "1") return false; } catch (e) {}
+  if (hasLocalAssist()) {
+    /* المحلي أصدق: لا يُستبدل. لكن لو ما فيه نسخة مشفّرة في حسابه بعد (أول تحميل بعد التحديث)
+       نرفعها مرة واحدة — بلا دفع في كل فتح للصفحة. */
+    if (!(STORE.secrets && STORE.secrets.assist)) syncAssist();
+    return false;
+  }
+  const sealed = STORE.secrets && STORE.secrets.assist;
+  if (!sealed) return false;
+  const txt = await openSealed(sealed);
+  if (!txt) return false;
+  let b = null; try { b = JSON.parse(txt); } catch (e) { return false; }
+  if (!b || typeof b !== "object") return false;
+  let n = 0;
+  ASSIST_LS.forEach(k => { if (b[k] != null) { try { localStorage.setItem(k, String(b[k])); n++; } catch (e) {} } });
+  try { sessionStorage.setItem("dash_assist_restored", "1"); } catch (e) {}
+  if (!n) return false;
+  setSyncState("ok", "استُعيدت إعدادات المساعد المشفّرة من حسابك");
+  setTimeout(() => { try { location.reload(); } catch (e) {} }, 700);
+  return true;
+}
+
 /* ---------- الجلسة والأدوار ---------- */
 function readSession() {
   try {
@@ -4756,9 +4820,9 @@ function enterSession(s) {
   hideAuth();
   applyRoleUI();
   /* أول دخول لصاحب صلاحية: يُنشئ الصف السحابي ويحفظ الإعدادات الحالية تلقائيًا */
-  if (IDB_READY && !s.guest && s.role !== "viewer") { try { saveStore(); } catch (e) {} }
+  if (IDB_READY && !s.guest && s.role !== "viewer") { try { saveStore(); } catch (e) {} try { syncAssist(); } catch (e) {} }
   toast("أهلاً " + (s.name || "بك"));
-  if (s.role === "owner") restoreCloudToken();
+  if (s.role === "owner") { restoreCloudToken(); restoreCloudAssist(); }
 }
 function logout() {
   SESS = null;
@@ -5187,7 +5251,7 @@ let CLOUD_ROWS = [], CLOUD_AT = 0, CLOUD_LOADED = false, SSO_ACCS = [], SSO_PW_I
       if (!InfinitySSO.find(SESS.email)) { SESS = null; try { localStorage.removeItem(IDB_SESS_KEY); } catch (e) {} }
     } catch (e) {}
   }
-  if (SESS && canAct()) { try { await restoreCloudToken(); } catch (e) {} }
+  if (SESS && canAct()) { try { await restoreCloudToken(); } catch (e) {} try { await restoreCloudAssist(); } catch (e) {} }
   applyRoleUI();
   renderLinkPills();
   if (!SESS) {
@@ -5377,7 +5441,7 @@ refresh(false);
   function $(id){ return document.getElementById(id); }
   function ls(k,v){ try{ if(v===undefined) return localStorage.getItem(k); localStorage.setItem(k,v); }catch(e){ return null; } }
   function cfg(){ try{ return JSON.parse(ls('inf_ai_cfg')||'{}')||{}; }catch(e){ return {}; } }
-  function setCfg(o){ ls('inf_ai_cfg', JSON.stringify(o)); }
+  function setCfg(o){ ls('inf_ai_cfg', JSON.stringify(o)); if(window.__dashSyncAssist){ try{ window.__dashSyncAssist(); }catch(e){} } }
   /* v46 · إعداد الصوت بصيغة المنصات نفسها: provider/elVoice/elModel/elKey/gqVoice/gqKey/auto/speed.
      القديم {prov, rate} يُرحَّل عند القراءة كي لا يضيع مفتاح محفوظ، وأي شكل غير معروف يرجع لصوت الجوال. */
   var EL0='EXAVITQu4vr4xnSDxMaL';
@@ -5405,6 +5469,7 @@ refresh(false);
       elVoice:String(c.elVoice||EL0), elModel:String(c.elModel||'eleven_flash_v2_5'),
       elKey:String(c.elKey||''), gqVoice:String(c.gqVoice||'noura'), gqKey:String(c.gqKey||''),
       auto:!!c.auto, enDigits:(!(c&&c.enDigits===false)), speed:(sp>=0.7&&sp<=1.4)?sp:1 }));
+    if(window.__dashSyncAssist){ try{ window.__dashSyncAssist(); }catch(e){} }
   }
   window.__dashVcfg=vcfg; window.__dashSetVcfg=setVcfg;
   function b64(buf){ var b=new Uint8Array(buf), s=''; for(var i=0;i<b.length;i++) s+=String.fromCharCode(b[i]); return btoa(s); }
@@ -5468,7 +5533,7 @@ refresh(false);
     var pid=$('dashProv').value, base=$('dashBase').value.trim(), model=$('dashModel').value.trim(), key=$('dashKey').value.trim();
     var c=cfg(); if(!key && !c.key){ stat('الصق المفتاح أولًا'); return; }
     setCfg({pid:pid, base:base, model:model, key:key||c.key||'', acct:c.acct||''});
-    stat('محفوظ · '+pid+' · '+model);
+    stat('محفوظ دائمًا في متصفحك · '+pid+' · '+model);
     if($('dashKey')) $('dashKey').value='';
     if(window.__dashLinkPills) { try{ window.__dashLinkPills(); }catch(e){} }
     if(window.__dashAssistStatus) { try{ window.__dashAssistStatus(); }catch(e){} }
@@ -5635,7 +5700,7 @@ refresh(false);
     if(!o.active || !find(o,o.active)){ var f=o.keys.slice().sort(cmp)[0]; o.active=f?f.id:''; }
     return o;
   }
-  function save(o){ lsSet(LS, JSON.stringify({v:1, auto:o.auto!==false, active:o.active||'', keys:o.keys})); }
+  function save(o){ lsSet(LS, JSON.stringify({v:1, auto:o.auto!==false, active:o.active||'', keys:o.keys})); if(window.__dashSyncAssist){ try{ window.__dashSyncAssist(); }catch(e){} } }
   function normPri(o){
     var arr=o.keys.slice().sort(cmp);
     arr.forEach(function(k,i){ k.pri=i+1; });
@@ -6044,7 +6109,7 @@ refresh(false);
 
   /* ---------- تنقية أي نص قبل النسخ/التنزيل/الإرسال ---------- */
   function sanitize(s){
-    return String(s==null?'':s)
+    var out = String(s==null?'':s)
       .replace(/github_pat_[A-Za-z0-9_]{20,}/g,'github_pat_REDACTED')
       .replace(/gh[pousr]_[A-Za-z0-9]{20,}/g,'ghX_REDACTED')
       .replace(/AIza[0-9A-Za-z_\-]{25,}/g,'AIza_REDACTED')
@@ -6053,6 +6118,13 @@ refresh(false);
       .replace(/(apikey=)[^&\s"']+/gi,'$1REDACTED')
       .replace(/eyJ[A-Za-z0-9._\-]{20,}/g,'jwt_REDACTED')
       .replace(/sb_publishable_[A-Za-z0-9_\-]+/g,'sb_publishable_REDACTED');
+    /* v52.3 · احتياط صريح: التوكن المحفوظ دائمًا في localStorage يُحجب بنصّه نفسه
+       حتى لو كان بصيغة غير معروفة للأنماط أعلاه — التقارير لا تخرج بتوكن كامل أبدًا. */
+    try {
+      var t = (typeof window.patToken === 'function') ? window.patToken() : '';
+      if (t && t.length >= 12) out = out.split(t).join('ghX_REDACTED');
+    } catch (e) {}
+    return out;
   }
 
   /* ---------- سجل العمليات (محلي) ---------- */
@@ -6531,6 +6603,7 @@ refresh(false);
   }
   function hySetLang(l){
     try{ lsSet(HY_LANG_KEY,l); }catch(e){}
+    if(window.__dashSyncAssist){ try{ window.__dashSyncAssist(); }catch(e){} }
     hyPaintUI();
     return Promise.resolve(hyMsg(l==='en'
       ? '**English mode on** — I answer in English from now on, and the chips and buttons are translated. Type «عربي» anytime to switch back.'
@@ -8203,6 +8276,7 @@ refresh(false);
   }
   if($('dashTrAI')) $('dashTrAI').addEventListener('change', function(){
     lsSet('inf_tr_ai_v1', $('dashTrAI').checked? '1':'0');
+    if(window.__dashSyncAssist){ try{ window.__dashSyncAssist(); }catch(e){} }
     paintTr();
     toast($('dashTrAI').checked? 'الترجمة الذكية مفعّلة':'الترجمة الذكية موقوفة');
   });
@@ -8844,12 +8918,12 @@ refresh(false);
   window.__dashCloseChat=closeChat;
   window.__dashAssistStatus=statusLine;
 
-  /* ---------- v51 · حقل توكن GitHub داخل إعدادات المساعد (localStorage فقط) ---------- */
+  /* ---------- v52.3 · حقل توكن GitHub داخل إعدادات المساعد (المكان الوحيد · حفظ دائم) ---------- */
   function hyPaintPatCfg(){
     var st=$('dashPatStat');
     var pi=patInfo();
     if(st) st.textContent=pi.has
-      ? (hyEn()? 'Linked ':'مربوط ')+'('+pi.tail+')'+(pi.session? (hyEn()?' · this tab session only':' · جلسة هذا التبويب فقط') : (hyEn()? ' · saved on this device':' · محفوظ على هذا الجهاز'))+' — '+(hyEn()?'re-run and Issue enabled':'إعادة التشغيل وفتح Issue مفعّلة')
+      ? (hyEn()? 'Linked ':'مربوط ')+'('+pi.tail+')'+(pi.sealed? (hyEn()? ' · saved permanently and encrypted in your account':' · محفوظ دائمًا ومشفّر في حسابك') : (hyEn()? ' · saved permanently on this device':' · محفوظ دائمًا على هذا الجهاز'))+' — '+(hyEn()?'re-run and Issue enabled':'إعادة التشغيل وفتح Issue مفعّلة')
       : (hyEn()? 'Not linked — public limit 60/hour, ready links only':'غير مربوط — حد عام 60/ساعة وروابط جاهزة');
     var inp=$('dashPat'); if(inp) inp.value='';
   }
@@ -8857,20 +8931,19 @@ refresh(false);
   if($('dashPatSave')) $('dashPatSave').onclick=function(){
     var v=($('dashPat')&&$('dashPat').value||'').trim();
     if(!v){ toast(hyEn()?'Paste a token first':'الصق التوكن أول',true); return; }
-    try{ sessionStorage.setItem('igc-pat-session',v); }catch(e){ toast('ما قدرنا نحفظ التوكن',true); return; }
-    hyPaintPatCfg();
-    try{ if(typeof renderLinkPills==='function') renderLinkPills(); }catch(e){}
-    if(window.__dashOpLog) window.__dashOpLog('اعدادات المساعد','حفظ توكن GitHub','جلسة التبويب');
-    toast(hyEn()?'GitHub token saved for this tab session only':'حُفظ توكن GitHub لجلسة هذا التبويب فقط — يُمسح بإغلاقه');
+    if(typeof window.saveGithubPat!=='function'){ toast(hyEn()?'Reload the page and try again':'أعد تحميل الصفحة ثم أعد المحاولة',true); return; }
+    var st=$('dashPatStat');
+    window.saveGithubPat(v, function(msg){ if(st && msg) st.textContent=msg; }).then(function(ok){
+      if(ok){ var inp=$('dashPat'); if(inp) inp.value=''; hyPaintPatCfg(); }
+    });
   };
   if($('dashPatClear')) $('dashPatClear').onclick=function(){
-    var had=false;
-    try{ if(sessionStorage.getItem('igc-pat-session')){ sessionStorage.removeItem('igc-pat-session'); had=true; } }catch(e){}
-    try{ if(localStorage.getItem('igc-pat')){ localStorage.removeItem('igc-pat'); had=true; } }catch(e){}
-    hyPaintPatCfg();
-    try{ if(typeof renderLinkPills==='function') renderLinkPills(); }catch(e){}
-    if(window.__dashOpLog) window.__dashOpLog('اعدادات المساعد','إزالة توكن GitHub',had?'تم':'لا يوجد');
-    toast(hyEn()? 'Token removed':'انحذف التوكن');
+    var ok=window.confirm(hyEn()
+      ? 'Remove the GitHub token from this device and from your account? It will not come back unless you paste it again.'
+      : 'تحذف توكن GitHub من هذا الجهاز ومن حسابك؟ ما يرجع إلا إذا ألصقته من جديد.');
+    if(!ok) return;
+    if(typeof window.clearGithubPat!=='function'){ toast('أعد تحميل الصفحة ثم أعد المحاولة',true); return; }
+    window.clearGithubPat().then(function(){ hyPaintPatCfg(); });
   };
   hyPaintPatCfg();
 
