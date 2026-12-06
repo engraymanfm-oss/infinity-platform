@@ -913,6 +913,7 @@ nav button:hover svg{transform:translateY(-2px) scale(1.08)}
 .apSum button b{pointer-events:none}
 .apQ{color:#fff;font-size:.84rem;font-weight:700;margin:0 0 8px;display:flex;align-items:center;gap:6px;flex-wrap:wrap;line-height:1.5}
 .apQ small{color:var(--dim);font-weight:400;font-size:.68rem}
+.apQn{display:grid;place-items:center;width:20px;height:20px;border-radius:50%;background:var(--gold);color:#050506;font-size:.66rem;font-weight:800;flex:0 0 auto}
 .apPick{display:flex;gap:7px;flex-wrap:wrap}
 .apPick button{background:rgba(8,59,113,.65);border:1px solid var(--line2);color:var(--stone);border-radius:99px;padding:8px 14px;cursor:pointer;
   font-family:inherit;font-size:.8rem;transition:border-color .16s,background .16s,color .16s}
@@ -9573,21 +9574,21 @@ function pickerMount(){
 
   function step1(){
     mark(1);
-    paint('<div class="apQ">1 · اختر الهدف <small>ما الذي تريد إنجازه؟</small></div>'
+    paint('<div class="apQ"><span class="apQn">1</span><span>اختر الهدف</span><small>ما الذي تريد إنجازه؟</small></div>'
       + '<div class="apPick">' + AI_GOALS.map(g => '<button type="button" data-goal="' + g.id + '"' + (goal && goal.id === g.id ? ' class="on"' : '') + '>' + g.label + '</button>').join('') + '</div>'
       + '<div class="apNote">16 هدفًا تطابق محاور حرب الذكاء: هدف «إنشاء الفيديو» ما يعرض أدوات صوت، وهدف «خصوصية وتشغيل محلي» يقدّم النماذج اللي تشتغل على جهازك.</div>');
   }
   function step2(){
     mark(2);
     paint(sumHTML()
-      + '<div class="apQ">2 · حدد الميزانية <small>اختر نطاق ميزانيتك</small></div>'
+      + '<div class="apQ"><span class="apQn">2</span><span>حدد الميزانية</span><small>اختر نطاق ميزانيتك</small></div>'
       + '<div class="apPick">' + AI_BUDGET.map(b => '<button type="button" data-bud="' + b.id + '"' + (budget && budget.id === b.id ? ' class="on"' : '') + '>' + b.label + '</button>').join('') + '</div>'
       + '<div class="apNote">الميزانية تقدير تحريري لمستوى سعر كل منصة. <button type="button" class="apBack" data-back="1">↩ الهدف</button></div>');
   }
   function step3(){
     mark(3);
     paint(sumHTML()
-      + '<div class="apQ">3 · الأولوية والبيئة <small>ويب · جوال · محلي · API</small></div>'
+      + '<div class="apQ"><span class="apQn">3</span><span>الأولوية والبيئة</span><small>ويب · جوال · محلي · API</small></div>'
       + '<div class="apPick">' + AI_PRIO.map(p => '<button type="button" data-prio="' + p.id + '"' + (prio && prio.id === p.id ? ' class="on"' : '') + '>' + p.label + '</button>').join('') + '</div>'
       + '<div class="apNote">الأولوية تحدّد بيئة التشغيل: ويب مباشر، تطبيق جوال، تشغيل محلي، أو API للمطورين. <button type="button" class="apBack" data-back="2">↩ الميزانية</button></div>');
   }
@@ -9638,7 +9639,7 @@ function pickerMount(){
     if(res.length < 3) take(pick({must:true, budget:true, prio:true}), 'الأولوية');
     res.sort((a, b) => (b.score - a.score) || (a.ix - b.ix));
 
-    const head = sumHTML() + '<div class="apQ">4 · أفضل 3 تطبيقات <small>بترتيب التوافق مع اختيارك</small></div>';
+    const head = sumHTML() + '<div class="apQ"><span class="apQn">4</span><span>أفضل 3 تطبيقات</span><small>بترتيب التوافق مع اختيارك</small></div>';
     if(!res.length){
       paint(head + '<div class="apNote">ما فيه أداة في بيانات المنصة لهذا الهدف — جرّب هدفًا آخر. '
         + '<button type="button" class="apBack" data-reset="1">↺ من جديد</button></div>');
@@ -12821,7 +12822,7 @@ addEventListener('load',()=>{ try{ favSweep(); favBoard(); }catch(e){} });
 
   /* ---------- v37 · قاموس إنجليزي مسبق: نصوص الواجهة كلها بلا انتظار شبكة ---------- */
   var EN = window.__INF_EN || null, ENSK = window.__INF_EN_SK || null, ENOV = window.__INF_EN_OV || null;
-  var DICT_URL = 'i18n/en-dict.js?v=d4f3ddf61a';
+  var DICT_URL = 'i18n/en-dict.js?v=558bbd3a91';
   /* v38: قاموس تولّده دورة البوت بالذكاء الاصطناعي (صغير، يتغيّر مع الأخبار) */
   var AI_DICT_URL = 'i18n/en-ai-dict.js?v=bdfefddf';
   var dictLoad = { busy: false, fails: 0, cbs: [] };
