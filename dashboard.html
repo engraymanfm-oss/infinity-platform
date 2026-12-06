@@ -6579,7 +6579,7 @@ refresh(false);
   function hyNorm(s){
     return String(s==null?'':s).toLowerCase()
       .replace(/[\u064B-\u0652\u0670\u0640]/g,'')
-      .replace(/[أإآٱ]/g,'ا').replace(/ى/g,'ي').replace(/ة/g,'ه')
+      .replace(/[أإآٱ]/g,'ا').replace(/ى/g,'ي').replace(/ة/g,'ه').replace(/ئ/g,'ي').replace(/ؤ/g,'و')
       .replace(/[٠-٩]/g,function(d){ return String(d.charCodeAt(0)-1632); })
       .replace(/[۰-۹]/g,function(d){ return String(d.charCodeAt(0)-1776); })
       .replace(/\s+/g,' ').trim();
@@ -7094,14 +7094,25 @@ refresh(false);
     /* المساعدة */
     if(/(ايش تقدر|وش تقدر|مساعده|ساعدني|help|قدراتك)/.test(s)) return Promise.resolve(hyHelp());
     /* معالجة الأخطاء */
-    if(/(عالج|معالجه|اصلح|صلح|نظف|heal|clean|autofix|auto.?heal)/.test(s)){
+    if(/(عالج|معالجه|اصلح|اصلاح|صلح|نظف|heal|clean|autofix|auto.?heal)/.test(s)){
       if(/(كود|برمج|code|ملفات|files)/.test(s)){
         return Promise.resolve(hyMsg(en?'Code fixes and PRs are done by your Pickle assistant, not from here. I prepared a technical report you can hand over.':'إصلاح الكود وفتح/دمج PR يتولاه مساعد Pickle، مو من هنا. جهّزت تقريرًا تقنيًا تسلّمه له.',[ {t:'fix',text:hyTechReport(),label:en?'📋 Copy report':'📋 انسخ التقرير'},{t:'issue',repo:'infinity-platform',title:(en?'Diagnostics report · ':'تقرير تشخيص · ')+hyStamp(Date.now()),body:hyTechReport()} ]));
+      }
+      /* v52 · معاينة الإصلاح الآمن أولًا؛ التنفيذ يحتاج تأكيدًا صريحًا */
+      if(!/تاكيد|confirm|yes|نفذ|apply/.test(s)){
+        var pl=hyLocal(), b=[];
+        b.push(en?'**Safe fix preview — nothing has changed yet:**':'**معاينة الإصلاح الآمن — ما تغيّر شي بعد:**');
+        b.push((en?'• Broken images to hide: ':'• صور مكسورة ستُخفى: ')+pl.broken.length);
+        b.push((en?'• Corrupted cache keys to remove: ':'• مفاتيح كاش تالفة ستُحذف: ')+(pl.storage.bad.length? pl.storage.bad.join(', '):(en?'none':'ما فيه')));
+        b.push((en?'• Captured JS errors (report only): ':'• أخطاء JS ملتقطة (للتقرير فقط): ')+pl.errs.length);
+        b.push((en?'• Re-probe live sites + refetch GitHub data':'• إعادة فحص المواقع وإعادة جلب بيانات GitHub'));
+        b.push(en?'• Untouched: AI keys, GitHub token, language/theme/voice, cloud rows.':'• لن يُمسّ: مفاتيح الذكاء، توكن GitHub، اللغة/المظهر/الصوت، وصفوف السحابة.');
+        return Promise.resolve(hyMsg(b.join('\n'),[{t:'healGo',label:en?'✅ Confirm safe fix':'✅ تأكيد الإصلاح'},{t:'cancel'}]));
       }
       return hyHeal();
     }
     /* تشغيل/إعادة تشغيل — قبل التدقيق حتى «شغّل فحص المنصة» ينفّذ verify بدل ما يدقّق الكل */
-    if(/(شغل|شغّل|ابدأ|run|start)/.test(s) && /(اخبار|news|football|كوره|الكوره|apps|تطبيقات|العاب|ai|ذكاء|boxoffice|تذاكر|anime|انمي|افلام|devices|اجهزه|library|مكتبه|notes|نوتات|verify|فحص المنصه|refresh|تحديث المنصه|تحديث الشجره|tests|فحوصات|sync|مزامنه|all|full|كل الاقسام)/.test(s)) return hyRunCmd(s);
+    if(/(شغل|شغّل|ابدا|run|start)/.test(s) && /(اخبار|news|football|كوره|الكوره|apps|تطبيقات|العاب|ai|ذكاء|boxoffice|تذاكر|anime|انمي|افلام|devices|اجهزه|library|مكتبه|notes|نوتات|verify|فحص المنصه|refresh|تحديث المنصه|تحديث الشجره|tests|فحوصات|sync|مزامنه|all|full|كل الاقسام)/.test(s)) return hyRunCmd(s);
     /* تدقيق منصة واحدة بالاسم («افحص العطور» / «check perfumes») */
     var rp=hyFindRepo(s);
     if(rp && rp.id!=='dash' && /(افحص|فحص|تدقيق|دقق|check|audit)/.test(s)) return hyAudit(rp.id);
@@ -7112,7 +7123,7 @@ refresh(false);
     /* فتح المستودع */
     if(/(افتح|فتح|روح|open|go to)/.test(s) && /(مستودع|ريبو|repo|github|جيت هب|جيتهاب)/.test(s)) return hyOpenRepo(s);
     /* فتح Issue */
-    if(/(issue|بلاغ|قضيه)/.test(s) && /(افتح|انشئ|سو|open|create|new)/.test(s)) return hyIssueCmd();
+    if(/(issue|بلاغ|قضيه)/.test(s) && /(افتح|انشي|انشئ|سو|open|create|new)/.test(s)) return hyIssueCmd();
     if(/(اعد تشغيل|re-?run|rerun|run again)/.test(s)) return hyRerunCmd(s);
     /* تنقّل داخل اللوحة */
     var sec=hyFindSec(s);
@@ -7691,6 +7702,7 @@ refresh(false);
           else if(a.t==='cancel'){ ob.textContent='إلغاء'; ob.onclick=function(){ push({role:'a',at:Date.now(),text:'تم الإلغاء — ما غيّرت شي.'}); }; }
           else if(a.t==='fix'){ ob.textContent=a.label||'انسخ تقرير الإصلاح'; ob.onclick=function(){ copyText(a.text).then(function(ok){ toast(ok?'تم نسخ تقرير الإصلاح — سلّمه لمساعدك Pickle':'ما قدرنا ننسخ', !ok); }); }; }
           else if(a.t==='heal'){ ob.textContent=a.label||'🛠️ عالج الأخطاء'; ob.className='pri'; ob.onclick=function(){ ask(a.label||'معالجة الأخطاء'); }; }
+          else if(a.t==='healGo'){ ob.textContent=a.label||'✅ تأكيد الإصلاح'; ob.className='pri'; ob.onclick=function(){ ask(hyEn()? 'confirm safe fix':'تأكيد الإصلاح الآمن'); }; }
           else if(a.t==='audit'){ ob.textContent=a.label||'🔍 تدقيق المنصات'; ob.onclick=function(){ ask(a.label||'تدقيق المنصات'); }; }
           else if(a.t==='rerun'){ ob.textContent=a.label||'🔄 إعادة تشغيل الدورة'; ob.className='pri'; ob.onclick=function(){ confirmRerun(a); }; }
           else if(a.t==='cache'){ ob.textContent='🧹 امسح الكاش وأعد الجلب'; ob.onclick=function(){ if(typeof clearCacheAndRefresh==='function') clearCacheAndRefresh(); }; }
