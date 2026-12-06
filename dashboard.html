@@ -1312,15 +1312,19 @@ body.ac-open #assistFab{opacity:0;pointer-events:none;transform:scale(.85)}
 .lvc.on{border-color:var(--goldLine);background:linear-gradient(140deg,rgba(240,225,196,.14),rgba(240,225,196,.03));
   box-shadow:0 0 0 1px rgba(240,225,196,.10) inset}
 .lvc-top{display:flex;align-items:center;gap:9px;min-width:0}
+.lvc-lw{position:relative;flex:none;display:inline-flex}
 .lvc-logo{width:30px;height:30px;border-radius:9px;object-fit:contain;flex:none;padding:2px;
   border:1px solid var(--line);background:rgba(4,12,26,.42)}
 [data-theme="light"] .lvc-logo{background:#fff}
 .lvc-nm{min-width:0;flex:1;display:flex;flex-direction:column;gap:1px}
 .lvc-nm b{font-size:11.5px;font-weight:600;color:var(--num);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .lvc-nm em{font-style:normal;font-size:9.5px;color:var(--faint);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-.lvc-st{position:relative;width:8px;height:8px;border-radius:50%;flex:none;background:rgba(127,178,229,.40)}
-.lvc-st.live{background:var(--ok);box-shadow:0 0 7px rgba(76,195,138,.60)}
-.lvc-st.live::after{content:"";position:absolute;inset:-3px;border-radius:50%;border:1.4px solid rgba(76,195,138,.55);
+/* نقطة الحالة على زاوية شعار المنصة (لا نقطة معلّقة في فراغ الصف) */
+.lvc-st{position:absolute;width:9px;height:9px;border-radius:50%;background:rgba(127,178,229,.55);
+  inset-block-end:-2px;inset-inline-start:-2px;border:2px solid #08182E;box-shadow:0 0 0 1px rgba(0,0,0,.18)}
+[data-theme="light"] .lvc-st{border-color:#fff;box-shadow:0 0 0 1px rgba(0,0,0,.10)}
+.lvc-st.live{background:var(--ok)}
+.lvc-st.live::after{content:"";position:absolute;inset:-4px;border-radius:50%;border:1.4px solid rgba(76,195,138,.60);
   animation:lvcPulse 2.4s cubic-bezier(.22,.7,.3,1) infinite;will-change:transform,opacity}
 @keyframes lvcPulse{0%{transform:scale(.72);opacity:.85}70%,100%{transform:scale(2);opacity:0}}
 .lvc-main{display:flex;align-items:baseline;gap:6px;min-width:0}
@@ -6244,9 +6248,11 @@ refresh(false);
       var a=AGG[k]||{online:0,today:0,last:0}, p=info(k), live=(a.online||0)>0, lastTxt=(a.last?ago(a.last):'—');
       h+='<div class="lvc'+(k===sel?' on':'')+'" role="group" aria-label="'+tx(p.en)+': '+num(a.online)+' أونلاين الآن، اليوم '+num(a.today)+' جلسة، آخر ظهور '+tx(lastTxt)+'" title="'+tx(p.en)+' — الجلسات النشطة في آخر 5 دقائق · عدّ مجهول الهوية بلا كوكيز ولا IP">'+
         '<div class="lvc-top">'+
-          (p.logo?'<img class="lvc-logo" src="'+tx(p.logo)+'" alt="" loading="lazy" decoding="async">':'')+
+          '<span class="lvc-lw">'+
+            (p.logo?'<img class="lvc-logo" src="'+tx(p.logo)+'" alt="" loading="lazy" decoding="async">':'')+
+            '<span class="lvc-st'+(live?' live':'')+'" title="'+(live?'فيه جلسات نشطة الآن':'ما فيه جلسات نشطة الآن')+'"></span>'+
+          '</span>'+
           '<div class="lvc-nm"><b dir="auto">'+tx(p.en)+'</b><em>'+tx(p.ar)+'</em></div>'+
-          '<span class="lvc-st'+(live?' live':'')+'" aria-hidden="true"></span>'+
         '</div>'+
         '<div class="lvc-main"><span class="lvc-num">'+num(a.online)+'</span><span class="lbl">أونلاين الآن</span></div>'+
         '<div class="lvc-chips">'+
