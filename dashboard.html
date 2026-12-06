@@ -6305,10 +6305,12 @@ refresh(false);
     var q=box.querySelector('#lvWhyBtn'); if(q) q.focus();
   });
 
-  /* مزامنة الفلترة مع بطاقات المنصات أعلى اللوحة (بلا استعلام جديد) */
+  /* مزامنة الفلترة مع بطاقات المنصات أعلى اللوحة (بلا استعلام جديد).
+     ملاحظة: بطاقات #pcGrid تُعاد رسمها فور الضغط، فيصبح هدف الضغط منفصلًا عن الصفحة
+     وقت وصول الحدث هنا — لذلك نفحص .pcard نفسه لا سلفه #pcGrid. */
   document.addEventListener('click',function(e){
     var t=e.target; if(!t||!t.closest) return;
-    if(t.closest('#pcGrid .pcard')||t.closest('#pcAll')) setTimeout(render,80);
+    if(t.closest('.pcard')||t.closest('#pcAll')) setTimeout(render,80);
   });
 
   load(); setInterval(load, 60000);
